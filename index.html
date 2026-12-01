@@ -69,9 +69,35 @@
   .capcard .cap-s{ margin-top:7px; font-size:12.5px; font-weight:500; color:#9E99BC; line-height:1.5; }
   @media(max-width:640px){ .capgrid{ grid-template-columns:1fr; } }
   @media(max-width:760px){ nav a[href*="streamlit.app"], nav a[href*="videos.html"], nav a[href*="dashboard"]{ display:none !important; } }
+
+  /* ===== 모션 연출 (내용 유지 · 진행형 강화) ===== */
+  #fx{ position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
+  .hero .hello{ animation:heroRise .8s cubic-bezier(.2,.8,.2,1) both; animation-delay:.04s; }
+  .hero h1{ animation:heroRise .9s cubic-bezier(.2,.8,.2,1) both; animation-delay:.12s; }
+  .hero .sub{ animation:heroRise .9s cubic-bezier(.2,.8,.2,1) both; animation-delay:.22s; }
+  .hero .hi-list{ animation:heroRise .9s cubic-bezier(.2,.8,.2,1) both; animation-delay:.32s; }
+  .hero .btns{ animation:heroRise .9s cubic-bezier(.2,.8,.2,1) both; animation-delay:.42s; }
+  .hero .stats{ animation:heroRise .9s cubic-bezier(.2,.8,.2,1) both; animation-delay:.52s; }
+  @keyframes heroRise{ from{ opacity:0; transform:translateY(18px); filter:blur(2px); } to{ opacity:1; transform:none; filter:none; } }
+  /* 지표 카드 — 호버 시 광택 스윕 */
+  .stats .stat{ position:relative; overflow:hidden; }
+  .stats .stat::after{ content:''; position:absolute; top:0; left:-150%; width:70%; height:100%;
+    background:linear-gradient(100deg, transparent, rgba(180,130,255,.10), transparent); transform:skewX(-18deg); pointer-events:none; }
+  .stats .stat:hover::after{ animation:gloss 1s ease; }
+  /* 버튼 — 호버 시 광택 스윕 */
+  .btns .btn::after{ content:''; position:absolute; top:0; left:-130%; width:55%; height:100%;
+    background:linear-gradient(100deg, transparent, rgba(255,255,255,.16), transparent); transform:skewX(-18deg); pointer-events:none; }
+  .btns .btn:hover::after{ animation:gloss .8s ease; }
+  @keyframes gloss{ to{ left:150%; } }
+  @media (prefers-reduced-motion:reduce){
+    #fx{ display:none; }
+    .hero .hello,.hero h1,.hero .sub,.hero .hi-list,.hero .btns,.hero .stats{ animation:none !important; }
+    .stats .stat::after,.btns .btn::after{ display:none; }
+  }
 </style>
 </head>
 <body>
+<canvas id="fx" aria-hidden="true"></canvas>
 
 <nav style="position:sticky;top:0;z-index:50;background:rgba(10,10,18,.74);-webkit-backdrop-filter:saturate(1.2) blur(14px);backdrop-filter:saturate(1.2) blur(14px);border-bottom:1px solid rgba(124,92,255,.16)">
   <div style="max-width:1040px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:'Pretendard',-apple-system,system-ui,sans-serif">
@@ -173,5 +199,38 @@
   </div>
 </footer>
 
+<script>
+/* 히어로 배경 — 보라 파티클 네트워크 (은은·저부하, 모션 축소 존중) */
+(function(){
+  try{
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    var c = document.getElementById('fx'); if(!c) return;
+    var ctx = c.getContext('2d'), W, H, P = [], DPR = Math.min(2, window.devicePixelRatio || 1);
+    function size(){ W = c.width = innerWidth*DPR; H = c.height = innerHeight*DPR;
+      c.style.width = innerWidth+'px'; c.style.height = innerHeight+'px'; }
+    size(); addEventListener('resize', size, {passive:true});
+    var N = Math.max(26, Math.min(66, Math.floor(innerWidth/24)));
+    for (var i=0;i<N;i++) P.push({
+      x:Math.random()*W, y:Math.random()*H,
+      vx:(Math.random()-.5)*.16*DPR, vy:(Math.random()-.5)*.16*DPR,
+      r:(Math.random()*1.5+.6)*DPR });
+    var MD = 128*DPR; MD*=MD;
+    function loop(){
+      ctx.clearRect(0,0,W,H);
+      for (var i=0;i<P.length;i++){ var p=P[i]; p.x+=p.vx; p.y+=p.vy;
+        if(p.x<0||p.x>W) p.vx*=-1; if(p.y<0||p.y>H) p.vy*=-1;
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.2832);
+        ctx.fillStyle='rgba(176,138,255,.5)'; ctx.fill(); }
+      for (var a=0;a<P.length;a++) for (var b=a+1;b<P.length;b++){
+        var dx=P[a].x-P[b].x, dy=P[a].y-P[b].y, d=dx*dx+dy*dy;
+        if(d<MD){ var o=(1-d/MD)*.2;
+          ctx.beginPath(); ctx.moveTo(P[a].x,P[a].y); ctx.lineTo(P[b].x,P[b].y);
+          ctx.strokeStyle='rgba(145,105,255,'+o+')'; ctx.lineWidth=DPR*.55; ctx.stroke(); } }
+      requestAnimationFrame(loop);
+    }
+    loop();
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
