@@ -71,7 +71,12 @@
   @media(max-width:760px){ nav a[href*="streamlit.app"], nav a[href*="videos.html"], nav a[href*="dashboard"]{ display:none !important; } }
 
   /* ===== 모션 연출 (내용 유지 · 진행형 강화) ===== */
+  /* 위 버튼 가로폭을 아래 카드와 동일하게 (풀폭) */
+  .hero .btns{ max-width:none !important; gap:16px !important; }
   #fx{ position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
+  /* 인트로 오버레이 */
+  #intro{ position:fixed; inset:0; z-index:99999; background:#07070E; }
+  #intro.out{ opacity:0; transition:opacity .7s ease; pointer-events:none; }
   .hero .hello{ animation:heroRise .8s cubic-bezier(.2,.8,.2,1) both; animation-delay:.04s; }
   .hero h1{ animation:heroRise .9s cubic-bezier(.2,.8,.2,1) both; animation-delay:.12s; }
   .hero .sub{ animation:heroRise .9s cubic-bezier(.2,.8,.2,1) both; animation-delay:.22s; }
@@ -200,6 +205,60 @@
 </footer>
 
 <script>
+/* ===== 인트로 — 파티클이 'JIUK.YOON'으로 모였다가 흩어지며 공개 (첫 접속 1회) ===== */
+(function(){
+  try{
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    var ov = document.createElement('div'); ov.id='intro';
+    var cv = document.createElement('canvas'); ov.appendChild(cv);
+    document.body.appendChild(ov);
+    var g = cv.getContext('2d'), DPR = Math.min(2, window.devicePixelRatio||1), W, H;
+    function size(){ W=cv.width=innerWidth*DPR; H=cv.height=innerHeight*DPR; cv.style.width=innerWidth+'px'; cv.style.height=innerHeight+'px'; }
+    size();
+    function build(){
+      var off=document.createElement('canvas'); off.width=W; off.height=H;
+      var o=off.getContext('2d');
+      var fs=Math.min(W*0.14, 170*DPR);
+      o.fillStyle='#fff'; o.textAlign='center'; o.textBaseline='middle';
+      o.font='800 '+fs+'px "Pretendard Variable", Pretendard, system-ui, sans-serif';
+      o.fillText('JIUK.YOON', W/2, H*0.46);
+      var d=o.getImageData(0,0,W,H).data, gap=Math.max(5, Math.round(7*DPR)), T=[];
+      for(var y=0;y<H;y+=gap) for(var x=0;x<W;x+=gap){ if(d[(y*W+x)*4+3]>130) T.push([x,y]); }
+      return T;
+    }
+    var T=build(), P=[];
+    function assign(){
+      P=T.map(function(t){
+        var a=Math.random()*6.2832, rad=Math.max(W,H)*(0.45+Math.random()*0.55);
+        return { x:W/2+Math.cos(a)*rad, y:H/2+Math.sin(a)*rad, tx:t[0], ty:t[1], h:Math.random() };
+      });
+    }
+    assign();
+    if(document.fonts && document.fonts.ready){ document.fonts.ready.then(function(){ try{ var n=build(); if(n.length>T.length*0.5){ T=n; assign(); } }catch(e){} }); }
+    addEventListener('resize', function(){ size(); T=build(); assign(); }, {passive:true});
+    var start=null, DUR=1300, HOLD=600, done=false;
+    function ease(p){ return 1-Math.pow(1-p,3); }
+    function finish(){ if(done) return; done=true; ov.classList.add('out'); setTimeout(function(){ if(ov.parentNode) ov.parentNode.removeChild(ov); }, 760); }
+    function frame(ts){
+      if(start==null) start=ts;
+      var el=ts-start, p=Math.min(1, el/DUR), e=ease(p);
+      g.clearRect(0,0,W,H);
+      if(e>0.15){ var gr=g.createRadialGradient(W/2,H*0.46,0,W/2,H*0.46,W*0.42);
+        gr.addColorStop(0,'rgba(140,100,255,'+(0.14*e)+')'); gr.addColorStop(1,'rgba(140,100,255,0)');
+        g.fillStyle=gr; g.fillRect(0,0,W,H); }
+      for(var i=0;i<P.length;i++){ var o=P[i];
+        var x=o.x+(o.tx-o.x)*e, y=o.y+(o.ty-o.y)*e;
+        if(p>=1){ x=o.tx+Math.sin((el+i*53)/330)*0.7*DPR; y=o.ty+Math.cos((el+i*41)/310)*0.7*DPR; }
+        g.beginPath(); g.arc(x,y,1.5*DPR,0,6.2832);
+        g.fillStyle='rgba('+Math.round(150+o.h*70)+','+Math.round(110+o.h*30)+',255,'+(0.55+0.4*e)+')'; g.fill();
+      }
+      if(el < DUR+HOLD){ requestAnimationFrame(frame); } else { finish(); }
+    }
+    requestAnimationFrame(frame);
+    setTimeout(finish, 4200); // 안전장치
+  }catch(e){ var i=document.getElementById('intro'); if(i&&i.parentNode) i.parentNode.removeChild(i); }
+})();
+
 /* 히어로 배경 — 보라 파티클 네트워크 (은은·저부하, 모션 축소 존중) */
 (function(){
   try{
