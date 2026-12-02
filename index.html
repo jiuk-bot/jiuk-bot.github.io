@@ -113,14 +113,18 @@
     background:linear-gradient(100deg, transparent, rgba(255,255,255,.16), transparent); transform:skewX(-18deg); pointer-events:none; }
   .btns .btn:hover::after{ animation:gloss .8s ease; }
   @keyframes gloss{ to{ left:150%; } }
+  /* 모션 최소화 환경(Windows '애니메이션 효과 끄기' 포함): 무거운 파티클/오로라는 끄되
+     콘텐츠는 transform/blur 없이 부드러운 페이드로만 등장 → 어느 OS에서도 멈춰 보이지 않음 */
   @media (prefers-reduced-motion:reduce){
-    #fx, #intro{ display:none !important; }
-    html.introjs .hero .hello, html.introjs .hero h1, html.introjs .hero .sub,
-    html.introjs .hero .hi-list, html.introjs .hero .btns, html.introjs .hero .stats,
-    html.introjs .eyebrow, html.introjs section h2, html.introjs .cards .card, html.introjs footer{ opacity:1 !important; }
-    body.go *{ animation:none !important; }
+    #fx{ display:none !important; }
+    body::before{ animation:none !important; }
     .stats .stat::after,.btns .btn::after{ display:none; }
+    html.reduced body.go .hero .hello, html.reduced body.go .hero h1, html.reduced body.go .hero .sub,
+    html.reduced body.go .hero .hi-list, html.reduced body.go .hero .btns, html.reduced body.go .hero .stats,
+    html.reduced body.go .eyebrow, html.reduced body.go section h2, html.reduced body.go .cards .card,
+    html.reduced body.go footer{ animation:fadeSoft .5s ease both !important; }
   }
+  @keyframes fadeSoft{ from{ opacity:0; } to{ opacity:1; } }
 </style>
 </head>
 <body>
@@ -229,12 +233,16 @@
 <script>
 /* ===== 인트로 — 파티클이 'JIUK.YOON'으로 모였다가 흩어지며 공개 (첫 접속 1회) ===== */
 (function(){
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  document.documentElement.classList.add('introjs');
+  var reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches);
+  var html = document.documentElement;
+  html.classList.add('introjs');
+  if(reduce) html.classList.add('reduced');
   var revealed=false;
   function reveal(){ if(revealed) return; revealed=true;
     var i=document.getElementById('intro'); if(i){ i.classList.add('out'); setTimeout(function(){ if(i.parentNode) i.parentNode.removeChild(i); }, 760); }
     document.body.classList.add('go'); }
+  /* 모션 최소화 환경: 파티클 인트로는 건너뛰고 콘텐츠만 부드럽게 페이드 등장 */
+  if(reduce){ setTimeout(reveal, 60); setTimeout(reveal, 1200); return; }
   var safety=setTimeout(reveal, 4200);
   try{
     var ov = document.createElement('div'); ov.id='intro';

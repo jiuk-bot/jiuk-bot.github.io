@@ -398,8 +398,8 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
 .reveal{ opacity:1; transform:none; }
 /* only hide once JS confirms it can animate */
 .js-motion .reveal{
-  opacity:0; transform:translateY(22px);
-  transition:opacity .72s cubic-bezier(.22,.61,.36,1), transform .72s cubic-bezier(.22,.61,.36,1);
+  opacity:0; transform:translateY(30px) scale(.986);
+  transition:opacity .8s cubic-bezier(.22,.61,.36,1), transform .8s cubic-bezier(.22,.61,.36,1);
   will-change:opacity, transform;
 }
 .js-motion .reveal.in{ opacity:1; transform:none; }
@@ -426,10 +426,12 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
 
 @media (prefers-reduced-motion:reduce){
   html{ scroll-behavior:auto; }
-  .js-motion .reveal, .js-motion .hero-anim,
-  .js-motion .grow-x, .js-motion .grow-y{
-    opacity:1 !important; transform:none !important; transition:none !important;
-  }
+  /* 모션 최소화(Windows '애니메이션 효과 끄기' 등): 이동/바 성장은 끄되 스크롤 등장은 부드러운 페이드로 유지 */
+  .js-motion .reveal{ transform:none !important; transition:opacity .55s ease !important; }
+  .js-motion .reveal.in{ opacity:1 !important; }
+  .js-motion .hero-anim{ transform:none !important; }
+  .js-motion.loaded .hero-anim{ transition:opacity .6s ease !important; opacity:1 !important; }
+  .js-motion .grow-x, .js-motion .grow-y{ opacity:1 !important; transform:none !important; transition:none !important; }
 }
 
 /* ============ NEON PREMIUM OVERLAY ============ */
@@ -1917,10 +1919,9 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
 <script>
 (function(){
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce) return; // leave everything default-visible, no motion
-
   var root = document.documentElement;
   root.classList.add('js-motion');
+  if(reduce) root.classList.add('reduced'); // 모션 최소화 환경에서도 부드러운 페이드 등장은 유지
 
   // tag grow targets (bars / meters) once, so they animate on reveal
   document.querySelectorAll('.meter .fill').forEach(function(el){ el.classList.add('grow-x'); });

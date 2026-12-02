@@ -69,9 +69,99 @@
   .capcard .cap-s{ margin-top:7px; font-size:12.5px; font-weight:500; color:#9E99BC; line-height:1.5; }
   @media(max-width:640px){ .capgrid{ grid-template-columns:1fr; } }
   @media(max-width:760px){ nav a[href*="streamlit.app"], nav a[href*="videos.html"], nav a[href*="dashboard"]{ display:none !important; } }
+  /* ===== 모션 연출 (내용 유지 · 진행형 강화) ===== */
+  /* 위 버튼 가로폭을 아래 카드와 동일하게 (풀폭) */
+  .hero .btns{ max-width:none !important; gap:16px !important; }
+  /* 맨 아래 랜딩페이지 카드 풀폭 */
+  .cards .card:last-child{ grid-column:1 / -1; }
+  #fx{ position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
+  /* 인트로 오버레이 */
+  #intro{ position:fixed; inset:0; z-index:99999; background:#07070E; }
+  #intro.out{ opacity:0; transition:opacity .7s ease; pointer-events:none; }
+
+  /* JS 인트로 진행 중엔 콘텐츠 숨김 → 인트로 끝나면 body.go 로 멋지게 등장 */
+  html.introjs .hero .hello, html.introjs .hero h1, html.introjs .hero .sub,
+  html.introjs .hero .hi-list, html.introjs .hero .btns, html.introjs .hero .stats,
+  html.introjs .eyebrow, html.introjs section h2, html.introjs .cards .card, html.introjs footer{ opacity:0; }
+
+  /* 인트로 후 등장 — 단계적(stagger) */
+  body.go .hero .hello{ animation:heroRise .75s cubic-bezier(.2,.9,.2,1) both; }
+  body.go .hero h1{ animation:heroRise .82s cubic-bezier(.2,.9,.2,1) both; animation-delay:.10s; }
+  body.go .hero .sub{ animation:heroRise .82s cubic-bezier(.2,.9,.2,1) both; animation-delay:.22s; }
+  body.go .hero .hi-list{ animation:heroRise .82s cubic-bezier(.2,.9,.2,1) both; animation-delay:.34s; }
+  body.go .hero .btns{ animation:heroRise .82s cubic-bezier(.2,.9,.2,1) both; animation-delay:.46s; }
+  body.go .hero .stats{ animation:heroRise .86s cubic-bezier(.2,.9,.2,1) both; animation-delay:.58s; }
+  body.go .eyebrow{ animation:heroRise .7s ease both; animation-delay:.2s; }
+  body.go section h2{ animation:heroRise .7s ease both; animation-delay:.28s; }
+  body.go .cards .card{ animation:heroRise .75s cubic-bezier(.2,.9,.2,1) both; }
+  body.go .cards .card:nth-child(1){ animation-delay:.34s; }
+  body.go .cards .card:nth-child(2){ animation-delay:.42s; }
+  body.go .cards .card:nth-child(3){ animation-delay:.50s; }
+  body.go .cards .card:nth-child(4){ animation-delay:.58s; }
+  body.go .cards .card:nth-child(5){ animation-delay:.66s; }
+  body.go footer{ animation:heroRise .7s ease both; animation-delay:.3s; }
+  @keyframes heroRise{ from{ opacity:0; transform:translateY(22px) scale(.985); filter:blur(3px); } to{ opacity:1; transform:none; filter:none; } }
+
+  /* 지표 카드 — 호버 시 광택 스윕 */
+  .stats .stat{ position:relative; overflow:hidden; }
+  .stats .stat::after{ content:''; position:absolute; top:0; left:-150%; width:70%; height:100%;
+    background:linear-gradient(100deg, transparent, rgba(180,130,255,.10), transparent); transform:skewX(-18deg); pointer-events:none; }
+  .stats .stat:hover::after{ animation:gloss 1s ease; }
+  /* 버튼 — 호버 시 광택 스윕 */
+  .btns .btn::after{ content:''; position:absolute; top:0; left:-130%; width:55%; height:100%;
+    background:linear-gradient(100deg, transparent, rgba(255,255,255,.16), transparent); transform:skewX(-18deg); pointer-events:none; }
+  .btns .btn:hover::after{ animation:gloss .8s ease; }
+  @keyframes gloss{ to{ left:150%; } }
+  /* 모션 최소화 환경(Windows '애니메이션 효과 끄기' 포함): 무거운 파티클/오로라는 끄되
+     콘텐츠는 transform/blur 없이 부드러운 페이드로만 등장 → 어느 OS에서도 멈춰 보이지 않음 */
+  @media (prefers-reduced-motion:reduce){
+    #fx{ display:none !important; }
+    body::before{ animation:none !important; }
+    .stats .stat::after,.btns .btn::after{ display:none; }
+    html.reduced body.go .hero .hello, html.reduced body.go .hero h1, html.reduced body.go .hero .sub,
+    html.reduced body.go .hero .hi-list, html.reduced body.go .hero .btns, html.reduced body.go .hero .stats,
+    html.reduced body.go .eyebrow, html.reduced body.go section h2, html.reduced body.go .cards .card,
+    html.reduced body.go footer{ animation:fadeSoft .5s ease both !important; }
+  }
+  @keyframes fadeSoft{ from{ opacity:0; } to{ opacity:1; } }
+
+  /* ===== 토스증권 블루 리틴트 (토스마케팅 전용) ===== */
+  :root{ --nk:#EAF1FF; --nmute:#92A4C6; }
+  body::before{ background:
+    radial-gradient(38% 50% at 12% 6%, rgba(49,130,246,.30), transparent 62%),
+    radial-gradient(34% 46% at 92% 20%, rgba(40,214,160,.14), transparent 62%),
+    radial-gradient(46% 54% at 72% 104%, rgba(49,130,246,.18), transparent 64%) !important; }
+  .hero .applytag, .hil-k{ background:rgba(49,130,246,.14) !important; color:#9DC2FF !important; border:1px solid rgba(49,130,246,.34) !important; }
+  .hero h1 .hl{ background:linear-gradient(120deg,#3182F6,#4E9BFF,#6BE3FF,#3182F6) !important;
+    filter:drop-shadow(0 0 26px rgba(49,130,246,.55)) !important; }
+  .hero .sub b{ color:#9DC2FF !important; }
+  .btns .btn{ background:rgba(49,130,246,.06) !important; border:1px solid rgba(49,130,246,.5) !important; }
+  .btns .btn:hover{ background:rgba(49,130,246,.14) !important; border-color:rgba(100,170,255,.9) !important; box-shadow:0 0 26px -6px rgba(49,130,246,.6) !important; }
+  .stats .stat{ border:1px solid rgba(49,130,246,.18) !important; }
+  .stats .stat:hover{ border-color:rgba(90,160,255,.5) !important; box-shadow:0 40px 90px -40px rgba(49,130,246,.45) !important; }
+  .stats .stat .big{ background:linear-gradient(135deg,#4E9BFF,#6BE3FF) !important; }
+  section .eyebrow, .cards .card .go, footer a{ color:#6BB0FF !important; }
+  .cards .card{ border:1px solid rgba(49,130,246,.18) !important; }
+  .cards .card:hover{ border-color:rgba(90,160,255,.55) !important; box-shadow:0 40px 90px -40px rgba(49,130,246,.5) !important; }
+  nav{ border-bottom:1px solid rgba(49,130,246,.2) !important; }
+  nav a span{ color:#3182F6 !important; }
+  ::selection{ background:rgba(49,130,246,.4) !important; color:#fff; }
+
+  /* ===== 토스증권 인트로 오버레이 ===== */
+  #intro{ background:radial-gradient(130% 110% at 50% 0%, #0b1a33 0%, #05080f 62%) !important;
+    display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  #intro #tchart{ position:absolute; inset:0; width:100%; height:100%; }
+  #intro .t-center{ position:relative; z-index:2; text-align:center; font-family:'Pretendard',system-ui,sans-serif; padding:0 20px; }
+  #intro .t-eye{ color:#5AA0FF; font-weight:800; font-size:clamp(10px,1.4vw,13px); letter-spacing:.32em; margin-bottom:14px; opacity:0; animation:tFade .6s ease .15s forwards; }
+  #intro .t-name{ color:#fff; font-weight:800; font-size:clamp(44px,9vw,108px); letter-spacing:-.045em; line-height:1; text-shadow:0 0 60px rgba(49,130,246,.55); opacity:0; transform:translateY(14px); animation:tRise .8s cubic-bezier(.2,.9,.2,1) .35s forwards; }
+  #intro .t-tick{ margin-top:18px; font-weight:800; font-size:clamp(16px,2.4vw,26px); color:#9DC2FF; font-variant-numeric:tabular-nums; opacity:0; animation:tFade .6s ease .6s forwards; }
+  #intro .t-arw, #intro .t-pct{ color:#2ad6a0; }
+  @keyframes tFade{ to{ opacity:1; } }
+  @keyframes tRise{ to{ opacity:1; transform:none; } }
 </style>
 </head>
 <body>
+<canvas id="fx" aria-hidden="true"></canvas>
 
 <nav style="position:sticky;top:0;z-index:50;background:rgba(10,10,18,.74);-webkit-backdrop-filter:saturate(1.2) blur(14px);backdrop-filter:saturate(1.2) blur(14px);border-bottom:1px solid rgba(124,92,255,.16)">
   <div style="max-width:1040px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:'Pretendard',-apple-system,system-ui,sans-serif">
@@ -168,5 +258,91 @@
     <div><a href="https://github.com/jiuk-bot" target="_blank" rel="noopener">GitHub</a> · <a href="mailto:jiuk2038@gmail.com">Email</a></div>
   </div>
 </footer>
+<script>
+/* ===== 토스증권 인트로 — 주가 라인이 상승하며 그려지고 이름이 떠오름 (첫 접속) ===== */
+(function(){
+  var reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches);
+  var html=document.documentElement;
+  html.classList.add('introjs');
+  if(reduce) html.classList.add('reduced');
+  var revealed=false;
+  function reveal(){ if(revealed) return; revealed=true;
+    var i=document.getElementById('intro'); if(i){ i.classList.add('out'); setTimeout(function(){ if(i.parentNode) i.parentNode.removeChild(i); }, 760); }
+    document.body.classList.add('go'); }
+  if(reduce){ setTimeout(reveal,60); setTimeout(reveal,1200); return; }
+  var safety=setTimeout(reveal, 5200);
+  try{
+    var ov=document.createElement('div'); ov.id='intro';
+    ov.innerHTML='<canvas id="tchart"></canvas>'+
+      '<div class="t-center">'+
+        '<div class="t-eye">TOSS&nbsp;SECURITIES &middot; MARKETING (CREATIVE)</div>'+
+        '<div class="t-name">윤지욱</div>'+
+        '<div class="t-tick"><span class="t-arw">▲</span> <span id="t-idx">2,450.00</span> <span class="t-pct" id="t-pct">+0.00%</span></div>'+
+      '</div>';
+    document.body.appendChild(ov);
+    var cv=document.getElementById('tchart'), g=cv.getContext('2d');
+    var DPR=Math.min(2,window.devicePixelRatio||1), W,H;
+    function size(){ W=cv.width=innerWidth*DPR; H=cv.height=innerHeight*DPR; cv.style.width=innerWidth+'px'; cv.style.height=innerHeight+'px'; }
+    size(); addEventListener('resize', size, {passive:true});
+    var N=90, pts=[], base=0.72;
+    for(var i=0;i<N;i++){ var t=i/(N-1); pts.push(base - 0.44*t + (Math.random()-0.5)*0.06); }
+    var idxStart=2450, idxEnd=2631.5;
+    var el=document.getElementById('t-idx'), pel=document.getElementById('t-pct');
+    var start=null, DUR=1600, HOLD=850, done=false;
+    function ease(p){ return 1-Math.pow(1-p,3); }
+    function fmt(n){ return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+    function finish(){ if(done) return; done=true; clearTimeout(safety); reveal(); }
+    function frame(ts){
+      if(start==null) start=ts;
+      var elapsed=ts-start, p=Math.min(1, elapsed/DUR), e=ease(p);
+      g.clearRect(0,0,W,H);
+      var padX=W*0.08, padTop=H*0.30, chartH=H*0.52, chartW=W-padX*2;
+      g.strokeStyle='rgba(120,160,230,0.08)'; g.lineWidth=DPR;
+      for(var gi=0; gi<=4; gi++){ var gy=padTop+chartH*gi/4; g.beginPath(); g.moveTo(padX,gy); g.lineTo(W-padX,gy); g.stroke(); }
+      function X(i){ return padX + chartW*(i/(N-1)); }
+      function Y(i){ return padTop + chartH*pts[i]; }
+      var k=Math.max(1, Math.floor(e*(N-1)));
+      g.beginPath(); g.moveTo(X(0),Y(0));
+      for(var i=1;i<=k;i++) g.lineTo(X(i),Y(i));
+      g.lineTo(X(k), padTop+chartH); g.lineTo(X(0), padTop+chartH); g.closePath();
+      var grd=g.createLinearGradient(0,padTop,0,padTop+chartH);
+      grd.addColorStop(0,'rgba(49,130,246,0.34)'); grd.addColorStop(1,'rgba(49,130,246,0)');
+      g.fillStyle=grd; g.fill();
+      g.beginPath(); g.moveTo(X(0),Y(0));
+      for(var j=1;j<=k;j++) g.lineTo(X(j),Y(j));
+      g.strokeStyle='#3182F6'; g.lineWidth=3*DPR; g.lineJoin='round';
+      g.shadowColor='rgba(49,130,246,0.85)'; g.shadowBlur=18*DPR; g.stroke(); g.shadowBlur=0;
+      var hx=X(k), hy=Y(k);
+      g.beginPath(); g.arc(hx,hy,5*DPR,0,6.2832); g.fillStyle='#AFD4FF'; g.shadowColor='#3182F6'; g.shadowBlur=22*DPR; g.fill(); g.shadowBlur=0;
+      var val=idxStart+(idxEnd-idxStart)*e;
+      if(el) el.textContent=fmt(val);
+      if(pel) pel.textContent='+'+((val-idxStart)/idxStart*100).toFixed(2)+'%';
+      if(elapsed < DUR+HOLD) requestAnimationFrame(frame); else finish();
+    }
+    requestAnimationFrame(frame);
+  }catch(e){ reveal(); }
+})();
+/* 히어로 배경 — 토스 블루 파티클 네트워크 */
+(function(){
+  try{
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    var c=document.getElementById('fx'); if(!c) return;
+    var ctx=c.getContext('2d'), W,H,P=[], DPR=Math.min(2,window.devicePixelRatio||1);
+    function size(){ W=c.width=innerWidth*DPR; H=c.height=innerHeight*DPR; c.style.width=innerWidth+'px'; c.style.height=innerHeight+'px'; }
+    size(); addEventListener('resize', size, {passive:true});
+    var N=Math.max(26, Math.min(66, Math.floor(innerWidth/24)));
+    for(var i=0;i<N;i++) P.push({ x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-.5)*.16*DPR, vy:(Math.random()-.5)*.16*DPR, r:(Math.random()*1.5+.6)*DPR });
+    var MD=128*DPR; MD*=MD;
+    function loop(){ ctx.clearRect(0,0,W,H);
+      for(var i=0;i<P.length;i++){ var p=P[i]; p.x+=p.vx; p.y+=p.vy; if(p.x<0||p.x>W)p.vx*=-1; if(p.y<0||p.y>H)p.vy*=-1;
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.2832); ctx.fillStyle='rgba(90,160,255,.5)'; ctx.fill(); }
+      for(var a=0;a<P.length;a++) for(var b=a+1;b<P.length;b++){ var dx=P[a].x-P[b].x, dy=P[a].y-P[b].y, d=dx*dx+dy*dy;
+        if(d<MD){ var o=(1-d/MD)*.2; ctx.beginPath(); ctx.moveTo(P[a].x,P[a].y); ctx.lineTo(P[b].x,P[b].y); ctx.strokeStyle='rgba(49,130,246,'+o+')'; ctx.lineWidth=DPR*.55; ctx.stroke(); } }
+      requestAnimationFrame(loop);
+    }
+    loop();
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
