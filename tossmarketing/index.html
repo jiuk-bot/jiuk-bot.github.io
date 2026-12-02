@@ -155,6 +155,7 @@
   #intro .t-eye{ color:#5AA0FF; font-weight:800; font-size:clamp(10px,1.4vw,13px); letter-spacing:.32em; margin-bottom:14px; opacity:0; animation:tFade .6s ease .15s forwards; }
   #intro .t-name{ color:#fff; font-weight:800; font-size:clamp(44px,9vw,108px); letter-spacing:-.045em; line-height:1; text-shadow:0 0 60px rgba(49,130,246,.55); opacity:0; transform:translateY(14px); animation:tRise .8s cubic-bezier(.2,.9,.2,1) .35s forwards; }
   #intro .t-tick{ margin-top:18px; font-weight:800; font-size:clamp(16px,2.4vw,26px); color:#9DC2FF; font-variant-numeric:tabular-nums; opacity:0; animation:tFade .6s ease .6s forwards; }
+  #intro .t-lab{ color:#9DC2FF; letter-spacing:.14em; margin-right:6px; font-weight:800; }
   #intro .t-arw, #intro .t-pct{ color:#2ad6a0; }
   @keyframes tFade{ to{ opacity:1; } }
   @keyframes tRise{ to{ opacity:1; transform:none; } }
@@ -277,7 +278,7 @@
       '<div class="t-center">'+
         '<div class="t-eye">TOSS&nbsp;SECURITIES &middot; MARKETING (CREATIVE)</div>'+
         '<div class="t-name">윤지욱</div>'+
-        '<div class="t-tick"><span class="t-arw">▲</span> <span id="t-idx">2,450.00</span> <span class="t-pct" id="t-pct">+0.00%</span></div>'+
+        '<div class="t-tick"><span class="t-lab">ROAS</span> <span class="t-arw">▲</span> <span id="t-idx">100</span><span class="t-pct">%</span></div>'+
       '</div>';
     document.body.appendChild(ov);
     var cv=document.getElementById('tchart'), g=cv.getContext('2d');
@@ -286,8 +287,8 @@
     size(); addEventListener('resize', size, {passive:true});
     var N=90, pts=[], base=0.72;
     for(var i=0;i<N;i++){ var t=i/(N-1); pts.push(base - 0.44*t + (Math.random()-0.5)*0.06); }
-    var idxStart=2450, idxEnd=2631.5;
-    var el=document.getElementById('t-idx'), pel=document.getElementById('t-pct');
+    var idxStart=100, idxEnd=336;
+    var el=document.getElementById('t-idx');
     var start=null, DUR=1600, HOLD=850, done=false;
     function ease(p){ return 1-Math.pow(1-p,3); }
     function fmt(n){ return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
@@ -315,8 +316,7 @@
       var hx=X(k), hy=Y(k);
       g.beginPath(); g.arc(hx,hy,5*DPR,0,6.2832); g.fillStyle='#AFD4FF'; g.shadowColor='#3182F6'; g.shadowBlur=22*DPR; g.fill(); g.shadowBlur=0;
       var val=idxStart+(idxEnd-idxStart)*e;
-      if(el) el.textContent=fmt(val);
-      if(pel) pel.textContent='+'+((val-idxStart)/idxStart*100).toFixed(2)+'%';
+      if(el) el.textContent=Math.round(val);
       if(elapsed < DUR+HOLD) requestAnimationFrame(frame); else finish();
     }
     requestAnimationFrame(frame);
