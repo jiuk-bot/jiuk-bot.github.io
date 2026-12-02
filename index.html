@@ -241,8 +241,7 @@
   function reveal(){ if(revealed) return; revealed=true;
     var i=document.getElementById('intro'); if(i){ i.classList.add('out'); setTimeout(function(){ if(i.parentNode) i.parentNode.removeChild(i); }, 760); }
     document.body.classList.add('go'); }
-  /* 모션 최소화 환경: 파티클 인트로는 건너뛰고 콘텐츠만 부드럽게 페이드 등장 */
-  if(reduce){ setTimeout(reveal, 60); setTimeout(reveal, 1200); return; }
+  /* 인트로는 모션 최소화 환경(Windows 애니메이션 끄기 포함)에서도 1회 재생 — 지속 애니메이션만 reduce 존중 */
   var safety=setTimeout(reveal, 4200);
   try{
     var ov = document.createElement('div'); ov.id='intro';

@@ -132,14 +132,14 @@
     radial-gradient(34% 46% at 92% 20%, rgba(40,214,160,.14), transparent 62%),
     radial-gradient(46% 54% at 72% 104%, rgba(49,130,246,.18), transparent 64%) !important; }
   .hero .applytag, .hil-k{ background:rgba(49,130,246,.14) !important; color:#9DC2FF !important; border:1px solid rgba(49,130,246,.34) !important; }
-  .hero h1 .hl{ background:linear-gradient(120deg,#3182F6,#4E9BFF,#6BE3FF,#3182F6) !important;
+  .hero h1 .hl{ background-image:linear-gradient(120deg,#3182F6,#4E9BFF,#6BE3FF,#3182F6) !important;
     filter:drop-shadow(0 0 26px rgba(49,130,246,.55)) !important; }
   .hero .sub b{ color:#9DC2FF !important; }
   .btns .btn{ background:rgba(49,130,246,.06) !important; border:1px solid rgba(49,130,246,.5) !important; }
   .btns .btn:hover{ background:rgba(49,130,246,.14) !important; border-color:rgba(100,170,255,.9) !important; box-shadow:0 0 26px -6px rgba(49,130,246,.6) !important; }
   .stats .stat{ border:1px solid rgba(49,130,246,.18) !important; }
   .stats .stat:hover{ border-color:rgba(90,160,255,.5) !important; box-shadow:0 40px 90px -40px rgba(49,130,246,.45) !important; }
-  .stats .stat .big{ background:linear-gradient(135deg,#4E9BFF,#6BE3FF) !important; }
+  .stats .stat .big{ background-image:linear-gradient(135deg,#4E9BFF,#6BE3FF) !important; }
   section .eyebrow, .cards .card .go, footer a{ color:#6BB0FF !important; }
   .cards .card{ border:1px solid rgba(49,130,246,.18) !important; }
   .cards .card:hover{ border-color:rgba(90,160,255,.55) !important; box-shadow:0 40px 90px -40px rgba(49,130,246,.5) !important; }
@@ -269,7 +269,7 @@
   function reveal(){ if(revealed) return; revealed=true;
     var i=document.getElementById('intro'); if(i){ i.classList.add('out'); setTimeout(function(){ if(i.parentNode) i.parentNode.removeChild(i); }, 760); }
     document.body.classList.add('go'); }
-  if(reduce){ setTimeout(reveal,60); setTimeout(reveal,1200); return; }
+  /* 인트로는 모션 최소화 환경에서도 1회 재생 — 지속 애니메이션만 reduce 존중 */
   var safety=setTimeout(reveal, 5200);
   try{
     var ov=document.createElement('div'); ov.id='intro';
