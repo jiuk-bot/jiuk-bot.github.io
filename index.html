@@ -79,6 +79,15 @@
   /* 인트로 오버레이 */
   #intro{ position:fixed; inset:0; z-index:99999; background:#07070E; }
   #intro.out{ opacity:0; transition:opacity .7s ease; pointer-events:none; }
+  /* 인트로 KPI 칩 — 이름 생성 후 순차로 떠오르며 카운트업 */
+  #intro .i-kpi{ position:absolute; left:0; right:0; top:61%; z-index:2; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; padding:0 18px; font-family:'Pretendard',system-ui,sans-serif; pointer-events:none; }
+  #intro .kchip{ background:rgba(124,92,255,.10); border:1px solid rgba(124,92,255,.34); border-radius:999px; padding:9px 17px; display:flex; align-items:center; gap:9px; opacity:0; transform:translateY(14px); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+  #intro .kchip.show{ animation:kRise .6s cubic-bezier(.2,.9,.2,1) forwards; }
+  #intro .kchip .kk{ color:#C9A6FF; font-weight:800; font-size:12.5px; letter-spacing:.02em; }
+  #intro .kchip .kv{ color:#fff; font-weight:800; font-size:17px; font-variant-numeric:tabular-nums; letter-spacing:-.01em; }
+  #intro .kchip .kv i{ color:#6EE7FF; font-style:normal; font-size:13px; }
+  @keyframes kRise{ to{ opacity:1; transform:none; } }
+  @media(max-width:560px){ #intro .i-kpi{ top:58%; } #intro .kchip{ padding:7px 13px; } #intro .kchip .kv{ font-size:15px; } }
 
   /* JS 인트로 진행 중엔 콘텐츠 숨김 → 인트로 끝나면 body.go 로 멋지게 등장 */
   html.introjs .hero .hello, html.introjs .hero h1, html.introjs .hero .sub,
@@ -242,11 +251,30 @@
     var i=document.getElementById('intro'); if(i){ i.classList.add('out'); setTimeout(function(){ if(i.parentNode) i.parentNode.removeChild(i); }, 760); }
     document.body.classList.add('go'); }
   /* 인트로는 모션 최소화 환경(Windows 애니메이션 끄기 포함)에서도 1회 재생 — 지속 애니메이션만 reduce 존중 */
-  var safety=setTimeout(reveal, 4200);
+  var safety=setTimeout(reveal, 5200);
   try{
     var ov = document.createElement('div'); ov.id='intro';
     var cv = document.createElement('canvas'); ov.appendChild(cv);
+    var kpi = document.createElement('div'); kpi.className='i-kpi';
+    kpi.innerHTML=
+      '<div class="kchip"><span class="kk">CTR</span><span class="kv"><i>▲</i>&nbsp;<b data-to="42.7" data-dec="1">0.0</b>%</span></div>'+
+      '<div class="kchip"><span class="kk">전환</span><span class="kv"><i>▲</i>&nbsp;<b data-to="31.3" data-dec="1">0.0</b>%</span></div>'+
+      '<div class="kchip"><span class="kk">월매출</span><span class="kv"><i>▲</i>&nbsp;<b data-to="167" data-dec="0">0</b>%</span></div>';
+    ov.appendChild(kpi);
     document.body.appendChild(ov);
+    /* KPI 칩: 파티클이 이름을 만든 뒤 순차로 떠오르며 숫자 카운트업 */
+    (function(){
+      var bs=kpi.querySelectorAll('b[data-to]');
+      [].forEach.call(bs, function(b, idx){
+        setTimeout(function(){
+          b.parentNode.parentNode.classList.add('show');
+          var to=parseFloat(b.getAttribute('data-to')), dec=parseInt(b.getAttribute('data-dec'),10), s=null;
+          function st(t){ if(s==null)s=t; var p=Math.min(1,(t-s)/850), e=1-Math.pow(1-p,3);
+            b.textContent=(to*e).toFixed(dec); if(p<1) requestAnimationFrame(st); }
+          requestAnimationFrame(st);
+        }, 1180 + idx*150);
+      });
+    })();
     var g = cv.getContext('2d'), DPR = Math.min(2, window.devicePixelRatio||1), W, H;
     function size(){ W=cv.width=innerWidth*DPR; H=cv.height=innerHeight*DPR; cv.style.width=innerWidth+'px'; cv.style.height=innerHeight+'px'; }
     size();
@@ -271,7 +299,7 @@
     assign();
     if(document.fonts && document.fonts.ready){ document.fonts.ready.then(function(){ try{ var n=build(); if(n.length>T.length*0.5){ T=n; assign(); } }catch(e){} }); }
     addEventListener('resize', function(){ size(); T=build(); assign(); }, {passive:true});
-    var start=null, DUR=1300, HOLD=600, done=false;
+    var start=null, DUR=1300, HOLD=1600, done=false;
     function ease(p){ return 1-Math.pow(1-p,3); }
     function finish(){ if(done) return; done=true; clearTimeout(safety); reveal(); }
     function frame(ts){
