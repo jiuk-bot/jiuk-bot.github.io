@@ -36,20 +36,112 @@ const AX={axisLine:{lineStyle:{color:'#E6E8EB'}},axisLabel:{color:'#6B7075',font
   setupRefresh();
 })();
 
-/* ---------- 실시간 최신화 ---------- */
+/* ---------- 실시간 최신화 ----------
+   로컬 백엔드가 있으면 양 플랫폼 전체 수집(/api/refresh).
+   없으면(정적 배포) App Store 공개 RSS를 브라우저에서 직접 수집(CORS 허용)해 실제 최신화.
+   Google Play는 CORS 미허용이라 클라이언트에서 수집 불가 → 직전 수집분 유지(정직 표기). */
 async function setupRefresh(){
   const btn=$('#refreshBtn'); if(!btn)return;
   let live=false;
   try{const r=await fetch('api/status',{cache:'no-store'});if(r.ok){const j=await r.json();live=j.ok;}}catch(e){live=false;}
-  if(live){
-    btn.classList.remove('snapshot');
-    btn.querySelector('.tx').textContent='최신 리뷰 수집';
-    btn.onclick=runRefresh;
-  }else{
-    btn.classList.add('snapshot');
-    btn.querySelector('.tx').textContent='스냅샷 보기';
-    btn.title='정적 배포(GitHub Pages)에서는 실시간 수집이 불가합니다. 로컬 앱(python3 -m src.server)에서 실행 시 버튼으로 실제 최신화됩니다.';
-    btn.onclick=()=>toast('정적 배포본은 스냅샷입니다',`수집기준 ${(DATA.meta.collected_at||'').replace('T',' ').slice(0,16)} · 실시간 최신화는 로컬 앱(python3 -m src.server)에서 가능`,4200);
+  btn.classList.remove('snapshot');
+  btn.querySelector('.tx').textContent='최신 리뷰 수집';
+  btn.onclick=live?runRefresh:clientRefresh;
+  btn.title=live?'최신 리뷰를 수집해 갱신(로컬 백엔드)':'App Store 최신 리뷰를 브라우저에서 직접 수집해 갱신';
+}
+
+/* ===== 클라이언트 실시간 최신화 (App Store RSS, 공개 URL에서 작동) ===== */
+const AS_RSS=p=>`https://itunes.apple.com/kr/rss/customerreviews/id=1258016944/sortBy=mostRecent/page=${p}/json`;
+const JS_PII=[[/01[016789][-\s.]?\d{3,4}[-\s.]?\d{4}/g,'[전화번호]'],[/\d{6}[-\s]?[1-4]\d{6}/g,'[주민번호]'],[/[\w.+-]+@[\w-]+\.[\w.-]+/g,'[이메일]'],[/\b\d{3,6}[-\s]\d{2,6}[-\s]\d{2,8}\b/g,'[계좌번호]'],[/https?:\/\/\S+/g,'[링크]'],[/\b\d{9,}\b/g,'[숫자]']];
+function jsMask(t){if(!t)return t;let s=t;JS_PII.forEach(([rx,tag])=>s=s.replace(rx,tag));return s;}
+// 키워드 분류(JS 포트 — 집계/추이/Explorer용. 심층 LLM 분석은 별도)
+const JS_CATS={
+ "인증 및 보안":["인증","로그인","본인확인","본인인증","비밀번호","비번","패턴","지문","페이스","안면","얼굴인식","셀카","생체","인증서","otp","간편인증","신분증","휴대폰인증","문자인증","명의","기기변경","보안카드","1원","계좌인증","모바일신분증","고객확인","악성앱","세션","자동로그인","재인증","또 인증","매번 인증"],
+ "앱 성능 및 오류":["오류","에러","버그","먹통","튕김","튕겨","강제종료","느림","느려","렉","작동","안됨","안돼","로딩","멈춤","설치"],
+ "송금 및 이체":["송금","이체","보내기","입금","출금","자동이체","오픈뱅킹","더치페이"],
+ "대출":["대출","비상금","마이너스통장","마통","한도","대환","신용대출"],
+ "카드 및 결제":["체크카드","신용카드","카드","결제","페이","삼성페이","애플페이"],
+ "계좌 개설":["계좌개설","계좌 개설","통장","개설","가입"],
+ "예적금":["예금","적금","저금통","26주","정기예금","금리","이자"],
+ "고객센터":["고객센터","상담","상담원","문의","콜센터","연결이 안","답변"],
+ "기타 금융 서비스":["주식","증권","펀드","보험","환전","외화","미니","마이데이터","신용점수"],
+ "혜택 및 이벤트":["이벤트","혜택","쿠폰","리워드","캐시백","친구초대","경품"],
+ "앱 UI/UX":["화면","디자인","메뉴","글씨","폰트","홈화면","개편","바뀐","예전","복잡","직관","가시성","보기 불편"],
+ "서비스 개선 요청":["해주세요","추가해","개선","되돌려","제발","바라"],
+ "긍정적 평가":["좋아요","최고","편해요","편리","만족","감사","잘쓰","유용","추천"]};
+const JS_PRIORITY=["인증 및 보안","앱 성능 및 오류","송금 및 이체","대출","카드 및 결제","계좌 개설","예적금","고객센터","기타 금융 서비스","혜택 및 이벤트","앱 UI/UX","서비스 개선 요청","긍정적 평가"];
+function jsClassify(text){
+  const hits={};for(const[c,ks]of Object.entries(JS_CATS)){const m=ks.filter(k=>text.includes(k));if(m.length)hits[c]=m.length;}
+  const cats=Object.keys(hits);
+  if(!cats.length)return{category:"분류 불가",auth:false};
+  if(cats.length===1&&cats[0]==="긍정적 평가")return{category:"긍정적 평가",auth:false};
+  const ranked=cats.sort((a,b)=>(hits[b]-hits[a])||(JS_PRIORITY.indexOf(a)-JS_PRIORITY.indexOf(b)));
+  const primary=ranked.find(c=>c!=="긍정적 평가")||ranked[0];
+  return{category:primary,auth:cats.includes("인증 및 보안")};
+}
+async function fetchAppStoreLatest(){
+  const out=[];
+  for(let p=1;p<=10;p++){
+    let d;try{const r=await fetch(AS_RSS(p),{cache:'no-store'});if(!r.ok)break;d=await r.json();}catch(e){break;}
+    const ents=((d.feed&&d.feed.entry)||[]).filter(e=>e['im:rating']);
+    if(!ents.length)break;
+    for(const e of ents){
+      const content=jsMask((e.content&&e.content.label||'').trim());
+      const title=(e.title&&e.title.label||'').trim();
+      const cl=jsClassify((title+' '+content));
+      out.push({review_id:'as_'+(e.id&&e.id.label||''),platform:'App Store',
+        date:(e.updated&&e.updated.label||'').slice(0,10),rating:+(e['im:rating'].label||0)||null,
+        app_version:(e['im:version']&&e['im:version'].label)||null,title:title||null,content:content||null,
+        developer_reply:null,source_url:'https://apps.apple.com/kr/app/id1258016944',helpful_count:null,
+        category:cl.category,method:'keyword',auth:cl.auth,auth_confirmed:null,auth_subtype:null,
+        severity:null,journey_stage:null,confidence:null,manual_review_required:null,
+        problem_summary:null,evidence_excerpt:null,transaction_blocked:null,root_cause_status:null});
+    }
+  }
+  return out;
+}
+function recomputeFromExplorer(){
+  const o=DATA.overview, ex=DATA.explorer;
+  const byPlat={},cat={},rat={},daily={};
+  let kwAuth=0;
+  for(const r of ex){
+    byPlat[r.platform]=(byPlat[r.platform]||0)+1;
+    cat[r.category]=(cat[r.category]||0)+1;
+    const rk=r.rating+'|'+r.platform;rat[rk]=(rat[rk]||0)+1;
+    if(r.date){(daily[r.date]=daily[r.date]||{total:0,auth:0});daily[r.date].total++;if(r.auth)daily[r.date].auth++;}
+    if(r.auth)kwAuth++;
+  }
+  o.by_platform=byPlat;o.total_valid=ex.length;
+  o.category_distribution=Object.entries(cat).map(([category,count])=>({category,count})).sort((a,b)=>b.count-a.count);
+  o.rating_distribution=Object.entries(rat).map(([k,count])=>({rating:+k.split('|')[0],platform:k.split('|')[1],count}));
+  o.daily_trend=Object.entries(daily).map(([date,v])=>({date,...v})).sort((a,b)=>a.date<b.date?-1:1);
+  o.kw_auth_candidates=kwAuth;
+  const last=o.daily_trend.length?o.daily_trend[o.daily_trend.length-1].date:DATA.meta.base_period[1];
+  if(last>DATA.meta.base_period[1])DATA.meta.base_period[1]=last;
+}
+async function clientRefresh(){
+  const btn=$('#refreshBtn');
+  btn.classList.add('busy');btn.querySelector('.tx').textContent='수집 중…';
+  toast('App Store 최신 리뷰를 수집 중입니다','브라우저에서 Apple 공개 RSS 직접 수집 → 분류 → 집계',60000);
+  try{
+    const fresh=await fetchAppStoreLatest();
+    if(!fresh.length)throw new Error('App Store 응답이 비었습니다(일시적 제한일 수 있음). 잠시 후 재시도해 주세요.');
+    const idx={};DATA.explorer.forEach(r=>idx[r.review_id]=r);
+    let added=0,updated=0;
+    const totalRawBefore=DATA.overview.total_raw;
+    for(const r of fresh){ if(idx[r.review_id]){Object.assign(idx[r.review_id],r);updated++;} else {DATA.explorer.push(r);idx[r.review_id]=r;added++;} }
+    DATA.overview.total_raw=totalRawBefore+added;
+    recomputeFromExplorer();
+    DATA.meta.collected_at=new Date().toISOString().slice(0,19);
+    $('#topMeta').innerHTML=`<div>수집기간<br><b>${DATA.meta.base_period[0]} ~ ${DATA.meta.base_period[1]}</b></div>
+      <div>수집시점<br><b>${DATA.meta.collected_at.replace('T',' ').slice(0,16)}</b></div>
+      <div>유효리뷰<br><b>${num(DATA.overview.total_valid)}건</b></div>`;
+    route(location.hash.replace('#','')||'overview');
+    toast('최신화 완료 ✓',`App Store 신규 ${added}건 반영(갱신 ${updated}) · 전체 ${num(DATA.overview.total_valid)}건 · ${DATA.meta.collected_at.replace('T',' ').slice(0,16)} · Google Play는 직전 수집분 유지`,6000);
+  }catch(e){
+    toast('최신화 실패',esc(e.message),5000);
+  }finally{
+    btn.classList.remove('busy');btn.querySelector('.tx').textContent='최신 리뷰 수집';
   }
 }
 async function runRefresh(){
