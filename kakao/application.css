@@ -204,3 +204,69 @@ figcaption { margin-top: 5px; font-size: 12px; line-height: 1.4; color: var(--mu
   figcaption, .outcome { font-size: 15px; }
   .demo-link { text-decoration: underline; }
 }
+
+/* ========================================================= */
+/* ===== 리디자인 · 다크 페이지 + 둥근 밝은 카드(가독성) ===== */
+/* ========================================================= */
+.sheet { background: #22242A; }
+.sheet > header { margin-bottom: 20px; }
+.sheet-kicker { color: #FDD835; }
+.sheet > header h2 { color: #fff; }
+.sheet .lead { color: #E6E9ED; font-size: 17px; line-height: 1.6; }
+
+/* 밝은 카드(흰 둥근 박스) */
+.panel { background: #FBFBFC; color: #20242A; border: none; border-radius: 16px; padding: 18px 20px; box-shadow: 0 12px 30px -18px rgba(0,0,0,.6); }
+.panel h3 { color: #15181D; font-size: 16px; }
+.panel p, .panel li { color: #3C434C; font-size: 15px; line-height: 1.64; }
+.panel > * + * { margin-top: 10px; }
+.panel .fine { color: #8A929C; }
+.evidence-list li, .validation-list li { color: #3C434C; }
+.evidence-list li + li, .validation-list li + li { margin-top: 9px; }
+.big-number { color: #15181D; }
+.outcome th, .outcome td { color: #20242A; border-bottom: 1px solid #E8EAEE; }
+.outcome thead th { color: #8A929C; }
+.outcome th[scope="row"] { color: #15181D; }
+.demo img { border: 1px solid #E5E8EB; }
+.demo-link { color: #0A5AD6; }
+.segment-chart li span:first-child { color: #3C434C; }
+.segment-chart li strong { color: #15181D; }
+.segment-chart .bar { background: #2B2F36; }
+.segment-chart li:first-child .bar { background: #FDD835; border: 1px solid #D9B400; }
+
+/* 흐름 카드 + 화살표(→) */
+.flow { gap: 22px; }
+.flow li { position: relative; background: #F3F4F7; color: #20242A; border-radius: 13px; padding: 13px 15px; font-weight: 700; }
+.flow li small { color: #6B7682; font-weight: 500; }
+.flow .decision { background: #FFF4C2; border: 1px solid #F2DD78; }
+.flow li:not(:last-child)::after { content: '→'; position: absolute; right: -16px; top: 50%; transform: translateY(-50%); color: #FDD835; font-weight: 900; font-size: 19px; line-height: 1; z-index: 2; }
+
+/* 콜아웃 · 밝은 노랑 둥근 박스 */
+.callout { background: #FFF6CC; color: #3C434C; border-radius: 14px; }
+.callout strong { color: #8A6D00; }
+.cols.callout h3 { color: #15181D; }
+.cols.callout p { color: #3C434C; }
+
+/* 태그 · 다크 헤더 위 */
+.tags li { background: rgba(254,229,0,.16); color: #FDD835; }
+
+@media (max-width: 640px) {
+  .flow li:not(:last-child)::after { content: '↓'; right: auto; left: 50%; top: auto; bottom: -17px; transform: translateX(-50%); }
+}
+
+/* 인쇄(PDF) · 흰 페이지에서도 카드 경계 유지 */
+@media print {
+  .sheet { background: #fff; }
+  .sheet > header h2 { color: #15181D; }
+  .sheet .lead { color: #3C434C; }
+  .sheet-kicker { color: #8A6D00; }
+  .panel { background: #F7F8FA; border: 1px solid #E8EAEE; box-shadow: none; }
+  .flow li { background: #F2F3F5; }
+  .flow .decision { background: #FFF4C2; }
+  .callout { background: #FFF6CC; }
+  .tags li { background: #F0F1F3; color: #8A6D00; }
+  .flow li:not(:last-child)::after { color: #C9A600; }
+}
+
+/* 흰 카드 위 큰 숫자 — 어둡게(특이도 보정) */
+.sheet .big-number { color: #15181D; }
+@media print { .sheet .big-number { color: #15181D; } }
