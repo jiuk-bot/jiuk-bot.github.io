@@ -30,15 +30,17 @@
       <p class="author">윤지욱 · 서비스 기획 포트폴리오</p>
       <nav class="case-index web-only" aria-label="프로젝트 목차">
         <a href="#c6b">박스풀</a>
+        <a href="#kb-startins">KB 스타틴즈</a>
+        <a href="#c5">KB 패밀리뱅킹</a>
+        <a href="#gl">글로벌랩스</a>
         <a href="#c2">AI 대시보드</a>
         <a href="#ustom">어스텀</a>
-        <a href="#c5">KB 패밀리뱅킹</a>
         <button type="button" class="application-button secondary" onclick="window.print()">PDF 출력</button>
       </nav>
     </header>
 
-    <section id="c6b" class="project" aria-labelledby="boxful-problem">
-      <article class="sheet" aria-labelledby="boxful-problem">
+<section id="c6b" class="project" aria-labelledby="boxful-problem">
+      <article class="sheet reveal" aria-labelledby="boxful-problem">
         <header>
           <p class="sheet-kicker">박스풀 · 실무 · 예약·결제 UX</p>
           <h2 id="boxful-problem">예약은 지점에 문의해야 시작됐습니다</h2>
@@ -72,7 +74,7 @@
         <footer class="page-meta"><span>윤지욱 · 박스풀 예약·결제 UX</span><span class="page-number" aria-hidden="true"></span></footer>
       </article>
 
-      <article class="sheet" aria-labelledby="boxful-result">
+      <article class="sheet reveal" aria-labelledby="boxful-result">
         <header>
           <p class="sheet-kicker">박스풀 · 실무 · 예약·결제 UX</p>
           <h2 id="boxful-result">페이지에서 바로 결제할 수 있도록 바꿨습니다</h2>
@@ -82,12 +84,12 @@
         <div class="cols">
           <div class="media-pair">
             <figure>
-              <img src="../assets/cases/hobby_asis.png" alt="기존 지점 시설 안내 화면과 하단 예약하기 버튼" width="414" height="717">
-              <figcaption><strong>기존 화면</strong> · 예약하기 → 지점 문의</figcaption>
-            </figure>
-            <figure>
               <img src="../assets/cases/hobby_tobe.png" alt="개선된 박스풀 취미공간 전용 화면과 예약하기 버튼" width="390" height="709">
               <figcaption><strong>개선 화면</strong> · 예약하기 → 페이지 내 결제</figcaption>
+            </figure>
+            <figure>
+              <img src="../assets/cases/hobby_asis.png" alt="기존 지점 시설 안내 화면과 하단 예약하기 버튼" width="414" height="717">
+              <figcaption><strong>기존 화면</strong> · 예약하기 → 지점 문의</figcaption>
             </figure>
           </div>
           <div class="panel">
@@ -105,17 +107,116 @@
             <p class="fine">전용 페이지와 홈 노출도 함께 바뀐 기간의 매출입니다. 즉시결제 기능만의 효과는 분리해 검증하지 못했습니다.</p>
           </div>
         </div>
-        <p class="callout"><strong>다음에 확인할 것</strong> · 예약 클릭, 결제 시작, 결제 완료를 각각 기록해 유입 경로별로 어디에서 멈추는지 비교합니다.</p>
+        <div class="cols callout">
+          <div><h3>무엇을 배웠나</h3><p>전환이 막히는 지점은 유입을 더 늘리기 전에 '이용 동선'에서 먼저 찾아야 한다. 여러 변화가 겹친 기간의 전체 매출로 특정 기능의 효과를 단정하지 않는다.</p></div>
+          <div><h3>다음에 확인할 것</h3><p>예약 클릭·결제 시작·결제 완료를 각각 기록해 유입 경로별로 어디에서 멈추는지 비교합니다.</p></div>
+        </div>
 
         <footer class="page-meta"><span>윤지욱 · 박스풀 예약·결제 UX</span><span class="page-number" aria-hidden="true"></span></footer>
       </article>
     </section>
 
-    <!-- Insert the later authentication proposal here. Add one article.sheet per PDF page
-         inside a new section.project, then link to the section from both navigation lists. -->
+    <!-- 신규 인증 서비스 기획 프로젝트 삽입 위치 (박스풀과 KB/대시보드 사이). article.sheet 추가 후 목차에 링크. -->
+    <section id="kb-startins" class="project" aria-labelledby="startins-h">
+      <article class="sheet reveal" aria-labelledby="startins-h">
+        <header>
+          <p class="sheet-kicker">KB국민은행 '스타틴즈' · 대행(블루오렌지) · 1인 담당 · 집행 5억 · 5채널</p>
+          <h2 id="startins-h">통념 대신 실측 데이터로 10대 타깃을 다시 정의했습니다</h2>
+          <p class="lead">10대 금융 브랜드 '스타틴즈'의 앱 실행을 늘리기 위해 5개 매체를 운영했습니다. '틱톡=10대 매체'라는 통념을 실측 데이터로 다시 검증했습니다.</p>
+          <ul class="tags"><li>미디어믹스 설계</li><li>실측 기반 타깃팅</li><li>신규 매체 발굴</li></ul>
+        </header>
+        <div class="cols">
+          <div class="panel">
+            <h3>통념 vs 실측 · 틱톡 연령 비중</h3>
+            <ul class="segment-chart">
+              <li><span>45세+ 조회</span><span class="bar" style="--relative:100%" aria-hidden="true"></span><strong>69%</strong></li>
+              <li><span>45세+ 노출</span><span class="bar" style="--relative:83%" aria-hidden="true"></span><strong>57%</strong></li>
+              <li><span>13–17세 노출</span><span class="bar" style="--relative:8%" aria-hidden="true"></span><strong>5.4%</strong></li>
+            </ul>
+            <p class="fine">틱톡 실측 — 45세 이상이 조회의 69%·노출의 57%. 연령 범위를 조정하고 학부모 관심사 타깃을 추가했습니다.</p>
+          </div>
+          <div class="panel">
+            <h3>관측 결과</h3>
+            <p class="big-number">−41%</p>
+            <p class="fine">캠페인 기간 중 앱 실행당 비용 개선</p>
+            <h3>신규 매체 발굴</h3>
+            <p>10대가 실제 모이는 교육 앱 <b>'콴다'</b>를 신규 매체로 제안·집행 → 5개 매체 중 영상 조회율 <b>1위(99%)</b>.</p>
+          </div>
+        </div>
+        <div class="cols callout">
+          <div><h3>어떻게 접근했나</h3><p>"채널은 통념이 아니라 실측 데이터로 정한다 — 데이터로 타깃을 좁히고, 10대가 실제 모인 매체를 찾아 추가한다."</p></div>
+          <div><h3>무엇을 배웠나</h3><p>타깃 매체는 '누가 많이 쓴다'는 통념이 아니라 실제 노출·조회 데이터로 검증해야 한다. 소재·포맷·길이도 매체별로 A/B해 데이터로 조정했습니다.</p></div>
+        </div>
+        <footer class="page-meta"><span>윤지욱 · KB국민은행 스타틴즈</span><span class="page-number" aria-hidden="true"></span></footer>
+      </article>
+    </section>
 
-    <section id="c2" class="project" aria-labelledby="dashboard-problem">
-      <article class="sheet" aria-labelledby="dashboard-problem">
+    <section id="c5" class="project" aria-labelledby="family-h">
+      <article class="sheet reveal" aria-labelledby="family-h">
+        <header>
+          <p class="sheet-kicker">KB국민은행 '패밀리뱅킹' · 대행(블루오렌지) · 1인 담당 · 집행 약 3억</p>
+          <h2 id="family-h">새 고객을 찾기보다, 조건에 맞는 고객을 활성화했습니다</h2>
+          <p class="lead">가족 단위 금융 서비스 '패밀리뱅킹'의 앱 실행을 늘리기 위해, 신규 탐색 대신 이미 조건에 맞는 고객을 KB 1st-party 데이터(DMP)로 세분화해 활성화했습니다.</p>
+          <ul class="tags"><li>고객 세분화(DMP)</li><li>페르소나 가설·검증</li><li>매체 효율 비교</li></ul>
+        </header>
+        <div class="cols">
+          <div class="panel">
+            <h3>9개 타깃군 · 서비스 구성 기능 기반 세분화</h3>
+            <p>통합 서비스는 그 구성 기능을 이미 써본 유저의 전환 가능성이 높다고 보고, 모임통장·자녀 적금/펀드·마이데이터 등으로 <b>9개 타깃군</b>(타 캠페인 대비 약 40% 많은 세분화)을 설계했습니다.</p>
+            <p class="fine">기존 고객 쏠림 방지를 위해 DMP 타깃 예산 비중은 30% 이하로 제한했습니다.</p>
+          </div>
+          <div class="panel">
+            <h3>관측 결과</h3>
+            <p class="big-number">−29%</p>
+            <p class="fine">앱 실행당 비용 개선 · '자녀 보유 고객' 타깃은 전체 평균 대비 −69%</p>
+            <p>매체 효율 비교 후 토스 예산을 <b>+50%(1억→1.5억)</b> 재배분했습니다.</p>
+          </div>
+        </div>
+        <div class="cols callout">
+          <div><h3>어떻게 접근했나</h3><p>"새 고객을 찾기보다, 이미 조건에 맞는 고객(자녀 보유 고객)을 활성화하는 게 더 효율적일 것"이라는 가설을 DMP 데이터로 검증했습니다.</p></div>
+          <div><h3>무엇을 배웠나</h3><p>서비스의 구성 기능을 기준으로 '이미 그 니즈가 있는 고객'을 정의하면 넓은 신규 탐색보다 효율이 높다. 세분화는 서비스 구조 이해에서 출발합니다.</p></div>
+        </div>
+        <footer class="page-meta"><span>윤지욱 · KB국민은행 패밀리뱅킹</span><span class="page-number" aria-hidden="true"></span></footer>
+      </article>
+    </section>
+
+    <section id="gl" class="project" aria-labelledby="gl-h">
+      <article class="sheet reveal" aria-labelledby="gl-h">
+        <header>
+          <p class="sheet-kicker">글로벌랩스 · 실무 · 3인 · 기여 70% · 2026.01–09</p>
+          <h2 id="gl-h">리드 수가 아니라 내원당 비용(CAC)으로 성과를 다시 봤습니다</h2>
+          <p class="lead">임플란트는 온라인 리드가 실제 내원·시술로 이어져야 매출이 되는 고관여 오프라인 서비스입니다. '리드 CPA'가 아니라 '지역별 내원율·CAC·ROAS'로 성과를 측정했습니다.</p>
+          <ul class="tags"><li>효율 관점 전환</li><li>지역별 CAC·ROAS 분석</li><li>예산 재배분</li></ul>
+        </header>
+        <div class="cols">
+          <div class="panel">
+            <h3>문제 · 볼륨과 효율의 충돌</h3>
+            <p>광고주는 리드 볼륨(일 300개+)을, 내부는 CPA 6만 이내를 동시에 요구했습니다. 구글애즈 단독으로 CPA 6만을 지키면 일 리드는 약 <b>70건</b>에 그쳤습니다.</p>
+            <p class="fine">한 매체로 볼륨과 효율을 동시에 채우기 어려운 조건이었습니다.</p>
+          </div>
+          <div class="panel">
+            <h3>관측 결과</h3>
+            <table class="outcome" aria-label="주요 지표 변화">
+              <thead><tr><th scope="col">지표</th><th scope="col">변화</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">ROAS</th><td>103% → 336% (3.3배)</td></tr>
+                <tr><th scope="row">리드→내원율</th><td>0.2% → 7.1%</td></tr>
+                <tr><th scope="row">지역 CAC</th><td>−25%</td></tr>
+              </tbody>
+            </table>
+            <p class="fine">누적 리드 9만+건 규모. 경기남부는 리드 단가가 경북·대구의 2배였지만 내원당 비용은 약 1/6이었습니다.</p>
+          </div>
+        </div>
+        <div class="cols callout">
+          <div><h3>어떻게 접근했나</h3><p>광고가 책임지는 구간을 '리드'가 아니라 '내원·시술'까지로 재정의하고, 지역별 내원율·CAC·ROAS로 효율을 비교해 예산을 재배분했습니다.</p></div>
+          <div><h3>무엇을 배웠나</h3><p>확장할 때는 늘린 전환 수와 '추가 전환 1건당 비용'을 함께 봐야 한다. 타깃 풀이 포화되면 CPA가 급등하므로, 목표 CPA를 지킬 수 있는 일예산 범위를 찾아 유동적으로 조정한다.</p></div>
+        </div>
+        <footer class="page-meta"><span>윤지욱 · 글로벌랩스 임플란트 리드</span><span class="page-number" aria-hidden="true"></span></footer>
+      </article>
+    </section>
+
+<section id="c2" class="project" aria-labelledby="dashboard-problem">
+      <article class="sheet reveal" aria-labelledby="dashboard-problem">
         <header>
           <p class="sheet-kicker">글로벌랩스 · 실무 · AI 성과 분석 대시보드</p>
           <h2 id="dashboard-problem">성과와 변경 이력을 같은 화면에서 보게 했습니다</h2>
@@ -142,7 +243,7 @@
         <footer class="page-meta"><span>윤지욱 · AI 성과 분석 대시보드</span><span class="page-number" aria-hidden="true"></span></footer>
       </article>
 
-      <article class="sheet" aria-labelledby="dashboard-validation">
+      <article class="sheet reveal" aria-labelledby="dashboard-validation">
         <header>
           <p class="sheet-kicker">글로벌랩스 · 실무 · AI 활용 및 검증</p>
           <h2 id="dashboard-validation">지역 분류 오류를 원본 기록에 대조해 검증했습니다</h2>
@@ -173,8 +274,8 @@
       </article>
     </section>
 
-    <section id="ustom" class="project" aria-labelledby="ustom-structure">
-      <article class="sheet" aria-labelledby="ustom-structure">
+<section id="ustom" class="project" aria-labelledby="ustom-structure">
+      <article class="sheet reveal" aria-labelledby="ustom-structure">
         <header>
           <p class="sheet-kicker">어스텀(Ustom) · 창업 · 4인 팀 · 기여 약 40% · 2022.05–2023.04</p>
           <h2 id="ustom-structure">고객과 제작자를 잇는 양면 서비스를 처음부터 설계했습니다</h2>
@@ -212,38 +313,6 @@
         <footer class="page-meta"><span>윤지욱 · 어스텀 서비스 기획</span><span class="page-number" aria-hidden="true"></span></footer>
       </article>
     </section>
-
-    <section id="c5" class="project" aria-labelledby="kb-reentry">
-      <article class="sheet" aria-labelledby="kb-reentry">
-        <header>
-          <p class="sheet-kicker">KB국민은행 패밀리뱅킹 · 블루오렌지 · 대행 캠페인</p>
-          <h2 id="kb-reentry">금융 앱 재진입에 맞춰 고객군과 매체를 조정했습니다</h2>
-          <p class="lead">기존 고객의 앱 재진입을 늘리기 위해 자녀 금융과 마이데이터 등 고객군을 나눴습니다. 매체별 앱 실행과 로그인 데이터를 비교해 운영 방향을 정했습니다.</p>
-        </header>
-
-        <div class="cols">
-          <div class="panel">
-            <h3>고객군 판단 · 인스타그램 앱 실행당 비용</h3>
-            <ul class="segment-chart">
-              <li><span>인스타그램 전체</span><span class="bar" style="--relative: 100%" aria-hidden="true"></span><strong>100</strong></li>
-              <li><span>자녀 금융 고객군</span><span class="bar" style="--relative: 31%" aria-hidden="true"></span><strong>31</strong></li>
-            </ul>
-            <p class="fine">인스타그램 전체의 앱 실행당 비용을 100으로 환산한 지수입니다.</p>
-            <p>패밀리뱅킹과 관련성이 높은 고객군의 반응을 확인해 타깃을 조정했습니다.</p>
-          </div>
-          <div class="panel">
-            <h3>매체 판단 · 앱 실행·로그인 성과 비교</h3>
-            <p>채널별 반응을 비교한 뒤 인스타그램과 유튜브의 일부 예산을 토스로 옮겼습니다. 토스 계획 예산은 기존보다 <strong>50% 확대</strong>했습니다.</p>
-            <h3>관측 결과 · 캠페인 앱 실행당 비용</h3>
-            <p class="big-number">−29%</p>
-            <p class="fine">운영 초기 2025.09.15–21 대비 안정화 구간 2025.11.09–15. 로그인은 운영 판단에 사용한 지표입니다.</p>
-          </div>
-        </div>
-        <p class="callout"><strong>담당 범위</strong> · 고객군과 채널별 반응을 분석하고 대행 캠페인의 타깃 및 매체 예산을 조정했습니다.</p>
-
-        <footer class="page-meta"><span>윤지욱 · KB국민은행 패밀리뱅킹</span><span class="page-number" aria-hidden="true"></span></footer>
-      </article>
-    </section>
   </main>
 
   <footer class="site-footer web-only">
@@ -254,5 +323,14 @@
       <a id="cvid" href="videos.html">AI 영상 갤러리</a>
     </div>
   </footer>
+  <script>
+  (function(){
+    var r=document.documentElement; r.classList.add('js-reveal');
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:.08, rootMargin:'0px 0px -7% 0px'});
+      [].forEach.call(document.querySelectorAll('.reveal'), function(el){ io.observe(el); });
+    } else { [].forEach.call(document.querySelectorAll('.reveal'), function(el){ el.classList.add('in'); }); }
+  })();
+  </script>
 </body>
 </html>
