@@ -10,6 +10,8 @@ const num=n=>(n==null?'—':Number(n).toLocaleString('ko-KR'));
 function sevBadge(s){return s?`<span class="badge sev ${s}">${s}</span>`:'';}
 function disposeCharts(){CHARTS.forEach(c=>{try{c.dispose()}catch(e){}});CHARTS=[];}
 function mkChart(elId,opt,h){const el=document.getElementById(elId);if(!el)return;const c=echarts.init(el);c.setOption(opt);CHARTS.push(c);return c;}
+// 토글 재렌더용: 기존 인스턴스를 재사용(dispose된 인스턴스 참조로 인한 getDom 에러 방지)
+function getChart(id){const el=document.getElementById(id);if(!el)return null;let c=echarts.getInstanceByDom(el);if(!c){c=echarts.init(el);CHARTS.push(c);}return c;}
 const baseGrid={left:46,right:18,top:28,bottom:34};
 const AX={axisLine:{lineStyle:{color:'#E6E8EB'}},axisLabel:{color:'#6B7075',fontSize:11},axisTick:{show:false},splitLine:{lineStyle:{color:'#F0F1F3'}}};
 
@@ -267,11 +269,11 @@ function drawTrend(g){
   if(g==='day'){labels=dt.map(d=>d.date);tot=dt.map(d=>d.total);auth=dt.map(d=>d.auth);}
   else{const key=g==='week'?(d=>isoWeek(d.date)):(d=>d.date.slice(0,7));const m={};dt.forEach(d=>{const k=key(d);(m[k]=m[k]||{t:0,a:0});m[k].t+=d.total;m[k].a+=d.auth;});labels=Object.keys(m).sort();tot=labels.map(k=>m[k].t);auth=labels.map(k=>m[k].a);}
   $('#trCap').textContent=`전체 리뷰 vs 인증 VOC(전수 LLM) · ${g==='day'?'일별':g==='week'?'주별':'월별'} · ${labels[0]||''}~${labels[labels.length-1]||''}`;
-  const ch=CHARTS.find(c=>c.getDom().id==='chTrend'); if(ch)ch.dispose();
-  mkChart('chTrend',{grid:{left:46,right:18,top:22,bottom:70},legend:{bottom:4,textStyle:{fontSize:11},itemHeight:8,itemWidth:14},tooltip:{trigger:'axis'},
+  const ch=getChart('chTrend'); if(!ch)return;
+  ch.setOption({grid:{left:46,right:18,top:22,bottom:70},legend:{bottom:4,textStyle:{fontSize:11},itemHeight:8,itemWidth:14},tooltip:{trigger:'axis'},
     xAxis:{type:'category',data:labels,...AX,axisLabel:{...AX.axisLabel,hideOverlap:true,margin:14,rotate:labels.length>16?30:0}},yAxis:{type:'value',...AX},
     series:[{name:'전체 리뷰',type:'line',smooth:true,data:tot,showSymbol:false,lineStyle:{color:'#C9CDD2'},areaStyle:{color:'rgba(201,205,210,.18)'}},
-      {name:'인증 VOC(전수)',type:'line',smooth:true,data:auth,showSymbol:false,lineStyle:{color:'#E6A700',width:2.5},areaStyle:{color:'rgba(254,229,0,.22)'}}]});
+      {name:'인증 VOC(전수)',type:'line',smooth:true,data:auth,showSymbol:false,lineStyle:{color:'#E6A700',width:2.5},areaStyle:{color:'rgba(254,229,0,.22)'}}]},true);
 }
 function isoWeek(ds){const d=new Date(ds);const o=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const dn=o.getUTCDay()||7;o.setUTCDate(o.getUTCDate()+4-dn);const ys=new Date(Date.UTC(o.getUTCFullYear(),0,1));const wn=Math.ceil(((o-ys)/86400000+1)/7);return o.getUTCFullYear()+'-W'+String(wn).padStart(2,'0');}
 
@@ -338,12 +340,14 @@ function openFocus(fk){
 }
 function drawSub(k){
   const subs=DATA.auth.subtypes.slice().sort((a,b)=>b[k]-a[k]).filter(s=>s[k]>0);
-  const ch=CHARTS.find(c=>c.getDom().id==='chSub'); if(ch)ch.dispose();
-  const c=mkChart('chSub',{grid:{...baseGrid,left:92},tooltip:{trigger:'axis',formatter:p=>{const s=subs[p[0].dataIndex];return `${s.subtype}<br>${k==='total'?'전체':k==='d90'?'90일':'30일'}: <b>${s[k]}건</b><br>S1 ${s.severity.S1||0}/S2 ${s.severity.S2||0}/S3 ${s.severity.S3||0}/S4 ${s.severity.S4||0}`;}},
+  const c=getChart('chSub'); if(!c)return;
+  const opt={grid:{...baseGrid,left:92},tooltip:{trigger:'axis',formatter:p=>{const s=subs[p[0].dataIndex];return `${s.subtype}<br>${k==='total'?'전체':k==='d90'?'90일':'30일'}: <b>${s[k]}건</b><br>S1 ${s.severity.S1||0}/S2 ${s.severity.S2||0}/S3 ${s.severity.S3||0}/S4 ${s.severity.S4||0}`;}},
     xAxis:{type:'value',...AX},yAxis:{type:'category',inverse:true,data:subs.map(s=>s.subtype),...AX},
-    series:SEV_ORDER.map(sv=>({name:sv,type:'bar',stack:'s',data:subs.map(s=>s.severity[sv]?(k==='total'?s.severity[sv]:undefined):0),itemStyle:{color:SEV_COLOR[sv]}}))});
-  // 간결하게 total이면 심각도 스택, 아니면 단색
-  if(k!=='total'){c.setOption({series:[{type:'bar',data:subs.map(s=>s[k]),stack:null,itemStyle:{color:'#E6A700',borderRadius:[0,4,4,0]},label:{show:true,position:'right',fontSize:11,color:'#6B7075'}}].concat(SEV_ORDER.slice(1).map(()=>({type:'bar',data:[]})))},true);}
+    series: k==='total'
+      ? SEV_ORDER.map(sv=>({name:sv,type:'bar',stack:'s',data:subs.map(s=>s.severity[sv]||0),itemStyle:{color:SEV_COLOR[sv]}}))
+      : [{type:'bar',data:subs.map(s=>s[k]),itemStyle:{color:'#E6A700',borderRadius:[0,4,4,0]},label:{show:true,position:'right',fontSize:11,color:'#6B7075'}}]};
+  c.setOption(opt,true);
+  c.off('click');
   c.on('click',p=>{const s=subs[p.dataIndex];if(s)openReviewList(r=>r.auth_subtype===s.subtype,`인증 세부유형: ${s.subtype}`);});
 }
 
@@ -448,15 +452,17 @@ function renderMatrix(){
   recompute();
 }
 function drawMatrix(rows){
-  const ch=CHARTS.find(c=>c.getDom().id==='chMatrix'); if(ch)ch.dispose();
+  const c=getChart('chMatrix'); if(!c)return;
   const maxN=Math.max(...rows.map(r=>r.p.cnt_30d),1);
-  mkChart('chMatrix',{grid:{left:56,right:30,top:30,bottom:50},
+  c.setOption({grid:{left:56,right:30,top:30,bottom:50},
     tooltip:{formatter:o=>{const p=o.data.p;return `<b>${p.name}</b> (${p.cluster_id})<br>건수 ${p.review_count} · 영향도 ${p.scores.B_impact}<br>최근30일 ${p.cnt_30d} · 종합 ${o.data.value[2].toFixed?o.data.value[2].toFixed(1):o.data.score}`;}},
     xAxis:{name:'VOC 발생 건수',nameLocation:'middle',nameGap:30,type:'value',...AX},
     yAxis:{name:'고객 영향도(B)',nameLocation:'middle',nameGap:38,type:'value',min:0,max:100,...AX},
     series:[{type:'scatter',symbolSize:d=>14+((d[3]||0)/maxN)*44,
       data:rows.map(r=>{const sv=SEV_ORDER.find(s=>r.p.severity_dist[s])||'Unknown';return {value:[r.p.review_count,r.p.scores.B_impact,r.score,r.p.cnt_30d],p:r.p,score:r.score,itemStyle:{color:SEV_COLOR[sv],opacity:.82,borderColor:'#fff',borderWidth:1.5}};}),
-      label:{show:true,formatter:o=>o.data.p.cluster_id,position:'top',fontSize:10,color:'#44474B',fontWeight:700}}]}).on('click',o=>{if(o.data&&o.data.p)openCluster(DATA.clusters.clusters.findIndex(x=>x.cluster_id===o.data.p.cluster_id));});
+      label:{show:true,formatter:o=>o.data.p.cluster_id,position:'top',fontSize:10,color:'#44474B',fontWeight:700}}]},true);
+  c.off('click');
+  c.on('click',o=>{if(o.data&&o.data.p)openCluster(DATA.clusters.clusters.findIndex(x=>x.cluster_id===o.data.p.cluster_id));});
 }
 
 /* ================= VOC EXPLORER ================= */
