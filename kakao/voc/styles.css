@@ -170,5 +170,18 @@ code{background:var(--line-2);padding:1px 6px;border-radius:5px;font-size:12px;f
 .dl{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:#fff;font-size:12.5px;font-weight:600;text-decoration:none}
 .dl:hover{border-color:var(--yellow)}
 .dl .fi{font-size:18px}
+/* PDF 인쇄 — 표/콘텐츠 페이지 중간 잘림 방지 */
+@media print{
+  @page{margin:14mm}
+  .sidebar,.topbar,#repPrint,.disclaimer,.refresh-btn,.drawer,.drawer-bg{display:none!important}
+  .main,.content{padding:0!important;max-width:none!important}
+  .report{box-shadow:none;border:none;padding:0;max-width:none}
+  .report h2,.report h3{break-after:avoid-page;page-break-after:avoid}
+  .report .srcnote,.report table,.report tr,.report li,.report p{break-inside:avoid;page-break-inside:avoid}
+  .report table{width:100%}
+  thead{display:table-header-group}
+  tr{page-break-inside:avoid}
+  body{background:#fff}
+}
 @media(max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.g2,.g3{grid-template-columns:1fr}.pcards{grid-template-columns:1fr}.weights{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:720px){.sidebar{display:none}.content{padding:16px}.kpis{grid-template-columns:repeat(2,1fr)}}

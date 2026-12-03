@@ -40,14 +40,19 @@ const AX={axisLine:{lineStyle:{color:'#E6E8EB'}},axisLabel:{color:'#6B7075',font
    로컬 백엔드가 있으면 양 플랫폼 전체 수집(/api/refresh).
    없으면(정적 배포) App Store 공개 RSS를 브라우저에서 직접 수집(CORS 허용)해 실제 최신화.
    Google Play는 CORS 미허용이라 클라이언트에서 수집 불가 → 직전 수집분 유지(정직 표기). */
+let BACKEND='';  // 비어있으면 same-origin. ?backend=URL 또는 localStorage.voc_backend 로 원격 백엔드(GP+AS 전체) 지정 가능
 async function setupRefresh(){
   const btn=$('#refreshBtn'); if(!btn)return;
+  const q=new URLSearchParams(location.search).get('backend');
+  if(q!=null){ if(q) localStorage.setItem('voc_backend',q); else localStorage.removeItem('voc_backend'); }
+  BACKEND=(localStorage.getItem('voc_backend')||'').trim();
+  if(BACKEND && !/\/$/.test(BACKEND)) BACKEND+='/';
   let live=false;
-  try{const r=await fetch('api/status',{cache:'no-store'});if(r.ok){const j=await r.json();live=j.ok;}}catch(e){live=false;}
+  try{const r=await fetch(BACKEND+'api/status',{cache:'no-store'});if(r.ok){const j=await r.json();live=j.ok;}}catch(e){live=false;}
   btn.classList.remove('snapshot');
   btn.querySelector('.tx').textContent='최신 리뷰 수집';
   btn.onclick=live?runRefresh:clientRefresh;
-  btn.title=live?'최신 리뷰를 수집해 갱신(로컬 백엔드)':'App Store 최신 리뷰를 브라우저에서 직접 수집해 갱신';
+  btn.title=live?'Google Play+App Store 전체를 수집해 갱신(백엔드)':'App Store 최신 리뷰를 브라우저에서 직접 수집해 갱신(공개 URL은 CORS로 GP 제외 — 전체 수집은 로컬/호스팅 백엔드)';
 }
 
 /* ===== 클라이언트 실시간 최신화 (App Store RSS, 공개 URL에서 작동) ===== */
@@ -149,10 +154,10 @@ async function runRefresh(){
   btn.classList.add('busy');btn.querySelector('.tx').textContent='수집 중…';
   toast('최신 리뷰를 수집하고 있습니다','Google Play·App Store 실제 수집 → 재분류 → 집계 (수십 초 소요)',60000);
   try{
-    const r=await fetch('api/refresh',{method:'POST'});
+    const r=await fetch(BACKEND+'api/refresh',{method:'POST'});
     const j=await r.json();
     if(!r.ok||j.error)throw new Error(j.error||('HTTP '+r.status));
-    const nd=await (await fetch('dashboard_data.json?t='+Date.now(),{cache:'no-store'})).json();
+    const nd=await (await fetch(BACKEND+'dashboard_data.json?t='+Date.now(),{cache:'no-store'})).json();
     DATA=nd;
     $('#topMeta').innerHTML=`<div>수집기간<br><b>${DATA.meta.base_period[0]} ~ ${DATA.meta.base_period[1]}</b></div>
       <div>수집시점<br><b>${(DATA.meta.collected_at||'').replace('T',' ').slice(0,16)}</b></div>
@@ -200,8 +205,8 @@ function renderOverview(){
   c.innerHTML=disclaimer()+`
   <div class="kpis">
     <div class="kpi"><div class="l">전체 수집 리뷰</div><div class="v">${num(o.total_raw)}</div><div class="d">유효 ${num(o.total_valid)} · 스팸 ${o.spam} · 중복 ${o.dup}</div></div>
-    <div class="kpi accent"><div class="l">🔐 인증 VOC (LLM 확정)</div><div class="v">${num(o.llm_auth)}</div><div class="d">키워드 후보 ${o.kw_auth_candidates}건 중 확정</div></div>
-    <div class="kpi"><div class="l">인증 VOC 비중</div><div class="v">${o.auth_ratio_analyzed}<small>%</small></div><div class="d">분모=LLM분석 ${o.llm_analyzed}건(표본)</div></div>
+    <div class="kpi accent"><div class="l">🔐 인증 VOC (전수 LLM)</div><div class="v">${num(o.llm_auth)}</div><div class="d">검토 필요 ${o.auth_uncertain}건 별도</div></div>
+    <div class="kpi"><div class="l">인증 VOC 비중</div><div class="v">${o.auth_ratio_analyzed}<small>%</small></div><div class="d">분모=전수 유효 ${num(o.llm_analyzed)}건</div></div>
     <div class="kpi"><div class="l">최근 30일 인증 VOC</div><div class="v">${num(o.auth_30d)}</div><div class="d">${DATA.meta.base_period[1]} 기준</div></div>
     <div class="kpi"><div class="l">거래·가입 차단 사례</div><div class="v">${num(a.transaction_blocked)}</div><div class="d">본문에 거래 차단 명시</div></div>
     <div class="kpi"><div class="l">발견된 문제 그룹</div><div class="v">${num(o.cluster_count)}</div><div class="d">인증 VOC 클러스터</div></div>
@@ -215,7 +220,13 @@ function renderOverview(){
   <div class="grid g3" style="margin-top:16px">
     <div class="card"><h3>별점 분포</h3><div class="cap">플랫폼별 · 유효 ${num(o.total_valid)}건</div><div class="chart sm" id="chRating"></div></div>
     <div class="card"><h3>플랫폼별 리뷰</h3><div class="cap">수집 표본 기준</div><div class="chart sm" id="chPlat"></div></div>
-    <div class="card"><h3>인증 VOC 심각도 분포</h3><div class="cap">LLM 확정 인증 ${num(o.llm_auth)}건 · 금융이용 영향 기준</div><div class="chart sm" id="chSev"></div></div>
+    <div class="card"><h3>인증 VOC 심각도 분포</h3><div class="cap">전수 인증 ${num(o.llm_auth)}건 · 금융이용 영향 기준</div><div class="chart sm" id="chSev"></div></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h3>v1.0 → v2.0 분석 비교</h3><div class="cap">v1=인증후보+표본 202건만 LLM / v2=전수 ${num(o.total_valid)}건 LLM</div>
+      <div id="v1v2"></div></div>
+    <div class="card"><h3>플랫폼 기간겹침 비교</h3><div class="cap">양 플랫폼 공통 수집구간 ${DATA.meta.overlap_period[0]}~${DATA.meta.overlap_period[1]} 기준(수집범위 차이 보정)</div>
+      <div id="overlap"></div></div>
   </div>`;
   drawTrend('day');
   $$('#trSeg button').forEach(b=>b.onclick=()=>{$$('#trSeg button').forEach(x=>x.classList.remove('active'));b.classList.add('active');drawTrend(b.dataset.g);});
@@ -235,18 +246,32 @@ function renderOverview(){
   // 심각도
   const sd=o.severity_distribution;
   mkChart('chSev',{tooltip:{trigger:'item'},series:[{type:'pie',roseType:'radius',radius:['30%','72%'],data:SEV_ORDER.filter(s=>sd[s]).map(s=>({name:s,value:sd[s],itemStyle:{color:SEV_COLOR[s]}})),label:{formatter:'{b} {c}',fontSize:11}}]});
+  // v1 vs v2 비교
+  const c2=DATA.v1_vs_v2||{}; const kv=c2.keyword_vs_full_llm||{}; const vv=c2.v1_vs_v2||{};
+  $('#v1v2').innerHTML=`
+    <div class="kv"><span class="k">v1 확정 인증</span>${vv.v1_auth_confirmed||'—'}건 (표본 202건 분석)</div>
+    <div class="kv"><span class="k">v2 인증(yes)</span><b>${vv.v2_auth_yes||'—'}건</b> (전수 ${num(o.total_valid)}건 분석)</div>
+    <div class="kv"><span class="k">검토 필요(uncertain)</span>${o.auth_uncertain}건 신설</div>
+    <div class="kv"><span class="k">미분석 영역 신규발견</span>${vv.newly_found_in_unanalyzed||0}건 (${Object.keys(vv.newly_found_subtypes||{}).join(', ')||'—'})</div>
+    <div class="kv"><span class="k">키워드 vs 전수-LLM</span>P ${kv.precision!=null?(kv.precision*100).toFixed(0):'—'}% / R ${kv.recall!=null?(kv.recall*100).toFixed(0):'—'}% / F1 ${kv.f1!=null?kv.f1.toFixed(2):'—'}</div>
+    <div class="mini" style="margin-top:6px">※ 표본기반 리콜(v1 추정 93%)보다 전수 리콜이 ${kv.recall!=null?(kv.recall*100).toFixed(0):'—'}%로 낮게 확인 — 키워드가 전수에서 인증 ${kv.confusion?kv.confusion.fn:'—'}건 누락.</div>`;
+  // 플랫폼 겹침
+  const ov=DATA.platform_overlap||{};
+  $('#overlap').innerHTML=Object.entries(ov).map(([k,v])=>`
+    <div class="kv"><span class="k">${k}</span>리뷰 ${num(v.reviews)} · 인증 ${v.auth_yes}건(${v.auth_ratio}%) · 평균 ★${v.avg_rating}</div>`).join('')+
+    `<div class="mini" style="margin-top:6px">※ 동일 구간 비교. 전 구간은 App Store 500건 상한으로 6~8월 미수집 → 단순 건수 비교 주의.</div>`;
 }
 function drawTrend(g){
   const dt=DATA.overview.daily_trend;
   let labels=[],tot=[],auth=[];
   if(g==='day'){labels=dt.map(d=>d.date);tot=dt.map(d=>d.total);auth=dt.map(d=>d.auth);}
   else{const key=g==='week'?(d=>isoWeek(d.date)):(d=>d.date.slice(0,7));const m={};dt.forEach(d=>{const k=key(d);(m[k]=m[k]||{t:0,a:0});m[k].t+=d.total;m[k].a+=d.auth;});labels=Object.keys(m).sort();tot=labels.map(k=>m[k].t);auth=labels.map(k=>m[k].a);}
-  $('#trCap').textContent=`전체 리뷰 vs 인증 후보(키워드) · ${g==='day'?'일별':g==='week'?'주별':'월별'} · ${labels[0]||''}~${labels[labels.length-1]||''}`;
+  $('#trCap').textContent=`전체 리뷰 vs 인증 VOC(전수 LLM) · ${g==='day'?'일별':g==='week'?'주별':'월별'} · ${labels[0]||''}~${labels[labels.length-1]||''}`;
   const ch=CHARTS.find(c=>c.getDom().id==='chTrend'); if(ch)ch.dispose();
   mkChart('chTrend',{grid:{left:46,right:18,top:22,bottom:70},legend:{bottom:4,textStyle:{fontSize:11},itemHeight:8,itemWidth:14},tooltip:{trigger:'axis'},
     xAxis:{type:'category',data:labels,...AX,axisLabel:{...AX.axisLabel,hideOverlap:true,margin:14,rotate:labels.length>16?30:0}},yAxis:{type:'value',...AX},
     series:[{name:'전체 리뷰',type:'line',smooth:true,data:tot,showSymbol:false,lineStyle:{color:'#C9CDD2'},areaStyle:{color:'rgba(201,205,210,.18)'}},
-      {name:'인증 후보',type:'line',smooth:true,data:auth,showSymbol:false,lineStyle:{color:'#E6A700',width:2.5},areaStyle:{color:'rgba(254,229,0,.22)'}}]});
+      {name:'인증 VOC(전수)',type:'line',smooth:true,data:auth,showSymbol:false,lineStyle:{color:'#E6A700',width:2.5},areaStyle:{color:'rgba(254,229,0,.22)'}}]});
 }
 function isoWeek(ds){const d=new Date(ds);const o=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const dn=o.getUTCDay()||7;o.setUTCDate(o.getUTCDate()+4-dn);const ys=new Date(Date.UTC(o.getUTCFullYear(),0,1));const wn=Math.ceil(((o-ys)/86400000+1)/7);return o.getUTCFullYear()+'-W'+String(wn).padStart(2,'0');}
 
@@ -269,6 +294,14 @@ function renderAuth(){
       <div class="chart lg" id="chSub"></div></div>
     <div class="card"><h3>고객 여정 단계별 문제</h3><div class="cap">인증 VOC ${num(agg.total_auth)}건</div><div class="chart" id="chJourney"></div>
       <h3 style="margin-top:20px">오류 코드별 집계</h3><div class="cap">본문에 명시된 오류코드만</div><div id="errList"></div></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h3>🧭 집중 분석 3대 그룹 — 작성일순 전체 열람</h3>
+      <div class="cap">고객 언급·확인된 사실·미확인 원인·추가 조사를 구분. 카드 클릭 시 작성일순 전체 리뷰</div>
+      <div id="focusCards"></div></div>
+    <div class="card"><h3>⚠️ 검토 필요 그룹 (uncertain ${num(agg.uncertain)}건)</h3>
+      <div class="cap">인증 관련 여부를 단정하기 어려운 리뷰 — 사람 검토 대상. 클릭 시 원문</div>
+      <div class="tbl-wrap" style="max-height:360px"><table id="uncTbl"></table></div></div>
   </div>`;
   drawSub('total');
   $$('#subSeg button').forEach(b=>b.onclick=()=>{$$('#subSeg button').forEach(x=>x.classList.remove('active'));b.classList.add('active');drawSub(b.dataset.k);});
@@ -278,6 +311,30 @@ function renderAuth(){
     series:[{type:'bar',data:j.map(d=>d.count),itemStyle:{color:'#111',borderRadius:[0,4,4,0]},label:{show:true,position:'right',color:'#6B7075',fontSize:11}}]});
   const el=au.error_codes;
   $('#errList').innerHTML=el.length?el.map(e=>`<div class="kv"><span class="k"><code>${esc(e.code)}</code></span><span><b>${e.count}건</b></span></div>`).join(''):'<div class="empty" style="padding:20px"><div class="mini">본문에 명시된 오류코드 없음</div></div>';
+  // 집중 3대 그룹 카드
+  const fg=DATA.focus_groups||[];
+  $('#focusCards').innerHTML=fg.map(g=>`<div class="pcard" style="margin-bottom:10px" data-fk="${g.key}">
+    <div class="cid">${g.cluster_id} · 작성일순 ${g.review_count}건</div><h4 style="font-size:15px">${esc(g.name)}</h4>
+    <div class="stats"><span>확인된 사실 <b>${(g.confirmed_facts||[]).length}</b></span><span>미확인 원인 <b>${(g.unconfirmed_causes||[]).length}</b></span><span>추가조사 <b>${(g.additional_investigation||[]).length}</b></span></div></div>`).join('');
+  $$('#focusCards .pcard').forEach(el=>el.onclick=()=>openFocus(el.dataset.fk));
+  // 검토 필요 테이블
+  const unc=DATA.auth.uncertain_reviews||[];
+  $('#uncTbl').innerHTML=`<thead><tr><th>작성일</th><th>플랫폼</th><th>추정유형</th><th>리뷰</th></tr></thead><tbody>${
+    unc.map(r=>`<tr style="cursor:pointer" data-id="${r.review_id}"><td class="mini">${r.date||'—'}</td><td><span class="badge tag">${r.platform}</span></td>
+    <td>${r.auth_subtype?`<span class="badge tag auth">${esc(r.auth_subtype)}</span>`:'—'}</td>
+    <td>${esc((r.content||'').slice(0,54))}…</td></tr>`).join('')}</tbody>`;
+  $$('#uncTbl tbody tr').forEach(tr=>tr.onclick=()=>openReview(tr.dataset.id));
+}
+function openFocus(fk){
+  const g=(DATA.focus_groups||[]).find(x=>x.key===fk); if(!g)return;
+  const body=`
+    <div class="sec"><span class="badge tag">${g.cluster_id}</span> <span class="mini">관련 ${g.review_count}건 · 작성일순</span>
+      <p style="margin:8px 0 0;font-size:13.5px">${esc(g.definition)}</p></div>
+    <div class="sec"><div class="lbl">✅ 고객이 실제로 언급한 사실</div>${(g.confirmed_facts||[]).map(f=>`<div class="fact">${esc(f)}</div>`).join('')||'<div class="mini">—</div>'}</div>
+    <div class="sec"><div class="lbl">❓ 미확인 원인 (고객 주장, 사실 아님)</div>${(g.unconfirmed_causes||[]).map(f=>`<div class="hypo">${esc(f)}</div>`).join('')||'<div class="mini">—</div>'}</div>
+    <div class="sec"><div class="lbl">🔎 추가 조사 필요</div>${(g.additional_investigation||[]).map(f=>`<div class="hypo">${esc(f)}</div>`).join('')||'<div class="mini">—</div>'}</div>
+    <div class="sec"><div class="lbl">📅 작성일순 전체 리뷰 (${g.reviews_by_date.length}건)</div>${g.reviews_by_date.map(r=>reviewQuote(r,false)).join('')}</div>`;
+  openDrawer(g.name, `${g.cluster_id} · 작성일순 전체 열람`, body);
 }
 function drawSub(k){
   const subs=DATA.auth.subtypes.slice().sort((a,b)=>b[k]-a[k]).filter(s=>s[k]>0);
@@ -316,7 +373,7 @@ function renderDiscovery(){
 function openCluster(i){
   const p=DATA.clusters.clusters[i];
   const members=DATA.explorer.filter(r=>p.review_ids.includes(r.review_id))
-    .sort((a,b)=>SEV_ORDER.indexOf(a.severity)-SEV_ORDER.indexOf(b.severity));
+    .sort((a,b)=>(a.date||'')<(b.date||'')?-1:1);
   const rep=p.rep_review_id;
   const sevChips=SEV_ORDER.filter(s=>p.severity_dist[s]).map(s=>`${sevBadge(s)}<span class="mini">${p.severity_dist[s]}</span>`).join(' ');
   const body=`
@@ -334,8 +391,9 @@ function openCluster(i){
         <div class="kv"><span class="k">오류코드</span>${p.error_codes.length?p.error_codes.map(e=>`<code>${esc(e)}</code>`).join(' '):'—'}</div>
         <div class="kv"><span class="k">플랫폼</span>${Object.entries(p.platforms).map(([k,v])=>`${k} ${v}`).join(' · ')}</div></div>
     </div>
-    <div class="sec"><div class="lbl">✅ 확인된 사실 (리뷰 근거)</div>${(p.confirmed_facts||[]).map(f=>`<div class="fact">${esc(f)}</div>`).join('')||'<div class="mini">—</div>'}</div>
-    <div class="sec"><div class="lbl">🔎 가설 · 추가 검증 필요</div>${(p.hypotheses||[]).map(h=>`<div class="hypo">${esc(h)}</div>`).join('')||'<div class="mini">—</div>'}</div>
+    <div class="sec"><div class="lbl">✅ 고객이 실제로 언급한 사실 (리뷰 근거)</div>${(p.confirmed_facts||[]).map(f=>`<div class="fact">${esc(f)}</div>`).join('')||'<div class="mini">—</div>'}</div>
+    <div class="sec"><div class="lbl">❓ 미확인 원인 (고객 주장, 사실 아님)</div>${(p.unconfirmed_causes||p.hypotheses||[]).map(h=>`<div class="hypo">${esc(h)}</div>`).join('')||'<div class="mini">—</div>'}</div>
+    <div class="sec"><div class="lbl">🔎 추가 조사 필요</div>${(p.additional_investigation||[]).map(h=>`<div class="hypo">${esc(h)}</div>`).join('')||'<div class="mini">—</div>'}</div>
     ${p.differences&&p.differences.length?`<div class="sec"><div class="lbl">⚠️ 그룹 내 차이점</div>${p.differences.map(d=>`<div class="hypo">${esc(d)}</div>`).join('')}</div>`:''}
     <div class="sec"><div class="lbl">원본 리뷰 (${members.length}건) — 개인정보 제거</div>${members.map(r=>reviewQuote(r,r.review_id===rep)).join('')}</div>`;
   openDrawer(`${p.name}`,`${p.cluster_id} · 관련 리뷰 ${p.review_count}건`,body);
@@ -365,7 +423,12 @@ function renderMatrix(){
     <div class="chart lg" id="chMatrix"></div></div>
   <div class="card" style="margin-top:16px"><h3>우선순위 순위표</h3>
     <div class="cap">기획 개선 가능성(D)·규제 검토는 내부 정책 미확인으로 자동 점수화하지 않음(가설). RICE 등 정밀 점수 아님.</div>
-    <div class="tbl-wrap"><table id="matTbl"></table></div></div>`;
+    <div class="tbl-wrap"><table id="matTbl"></table></div></div>
+  <div class="card" style="margin-top:16px"><h3>우선순위 산정 공식 (공개)</h3>
+    <div class="cap">각 그룹의 세부 점수·정규화·가중치 공식 전체 공개</div>
+    <div id="methodology"></div></div>`;
+  const M=(DATA.clusters&&DATA.clusters.methodology)||{};
+  $('#methodology').innerHTML=Object.entries(M).map(([k,v])=>`<div class="kv"><span class="k">${esc(k)}</span><code style="white-space:normal">${esc(v)}</code></div>`).join('');
   const keys=[['A_frequency','A 빈도'],['B_impact','B 영향도'],['C_recency','C 최근·지속'],['E_evidence','E 근거신뢰']];
   $('#weights').innerHTML=keys.map(([k,l])=>`<div class="w"><label>${l} <span class="wv" id="wv_${k}">${Math.round(W[k]*100)}%</span></label>
     <input type="range" min="0" max="100" value="${Math.round(W[k]*100)}" data-k="${k}"></div>`).join('');
@@ -503,32 +566,42 @@ function openReview(id){
 /* ================= DISCOVERY REPORT ================= */
 function renderReport(){
   const o=DATA.overview,au=DATA.auth,cl=DATA.clusters.clusters,v=DATA.validation;
+  const vv=(DATA.v1_vs_v2||{}).v1_vs_v2||{}; const ov=DATA.platform_overlap||{};
   const top5=cl.slice(0,5);
+  const repOf=id=>DATA.rep_reviews[id]||{};
   const c=$('#content');
-  c.innerHTML=disclaimer()+`<div class="row-between"><div class="mini">PRD 작성 전 활용하는 문제 발굴 보고서 · 데이터 출처·집계기준 포함</div>
+  c.innerHTML=disclaimer()+`<div class="row-between"><div class="mini">PRD 작성 전 활용하는 문제 발굴 보고서 · 전수(v2.0) · 데이터 출처·집계기준 포함</div>
     <div style="display:flex;gap:8px"><button class="btn ghost" id="repPrint">PDF로 저장(인쇄)</button></div></div>
   <div class="report" id="reportBody">
-    <h2>카카오뱅크 인증 서비스 — 고객 문제 발굴 리서치</h2>
+    <h2>카카오뱅크 인증 서비스 — 고객 문제 발굴 리서치 (v2.0 전수)</h2>
     <p class="srcnote"><b>데이터 출처</b> Google Play·Apple App Store 공개 리뷰 | <b>수집기간</b> ${o_period()} | <b>수집시점</b> ${(DATA.meta.collected_at||'').slice(0,10)} | <b>분석버전</b> ${DATA.meta.analysis_version} · ${DATA.meta.taxonomy_version} | ${esc(DATA.meta.project_note)}</p>
-    <h3>1. 조사 배경</h3><p>특정 개선안을 먼저 정하지 않고, 실제 고객 리뷰를 수집·분석해 반복 발생하는 인증 관련 고객 문제를 발굴하고 개선 우선순위를 도출하기 위한 리서치입니다.</p>
+    <h3>1. 조사 배경</h3><p>특정 개선안을 먼저 정하지 않고, 실제 고객 리뷰를 수집·분석해 반복 발생하는 인증 관련 고객 문제를 발굴하고 개선 우선순위를 도출하기 위한 리서치입니다. v2.0은 유효 리뷰 전체를 LLM으로 전수 분석했습니다.</p>
     <h3>2. 수집 기간 및 데이터 범위</h3><ul>
       <li>전체 수집 ${num(o.total_raw)}건(유효 ${num(o.total_valid)}건) — Google Play ${num(o.by_platform['Google Play'])}, App Store ${num(o.by_platform['App Store'])}</li>
-      <li>Google Play: 기본기간 전체 수집 / App Store: 공개 RSS 최신 500건(${DATA.meta.platform_spans['App Store'][0]}~${DATA.meta.platform_spans['App Store'][1]})</li></ul>
-    <h3>3. 데이터 수집·분석 방법</h3><p>공개 리뷰 수집 → 정제(중복·PII 마스킹) → 키워드 1차 분류(전체) → LLM(Claude Code 배치) 세분화(인증 후보 ${o.kw_auth_candidates}건+리콜표본 ${v.sample.recall_sample}건) → 유사 문제 클러스터링 → 우선순위 평가. 키워드 분류와 LLM 분류를 구분 관리합니다.</p>
-    <p class="srcnote"><b>AI 분류 검증(표본)</b> 키워드 인증 플래그 기준 Precision ${(v.precision*100).toFixed(0)}% · Recall ${(v.recall*100).toFixed(0)}% · F1 ${(v.f1).toFixed(2)} (LLM 판정 기준, 혼동행렬 TP${v.confusion.tp}/FP${v.confusion.fp}/FN${v.confusion.fn}/TN${v.confusion.tn})</p>
-    <h3>4. 전체 리뷰 및 인증 VOC 분석 결과</h3><ul>
-      <li>LLM 확정 인증 VOC ${num(o.llm_auth)}건 (LLM 분석 ${o.llm_analyzed}건 중 ${o.auth_ratio_analyzed}%)</li>
+      <li>Google Play: 기본기간 전체 수집 / App Store: 공개 RSS 최신 500건 상한(${DATA.meta.overlap_period[0]}~${DATA.meta.overlap_period[1]})</li>
+      <li>플랫폼 기간겹침 비교(${DATA.meta.overlap_period[0]}~${DATA.meta.overlap_period[1]}): ${Object.entries(ov).map(([k,x])=>`${k} ${x.reviews}건(인증 ${x.auth_yes}, ${x.auth_ratio}%, 평균 ★${x.avg_rating})`).join(' / ')}</li></ul>
+    <h3>3. 데이터 수집·분석 방법</h3><p>공개 리뷰 수집 → 정제(중복·PII 마스킹) → 키워드 1차 분류 → <b>전수 LLM(Claude Code 배치) 분석(${num(o.total_valid)}건)</b> → 유사 문제 클러스터링 → 우선순위 평가(공식 공개). 인증 관련 판단이 애매한 ${au.aggregates.uncertain}건은 '검토 필요' 그룹으로 분리.</p>
+    <p class="srcnote"><b>키워드 vs 전수-LLM 성능</b> Precision ${(v.precision*100).toFixed(0)}% · Recall ${(v.recall*100).toFixed(0)}% · F1 ${(v.f1).toFixed(2)} (전수 기준, 혼동행렬 TP${v.confusion.tp}/FP${v.confusion.fp}/FN${v.confusion.fn}/TN${v.confusion.tn}). ※ 이는 LLM 기준 '키워드 분류'의 성능이며 AI 자체 정확도가 아님. 사람 검토 전까지 AI P/R/F1은 미산출.</p>
+    <h3>4. v1.0 → v2.0 분석 차이</h3><ul>
+      <li>v1.0: 인증 후보+표본 202건만 LLM 분석 → 인증 확정 ${vv.v1_auth_confirmed}건</li>
+      <li>v2.0: 유효 ${num(o.total_valid)}건 <b>전수 LLM</b> → 인증 <b>${vv.v2_auth_yes}건</b> + 검토 필요 ${au.aggregates.uncertain}건</li>
+      <li>v1 미분석 영역에서 신규 발견 ${vv.newly_found_in_unanalyzed}건 (${Object.entries(vv.newly_found_subtypes||{}).map(([k,n])=>k+' '+n).join(', ')})</li></ul>
+    <h3>5. 전체 리뷰 및 인증 VOC 분석 결과</h3><ul>
+      <li>전수 인증 VOC ${num(o.llm_auth)}건 (유효 ${num(o.total_valid)}건 중 ${o.auth_ratio_analyzed}%) · 검토 필요 ${au.aggregates.uncertain}건</li>
       <li>거래·가입 차단 명시 ${au.aggregates.transaction_blocked}건 · 고객센터 문의 ${au.aggregates.support_contacted}건 · 이용중단 언급 ${au.aggregates.abandonment}건</li>
-      <li>상위 인증 세부유형: ${au.subtypes.slice(0,5).map(s=>`${s.subtype}(${s.total})`).join(', ')}</li>
+      <li>상위 인증 세부유형: ${au.subtypes.slice(0,6).map(s=>`${s.subtype}(${s.total})`).join(', ')}</li>
       ${au.error_codes.length?`<li>주요 오류코드: ${au.error_codes.map(e=>`${e.code}(${e.count})`).join(', ')}</li>`:''}</ul>
-    <h3>5. 반복 발생 고객 문제 (문제 그룹 ${cl.length}개)</h3>
-    <h3>6. 우선 검토 고객 문제 TOP 5 · 대표 VOC</h3>
-    ${top5.map((p,i)=>`<div class="srcnote" style="margin-bottom:10px"><b>#${i+1} ${esc(p.name)}</b> (${p.cluster_id}, 우선순위 ${p.priority_score}) — 관련 ${p.review_count}건·최근30일 ${p.cnt_30d}건·${SEV_ORDER.filter(s=>p.severity_dist[s]).map(s=>s+' '+p.severity_dist[s]).join('/')}<br>
-      ${esc(p.definition)}<br><span class="mini">대표 VOC: "${esc((DATA.rep_reviews[p.rep_review_id]||{}).content_masked||'').slice(0,90)}…" (${(DATA.rep_reviews[p.rep_review_id]||{}).platform||''} ${(DATA.rep_reviews[p.rep_review_id]||{}).d||''})</span></div>`).join('')}
-    <h3>7. 개선 우선순위 비교</h3><p>Priority Matrix 화면에서 가중치 조정 가능. 기본 가중치: 빈도 30%·영향도 35%·최근성 20%·근거신뢰 15%.</p>
-    <h3>8. 추가 검증이 필요한 항목</h3><ul>${top5.flatMap(p=>(p.hypotheses||[]).slice(0,1).map(h=>`<li>${esc(p.name)}: ${esc(h)}</li>`)).join('')}</ul>
-    <h3>9. 우선 검토할 기획 후보</h3><p>TOP 5 문제 그룹을 PRD 후보로 제안하되, 최종 주제는 사용자가 원본 리뷰·근거를 검토 후 결정합니다(프로그램이 자동 확정하지 않음).</p>
-    <h3>10. 분석의 한계</h3><ul>${DATA.limitations.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>
+    <h3>6. 반복 발생 고객 문제 — 전체 ${cl.length}개 그룹</h3>
+    <table style="font-size:12.5px"><thead><tr><th>#</th><th>문제 그룹</th><th>건수</th><th>30일</th><th>심각도</th><th>우선순위</th></tr></thead><tbody>
+    ${cl.map((p,i)=>`<tr><td>${i+1}</td><td>${esc(p.name)} <span class="mini">${p.cluster_id}</span></td><td>${p.review_count}</td><td>${p.cnt_30d}</td><td class="mini">${SEV_ORDER.filter(s=>p.severity_dist[s]).map(s=>s+' '+p.severity_dist[s]).join('/')}</td><td><b>${p.priority_score}</b></td></tr>`).join('')}
+    </tbody></table>
+    <h3>7. 우선 검토 고객 문제 TOP 5 · 대표 VOC</h3>
+    ${top5.map((p,i)=>{const r=repOf(p.rep_review_id);return `<div class="srcnote" style="margin-bottom:10px"><b>#${i+1} ${esc(p.name)}</b> (${p.cluster_id}, 우선순위 ${p.priority_score}) — 관련 ${p.review_count}건·최근30일 ${p.cnt_30d}건·${SEV_ORDER.filter(s=>p.severity_dist[s]).map(s=>s+' '+p.severity_dist[s]).join('/')}<br>
+      ${esc(p.definition)}<br><span class="mini">대표 VOC: "${esc((r.content_masked||'').slice(0,90))}…" — 출처: ${r.platform||''} · ${r.d||''} · ID ${p.rep_review_id} · <a href="${esc(r.source_url||'')}" target="_blank" rel="noopener">스토어 ↗</a></span></div>`}).join('')}
+    <h3>8. 개선 우선순위 산정 방식(공개)</h3><p>가중치=빈도 30%·영향도 35%·최근성 20%·근거신뢰 15%. 세부 공식은 Priority Matrix 화면 하단 '우선순위 산정 공식'에 전체 공개. 기획 개선 가능성(D)·규제는 내부 정책 미확인으로 자동 점수화 안 함.</p>
+    <h3>9. 추가 검증이 필요한 항목</h3><ul>${top5.flatMap(p=>(p.additional_investigation||[]).slice(0,1).map(h=>`<li>${esc(p.name)}: ${esc(h)}</li>`)).join('')}</ul>
+    <h3>10. 우선 검토할 기획 후보</h3><p>TOP 5 문제 그룹을 PRD 후보로 제안하되, 최종 주제는 사용자가 원본 리뷰·근거를 검토 후 결정합니다(프로그램이 자동 확정하지 않음).</p>
+    <h3>11. 분석의 한계</h3><ul>${DATA.limitations.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>
   </div>`;
   $('#repPrint').onclick=()=>window.print();
 }
@@ -537,7 +610,7 @@ function o_period(){return DATA.meta.base_period[0]+' ~ '+DATA.meta.base_period[
 /* ================= DATA MANAGEMENT ================= */
 function renderData(){
   const o=DATA.overview,m=DATA.meta,v=DATA.validation;
-  const files=['reviews_raw.csv','reviews_cleaned.csv','reviews_classified.csv','authentication_voc.csv','problem_clusters.csv','voc_summary.csv'];
+  const files=['reviews_classified_v2.csv','authentication_voc_v2.csv','authentication_uncertain_v2.csv','reviews_classified.csv','authentication_voc.csv','problem_clusters.csv','voc_summary.csv'];
   const c=$('#content');
   c.innerHTML=disclaimer()+`
   <div class="grid g2">
@@ -571,6 +644,13 @@ function renderData(){
     <div class="kv"><span class="k">5. 클러스터·점수</span><code>python3 -m src.build_clusters</code></div>
     <div class="kv"><span class="k">6. 내보내기</span><code>python3 -m src.export</code></div>
     <div class="kv"><span class="k">전체 파이프라인</span><code>python3 -m src.pipeline</code></div></div>
+  <div class="card" style="margin-top:16px"><h3>사람 검토 표본 (AI 자체 정확도 검증용)</h3>
+    <div class="cap">${esc((DATA.human_review||{}).status||'')}</div>
+    <div class="kv"><span class="k">무작위 표본</span>${((DATA.human_review||{}).random_sample_100||[]).length}건 추출(결정론적)</div>
+    <div class="kv"><span class="k">그룹별 대표</span>${((DATA.human_review||{}).per_cluster_representatives||[]).length}건</div>
+    <div class="kv"><span class="k">AI 정확도(P/R/F1)</span>미산출 — ${esc(((DATA.human_review||{}).metrics||{}).note||'사람 검토 전')}</div>
+    <div class="kv"><span class="k">키워드 분류 성능</span>P ${(DATA.validation.precision*100).toFixed(0)}% / R ${(DATA.validation.recall*100).toFixed(0)}% / F1 ${DATA.validation.f1.toFixed(2)} <span class="mini">(LLM 기준 '키워드'의 성능 — AI 자체 정확도 아님)</span></div>
+  </div>
   <div class="card" style="margin-top:16px"><h3>수동 분류 수정 내역 (로컬)</h3>
     <div id="ovList"></div></div>`;
   const ks=Object.keys(OVERRIDES);
