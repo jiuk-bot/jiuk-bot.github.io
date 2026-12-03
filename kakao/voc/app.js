@@ -1,0 +1,452 @@
+/* 카카오뱅크 인증 VOC Discovery — 정적 대시보드 로직 (vanilla JS + ECharts) */
+'use strict';
+const SEV_COLOR = {S1:'#C0392B',S2:'#E67E22',S3:'#E0A800',S4:'#5B9BD5',Unknown:'#9AA0A6',null:'#9AA0A6'};
+const SEV_ORDER = ['S1','S2','S3','S4','Unknown'];
+let DATA=null, CHARTS=[], OVERRIDES={};
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>(s==null?'':String(s)).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num=n=>(n==null?'—':Number(n).toLocaleString('ko-KR'));
+function sevBadge(s){return s?`<span class="badge sev ${s}">${s}</span>`:'';}
+function disposeCharts(){CHARTS.forEach(c=>{try{c.dispose()}catch(e){}});CHARTS=[];}
+function mkChart(elId,opt,h){const el=document.getElementById(elId);if(!el)return;const c=echarts.init(el);c.setOption(opt);CHARTS.push(c);return c;}
+const baseGrid={left:46,right:18,top:28,bottom:34};
+const AX={axisLine:{lineStyle:{color:'#E6E8EB'}},axisLabel:{color:'#6B7075',fontSize:11},axisTick:{show:false},splitLine:{lineStyle:{color:'#F0F1F3'}}};
+
+/* ---------- 부트 ---------- */
+(async function(){
+  try{OVERRIDES=JSON.parse(localStorage.getItem('voc_overrides')||'{}');}catch(e){OVERRIDES={};}
+  try{
+    const r=await fetch('dashboard_data.json',{cache:'no-store'});
+    if(!r.ok) throw new Error('data '+r.status);
+    DATA=await r.json();
+  }catch(e){
+    $('#content').innerHTML=`<div class="empty"><div class="big">⚠️</div>dashboard_data.json 을 불러오지 못했습니다.<br><span class="mini">로컬 서버로 열어주세요: <code>python3 -m http.server</code></span><br><span class="mini">${esc(e.message)}</span></div>`;
+    return;
+  }
+  const m=DATA.meta, o=DATA.overview;
+  $('#sideNote').innerHTML=`<b>${esc(m.project_note)}</b><br>분석기준일 ${m.base_period[1]}<br>분석버전 ${m.analysis_version}`;
+  $('#topMeta').innerHTML=`<div>수집기간<br><b>${m.base_period[0]} ~ ${m.base_period[1]}</b></div>
+    <div>수집시점<br><b>${(m.collected_at||'').replace('T',' ').slice(0,16)}</b></div>
+    <div>유효리뷰<br><b>${num(o.total_valid)}건</b></div>`;
+  $$('#nav button').forEach(b=>b.onclick=()=>route(b.dataset.s));
+  $('#drawerBg').onclick=closeDrawer;
+  window.addEventListener('resize',()=>CHARTS.forEach(c=>{try{c.resize()}catch(e){}}));
+  route(location.hash.replace('#','')||'overview');
+})();
+
+const TITLES={overview:['Overview','전체 VOC 현황'],auth:['Authentication VOC','인증·보안 문제 집중 분석'],
+  discovery:['Problem Discovery','유사 VOC 통합 고객 문제 그룹'],matrix:['Priority Matrix','개선 우선순위 비교'],
+  explorer:['VOC Explorer','전체 리뷰·AI 분석 탐색'],report:['Discovery Report','문제 발굴 보고서'],data:['Data Management','데이터 수집·관리']};
+
+function route(s){
+  if(!TITLES[s])s='overview';
+  location.hash=s;
+  $$('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.s===s));
+  $('#pageTitle').textContent=TITLES[s][0]; $('#pageSub').textContent=TITLES[s][1];
+  disposeCharts();
+  ({overview:renderOverview,auth:renderAuth,discovery:renderDiscovery,matrix:renderMatrix,
+    explorer:renderExplorer,report:renderReport,data:renderData}[s])();
+  $('#content').scrollIntoView();
+}
+
+function disclaimer(){return `<div class="disclaimer">ℹ️ ${esc(DATA.meta.project_note)} 모든 수치는 <b>공개 리뷰 표본 내 관측값</b>이며 실제 서비스 발생률이 아닙니다.</div>`;}
+
+/* ================= OVERVIEW ================= */
+function renderOverview(){
+  const o=DATA.overview, a=DATA.auth.aggregates;
+  const c=$('#content');
+  c.innerHTML=disclaimer()+`
+  <div class="kpis">
+    <div class="kpi"><div class="l">전체 수집 리뷰</div><div class="v">${num(o.total_raw)}</div><div class="d">유효 ${num(o.total_valid)} · 스팸 ${o.spam} · 중복 ${o.dup}</div></div>
+    <div class="kpi accent"><div class="l">🔐 인증 VOC (LLM 확정)</div><div class="v">${num(o.llm_auth)}</div><div class="d">키워드 후보 ${o.kw_auth_candidates}건 중 확정</div></div>
+    <div class="kpi"><div class="l">인증 VOC 비중</div><div class="v">${o.auth_ratio_analyzed}<small>%</small></div><div class="d">분모=LLM분석 ${o.llm_analyzed}건(표본)</div></div>
+    <div class="kpi"><div class="l">최근 30일 인증 VOC</div><div class="v">${num(o.auth_30d)}</div><div class="d">${DATA.meta.base_period[1]} 기준</div></div>
+    <div class="kpi"><div class="l">거래·가입 차단 사례</div><div class="v">${num(a.transaction_blocked)}</div><div class="d">본문에 거래 차단 명시</div></div>
+    <div class="kpi"><div class="l">발견된 문제 그룹</div><div class="v">${num(o.cluster_count)}</div><div class="d">인증 VOC 클러스터</div></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><div class="row-between"><div><h3>리뷰 발생 추이</h3><div class="cap" id="trCap"></div></div>
+      <div class="seg" id="trSeg"><button data-g="day" class="active">일별</button><button data-g="week">주별</button><button data-g="month">월별</button></div></div>
+      <div class="chart" id="chTrend"></div></div>
+    <div class="card"><h3>서비스 영역별 리뷰 분포</h3><div class="cap">키워드 1차 분류 · 전체 유효 ${num(o.total_valid)}건 · 다중태그 중 대표영역 기준</div><div class="chart" id="chCat"></div></div>
+  </div>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card"><h3>별점 분포</h3><div class="cap">플랫폼별 · 유효 ${num(o.total_valid)}건</div><div class="chart sm" id="chRating"></div></div>
+    <div class="card"><h3>플랫폼별 리뷰</h3><div class="cap">수집 표본 기준</div><div class="chart sm" id="chPlat"></div></div>
+    <div class="card"><h3>인증 VOC 심각도 분포</h3><div class="cap">LLM 확정 인증 ${num(o.llm_auth)}건 · 금융이용 영향 기준</div><div class="chart sm" id="chSev"></div></div>
+  </div>`;
+  drawTrend('day');
+  $$('#trSeg button').forEach(b=>b.onclick=()=>{$$('#trSeg button').forEach(x=>x.classList.remove('active'));b.classList.add('active');drawTrend(b.dataset.g);});
+  // 카테고리
+  const cat=o.category_distribution;
+  mkChart('chCat',{grid:{...baseGrid,left:92},xAxis:{type:'value',...AX},yAxis:{type:'category',inverse:true,data:cat.map(d=>d.category),...AX},
+    tooltip:{trigger:'axis'},series:[{type:'bar',data:cat.map(d=>d.count),itemStyle:{color:'#FEE500',borderRadius:[0,4,4,0]},label:{show:true,position:'right',color:'#6B7075',fontSize:11}}]});
+  // 별점 stacked by platform
+  const plats=[...new Set(o.rating_distribution.map(d=>d.platform))];
+  const ratings=[1,2,3,4,5];
+  mkChart('chRating',{grid:baseGrid,legend:{bottom:0,textStyle:{fontSize:10}},tooltip:{trigger:'axis'},
+    xAxis:{type:'category',data:ratings.map(r=>r+'★'),...AX},yAxis:{type:'value',...AX},
+    series:plats.map((p,i)=>({name:p,type:'bar',stack:'r',data:ratings.map(r=>{const f=o.rating_distribution.find(d=>d.rating===r&&d.platform===p);return f?f.count:0}),itemStyle:{color:i?'#111':'#FEE500'}}))});
+  // 플랫폼
+  const bp=Object.entries(o.by_platform);
+  mkChart('chPlat',{tooltip:{trigger:'item'},series:[{type:'pie',radius:['45%','72%'],data:bp.map(([k,v],i)=>({name:k,value:v,itemStyle:{color:i?'#111':'#FEE500'}})),label:{formatter:'{b}\n{c}건',fontSize:11}}]});
+  // 심각도
+  const sd=o.severity_distribution;
+  mkChart('chSev',{tooltip:{trigger:'item'},series:[{type:'pie',roseType:'radius',radius:['30%','72%'],data:SEV_ORDER.filter(s=>sd[s]).map(s=>({name:s,value:sd[s],itemStyle:{color:SEV_COLOR[s]}})),label:{formatter:'{b} {c}',fontSize:11}}]});
+}
+function drawTrend(g){
+  const dt=DATA.overview.daily_trend;
+  let labels=[],tot=[],auth=[];
+  if(g==='day'){labels=dt.map(d=>d.date);tot=dt.map(d=>d.total);auth=dt.map(d=>d.auth);}
+  else{const key=g==='week'?(d=>isoWeek(d.date)):(d=>d.date.slice(0,7));const m={};dt.forEach(d=>{const k=key(d);(m[k]=m[k]||{t:0,a:0});m[k].t+=d.total;m[k].a+=d.auth;});labels=Object.keys(m).sort();tot=labels.map(k=>m[k].t);auth=labels.map(k=>m[k].a);}
+  $('#trCap').textContent=`전체 리뷰 vs 인증 후보(키워드) · ${g==='day'?'일별':g==='week'?'주별':'월별'} · ${labels[0]||''}~${labels[labels.length-1]||''}`;
+  const ch=CHARTS.find(c=>c.getDom().id==='chTrend'); if(ch)ch.dispose();
+  mkChart('chTrend',{grid:baseGrid,legend:{bottom:0,textStyle:{fontSize:11}},tooltip:{trigger:'axis'},
+    xAxis:{type:'category',data:labels,...AX,axisLabel:{...AX.axisLabel,hideOverlap:true}},yAxis:{type:'value',...AX},
+    series:[{name:'전체 리뷰',type:'line',smooth:true,data:tot,showSymbol:false,lineStyle:{color:'#C9CDD2'},areaStyle:{color:'rgba(201,205,210,.18)'}},
+      {name:'인증 후보',type:'line',smooth:true,data:auth,showSymbol:false,lineStyle:{color:'#E6A700',width:2.5},areaStyle:{color:'rgba(254,229,0,.22)'}}]});
+}
+function isoWeek(ds){const d=new Date(ds);const o=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const dn=o.getUTCDay()||7;o.setUTCDate(o.getUTCDate()+4-dn);const ys=new Date(Date.UTC(o.getUTCFullYear(),0,1));const wn=Math.ceil(((o-ys)/86400000+1)/7);return o.getUTCFullYear()+'-W'+String(wn).padStart(2,'0');}
+
+/* ================= AUTH VOC ================= */
+function renderAuth(){
+  const au=DATA.auth, agg=au.aggregates;
+  const c=$('#content');
+  c.innerHTML=disclaimer()+`
+  <div class="kpis">
+    <div class="kpi"><div class="l">인증 VOC 총계</div><div class="v">${num(agg.total_auth)}</div><div class="d">LLM 확정</div></div>
+    <div class="kpi"><div class="l">거래 차단 명시</div><div class="v">${num(agg.transaction_blocked)}</div></div>
+    <div class="kpi"><div class="l">재시도 언급</div><div class="v">${num(agg.retry)}</div></div>
+    <div class="kpi"><div class="l">고객센터 문의</div><div class="v">${num(agg.support_contacted)}</div></div>
+    <div class="kpi"><div class="l">이용중단 언급</div><div class="v">${num(agg.abandonment)}</div></div>
+    <div class="kpi"><div class="l">개발자 답변</div><div class="v">${num(agg.developer_reply)}</div><div class="d">원인확인 ${agg.root_cause_confirmed}건</div></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><div class="row-between"><div><h3>인증 세부 유형별 발생 건수</h3><div class="cap">LLM 2차 분류 · 막대 클릭 시 해당 리뷰 목록</div></div>
+      <div class="seg" id="subSeg"><button data-k="total" class="active">전체</button><button data-k="d90">최근90일</button><button data-k="d30">최근30일</button></div></div>
+      <div class="chart lg" id="chSub"></div></div>
+    <div class="card"><h3>고객 여정 단계별 문제</h3><div class="cap">인증 VOC ${num(agg.total_auth)}건</div><div class="chart" id="chJourney"></div>
+      <h3 style="margin-top:20px">오류 코드별 집계</h3><div class="cap">본문에 명시된 오류코드만</div><div id="errList"></div></div>
+  </div>`;
+  drawSub('total');
+  $$('#subSeg button').forEach(b=>b.onclick=()=>{$$('#subSeg button').forEach(x=>x.classList.remove('active'));b.classList.add('active');drawSub(b.dataset.k);});
+  const j=au.journey_stages;
+  mkChart('chJourney',{grid:{...baseGrid,left:92},tooltip:{trigger:'axis'},xAxis:{type:'value',...AX},
+    yAxis:{type:'category',inverse:true,data:j.map(d=>d.stage),...AX},
+    series:[{type:'bar',data:j.map(d=>d.count),itemStyle:{color:'#111',borderRadius:[0,4,4,0]},label:{show:true,position:'right',color:'#6B7075',fontSize:11}}]});
+  const el=au.error_codes;
+  $('#errList').innerHTML=el.length?el.map(e=>`<div class="kv"><span class="k"><code>${esc(e.code)}</code></span><span><b>${e.count}건</b></span></div>`).join(''):'<div class="empty" style="padding:20px"><div class="mini">본문에 명시된 오류코드 없음</div></div>';
+}
+function drawSub(k){
+  const subs=DATA.auth.subtypes.slice().sort((a,b)=>b[k]-a[k]).filter(s=>s[k]>0);
+  const ch=CHARTS.find(c=>c.getDom().id==='chSub'); if(ch)ch.dispose();
+  const c=mkChart('chSub',{grid:{...baseGrid,left:92},tooltip:{trigger:'axis',formatter:p=>{const s=subs[p[0].dataIndex];return `${s.subtype}<br>${k==='total'?'전체':k==='d90'?'90일':'30일'}: <b>${s[k]}건</b><br>S1 ${s.severity.S1||0}/S2 ${s.severity.S2||0}/S3 ${s.severity.S3||0}/S4 ${s.severity.S4||0}`;}},
+    xAxis:{type:'value',...AX},yAxis:{type:'category',inverse:true,data:subs.map(s=>s.subtype),...AX},
+    series:SEV_ORDER.map(sv=>({name:sv,type:'bar',stack:'s',data:subs.map(s=>s.severity[sv]?(k==='total'?s.severity[sv]:undefined):0),itemStyle:{color:SEV_COLOR[sv]}}))});
+  // 간결하게 total이면 심각도 스택, 아니면 단색
+  if(k!=='total'){c.setOption({series:[{type:'bar',data:subs.map(s=>s[k]),stack:null,itemStyle:{color:'#E6A700',borderRadius:[0,4,4,0]},label:{show:true,position:'right',fontSize:11,color:'#6B7075'}}].concat(SEV_ORDER.slice(1).map(()=>({type:'bar',data:[]})))},true);}
+  c.on('click',p=>{const s=subs[p.dataIndex];if(s)openReviewList(r=>r.auth_subtype===s.subtype,`인증 세부유형: ${s.subtype}`);});
+}
+
+/* ================= PROBLEM DISCOVERY ================= */
+function renderDiscovery(){
+  const cl=DATA.clusters.clusters;
+  const c=$('#content');
+  c.innerHTML=disclaimer()+`<div class="row-between"><div class="mini">우선순위 점수 내림차순 · 카드 클릭 시 원본 리뷰·근거·가설 상세</div>
+    <div class="mini">문제 그룹 ${cl.length}개 · 인증 VOC ${DATA.auth.aggregates.total_auth}건</div></div>
+    <div class="pcards" id="pcards"></div>`;
+  $('#pcards').innerHTML=cl.map((p,i)=>{
+    const sev=p.severity_dist, topSev=SEV_ORDER.find(s=>sev[s])||'Unknown';
+    return `<div class="pcard" data-i="${i}"><div class="rank">#${i+1}</div>
+      <div class="cid">${p.cluster_id} · ${sevBadge(topSev)}</div>
+      <h4>${esc(p.name)}</h4>
+      <div class="def">${esc(p.definition)}</div>
+      <div class="stats">
+        <span>관련 리뷰 <b>${p.review_count}</b></span>
+        <span>최근30일 <b>${p.cnt_30d}</b></span>
+        <span>최근 발생 <b>${p.last_seen||'—'}</b></span>
+        <span>거래차단 <b>${p.transaction_blocked}</b></span>
+      </div>
+      <div class="pscore"><span class="mini">우선순위</span><div class="bar"><i style="width:${p.priority_score}%"></i></div><span class="n">${p.priority_score}</span></div>
+    </div>`;}).join('');
+  $$('#pcards .pcard').forEach(el=>el.onclick=()=>openCluster(+el.dataset.i));
+}
+function openCluster(i){
+  const p=DATA.clusters.clusters[i];
+  const members=DATA.explorer.filter(r=>p.review_ids.includes(r.review_id))
+    .sort((a,b)=>SEV_ORDER.indexOf(a.severity)-SEV_ORDER.indexOf(b.severity));
+  const rep=p.rep_review_id;
+  const sevChips=SEV_ORDER.filter(s=>p.severity_dist[s]).map(s=>`${sevBadge(s)}<span class="mini">${p.severity_dist[s]}</span>`).join(' ');
+  const body=`
+    <div class="sec"><span class="badge tag">${p.cluster_id}</span> <span class="mini">우선순위 ${p.priority_score} · A빈도 ${p.scores.A_frequency} / B영향 ${p.scores.B_impact} / C최근성 ${p.scores.C_recency} / E근거 ${p.scores.E_evidence}</span></div>
+    <div class="sec"><div class="lbl">문제 정의</div><p style="margin:0;font-size:13.5px">${esc(p.definition)}</p></div>
+    <div class="sec"><div class="lbl">고객이 하려던 행동</div><p style="margin:0;font-size:13.5px">${esc(p.customer_goal||'—')}</p></div>
+    <div class="grid g2">
+      <div><div class="kv"><span class="k">관련 리뷰</span><b>${p.review_count}건</b></div>
+        <div class="kv"><span class="k">최초 / 최근</span>${p.first_seen} ~ ${p.last_seen}</div>
+        <div class="kv"><span class="k">최근 30 / 90일</span>${p.cnt_30d} / ${p.cnt_90d}건</div>
+        <div class="kv"><span class="k">관측 지속</span>${p.span_days}일 · ${p.distinct_days}개 날짜</div></div>
+      <div><div class="kv"><span class="k">심각도 분포</span><span>${sevChips}</span></div>
+        <div class="kv"><span class="k">거래차단 / 이탈</span>${p.transaction_blocked} / ${p.abandonment}건</div>
+        <div class="kv"><span class="k">고객센터 / 재시도</span>${p.support_contacted} / ${p.retry}건</div>
+        <div class="kv"><span class="k">오류코드</span>${p.error_codes.length?p.error_codes.map(e=>`<code>${esc(e)}</code>`).join(' '):'—'}</div>
+        <div class="kv"><span class="k">플랫폼</span>${Object.entries(p.platforms).map(([k,v])=>`${k} ${v}`).join(' · ')}</div></div>
+    </div>
+    <div class="sec"><div class="lbl">✅ 확인된 사실 (리뷰 근거)</div>${(p.confirmed_facts||[]).map(f=>`<div class="fact">${esc(f)}</div>`).join('')||'<div class="mini">—</div>'}</div>
+    <div class="sec"><div class="lbl">🔎 가설 · 추가 검증 필요</div>${(p.hypotheses||[]).map(h=>`<div class="hypo">${esc(h)}</div>`).join('')||'<div class="mini">—</div>'}</div>
+    ${p.differences&&p.differences.length?`<div class="sec"><div class="lbl">⚠️ 그룹 내 차이점</div>${p.differences.map(d=>`<div class="hypo">${esc(d)}</div>`).join('')}</div>`:''}
+    <div class="sec"><div class="lbl">원본 리뷰 (${members.length}건) — 개인정보 제거</div>${members.map(r=>reviewQuote(r,r.review_id===rep)).join('')}</div>`;
+  openDrawer(`${p.name}`,`${p.cluster_id} · 관련 리뷰 ${p.review_count}건`,body);
+}
+function reviewQuote(r,isRep){
+  return `<div class="quote">
+    <div class="qmeta">${isRep?'<span class="badge tag" style="background:#111;color:#fff">대표</span>':''}
+      <span class="badge tag">${r.platform}</span><span>${r.date||'—'}</span><span>★${r.rating||'—'}</span>
+      ${r.app_version?`<span>v${esc(r.app_version)}</span>`:''}${sevBadge(r.severity)}
+      ${r.auth_subtype?`<span class="badge tag auth">${esc(r.auth_subtype)}</span>`:''}
+      ${r.transaction_blocked?'<span class="badge tag blocked">거래차단</span>':''}
+      ${r.root_cause_status?`<span class="mini">원인 ${esc(r.root_cause_status)}</span>`:''}</div>
+    <div class="qtext">${esc(r.content)}</div>
+    ${r.evidence_excerpt?`<div class="mini" style="margin-top:6px">근거: "${esc(r.evidence_excerpt)}"</div>`:''}
+    ${r.developer_reply?`<div class="qreply"><b>개발자 답변</b> ${esc(r.developer_reply)}</div>`:''}
+    ${r.source_url?`<div class="mini" style="margin-top:6px"><a href="${esc(r.source_url)}" target="_blank" rel="noopener">출처 ↗</a> · ${esc(r.review_id)}</div>`:''}</div>`;
+}
+
+/* ================= PRIORITY MATRIX ================= */
+function renderMatrix(){
+  const W={A_frequency:0.30,B_impact:0.35,C_recency:0.20,E_evidence:0.15};
+  const c=$('#content');
+  c.innerHTML=disclaimer()+`
+  <div class="card"><div class="row-between"><div><h3>개선 우선순위 매트릭스</h3>
+    <div class="cap">X=VOC 발생 건수 · Y=고객 영향도(B) · 버블=최근30일 건수 · 색=심각도. 가중치 조정 시 순위 재계산.</div></div></div>
+    <div class="weights" id="weights"></div>
+    <div class="chart lg" id="chMatrix"></div></div>
+  <div class="card" style="margin-top:16px"><h3>우선순위 순위표</h3>
+    <div class="cap">기획 개선 가능성(D)·규제 검토는 내부 정책 미확인으로 자동 점수화하지 않음(가설). RICE 등 정밀 점수 아님.</div>
+    <div class="tbl-wrap"><table id="matTbl"></table></div></div>`;
+  const keys=[['A_frequency','A 빈도'],['B_impact','B 영향도'],['C_recency','C 최근·지속'],['E_evidence','E 근거신뢰']];
+  $('#weights').innerHTML=keys.map(([k,l])=>`<div class="w"><label>${l} <span class="wv" id="wv_${k}">${Math.round(W[k]*100)}%</span></label>
+    <input type="range" min="0" max="100" value="${Math.round(W[k]*100)}" data-k="${k}"></div>`).join('');
+  const recompute=()=>{
+    const raw={};$$('#weights input').forEach(i=>raw[i.dataset.k]=+i.value);
+    const sum=Object.values(raw).reduce((a,b)=>a+b,0)||1;
+    const w={};Object.keys(raw).forEach(k=>{w[k]=raw[k]/sum;$('#wv_'+k).textContent=Math.round(raw[k]/sum*100)+'%';});
+    const rows=DATA.clusters.clusters.map(p=>({p,score:keys.reduce((a,[k])=>a+p.scores[k]*w[k],0)})).sort((a,b)=>b.score-a.score);
+    drawMatrix(rows);
+    $('#matTbl').innerHTML=`<thead><tr><th>#</th><th>문제 그룹</th><th>건수</th><th>30일</th><th>A</th><th>B</th><th>C</th><th>E</th><th>종합</th></tr></thead><tbody>${
+      rows.map((r,i)=>`<tr style="cursor:pointer" data-cid="${r.p.cluster_id}"><td><b>${i+1}</b></td><td>${esc(r.p.name)} <span class="mini">${r.p.cluster_id}</span></td>
+      <td>${r.p.review_count}</td><td>${r.p.cnt_30d}</td><td>${r.p.scores.A_frequency}</td><td>${r.p.scores.B_impact}</td>
+      <td>${r.p.scores.C_recency}</td><td>${r.p.scores.E_evidence}</td><td><b>${r.score.toFixed(1)}</b></td></tr>`).join('')}</tbody>`;
+    $$('#matTbl tbody tr').forEach(tr=>tr.onclick=()=>openCluster(DATA.clusters.clusters.findIndex(x=>x.cluster_id===tr.dataset.cid)));
+  };
+  $$('#weights input').forEach(i=>i.oninput=recompute);
+  recompute();
+}
+function drawMatrix(rows){
+  const ch=CHARTS.find(c=>c.getDom().id==='chMatrix'); if(ch)ch.dispose();
+  const maxN=Math.max(...rows.map(r=>r.p.cnt_30d),1);
+  mkChart('chMatrix',{grid:{left:56,right:30,top:30,bottom:50},
+    tooltip:{formatter:o=>{const p=o.data.p;return `<b>${p.name}</b> (${p.cluster_id})<br>건수 ${p.review_count} · 영향도 ${p.scores.B_impact}<br>최근30일 ${p.cnt_30d} · 종합 ${o.data.value[2].toFixed?o.data.value[2].toFixed(1):o.data.score}`;}},
+    xAxis:{name:'VOC 발생 건수',nameLocation:'middle',nameGap:30,type:'value',...AX},
+    yAxis:{name:'고객 영향도(B)',nameLocation:'middle',nameGap:38,type:'value',min:0,max:100,...AX},
+    series:[{type:'scatter',symbolSize:d=>14+((d[3]||0)/maxN)*44,
+      data:rows.map(r=>{const sv=SEV_ORDER.find(s=>r.p.severity_dist[s])||'Unknown';return {value:[r.p.review_count,r.p.scores.B_impact,r.score,r.p.cnt_30d],p:r.p,score:r.score,itemStyle:{color:SEV_COLOR[sv],opacity:.82,borderColor:'#fff',borderWidth:1.5}};}),
+      label:{show:true,formatter:o=>o.data.p.cluster_id,position:'top',fontSize:10,color:'#44474B',fontWeight:700}}]}).on('click',o=>{if(o.data&&o.data.p)openCluster(DATA.clusters.clusters.findIndex(x=>x.cluster_id===o.data.p.cluster_id));});
+}
+
+/* ================= VOC EXPLORER ================= */
+let EXP_STATE={sortKey:'date',sortDir:-1};
+function renderExplorer(){
+  const rows=DATA.explorer;
+  const cats=[...new Set(rows.map(r=>r.category))].filter(Boolean).sort();
+  const subs=[...new Set(rows.map(r=>r.auth_subtype))].filter(Boolean).sort();
+  const vers=[...new Set(rows.map(r=>r.app_version))].filter(Boolean).sort().reverse();
+  const c=$('#content');
+  c.innerHTML=disclaimer()+`
+  <div class="card"><div class="filters">
+    <div><span class="ftag">검색어</span><input id="f_q" placeholder="본문/요약 검색"></div>
+    <div><span class="ftag">플랫폼</span><select id="f_plat"><option value="">전체</option><option>Google Play</option><option>App Store</option></select></div>
+    <div><span class="ftag">별점</span><select id="f_rating"><option value="">전체</option>${[1,2,3,4,5].map(r=>`<option>${r}</option>`).join('')}</select></div>
+    <div><span class="ftag">서비스 영역</span><select id="f_cat"><option value="">전체</option>${cats.map(x=>`<option>${esc(x)}</option>`).join('')}</select></div>
+    <div><span class="ftag">인증 세부유형</span><select id="f_sub"><option value="">전체</option>${subs.map(x=>`<option>${esc(x)}</option>`).join('')}</select></div>
+    <div><span class="ftag">심각도</span><select id="f_sev"><option value="">전체</option>${SEV_ORDER.map(x=>`<option>${x}</option>`).join('')}</select></div>
+    <div><span class="ftag">앱 버전</span><select id="f_ver"><option value="">전체</option>${vers.map(x=>`<option>${esc(x)}</option>`).join('')}</select></div>
+    <div><span class="ftag">기간 시작</span><input type="date" id="f_from" value="${DATA.meta.base_period[0]}"></div>
+    <div><span class="ftag">기간 끝</span><input type="date" id="f_to" value="${DATA.meta.base_period[1]}"></div>
+    <div><span class="ftag">분석방법</span><select id="f_method"><option value="">전체</option><option value="llm">LLM 분석</option><option value="keyword">키워드</option></select></div>
+    <div><span class="ftag">조건</span>
+      <label class="chk"><input type="checkbox" id="f_auth">인증 관련만</label></div>
+    <div><span class="ftag">조건</span>
+      <label class="chk"><input type="checkbox" id="f_block">거래차단</label>
+      <label class="chk"><input type="checkbox" id="f_mrq">수동검토 필요</label>
+      <label class="chk"><input type="checkbox" id="f_reply">개발자답변</label></div>
+  </div>
+  <div class="row-between"><div class="mini" id="expCount"></div><button class="btn ghost" id="expCsv">필터 결과 CSV</button></div>
+  <div class="tbl-wrap"><table id="expTbl"></table></div></div>`;
+  const ids=['f_q','f_plat','f_rating','f_cat','f_sub','f_sev','f_ver','f_from','f_to','f_method','f_auth','f_block','f_mrq','f_reply'];
+  ids.forEach(id=>{const e=$('#'+id);e.oninput=applyExp;e.onchange=applyExp;});
+  applyExp();
+}
+function expFiltered(){
+  const g=id=>$('#'+id).value, ck=id=>$('#'+id).checked;
+  const q=g('f_q').trim().toLowerCase();
+  return DATA.explorer.filter(r=>{
+    if(q&&!((r.content||'').toLowerCase().includes(q)||(r.problem_summary||'').toLowerCase().includes(q)))return false;
+    if(g('f_plat')&&r.platform!==g('f_plat'))return false;
+    if(g('f_rating')&&String(r.rating)!==g('f_rating'))return false;
+    if(g('f_cat')&&r.category!==g('f_cat'))return false;
+    if(g('f_sub')&&r.auth_subtype!==g('f_sub'))return false;
+    if(g('f_sev')&&r.severity!==g('f_sev'))return false;
+    if(g('f_ver')&&r.app_version!==g('f_ver'))return false;
+    if(g('f_method')&&r.method!==g('f_method'))return false;
+    if(g('f_from')&&(r.date||'')<g('f_from'))return false;
+    if(g('f_to')&&(r.date||'')>g('f_to'))return false;
+    if(ck('f_auth')&&!r.auth)return false;
+    if(ck('f_block')&&!r.transaction_blocked)return false;
+    if(ck('f_mrq')&&!r.manual_review_required)return false;
+    if(ck('f_reply')&&!r.developer_reply)return false;
+    return true;
+  });
+}
+function applyExp(){
+  let rows=expFiltered();
+  const {sortKey,sortDir}=EXP_STATE;
+  rows.sort((a,b)=>{let x=a[sortKey],y=b[sortKey];x=x==null?'':x;y=y==null?'':y;return (x>y?1:x<y?-1:0)*sortDir;});
+  $('#expCount').innerHTML=`필터 결과 <b>${num(rows.length)}</b> / 전체 ${num(DATA.explorer.length)}건 · LLM분석 ${num(rows.filter(r=>r.method==='llm').length)}건`;
+  const head=[['date','작성일'],['platform','플랫폼'],['rating','별점'],['category','영역'],['auth_subtype','인증유형'],['severity','심각도'],['method','방법'],['content','리뷰(요약)']];
+  $('#expTbl').innerHTML=`<thead><tr>${head.map(([k,l])=>`<th data-k="${k}">${l}${EXP_STATE.sortKey===k?(sortDir>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead>
+    <tbody>${rows.slice(0,400).map((r,i)=>{const ov=OVERRIDES[r.review_id];const cat=ov?.category||r.category;const sev=ov?.severity||r.severity;
+      return `<tr style="cursor:pointer" data-id="${r.review_id}">
+      <td class="mini">${r.date||'—'}</td><td><span class="badge tag">${r.platform}</span></td><td>★${r.rating||'—'}</td>
+      <td>${esc(cat)}${ov?' <span class="mini">(수정)</span>':''}</td><td>${r.auth_subtype?`<span class="badge tag auth">${esc(r.auth_subtype)}</span>`:'—'}</td>
+      <td>${sevBadge(sev)||'—'}</td><td><span class="badge tag ${r.method}">${r.method==='llm'?'LLM':'KW'}</span></td>
+      <td>${esc((r.content||'').slice(0,70))}${(r.content||'').length>70?'…':''}</td></tr>`;}).join('')}</tbody>`;
+  if(rows.length>400)$('#expCount').innerHTML+=` <span class="mini">(상위 400행 표시)</span>`;
+  $$('#expTbl thead th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;EXP_STATE.sortDir=(EXP_STATE.sortKey===k?-EXP_STATE.sortDir:-1);EXP_STATE.sortKey=k;applyExp();});
+  $$('#expTbl tbody tr').forEach(tr=>tr.onclick=()=>openReview(tr.dataset.id));
+  $('#expCsv').onclick=()=>downloadCsv(rows);
+  if(!rows.length)$('#expTbl').innerHTML=`<tbody><tr><td><div class="empty"><div class="big">🔍</div>조건에 맞는 리뷰가 없습니다</div></td></tr></tbody>`;
+}
+function openReviewList(pred,title){
+  const rows=DATA.explorer.filter(pred).sort((a,b)=>SEV_ORDER.indexOf(a.severity)-SEV_ORDER.indexOf(b.severity));
+  openDrawer(title,`${rows.length}건`,`<div class="sec">${rows.map(r=>reviewQuote(r,false)).join('')||'<div class="mini">—</div>'}</div>`);
+}
+function openReview(id){
+  const r=DATA.explorer.find(x=>x.review_id===id); if(!r)return;
+  const ov=OVERRIDES[id]||{};
+  const body=`
+    <div class="sec">${reviewQuote(r,false)}</div>
+    <div class="sec"><div class="lbl">AI 분류 결과 <span class="badge tag ${r.method}">${r.method==='llm'?'LLM 분석':'키워드'}</span></div>
+      <div class="kv"><span class="k">서비스 영역</span>${esc(r.category)}</div>
+      <div class="kv"><span class="k">인증 관련</span>${r.auth?'예':'아니오'}${r.auth_subtype?' · '+esc(r.auth_subtype):''}</div>
+      <div class="kv"><span class="k">심각도</span>${sevBadge(r.severity)||'—'}</div>
+      <div class="kv"><span class="k">여정 단계</span>${esc(r.journey_stage||'—')}</div>
+      <div class="kv"><span class="k">문제 요약</span>${esc(r.problem_summary||'—')}</div>
+      <div class="kv"><span class="k">원인 상태</span>${esc(r.root_cause_status||'—')}</div>
+      <div class="kv"><span class="k">AI 확신도</span>${r.confidence!=null?Math.round(r.confidence*100)+'%':'—'} ${r.manual_review_required?'<span class="badge tag" style="background:#FDECEA;color:#B23A2E">수동검토 필요</span>':''}</div>
+      <div class="kv"><span class="k">판단 근거</span>${r.evidence_excerpt?'"'+esc(r.evidence_excerpt)+'"':'—'}</div></div>
+    <div class="sec"><div class="lbl">✏️ 수동 분류 수정 (로컬 저장)</div>
+      <div class="filters" style="margin:0">
+        <div><span class="ftag">서비스 영역</span><select id="ov_cat">${['','인증 및 보안','계좌 개설','송금 및 이체','예적금','대출','카드 및 결제','앱 UI/UX','앱 성능 및 오류','고객센터','혜택 및 이벤트','기타 금융 서비스','서비스 개선 요청','긍정적 평가','분류 불가'].map(x=>`<option ${((ov.category||r.category)===x)?'selected':''}>${x}</option>`).join('')}</select></div>
+        <div><span class="ftag">심각도</span><select id="ov_sev"><option value=""></option>${SEV_ORDER.map(x=>`<option ${((ov.severity||r.severity)===x)?'selected':''}>${x}</option>`).join('')}</select></div>
+      </div>
+      <div style="margin-top:10px;display:flex;gap:8px"><button class="btn yellow" id="ovSave">수정 저장</button>
+        ${OVERRIDES[id]?'<button class="btn ghost" id="ovClear">수정 취소</button>':''}</div>
+      <div class="mini" style="margin-top:8px">※ 정적 데모 환경에서는 브라우저 localStorage에만 저장됩니다. 재분석 반영은 CLI <code>reclassify</code>에서.</div></div>`;
+  openDrawer('리뷰 상세',`${r.platform} · ${r.date} · ${r.review_id}`,body);
+  $('#ovSave').onclick=()=>{OVERRIDES[id]={category:$('#ov_cat').value,severity:$('#ov_sev').value,edited_at:new Date().toISOString()};localStorage.setItem('voc_overrides',JSON.stringify(OVERRIDES));closeDrawer();applyExp&&applyExp();};
+  if($('#ovClear'))$('#ovClear').onclick=()=>{delete OVERRIDES[id];localStorage.setItem('voc_overrides',JSON.stringify(OVERRIDES));closeDrawer();applyExp&&applyExp();};
+}
+
+/* ================= DISCOVERY REPORT ================= */
+function renderReport(){
+  const o=DATA.overview,au=DATA.auth,cl=DATA.clusters.clusters,v=DATA.validation;
+  const top5=cl.slice(0,5);
+  const c=$('#content');
+  c.innerHTML=disclaimer()+`<div class="row-between"><div class="mini">PRD 작성 전 활용하는 문제 발굴 보고서 · 데이터 출처·집계기준 포함</div>
+    <div style="display:flex;gap:8px"><button class="btn ghost" id="repPrint">PDF로 저장(인쇄)</button></div></div>
+  <div class="report" id="reportBody">
+    <h2>카카오뱅크 인증 서비스 — 고객 문제 발굴 리서치</h2>
+    <p class="srcnote"><b>데이터 출처</b> Google Play·Apple App Store 공개 리뷰 | <b>수집기간</b> ${o_period()} | <b>수집시점</b> ${(DATA.meta.collected_at||'').slice(0,10)} | <b>분석버전</b> ${DATA.meta.analysis_version} · ${DATA.meta.taxonomy_version} | ${esc(DATA.meta.project_note)}</p>
+    <h3>1. 조사 배경</h3><p>특정 개선안을 먼저 정하지 않고, 실제 고객 리뷰를 수집·분석해 반복 발생하는 인증 관련 고객 문제를 발굴하고 개선 우선순위를 도출하기 위한 리서치입니다.</p>
+    <h3>2. 수집 기간 및 데이터 범위</h3><ul>
+      <li>전체 수집 ${num(o.total_raw)}건(유효 ${num(o.total_valid)}건) — Google Play ${num(o.by_platform['Google Play'])}, App Store ${num(o.by_platform['App Store'])}</li>
+      <li>Google Play: 기본기간 전체 수집 / App Store: 공개 RSS 최신 500건(${DATA.meta.platform_spans['App Store'][0]}~${DATA.meta.platform_spans['App Store'][1]})</li></ul>
+    <h3>3. 데이터 수집·분석 방법</h3><p>공개 리뷰 수집 → 정제(중복·PII 마스킹) → 키워드 1차 분류(전체) → LLM(Claude Code 배치) 세분화(인증 후보 ${o.kw_auth_candidates}건+리콜표본 ${v.sample.recall_sample}건) → 유사 문제 클러스터링 → 우선순위 평가. 키워드 분류와 LLM 분류를 구분 관리합니다.</p>
+    <p class="srcnote"><b>AI 분류 검증(표본)</b> 키워드 인증 플래그 기준 Precision ${(v.precision*100).toFixed(0)}% · Recall ${(v.recall*100).toFixed(0)}% · F1 ${(v.f1).toFixed(2)} (LLM 판정 기준, 혼동행렬 TP${v.confusion.tp}/FP${v.confusion.fp}/FN${v.confusion.fn}/TN${v.confusion.tn})</p>
+    <h3>4. 전체 리뷰 및 인증 VOC 분석 결과</h3><ul>
+      <li>LLM 확정 인증 VOC ${num(o.llm_auth)}건 (LLM 분석 ${o.llm_analyzed}건 중 ${o.auth_ratio_analyzed}%)</li>
+      <li>거래·가입 차단 명시 ${au.aggregates.transaction_blocked}건 · 고객센터 문의 ${au.aggregates.support_contacted}건 · 이용중단 언급 ${au.aggregates.abandonment}건</li>
+      <li>상위 인증 세부유형: ${au.subtypes.slice(0,5).map(s=>`${s.subtype}(${s.total})`).join(', ')}</li>
+      ${au.error_codes.length?`<li>주요 오류코드: ${au.error_codes.map(e=>`${e.code}(${e.count})`).join(', ')}</li>`:''}</ul>
+    <h3>5. 반복 발생 고객 문제 (문제 그룹 ${cl.length}개)</h3>
+    <h3>6. 우선 검토 고객 문제 TOP 5 · 대표 VOC</h3>
+    ${top5.map((p,i)=>`<div class="srcnote" style="margin-bottom:10px"><b>#${i+1} ${esc(p.name)}</b> (${p.cluster_id}, 우선순위 ${p.priority_score}) — 관련 ${p.review_count}건·최근30일 ${p.cnt_30d}건·${SEV_ORDER.filter(s=>p.severity_dist[s]).map(s=>s+' '+p.severity_dist[s]).join('/')}<br>
+      ${esc(p.definition)}<br><span class="mini">대표 VOC: "${esc((DATA.rep_reviews[p.rep_review_id]||{}).content_masked||'').slice(0,90)}…" (${(DATA.rep_reviews[p.rep_review_id]||{}).platform||''} ${(DATA.rep_reviews[p.rep_review_id]||{}).d||''})</span></div>`).join('')}
+    <h3>7. 개선 우선순위 비교</h3><p>Priority Matrix 화면에서 가중치 조정 가능. 기본 가중치: 빈도 30%·영향도 35%·최근성 20%·근거신뢰 15%.</p>
+    <h3>8. 추가 검증이 필요한 항목</h3><ul>${top5.flatMap(p=>(p.hypotheses||[]).slice(0,1).map(h=>`<li>${esc(p.name)}: ${esc(h)}</li>`)).join('')}</ul>
+    <h3>9. 우선 검토할 기획 후보</h3><p>TOP 5 문제 그룹을 PRD 후보로 제안하되, 최종 주제는 사용자가 원본 리뷰·근거를 검토 후 결정합니다(프로그램이 자동 확정하지 않음).</p>
+    <h3>10. 분석의 한계</h3><ul>${DATA.limitations.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>
+  </div>`;
+  $('#repPrint').onclick=()=>window.print();
+}
+function o_period(){return DATA.meta.base_period[0]+' ~ '+DATA.meta.base_period[1];}
+
+/* ================= DATA MANAGEMENT ================= */
+function renderData(){
+  const o=DATA.overview,m=DATA.meta,v=DATA.validation;
+  const files=['reviews_raw.csv','reviews_cleaned.csv','reviews_classified.csv','authentication_voc.csv','problem_clusters.csv','voc_summary.csv'];
+  const c=$('#content');
+  c.innerHTML=disclaimer()+`
+  <div class="grid g2">
+    <div class="card"><h3>수집 현황</h3><div class="cap">collection_log.json 기준</div>
+      <div class="kv"><span class="k">전체 수집</span><b>${num(o.total_raw)}건</b></div>
+      <div class="kv"><span class="k">Google Play</span>${num(o.by_platform['Google Play'])}건 · 기본기간 전체</div>
+      <div class="kv"><span class="k">App Store</span>${num(o.by_platform['App Store'])}건 · RSS 500 상한(${m.platform_spans['App Store'][0]}~${m.platform_spans['App Store'][1]})</div>
+      <div class="kv"><span class="k">스팸/중복 제외</span>${o.spam} / ${o.dup}건</div>
+      <div class="kv"><span class="k">유효 리뷰</span><b>${num(o.total_valid)}건</b></div>
+      <div class="kv"><span class="k">수집 시점</span>${(m.collected_at||'').replace('T',' ')}</div></div>
+    <div class="card"><h3>분석 현황</h3><div class="cap">키워드 1차 + LLM 세분화</div>
+      <div class="kv"><span class="k">키워드 분류</span>전체 ${num(o.total_valid)}건</div>
+      <div class="kv"><span class="k">인증 후보(키워드)</span>${o.kw_auth_candidates}건</div>
+      <div class="kv"><span class="k">LLM 분석</span>${o.llm_analyzed}건(후보+리콜표본)</div>
+      <div class="kv"><span class="k">LLM 확정 인증 VOC</span><b>${o.llm_auth}건</b></div>
+      <div class="kv"><span class="k">문제 그룹</span>${o.cluster_count}개</div>
+      <div class="kv"><span class="k">검증 지표</span>P ${(v.precision*100).toFixed(0)}% / R ${(v.recall*100).toFixed(0)}% / F1 ${v.f1.toFixed(2)}</div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>결과물 다운로드</h3><div class="cap">UTF-8 BOM (엑셀 호환) · data/exports/</div>
+    <div class="dl-grid">${files.map(f=>`<a class="dl" href="exports/${f}" download><span class="fi">📄</span>${f}</a>`).join('')}
+      <a class="dl" href="dashboard_data.json" download><span class="fi">🗂</span>dashboard_data.json</a>
+      <a class="dl" href="exports/discovery_report.md" download><span class="fi">📝</span>discovery_report.md</a>
+      <a class="dl" href="exports/problem_brief.md" download><span class="fi">📝</span>problem_brief.md</a></div></div>
+  <div class="card" style="margin-top:16px"><h3>데이터 수집·재분석 (CLI)</h3>
+    <div class="cap">정적 대시보드에서는 브라우저가 수집을 직접 실행하지 않습니다. 아래 명령으로 갱신 후 대시보드를 새로고침하세요.</div>
+    <div class="kv"><span class="k">1. 신규 수집</span><code>GRPC_DNS_RESOLVER=native python3 -m src.collector</code></div>
+    <div class="kv"><span class="k">기간 확장(최대 12개월)</span><code>python3 -m src.collector --extend</code></div>
+    <div class="kv"><span class="k">2. 정제</span><code>python3 -m src.preprocess</code></div>
+    <div class="kv"><span class="k">3. 키워드 분류</span><code>python3 -m src.classify_keyword</code></div>
+    <div class="kv"><span class="k">4. LLM 분석</span><code>python3 -m src.export_for_llm</code> → Claude Code 배치 → <code>python3 -m src.load_llm</code></div>
+    <div class="kv"><span class="k">5. 클러스터·점수</span><code>python3 -m src.build_clusters</code></div>
+    <div class="kv"><span class="k">6. 내보내기</span><code>python3 -m src.export</code></div>
+    <div class="kv"><span class="k">전체 파이프라인</span><code>python3 -m src.pipeline</code></div></div>
+  <div class="card" style="margin-top:16px"><h3>수동 분류 수정 내역 (로컬)</h3>
+    <div id="ovList"></div></div>`;
+  const ks=Object.keys(OVERRIDES);
+  $('#ovList').innerHTML=ks.length?`<div class="cap">${ks.length}건 수정됨 (localStorage)</div>`+ks.map(id=>`<div class="kv"><span class="k">${esc(id)}</span>${esc(OVERRIDES[id].category||'')} / ${esc(OVERRIDES[id].severity||'')}</div>`).join(''):'<div class="mini">수정 내역 없음</div>';
+}
+
+/* ================= 공통: Drawer / CSV ================= */
+function openDrawer(title,sub,bodyHtml){
+  $('#drawer').innerHTML=`<div class="dhead"><div><div style="font-size:17px;font-weight:800">${esc(title)}</div><div class="mini" style="margin-top:3px">${esc(sub)}</div></div><button class="x" onclick="closeDrawer()">✕</button></div><div class="dbody">${bodyHtml}</div>`;
+  $('#drawer').classList.add('open');$('#drawerBg').classList.add('open');
+}
+function closeDrawer(){$('#drawer').classList.remove('open');$('#drawerBg').classList.remove('open');}
+window.closeDrawer=closeDrawer;
+function downloadCsv(rows){
+  const cols=['review_id','platform','date','rating','app_version','category','method','auth','auth_subtype','severity','journey_stage','transaction_blocked','root_cause_status','confidence','problem_summary','content','source_url'];
+  const esc2=v=>{v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
+  const csv='﻿'+cols.join(',')+'\n'+rows.map(r=>cols.map(c=>esc2(r[c])).join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.download='voc_explorer_filtered.csv';a.click();
+}

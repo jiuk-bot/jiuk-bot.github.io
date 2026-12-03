@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>카카오뱅크 인증 VOC Discovery — 개인 리서치</title>
+<meta name="description" content="카카오뱅크 앱 공개 리뷰 기반 고객 문제 발굴(VOC) 분석 도구. 개인 리서치 프로젝트.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="mark">V</div>
+      <div><div class="t">VOC Discovery</div><div class="s">카카오뱅크 인증 서비스</div></div>
+    </div>
+    <div class="nav" id="nav">
+      <div class="grp">분석</div>
+      <button data-s="overview" class="active"><span class="ic">▣</span>Overview</button>
+      <button data-s="auth"><span class="ic">🔐</span>Authentication VOC</button>
+      <button data-s="discovery"><span class="ic">◆</span>Problem Discovery</button>
+      <button data-s="matrix"><span class="ic">⊹</span>Priority Matrix</button>
+      <button data-s="explorer"><span class="ic">▤</span>VOC Explorer</button>
+      <div class="grp">산출</div>
+      <button data-s="report"><span class="ic">▦</span>Discovery Report</button>
+      <button data-s="data"><span class="ic">⚙</span>Data Management</button>
+    </div>
+    <div class="side-note" id="sideNote">데이터 로딩 중…</div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div><h1 id="pageTitle">Overview</h1><div class="sub" id="pageSub"></div></div>
+      <div class="meta" id="topMeta"></div>
+    </div>
+    <div class="content" id="content"><div class="empty"><div class="big">⏳</div>데이터를 불러오는 중입니다…</div></div>
+  </div>
+</div>
+
+<div class="drawer-bg" id="drawerBg"></div>
+<div class="drawer" id="drawer"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
