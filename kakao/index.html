@@ -16,7 +16,7 @@
   #intro .kchip{ background:#2F3236; border:1px solid #4A4B2E; border-radius:999px; padding:9px 17px; display:flex; align-items:center; gap:9px; opacity:0; transform:translateY(14px) scale(.9); box-shadow:0 10px 22px -12px rgba(0,0,0,.6); }
   #intro .kchip.show{ animation:kRise .55s cubic-bezier(.34,1.56,.64,1) forwards; }
   #intro .kchip .kk{ color:#C9B24A; font-weight:800; font-size:12.5px; letter-spacing:.02em; }
-  #intro .kchip .kv{ color:#F1F2F4; font-weight:800; font-size:17px; font-variant-numeric:tabular-nums; }
+  #intro .kchip .kv{ color:#F1F2F4; font-weight:800; font-size:15px; }
   #intro .kchip .kv i{ color:#FEE500; font-style:normal; font-size:13px; }
   @keyframes kRise{ to{ opacity:1; transform:none; } }
   @media(max-width:560px){ #intro .i-kpi{ top:50%; } }
@@ -104,22 +104,14 @@
     var cv=document.createElement('canvas'); ov.appendChild(cv);
     var kpi=document.createElement('div'); kpi.className='i-kpi';
     kpi.innerHTML=
-      '<div class="kchip"><span class="kk">CTR</span><span class="kv"><i>&#9650;</i>&nbsp;<b data-to="42.7" data-dec="1">0.0</b>%</span></div>'+
-      '<div class="kchip"><span class="kk">&#51204;&#54872;</span><span class="kv"><i>&#9650;</i>&nbsp;<b data-to="31.3" data-dec="1">0.0</b>%</span></div>'+
-      '<div class="kchip"><span class="kk">&#50900;&#47588;&#52636;</span><span class="kv"><i>&#9650;</i>&nbsp;<b data-to="167" data-dec="0">0</b>%</span></div>';
+      '<div class="kchip"><span class="kk">기획</span><span class="kv">UX·서비스 정책 설계</span></div>'+
+      '<div class="kchip"><span class="kk">AI Native</span><span class="kv">Generative AI 구현·검증</span></div>'+
+      '<div class="kchip"><span class="kk">데이터</span><span class="kv">문제 발견·가설 검증</span></div>';
     ov.appendChild(kpi);
     document.body.appendChild(ov);
     (function(){
-      var bs=kpi.querySelectorAll('b[data-to]');
-      [].forEach.call(bs, function(b, idx){
-        setTimeout(function(){
-          b.parentNode.parentNode.classList.add('show');
-          var to=parseFloat(b.getAttribute('data-to')), dec=parseInt(b.getAttribute('data-dec'),10), s=null;
-          function st(t){ if(s==null)s=t; var p=Math.min(1,(t-s)/850), e=1-Math.pow(1-p,3);
-            b.textContent=(to*e).toFixed(dec); if(p<1) requestAnimationFrame(st); }
-          requestAnimationFrame(st);
-        }, 1180 + idx*150);
-      });
+      var cs=kpi.querySelectorAll('.kchip');
+      [].forEach.call(cs, function(c, idx){ setTimeout(function(){ c.classList.add('show'); }, 1180 + idx*150); });
     })();
     var g=cv.getContext('2d'), DPR=Math.min(2,window.devicePixelRatio||1), W,H;
     function size(){ W=cv.width=innerWidth*DPR; H=cv.height=innerHeight*DPR; cv.style.width=innerWidth+'px'; cv.style.height=innerHeight+'px'; }
