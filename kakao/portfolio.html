@@ -502,7 +502,11 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
 .cta-live:hover{ background:var(--neon); color:#fff; border-color:transparent; box-shadow:0 0 34px rgba(254,229,0,.55); }
 .closing h3 b, .hero .lead b{ color:#FFE86B; }
 ::selection{ background:rgba(254,229,0,.4); color:#fff; }
-.mstrip.ctr .m{text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:40px 26px;}.mstrip.ctr .m .cap{font-size:14px;}.mstrip.ctr .m .val{font-size:44px;margin-top:18px;}.mstrip.ctr .m .val .u{font-size:20px;}.mstrip.ctr .m .sub{font-size:14px;margin-top:14px;}.hero .lead{padding:0;text-align:left;}</style>
+.mstrip.ctr .m{text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:40px 26px;}.mstrip.ctr .m .cap{font-size:14px;}.mstrip.ctr .m .val{font-size:44px;margin-top:18px;}.mstrip.ctr .m .val .u{font-size:20px;}.mstrip.ctr .m .sub{font-size:14px;margin-top:14px;}.hero .lead{padding:0;text-align:left;}
+  /* ===== 상단 nav 통일 보정 (페이지 base 스타일 영향 차단) ===== */
+  nav a{ line-height:1.25 !important; }
+  @media(max-width:760px){ nav a[href*="streamlit.app"], nav a[href*="videos.html"], nav a[href*="dashboard"]{ display:none !important; } }
+</style>
 <style>
 /* ===== PDF/인쇄: A4 페이지 분리 (브라우저 Cmd+P·Claude Design 내보내기 모두 적용) ===== */
 @media print {

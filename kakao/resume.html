@@ -113,6 +113,10 @@
     .paper{ max-width:860px; margin:26px auto 40px; background:#2F3236;
             padding:42px 48px 58px; border-radius:12px; box-shadow:0 6px 34px rgba(0,0,0,.10); }
   }
+
+  /* ===== 상단 nav 통일 보정 (페이지 base 스타일 영향 차단) ===== */
+  nav a{ line-height:1.25 !important; }
+  @media(max-width:760px){ nav a[href*="streamlit.app"], nav a[href*="videos.html"], nav a[href*="dashboard"]{ display:none !important; } }
 </style>
 </head>
 <body>

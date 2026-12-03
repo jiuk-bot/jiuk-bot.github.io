@@ -49,6 +49,10 @@
   footer{ max-width:1100px; margin:0 auto; padding:26px 24px 50px; color:var(--dim); font-size:13px; border-top:1px solid var(--line); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
   footer a{ color:#FFE86B; text-decoration:none; }
   @media(max-width:720px){ .grid{ grid-template-columns:1fr; } }
+
+  /* ===== 상단 nav 통일 보정 (페이지 base 스타일 영향 차단) ===== */
+  nav a{ line-height:1.25 !important; }
+  @media(max-width:760px){ nav a[href*="streamlit.app"], nav a[href*="videos.html"], nav a[href*="dashboard"]{ display:none !important; } }
 </style>
 </head>
 <body>

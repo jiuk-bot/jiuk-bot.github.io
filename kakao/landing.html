@@ -53,6 +53,10 @@
   .lpmeta .go:hover{ text-decoration:underline; }
 
   @media(max-width:680px){ .lp-hero h1{ font-size:27px; } }
+
+  /* ===== 상단 nav 통일 보정 (페이지 base 스타일 영향 차단) ===== */
+  nav a{ line-height:1.25 !important; }
+  @media(max-width:760px){ nav a[href*="streamlit.app"], nav a[href*="videos.html"], nav a[href*="dashboard"]{ display:none !important; } }
 </style>
 </head>
 <body>
