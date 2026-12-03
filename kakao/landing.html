@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="/assets/style.css" />
 <style>
   :root{ --nk:#F7F5EC; --nmute:#A8A89C; }
-  html,body{ background:#07070E !important; color:var(--nk); }
+  html,body{ background:#26282B !important; color:var(--nk); }
   body::before{ content:""; position:fixed; inset:-12%; z-index:0; pointer-events:none;
     background:
       radial-gradient(38% 50% at 12% 6%, rgba(254,229,0,.26), transparent 62%),
@@ -26,17 +26,17 @@
   .lp-hero .note{ margin-top:14px; font-size:12.5px; color:#8f8bb0; background:rgba(254,229,0,.08); border:1px solid rgba(254,229,0,.22); border-radius:10px; padding:10px 14px; display:inline-block; }
 
   .lp-stats{ max-width:1040px; margin:26px auto 0; padding:0 24px; display:flex; flex-wrap:wrap; gap:10px; font-family:'Pretendard',sans-serif; }
-  .lp-stats .s{ background:rgba(18,18,30,.6); border:1px solid rgba(254,229,0,.18); border-radius:12px; padding:12px 18px; }
+  .lp-stats .s{ background:rgba(52,55,60,.6); border:1px solid rgba(254,229,0,.18); border-radius:12px; padding:12px 18px; }
   .lp-stats .s b{ color:#FFE86B; font-weight:800; }
   .lp-stats .s span{ display:block; font-size:12px; color:var(--nmute); margin-top:3px; }
 
   .lpgrid{ max-width:1040px; margin:34px auto 60px; padding:0 24px; display:flex; flex-wrap:wrap; gap:22px; justify-content:center; }
-  .lpcard{ width:300px; background:rgba(18,18,30,.55); border:1px solid rgba(254,229,0,.16); border-radius:16px; overflow:hidden; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); transition:transform .35s, box-shadow .35s, border-color .35s; font-family:'Pretendard',sans-serif; display:flex; flex-direction:column; }
+  .lpcard{ width:300px; background:rgba(52,55,60,.55); border:1px solid rgba(254,229,0,.16); border-radius:16px; overflow:hidden; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); transition:transform .35s, box-shadow .35s, border-color .35s; font-family:'Pretendard',sans-serif; display:flex; flex-direction:column; }
   .lpcard:hover{ transform:translateY(-5px); border-color:rgba(255,216,0,.55); box-shadow:0 40px 80px -42px rgba(254,229,0,.5); }
   .lpframe{ position:relative; width:300px; height:390px; overflow:hidden; background:#fff; border-bottom:1px solid rgba(254,229,0,.16); display:block; text-decoration:none; }
   .lpframe iframe{ position:absolute; top:0; left:0; width:400px; height:520px; border:0; transform:scale(.75); transform-origin:top left; pointer-events:none; }
-  .lpframe .veil{ position:absolute; inset:0; background:linear-gradient(to bottom, transparent 62%, rgba(7,7,14,.0) 100%); }
-  .lpframe .open{ position:absolute; right:10px; bottom:10px; font-size:12px; font-weight:800; color:#fff; background:rgba(12,10,22,.72); border:1px solid rgba(255,255,255,.4); padding:7px 13px; border-radius:999px; opacity:0; transform:translateY(6px); transition:.25s; }
+  .lpframe .veil{ position:absolute; inset:0; background:linear-gradient(to bottom, transparent 62%, rgba(38,40,43,.0) 100%); }
+  .lpframe .open{ position:absolute; right:10px; bottom:10px; font-size:12px; font-weight:800; color:#fff; background:rgba(40,42,46,.72); border:1px solid rgba(255,255,255,.4); padding:7px 13px; border-radius:999px; opacity:0; transform:translateY(6px); transition:.25s; }
   .lpcard:hover .lpframe .open{ opacity:1; transform:translateY(0); }
   .lpmeta{ padding:15px 17px 17px; display:flex; flex-direction:column; gap:7px; flex:1; }
   .lpbadges{ display:flex; gap:6px; flex-wrap:wrap; }
@@ -57,7 +57,7 @@
 </head>
 <body>
 
-<nav style="position:sticky;top:0;z-index:50;background:rgba(10,10,18,.74);-webkit-backdrop-filter:saturate(1.2) blur(14px);backdrop-filter:saturate(1.2) blur(14px);border-bottom:1px solid rgba(254,229,0,.16)">
+<nav style="position:sticky;top:0;z-index:50;background:rgba(38,40,43,.74);-webkit-backdrop-filter:saturate(1.2) blur(14px);backdrop-filter:saturate(1.2) blur(14px);border-bottom:1px solid rgba(254,229,0,.16)">
   <div style="max-width:1040px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:'Pretendard',-apple-system,system-ui,sans-serif">
     <a href="index.html" style="font-weight:800;font-size:17px;color:#F7F5EC;text-decoration:none;letter-spacing:-.02em;white-space:nowrap">JIUK<span style="color:#FFD400">.</span>YOON</a>
     <div style="display:flex;gap:2px;align-items:center;font-size:14.5px;flex-wrap:wrap;justify-content:flex-end"><a href="index.html" style="color:#A8A89C;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">Home</a><a href="resume.html" style="color:#A8A89C;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">이력서</a><a href="portfolio.html" style="color:#A8A89C;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">Portfolio</a><a href="videos.html" style="color:#A8A89C;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">AI 영상 갤러리</a><a href="landing.html" style="color:#fff;text-decoration:none;font-weight:800;padding:8px 12px;border-radius:10px;background:rgba(254,229,0,.18)">랜딩페이지</a></div>

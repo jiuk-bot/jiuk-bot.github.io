@@ -7,56 +7,53 @@
 <meta name="description" content="Paid 소재를 직접 기획·제작하고, 가설 검증 A/B로 지표를 끌어올리는 퍼포먼스 크리에이티브 마케터 윤지욱입니다. 영상·이미지 소재를 독립적으로 제작하고 소구×후킹 A/B로 CTR·전환을 개선한 기여도 100% 소재 케이스를 담았습니다." />
 <link rel="stylesheet" href="/assets/style.css" />
 <style>
-  /* ===== KAKAO LIGHT · 화이트 + 카카오 옐로우 포인트 ===== */
-  :root{ --ky:#FEE500; --kyd:#FFB900; --kink:#191919; --kmute:#4E5968; --kdim:#8B95A1; --kline:#E8EBEE; --ksoft:#F7F8FA; }
-  html,body{ background:#FFFFFF !important; color:var(--kink); }
+  /* ===== KAKAO DARK · 카카오뱅크풍 다크 그레이 + 옐로우 ===== */
+  :root{ --ky:#FEE500; --kyd:#FDD835; --kink:#F1F2F4; --kmute:#A7ACB4; --kdim:#7D828B; --kline:#3C4046; --kbg:#26282B; --kpanel:#2F3236; }
+  html,body{ background:#26282B !important; color:var(--kink); }
   body::before{ content:""; position:fixed; inset:-10%; z-index:0; pointer-events:none;
     background:
-      radial-gradient(42% 46% at 8% 0%, rgba(254,229,0,.30), transparent 60%),
-      radial-gradient(40% 42% at 96% 10%, rgba(254,229,0,.16), transparent 60%);
-    filter:blur(8px); }
+      radial-gradient(42% 46% at 8% 0%, rgba(254,229,0,.14), transparent 60%),
+      radial-gradient(40% 42% at 96% 10%, rgba(254,229,0,.08), transparent 60%);
+    filter:blur(10px); }
   body::after{ content:none !important; }
   nav, header, section, footer{ position:relative; z-index:1; }
   #fx{ display:none !important; }
 
   .hero .hello{ color:var(--kmute) !important; font-weight:700; }
   .hero h1{ color:var(--kink) !important; font-weight:800; letter-spacing:-.045em; }
-  .hero h1 .hl{ background:none !important; color:var(--kink) !important; -webkit-text-fill-color:currentColor !important;
-    -webkit-background-clip:border-box !important; background-clip:border-box !important;
-    filter:none !important; animation:none !important;
-    background-image:linear-gradient(transparent 60%, var(--ky) 60%) !important; background-repeat:no-repeat; background-size:100% 100%;
-    padding:0 3px; border-radius:3px; }
+  .hero h1 .hl{ background:none !important; -webkit-background-clip:border-box !important; background-clip:border-box !important;
+    color:#FEE500 !important; -webkit-text-fill-color:#FEE500 !important; filter:drop-shadow(0 0 20px rgba(254,229,0,.4)) !important; animation:none !important; }
   .hero .sub{ color:var(--kmute) !important; }
   .hero .sub b{ color:var(--kink) !important; }
   .hi-list li{ color:var(--kmute) !important; }
   .hi-list li b{ color:var(--kink) !important; }
   .hil-k{ background:var(--ky) !important; color:#191919 !important; border:none !important; font-weight:800; }
 
-  .btns .btn{ background:var(--ky) !important; color:#191919 !important; border:1px solid rgba(0,0,0,.05) !important;
-    box-shadow:0 8px 20px -10px rgba(254,229,0,.95) !important; font-weight:800; position:relative; overflow:hidden;
+  .btns .btn{ background:var(--ky) !important; color:#191919 !important; border:none !important;
+    box-shadow:0 10px 24px -12px rgba(254,229,0,.75) !important; font-weight:800; position:relative; overflow:hidden;
     transition:transform .2s cubic-bezier(.34,1.56,.64,1), box-shadow .2s, background .2s; }
-  .btns .btn:hover{ transform:translateY(-3px); background:#FFDE00 !important; box-shadow:0 16px 30px -12px rgba(254,229,0,1) !important; }
+  .btns .btn:hover{ transform:translateY(-3px); background:#FFE600 !important; box-shadow:0 18px 34px -14px rgba(254,229,0,.9) !important; }
 
-  .stats .stat{ background:#FFFFFF !important; border:1px solid var(--kline) !important; border-radius:18px !important;
-    -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:0 10px 30px -22px rgba(25,25,25,.28) !important;
+  .stats .stat{ background:var(--kpanel) !important; border:1px solid var(--kline) !important; border-radius:18px !important;
+    -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:0 14px 34px -24px rgba(0,0,0,.6) !important;
     transition:transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .3s, border-color .3s; }
-  .stats .stat:hover{ transform:translateY(-4px); border-color:var(--kyd) !important; box-shadow:0 22px 44px -26px rgba(254,229,0,.8) !important; }
+  .stats .stat:hover{ transform:translateY(-4px); border-color:var(--ky) !important; box-shadow:0 24px 48px -26px rgba(254,229,0,.4) !important; }
   .stats .stat .cat{ color:var(--kdim) !important; }
-  .stats .stat .big{ background:none !important; color:var(--kink) !important; -webkit-text-fill-color:currentColor !important; -webkit-background-clip:border-box !important; background-clip:border-box !important; }
+  .stats .stat .big{ background:none !important; color:#FEE500 !important; -webkit-text-fill-color:#FEE500 !important; -webkit-background-clip:border-box !important; background-clip:border-box !important; }
   .stats .stat .desc{ color:var(--kmute) !important; }
 
   section .eyebrow{ color:var(--kyd) !important; font-weight:800; letter-spacing:.14em; }
   section h2{ color:var(--kink) !important; }
-  .cards .card{ background:#FFFFFF !important; border:1px solid var(--kline) !important; border-radius:20px !important;
-    -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:0 12px 34px -24px rgba(25,25,25,.3) !important;
+  .cards .card{ background:var(--kpanel) !important; border:1px solid var(--kline) !important; border-radius:20px !important;
+    -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:0 16px 38px -26px rgba(0,0,0,.65) !important;
     transition:transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .3s, border-color .3s; }
-  .cards .card:hover{ transform:translateY(-5px); border-color:var(--kyd) !important; box-shadow:0 26px 50px -28px rgba(254,229,0,.7) !important; }
+  .cards .card:hover{ transform:translateY(-5px); border-color:var(--ky) !important; box-shadow:0 28px 54px -28px rgba(254,229,0,.4) !important; }
   .cards .card h3{ color:var(--kink) !important; }
   .cards .card p{ color:var(--kmute) !important; }
-  .cards .card .go{ color:#191919 !important; font-weight:800; }
-  .card .ico{ display:inline-flex !important; align-items:center; justify-content:center; width:50px; height:50px; border-radius:15px; background:var(--ky); margin-bottom:14px; box-shadow:0 6px 16px -8px rgba(254,229,0,.9); }
+  .cards .card .go{ color:var(--ky) !important; font-weight:800; }
+  .card .ico{ display:inline-flex !important; align-items:center; justify-content:center; width:50px; height:50px; border-radius:15px; background:var(--ky); margin-bottom:14px; box-shadow:0 8px 18px -8px rgba(254,229,0,.6); }
 
-  footer{ background:var(--ksoft) !important; border-top:1px solid var(--kline) !important; color:var(--kmute) !important; }
+  footer{ background:#222427 !important; border-top:1px solid var(--kline) !important; color:var(--kmute) !important; }
   footer a{ color:var(--kink) !important; font-weight:700; }
   ::selection{ background:var(--ky); color:#191919; }
   @media(max-width:760px){ nav a[href*="streamlit.app"], nav a[href*="videos.html"], nav a[href*="dashboard"]{ display:none !important; } }
@@ -64,15 +61,15 @@
   /* ===== 모션 ===== */
   .hero .btns{ max-width:none !important; gap:16px !important; }
   .cards .card:last-child{ grid-column:1 / -1; }
-  #intro{ position:fixed; inset:0; z-index:99999; background:#FFFFFF; }
+  #intro{ position:fixed; inset:0; z-index:99999; background:#26282B; }
   #intro.out{ opacity:0; transition:opacity .7s ease; pointer-events:none; }
   #intro canvas{ position:absolute; inset:0; width:100%; height:100%; }
   #intro .i-kpi{ position:absolute; left:0; right:0; top:53%; z-index:2; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; padding:0 18px; font-family:'Pretendard',system-ui,sans-serif; pointer-events:none; }
-  #intro .kchip{ background:#FFFBE0; border:1px solid #FFE98A; border-radius:999px; padding:9px 17px; display:flex; align-items:center; gap:9px; opacity:0; transform:translateY(14px) scale(.9); box-shadow:0 8px 20px -12px rgba(254,229,0,.9); }
+  #intro .kchip{ background:#2F3236; border:1px solid #4A4B2E; border-radius:999px; padding:9px 17px; display:flex; align-items:center; gap:9px; opacity:0; transform:translateY(14px) scale(.9); box-shadow:0 10px 22px -12px rgba(0,0,0,.6); }
   #intro .kchip.show{ animation:kRise .55s cubic-bezier(.34,1.56,.64,1) forwards; }
-  #intro .kchip .kk{ color:#8B6B00; font-weight:800; font-size:12.5px; letter-spacing:.02em; }
-  #intro .kchip .kv{ color:#191919; font-weight:800; font-size:17px; font-variant-numeric:tabular-nums; letter-spacing:-.01em; }
-  #intro .kchip .kv i{ color:#FFB900; font-style:normal; font-size:13px; }
+  #intro .kchip .kk{ color:#C9B24A; font-weight:800; font-size:12.5px; letter-spacing:.02em; }
+  #intro .kchip .kv{ color:#F1F2F4; font-weight:800; font-size:17px; font-variant-numeric:tabular-nums; letter-spacing:-.01em; }
+  #intro .kchip .kv i{ color:#FEE500; font-style:normal; font-size:13px; }
   @keyframes kRise{ to{ opacity:1; transform:none; } }
   @media(max-width:560px){ #intro .i-kpi{ top:50%; } #intro .kchip{ padding:7px 13px; } #intro .kchip .kv{ font-size:15px; } }
 
@@ -107,10 +104,10 @@
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
 
-<nav style="position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);-webkit-backdrop-filter:saturate(1.3) blur(14px);backdrop-filter:saturate(1.3) blur(14px);border-bottom:1px solid #E8EBEE">
+<nav style="position:sticky;top:0;z-index:50;background:rgba(38,40,43,.9);-webkit-backdrop-filter:saturate(1.3) blur(14px);backdrop-filter:saturate(1.3) blur(14px);border-bottom:1px solid #3C4046">
   <div style="max-width:1040px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:'Pretendard',-apple-system,system-ui,sans-serif">
-    <a href="index.html" style="font-weight:800;font-size:17px;color:#191919;text-decoration:none;letter-spacing:-.02em;white-space:nowrap">윤지욱<span style="color:#FFCC00">.</span></a>
-    <div style="display:flex;gap:2px;align-items:center;font-size:14.5px;flex-wrap:wrap;justify-content:flex-end"><a href="index.html" style="color:#191919;text-decoration:none;font-weight:800;padding:8px 14px;border-radius:999px;background:#FEE500">Home</a><a href="resume.html" style="color:#4E5968;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:999px">이력서</a><a href="portfolio.html" style="color:#4E5968;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:999px">Portfolio</a><a href="videos.html" style="color:#4E5968;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:999px">AI 영상 갤러리</a><a href="landing.html" style="color:#4E5968;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:999px">랜딩페이지</a><a href="https://marketing-dashboard-demo-br6gpdt4i2yrshdygxanp8.streamlit.app/" target="_blank" rel="noopener" style="color:#4E5968;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:999px">성과분석 대시보드</a><a href="https://jiuk-ai-creative-studio.streamlit.app" target="_blank" rel="noopener" style="color:#4E5968;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:999px">AI 소재 스튜디오</a></div>
+    <a href="index.html" style="font-weight:800;font-size:17px;color:#F1F2F4;text-decoration:none;letter-spacing:-.02em;white-space:nowrap">윤지욱<span style="color:#FEE500">.</span></a>
+    <div style="display:flex;gap:2px;align-items:center;font-size:14.5px;flex-wrap:wrap;justify-content:flex-end"><a href="index.html" style="color:#191919;text-decoration:none;font-weight:800;padding:8px 14px;border-radius:999px;background:#FEE500">Home</a><a href="resume.html" style="color:#A7ACB4;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:999px">이력서</a><a href="portfolio.html" style="color:#A7ACB4;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:999px">Portfolio</a><a href="videos.html" style="color:#A7ACB4;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:999px">AI 영상 갤러리</a><a href="landing.html" style="color:#A7ACB4;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:999px">랜딩페이지</a><a href="https://marketing-dashboard-demo-br6gpdt4i2yrshdygxanp8.streamlit.app/" target="_blank" rel="noopener" style="color:#A7ACB4;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:999px">성과분석 대시보드</a><a href="https://jiuk-ai-creative-studio.streamlit.app" target="_blank" rel="noopener" style="color:#A7ACB4;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:999px">AI 소재 스튜디오</a></div>
   </div>
 </nav>
 
@@ -202,7 +199,7 @@
 
 <footer>
   <div class="wrap">
-    <div>© 2026 윤지욱 (JIUK.YOON) · Performance Creative Marketer</div>
+    <div>© 2026 윤지욱 (JIUK.YOON)</div>
     <div><a href="https://github.com/jiuk-bot" target="_blank" rel="noopener">GitHub</a> · <a href="mailto:jiuk2038@gmail.com">Email</a></div>
   </div>
 </footer>
@@ -279,14 +276,14 @@
       g.fillStyle=cg; g.fill();
       g.beginPath(); g.moveTo(CX(0),CY(0));
       for(var cb=1;cb<=ck;cb++) g.lineTo(CX(cb),CY(cb));
-      g.strokeStyle='#FFB900'; g.lineWidth=3*DPR; g.lineJoin='round';
-      g.shadowColor='rgba(255,185,0,0.55)'; g.shadowBlur=12*DPR; g.stroke(); g.shadowBlur=0;
-      g.beginPath(); g.arc(CX(ck),CY(ck),4.5*DPR,0,6.2832); g.fillStyle='#191919'; g.fill();
+      g.strokeStyle='#FEE500'; g.lineWidth=3*DPR; g.lineJoin='round';
+      g.shadowColor='rgba(254,229,0,0.6)'; g.shadowBlur=12*DPR; g.stroke(); g.shadowBlur=0;
+      g.beginPath(); g.arc(CX(ck),CY(ck),4.5*DPR,0,6.2832); g.fillStyle='#FEE500'; g.fill();
       for(var i=0;i<P.length;i++){ var o=P[i];
         var x=o.x+(o.tx-o.x)*e, y=o.y+(o.ty-o.y)*e;
         if(p>=1){ x=o.tx+Math.sin((el+i*53)/330)*0.7*DPR; y=o.ty+Math.cos((el+i*41)/310)*0.7*DPR; }
         g.beginPath(); g.arc(x,y,1.5*DPR,0,6.2832);
-        g.fillStyle='rgba('+Math.round(35+o.h*25)+','+Math.round(35+o.h*25)+',40,'+(0.5+0.45*e)+')'; g.fill();
+        g.fillStyle='rgba('+Math.round(238-o.h*18)+','+Math.round(236-o.h*18)+',228,'+(0.5+0.45*e)+')'; g.fill();
       }
       if(el<DUR+HOLD){ requestAnimationFrame(frame); } else { finish(); }
     }

@@ -7,15 +7,15 @@
   @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.css');
 
   :root{
-    --ink:#1a1f26;
-    --sub:#5a6472;
-    --light:#8a94a3;
-    --blue:#E8B400;
-    --blue-dark:#8A6D00;
-    --band:#eef1f5;
-    --line:#d5dbe3;
-    --th:#eef2f7;
-    --accent:#E8B400;      /* 에이블리 핑크 톤 포인트 */
+    --ink:#E2E4E8;
+    --sub:#A7ACB4;
+    --light:#9BA0A8;
+    --blue:#FDD835;
+    --blue-dark:#D9BE52;
+    --band:#34373C;
+    --line:#3C4046;
+    --th:#34373C;
+    --accent:#FDD835;      /* 에이블리 핑크 톤 포인트 */
     --accent-dark:#191919;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
@@ -45,18 +45,18 @@
 
   /* ── 핵심 역량 요약 박스 ── */
   .summary{ border:1px solid var(--line); border-left:4px solid var(--accent);
-            border-radius:6px; background:#fdf5f8; padding:10px 14px 11px; }
+            border-radius:6px; background:#2F3236; padding:10px 14px 11px; }
   .summary ul{ list-style:none; }
-  .summary li{ font-size:10.5px; color:#2b3038; padding-left:13px; position:relative; margin:4px 0; line-height:1.6; }
+  .summary li{ font-size:10.5px; color:#D4D7DC; padding-left:13px; position:relative; margin:4px 0; line-height:1.6; }
   .summary li::before{ content:'•'; position:absolute; left:0; color:var(--accent-dark); }
-  .summary li b{ font-weight:800; color:#20262e; }
+  .summary li b{ font-weight:800; color:#C6CAD0; }
   .summary li em{ font-style:normal; color:var(--accent-dark); font-weight:800; }
 
   /* ── 이력서 표 ── */
   table.rt{ width:100%; border-collapse:collapse; }
   table.rt th, table.rt td{ border:1px solid var(--line); padding:6px 9px; font-size:10px; vertical-align:middle; }
-  table.rt th{ background:var(--th); color:#2b3038; font-weight:700; text-align:center; white-space:nowrap; }
-  table.rt td{ color:#2b3038; }
+  table.rt th{ background:var(--th); color:#D4D7DC; font-weight:700; text-align:center; white-space:nowrap; }
+  table.rt td{ color:#D4D7DC; }
   table.rt td.l{ text-align:left; }
   table.rt td.c{ text-align:center; white-space:nowrap; }
   table.rt .duty{ line-height:1.6; }
@@ -68,59 +68,59 @@
   .pj-top{ display:flex; background:var(--band); border-bottom:1px solid var(--line); }
   .pj-top div{ padding:5px 9px; font-size:9.5px; border-right:1px solid var(--line); }
   .pj-top div:last-child{ border-right:0; }
-  .pj-top .co{ font-weight:800; color:#20262e; }
+  .pj-top .co{ font-weight:800; color:#C6CAD0; }
   .pj-top .k{ color:var(--sub); }
-  .pj-name{ padding:8px 11px; font-size:11.5px; font-weight:800; color:#20262e; background:#fff; border-bottom:1px solid var(--line); }
+  .pj-name{ padding:8px 11px; font-size:11.5px; font-weight:800; color:#C6CAD0; background:#2F3236; border-bottom:1px solid var(--line); }
   .pj-meta{ display:flex; flex-wrap:wrap; gap:0; border-bottom:1px solid var(--line); }
-  .pj-meta div{ font-size:9.5px; padding:5px 11px; color:#2b3038; }
+  .pj-meta div{ font-size:9.5px; padding:5px 11px; color:#D4D7DC; }
   .pj-meta .lbl{ color:var(--blue-dark); font-weight:700; }
   .pj-body{ padding:8px 12px 11px; }
   .grp{ margin-top:8px; }
   .grp:first-child{ margin-top:0; }
-  .grp-h{ font-size:10px; font-weight:800; color:#20262e; margin-bottom:3px; padding-left:9px; position:relative; }
+  .grp-h{ font-size:10px; font-weight:800; color:#C6CAD0; margin-bottom:3px; padding-left:9px; position:relative; }
   .grp-h::before{ content:''; position:absolute; left:0; top:2px; width:3px; height:11px; background:var(--blue); border-radius:1px; }
   .grp ul{ list-style:none; }
-  .grp li{ font-size:10px; color:#2b3038; padding-left:11px; position:relative; margin:2.5px 0; line-height:1.55; }
+  .grp li{ font-size:10px; color:#D4D7DC; padding-left:11px; position:relative; margin:2.5px 0; line-height:1.55; }
   .grp li::before{ content:'•'; position:absolute; left:0; color:var(--blue); }
   .grp li em{ font-style:normal; color:var(--blue-dark); font-weight:700; }
-  .grp li b{ font-weight:800; color:#20262e; }
-  .grp.result li{ background:#f6f9fc; }
+  .grp li b{ font-weight:800; color:#C6CAD0; }
+  .grp.result li{ background:#2F3236; }
 
   .footer-quote{ margin-top:24px; font-size:15px; font-weight:800; page-break-inside:avoid;}
   .footer-quote::before{ content:'“'; color:var(--accent); font-size:22px; vertical-align:-4px; margin-right:2px;}
-  .footer-quote span{ font-weight:600; color:#2b3038; }
+  .footer-quote span{ font-weight:600; color:#D4D7DC; }
   .sign{ text-align:right; margin-top:20px; font-size:10px; color:var(--sub);}
   .sign b{ color:var(--ink); font-size:11px;}
 
   /* ── 웹 열람용 (스크린) — 사이트 공통 nav ── */
   .nav{ display:none; }
   @media screen{
-    html,body{ background:#e9edf2; }
+    html,body{ background:#26282B; }
     .nav{ position:sticky; top:0; z-index:50; display:block;
           background:rgba(255,255,255,.82); backdrop-filter:saturate(180%) blur(12px);
-          border-bottom:1px solid #E5E8EB; }
+          border-bottom:1px solid #3C4046; }
     .nav-inner{ max-width:980px; margin:0 auto; padding:14px 24px;
                 display:flex; align-items:center; justify-content:space-between; }
-    .nav-logo{ font-weight:800; font-size:17px; color:#191F28; text-decoration:none; }
+    .nav-logo{ font-weight:800; font-size:17px; color:#F1F2F4; text-decoration:none; }
     .nav-logo .dot{ color:var(--accent); }
     .nav-links{ display:flex; gap:6px; align-items:center; }
-    .nav-links a{ color:#4E5968; text-decoration:none; font-weight:600; font-size:14.5px;
+    .nav-links a{ color:#A7ACB4; text-decoration:none; font-weight:600; font-size:14.5px;
                   padding:8px 12px; border-radius:10px; transition:.15s; }
-    .nav-links a:hover{ background:#F9FAFB; color:#191F28; }
+    .nav-links a:hover{ background:#2F3236; color:#F1F2F4; }
     .nav-links a.active{ color:var(--accent-dark); }
-    .nav-links a.cta{ background:var(--accent); color:#fff; padding:8px 14px; }
+    .nav-links a.cta{ background:var(--accent); color:#2F3236; padding:8px 14px; }
     .nav-links a.cta:hover{ background:var(--accent-dark); }
-    .paper{ max-width:860px; margin:26px auto 40px; background:#fff;
+    .paper{ max-width:860px; margin:26px auto 40px; background:#2F3236;
             padding:42px 48px 58px; border-radius:12px; box-shadow:0 6px 34px rgba(0,0,0,.10); }
   }
 </style>
 </head>
 <body>
 
-  <nav style="position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(180%) blur(12px);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid #E5E8EB">
+  <nav style="position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(180%) blur(12px);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid #3C4046">
   <div style="max-width:1040px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:'Pretendard',-apple-system,system-ui,sans-serif">
-    <a href="index.html" style="font-weight:800;font-size:17px;color:#191F28;text-decoration:none;letter-spacing:-.02em;white-space:nowrap">JIUK<span style="color:#FFCC00">.</span>YOON</a>
-    <div style="display:flex;gap:2px;align-items:center;font-size:14.5px;flex-wrap:wrap;justify-content:flex-end"><a href="index.html" style="color:#4E5968;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">Home</a><a href="resume.html" style="color:#191919;text-decoration:none;font-weight:800;padding:8px 12px;border-radius:999px;background:#FEE500">이력서</a><a href="portfolio.html" style="color:#4E5968;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">Portfolio</a><a href="videos.html" style="color:#4E5968;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">AI 영상 갤러리</a><a href="landing.html" style="color:#4E5968;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">랜딩페이지</a><a href="https://marketing-dashboard-demo-br6gpdt4i2yrshdygxanp8.streamlit.app/" target="_blank" rel="noopener" style="color:#4E5968;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">성과분석 대시보드</a><a href="https://jiuk-ai-creative-studio.streamlit.app" target="_blank" rel="noopener" style="color:#4E5968;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">AI 소재 스튜디오</a></div>
+    <a href="index.html" style="font-weight:800;font-size:17px;color:#F1F2F4;text-decoration:none;letter-spacing:-.02em;white-space:nowrap">JIUK<span style="color:#FFCC00">.</span>YOON</a>
+    <div style="display:flex;gap:2px;align-items:center;font-size:14.5px;flex-wrap:wrap;justify-content:flex-end"><a href="index.html" style="color:#A7ACB4;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">Home</a><a href="resume.html" style="color:#191919;text-decoration:none;font-weight:800;padding:8px 12px;border-radius:999px;background:#FEE500">이력서</a><a href="portfolio.html" style="color:#A7ACB4;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">Portfolio</a><a href="videos.html" style="color:#A7ACB4;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">AI 영상 갤러리</a><a href="landing.html" style="color:#A7ACB4;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">랜딩페이지</a><a href="https://marketing-dashboard-demo-br6gpdt4i2yrshdygxanp8.streamlit.app/" target="_blank" rel="noopener" style="color:#A7ACB4;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">성과분석 대시보드</a><a href="https://jiuk-ai-creative-studio.streamlit.app" target="_blank" rel="noopener" style="color:#A7ACB4;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">AI 소재 스튜디오</a></div>
   </div>
 </nav>
 
