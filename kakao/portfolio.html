@@ -78,6 +78,10 @@
           <h2 id="boxful-result">페이지에서 바로 결제할 수 있도록 바꿨습니다</h2>
           <p class="lead">팀에서 즉시결제 도입을 제안하고 예약·결제 동선 설계에 참여했습니다. 취미공간 전용 화면은 홈에도 노출했습니다.</p>
         </header>
+        <div class="result-cards">
+          <div class="rd"><div class="cap">도입 후 · 페이지 내 결제</div><div class="val"><span class="n" data-to="16">0</span>건</div><div class="delta">도입 전 0건 → 16건</div></div>
+          <div class="rd"><div class="cap">별도 관측 · 전체 매출</div><div class="val">+<span class="n" data-to="1653">0</span><span class="u">%</span></div><div class="delta">2025년 2월 대비 5월</div></div>
+        </div>
 
         <div class="cols">
           <div class="media-pair">
@@ -123,6 +127,11 @@
           <p class="lead">10대 금융 브랜드 '스타틴즈'의 앱 실행을 늘리기 위해 5개 매체를 운영했습니다. '틱톡=10대 매체'라는 통념을 실측 데이터로 다시 검증했습니다.</p>
           <ul class="tags"><li>미디어믹스 설계</li><li>실측 기반 타깃팅</li><li>신규 매체 발굴</li></ul>
         </header>
+        <div class="result-cards">
+          <div class="rd"><div class="cap">앱 실행당 비용</div><div class="val">−<span class="n" data-to="41">0</span><span class="u">%</span></div><div class="delta">캠페인 기간 중 개선</div></div>
+          <div class="rd"><div class="cap">신규매체 콴다 · 조회율</div><div class="val"><span class="n" data-to="99">0</span><span class="u">%</span></div><div class="delta">5개 매체 중 1위</div></div>
+          <div class="rd"><div class="cap">브랜드 캠페인</div><div class="val">앱실행 1.7만</div><div class="delta">집행 5억 · 5채널</div></div>
+        </div>
         <div class="cols">
           <div class="panel">
             <h3>통념 vs 실측 · 틱톡 연령 비중</h3>
@@ -157,6 +166,11 @@
           <p class="lead">가족 단위 금융 서비스 '패밀리뱅킹'의 앱 실행을 늘리기 위해, 신규 탐색 대신 이미 조건에 맞는 고객을 KB 1st-party 데이터(DMP)로 세분화해 활성화했습니다.</p>
           <ul class="tags"><li>고객 세분화(DMP)</li><li>페르소나 가설·검증</li><li>매체 효율 비교</li></ul>
         </header>
+        <div class="result-cards">
+          <div class="rd"><div class="cap">앱 실행당 비용</div><div class="val">−<span class="n" data-to="29">0</span><span class="u">%</span></div><div class="delta">앱실행 단가 개선</div></div>
+          <div class="rd"><div class="cap">자녀 금융 DMP 타깃</div><div class="val">−<span class="n" data-to="69">0</span><span class="u">%</span></div><div class="delta">전체 평균 대비</div></div>
+          <div class="rd"><div class="cap">토스 예산 재배분</div><div class="val">+<span class="n" data-to="50">0</span><span class="u">%</span></div><div class="delta">1억 → 1.5억</div></div>
+        </div>
         <div class="cols">
           <div class="panel">
             <h3>9개 타깃군 · 서비스 구성 기능 기반 세분화</h3>
@@ -186,6 +200,11 @@
           <p class="lead">임플란트는 온라인 리드가 실제 내원·시술로 이어져야 매출이 되는 고관여 오프라인 서비스입니다. '리드 CPA'가 아니라 '지역별 내원율·CAC·ROAS'로 성과를 측정했습니다.</p>
           <ul class="tags"><li>효율 관점 전환</li><li>지역별 CAC·ROAS 분석</li><li>예산 재배분</li></ul>
         </header>
+        <div class="result-cards">
+          <div class="rd"><div class="cap">의료 마케팅</div><div class="val"><span class="kpi">ROAS</span><span class="n" data-to="336">0</span><span class="u">%</span></div><div class="delta">103% → 336% (3.3배)</div></div>
+          <div class="rd"><div class="cap">리드→내원율</div><div class="val"><span class="n" data-to="7.1">0</span><span class="u">%</span></div><div class="delta">0.2% → 7.1%</div></div>
+          <div class="rd"><div class="cap">지역별 효율</div><div class="val"><span class="kpi">CAC</span>−<span class="n" data-to="25">0</span><span class="u">%</span></div><div class="delta">누적 리드 9만+건</div></div>
+        </div>
         <div class="cols">
           <div class="panel">
             <h3>문제 · 볼륨과 효율의 충돌</h3>
@@ -324,10 +343,15 @@
   <script>
   (function(){
     var r=document.documentElement; r.classList.add('js-reveal');
+    function countUp(el){ var raw=el.getAttribute('data-to'); var to=parseFloat(raw); var dec=(raw.split('.')[1]||'').length; var s=null;
+      function st(t){ if(s==null)s=t; var p=Math.min(1,(t-s)/1100), e=1-Math.pow(1-p,3), v=to*e;
+        el.textContent=dec?v.toFixed(dec):Math.round(v).toLocaleString('en-US'); if(p<1) requestAnimationFrame(st); else el.textContent=dec?to.toFixed(dec):Math.round(to).toLocaleString('en-US'); }
+      requestAnimationFrame(st); }
+    function fire(el){ el.classList.add('in'); [].forEach.call(el.querySelectorAll('.n[data-to]'), countUp); }
     if('IntersectionObserver' in window){
-      var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:.08, rootMargin:'0px 0px -7% 0px'});
+      var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ fire(e.target); io.unobserve(e.target); } }); }, {threshold:.08, rootMargin:'0px 0px -7% 0px'});
       [].forEach.call(document.querySelectorAll('.reveal'), function(el){ io.observe(el); });
-    } else { [].forEach.call(document.querySelectorAll('.reveal'), function(el){ el.classList.add('in'); }); }
+    } else { [].forEach.call(document.querySelectorAll('.reveal'), function(el){ fire(el); }); }
   })();
   </script>
 </body>

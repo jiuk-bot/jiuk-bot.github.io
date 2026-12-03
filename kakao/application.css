@@ -275,3 +275,23 @@ figcaption { margin-top: 5px; font-size: 12px; line-height: 1.4; color: var(--mu
 .cover-keys { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
 .cover-keys span { font-size: 13px; font-weight: 800; color: #15181D; background: var(--yellow); border-radius: 999px; padding: 7px 14px; line-height: 1.2; }
 @media print { .cover-keys span { color: #15181D; background: var(--yellow); } }
+
+/* ===== 루트식 지표 결과 카드(다크+옐로우) + 섹션 바 ===== */
+.result-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 2px 0 16px; }
+.rd { background: #2A2D35; border: 1px solid #3A3E48; border-radius: 14px; padding: 15px 17px; }
+.rd .cap { font-size: 12px; color: #9BA0A8; font-weight: 700; }
+.rd .val { font-size: 30px; font-weight: 800; color: #FEE500; line-height: 1.08; margin-top: 7px; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.rd .val .u { font-size: 17px; margin-left: 1px; }
+.rd .val .kpi { font-size: 13px; color: #C9CDD2; font-weight: 700; margin-right: 4px; letter-spacing: 0; }
+.rd .delta { font-size: 12px; color: #C2C6CC; margin-top: 5px; }
+/* 섹션 헤더에 옐로우 바(루트 .sh 느낌) */
+.panel h3, .cols.callout h3 { position: relative; padding-left: 12px; }
+.panel h3::before, .cols.callout h3::before { content: ''; position: absolute; left: 0; top: .16em; width: 3px; height: 1.02em; background: #FDD835; border-radius: 2px; }
+/* 케이스 번호 배지 */
+.case-no { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .14em; color: #15181D; background: var(--yellow); border-radius: 6px; padding: 2px 8px; margin-right: 8px; }
+@media print {
+  .rd { background: #F7F8FA; border: 1px solid #E8EAEE; }
+  .rd .val { color: #15181D; }
+  .rd .cap, .rd .delta { color: #5F646B; }
+  .rd .val .kpi { color: #5F646B; }
+}
