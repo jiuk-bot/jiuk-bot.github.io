@@ -50,9 +50,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .hi-list li img { height: 2.7em !important; }
 .hero .btns { max-width: 370px; margin-top: 24px; grid-template-columns: 1fr 1fr; }
 .hero .btns .btn, .application-button {
-  background: var(--yellow);
+  background: rgba(254,229,0,.08);
   color: var(--ink);
-  border: 1px solid transparent;
+  border: 1.5px solid var(--yellow);
   border-radius: 12px;
   box-shadow: none;
   font-weight: 800;
