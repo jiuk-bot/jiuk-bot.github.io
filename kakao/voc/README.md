@@ -92,8 +92,18 @@ python3 -m src.export_for_llm   # 4) 배치 입력 → Claude Code 분석 → py
 #   → Claude Code로 auth_voc_for_cluster.json 클러스터링 → clusters.json
 python3 -m src.build_clusters && python3 -m src.export && python3 -m src.report   # 5~7)
 python3 -m src.pipeline         # 결정론 단계만 재생성
-cd dashboard && python3 -m http.server 8777   # → http://localhost:8777
+
+# 대시보드 (스냅샷 보기)
+cd dashboard && python3 -m http.server 8777     # → http://localhost:8777
+
+# 대시보드 (실시간 최신화 — 버튼 누르면 실제 수집)
+python3 -m src.server           # → http://localhost:8787, '🔄 최신 리뷰 수집' 버튼 작동
 ```
+
+### 실시간 최신화 (`src/server.py`)
+- **왜**: 스냅샷만 있으면 "언제 데이터냐"는 질문에 약하다. 분석 도구라면 **버튼 하나로 최신 리뷰가 반영**돼야 한다.
+- **구현**: 추가 의존성 없이 내장 `http.server`로 정적 서빙 + `POST /api/refresh`(실제 Google Play·App Store 수집 → 정제 → 키워드 분류 → 집계 재생성 → `dashboard_data.json` 갱신). 소스가 일시적으로 0건이면 **기존 데이터·커버리지를 보존**(덮어쓰지 않음).
+- **동작**: 로컬 앱(`python3 -m src.server`)에서는 버튼이 **실제 수집을 실행**해 추이·분류·Explorer를 최신화. 정적 배포(GitHub Pages)에서는 백엔드가 없어 **자동으로 스냅샷 모드**로 전환되고 기준일을 안내(정적 호스팅은 스크래퍼 실행 불가 — 정직하게 표기). 심층 LLM 세분화/클러스터링은 Claude Code 수동 단계라 refresh에 포함하지 않음.
 
 ## 데이터 결과 (2026-12-03 기준)
 

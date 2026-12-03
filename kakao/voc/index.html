@@ -34,7 +34,11 @@
   <div class="main">
     <div class="topbar">
       <div><h1 id="pageTitle">Overview</h1><div class="sub" id="pageSub"></div></div>
-      <div class="meta" id="topMeta"></div>
+      <div style="display:flex;align-items:center;gap:14px">
+        <button id="refreshBtn" class="refresh-btn" title="최신 리뷰를 수집해 갱신">
+          <span class="ic">🔄</span><span class="tx">최신 리뷰 수집</span></button>
+        <div class="meta" id="topMeta"></div>
+      </div>
     </div>
     <div class="content" id="content"><div class="empty"><div class="big">⏳</div>데이터를 불러오는 중입니다…</div></div>
   </div>

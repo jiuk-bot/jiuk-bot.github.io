@@ -33,7 +33,56 @@ const AX={axisLine:{lineStyle:{color:'#E6E8EB'}},axisLabel:{color:'#6B7075',font
   $('#drawerBg').onclick=closeDrawer;
   window.addEventListener('resize',()=>CHARTS.forEach(c=>{try{c.resize()}catch(e){}}));
   route(location.hash.replace('#','')||'overview');
+  setupRefresh();
 })();
+
+/* ---------- 실시간 최신화 ---------- */
+async function setupRefresh(){
+  const btn=$('#refreshBtn'); if(!btn)return;
+  let live=false;
+  try{const r=await fetch('api/status',{cache:'no-store'});if(r.ok){const j=await r.json();live=j.ok;}}catch(e){live=false;}
+  if(live){
+    btn.classList.remove('snapshot');
+    btn.querySelector('.tx').textContent='최신 리뷰 수집';
+    btn.onclick=runRefresh;
+  }else{
+    btn.classList.add('snapshot');
+    btn.querySelector('.tx').textContent='스냅샷 보기';
+    btn.title='정적 배포(GitHub Pages)에서는 실시간 수집이 불가합니다. 로컬 앱(python3 -m src.server)에서 실행 시 버튼으로 실제 최신화됩니다.';
+    btn.onclick=()=>toast('정적 배포본은 스냅샷입니다',`수집기준 ${(DATA.meta.collected_at||'').replace('T',' ').slice(0,16)} · 실시간 최신화는 로컬 앱(python3 -m src.server)에서 가능`,4200);
+  }
+}
+async function runRefresh(){
+  const btn=$('#refreshBtn');
+  btn.classList.add('busy');btn.querySelector('.tx').textContent='수집 중…';
+  toast('최신 리뷰를 수집하고 있습니다','Google Play·App Store 실제 수집 → 재분류 → 집계 (수십 초 소요)',60000);
+  try{
+    const r=await fetch('api/refresh',{method:'POST'});
+    const j=await r.json();
+    if(!r.ok||j.error)throw new Error(j.error||('HTTP '+r.status));
+    const nd=await (await fetch('dashboard_data.json?t='+Date.now(),{cache:'no-store'})).json();
+    DATA=nd;
+    $('#topMeta').innerHTML=`<div>수집기간<br><b>${DATA.meta.base_period[0]} ~ ${DATA.meta.base_period[1]}</b></div>
+      <div>수집시점<br><b>${(DATA.meta.collected_at||'').replace('T',' ').slice(0,16)}</b></div>
+      <div>유효리뷰<br><b>${num(DATA.overview.total_valid)}건</b></div>`;
+    route(location.hash.replace('#','')||'overview');
+    const added=j.new_reviews!=null?j.new_reviews:0;
+    toast('최신화 완료 ✓',`신규 반영 ${added}건 · 전체 유효 ${num(j.total_valid)}건 · 수집 ${(j.collected_at||'').replace('T',' ').slice(0,16)}`,5000);
+  }catch(e){
+    toast('최신화 실패',esc(e.message),5000);
+  }finally{
+    btn.classList.remove('busy');btn.querySelector('.tx').textContent='최신 리뷰 수집';
+  }
+}
+let _toastT=null;
+function toast(title,sub,ms){
+  let t=$('#toast');
+  if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t);}
+  t.innerHTML=`<div>${esc(title)}</div>${sub?`<div class="sub">${esc(sub)}</div>`:''}`;
+  t.classList.add('show');
+  if(_toastT)clearTimeout(_toastT);
+  _toastT=setTimeout(()=>t.classList.remove('show'),ms||3000);
+}
 
 const TITLES={overview:['Overview','전체 VOC 현황'],auth:['Authentication VOC','인증·보안 문제 집중 분석'],
   discovery:['Problem Discovery','유사 VOC 통합 고객 문제 그룹'],matrix:['Priority Matrix','개선 우선순위 비교'],
@@ -102,8 +151,8 @@ function drawTrend(g){
   else{const key=g==='week'?(d=>isoWeek(d.date)):(d=>d.date.slice(0,7));const m={};dt.forEach(d=>{const k=key(d);(m[k]=m[k]||{t:0,a:0});m[k].t+=d.total;m[k].a+=d.auth;});labels=Object.keys(m).sort();tot=labels.map(k=>m[k].t);auth=labels.map(k=>m[k].a);}
   $('#trCap').textContent=`전체 리뷰 vs 인증 후보(키워드) · ${g==='day'?'일별':g==='week'?'주별':'월별'} · ${labels[0]||''}~${labels[labels.length-1]||''}`;
   const ch=CHARTS.find(c=>c.getDom().id==='chTrend'); if(ch)ch.dispose();
-  mkChart('chTrend',{grid:baseGrid,legend:{bottom:0,textStyle:{fontSize:11}},tooltip:{trigger:'axis'},
-    xAxis:{type:'category',data:labels,...AX,axisLabel:{...AX.axisLabel,hideOverlap:true}},yAxis:{type:'value',...AX},
+  mkChart('chTrend',{grid:{left:46,right:18,top:22,bottom:70},legend:{bottom:4,textStyle:{fontSize:11},itemHeight:8,itemWidth:14},tooltip:{trigger:'axis'},
+    xAxis:{type:'category',data:labels,...AX,axisLabel:{...AX.axisLabel,hideOverlap:true,margin:14,rotate:labels.length>16?30:0}},yAxis:{type:'value',...AX},
     series:[{name:'전체 리뷰',type:'line',smooth:true,data:tot,showSymbol:false,lineStyle:{color:'#C9CDD2'},areaStyle:{color:'rgba(201,205,210,.18)'}},
       {name:'인증 후보',type:'line',smooth:true,data:auth,showSymbol:false,lineStyle:{color:'#E6A700',width:2.5},areaStyle:{color:'rgba(254,229,0,.22)'}}]});
 }
