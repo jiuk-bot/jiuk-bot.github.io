@@ -1,15 +1,15 @@
 /* The shared site stylesheet supplies Pretendard, typography and base components. */
 :root {
   --yellow: #fee500;
-  --accent: #6c5900;
-  --ink: #222427;
-  --body: #444950;
-  --muted: #5f646b;
-  --line: #deded7;
-  --bg: #f7f7f3;
-  --bg-soft: #f3f3ee;
-  --panel: #fff;
-  --tint: #fff8cf;
+  --accent: #fdd835;   /* 다크 위 밝은 골드 포인트 */
+  --ink: #f1f2f4;      /* 밝은 본문/제목 */
+  --body: #c9cdd2;
+  --muted: #9ba0a8;
+  --line: #3c4046;
+  --bg: #26282b;       /* 카카오뱅크풍 다크 그레이 */
+  --bg-soft: #2f3236;
+  --panel: #2f3236;
+  --tint: #3a3718;
   --maxw: 1100px;
 }
 
@@ -24,6 +24,17 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .nav-logo .dot { color: var(--accent); }
 .nav-links a:not(.cta) { display: inline-block; }
 .nav-links a[aria-current="page"] { background: var(--yellow); color: var(--ink); font-weight: 800; }
+
+/* ===== 다크 테마 보정 (화면용) ===== */
+.nav { border-bottom: 1px solid var(--line); }
+.nav-logo { color: var(--ink); }
+.nav-links a { color: var(--muted); }
+.nav-links a:hover { color: var(--ink); }
+.nav-links a[aria-current="page"] { color: #191919; }
+.hero h1 .hl, .cover h1 mark { color: #fee500; background: none; }
+.hero .btns .btn, .application-button { background: rgba(254,229,0,.06); color: var(--ink); border: 1.5px solid var(--yellow); }
+.hero .btns .btn:hover { filter: none; background: rgba(254,229,0,.14); box-shadow: none; }
+.hero .btns .btn-secondary, .application-button.secondary { background: transparent; border-color: var(--line); color: var(--ink); }
 
 .hero { padding: clamp(46px, 8vw, 95px) 0 clamp(35px, 6vw, 60px); }
 .hero h1, .cover h1 { font-size: clamp(32px, 6vw, 65px); line-height: 1.16; }
@@ -132,9 +143,12 @@ figcaption { margin-top: 5px; font-size: 12px; line-height: 1.4; color: var(--mu
 
 @page { size: 320mm 180mm; margin: 0; }
 @media print {
+  /* PDF는 전문적 화이트/뉴트럴로 출력 (화면은 다크) */
+  :root { --bg:#fff; --bg-soft:#f3f3ee; --panel:#fff; --ink:#191919; --body:#333; --muted:#5f646b; --line:#deded7; --accent:#6c5900; --tint:#fff8cf; }
   html, body { background: #fff; }
   body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .web-only, .site-footer { display: none !important; }
+  .web-only, .site-footer, .nav, .skip-link { display: none !important; }
+  .cover h1 mark, .hero h1 .hl { color: #191919 !important; background: linear-gradient(transparent 72%, var(--yellow) 72%) !important; }
   .portfolio-main { max-width: none; padding: 0; margin: 0; }
   .project { display: contents; }
   .cover, .sheet {

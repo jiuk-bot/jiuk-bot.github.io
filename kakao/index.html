@@ -7,6 +7,25 @@
   <title>윤지욱 · 서비스 기획 포트폴리오</title>
   <link rel="stylesheet" href="../assets/style.css">
   <link rel="stylesheet" href="application.css">
+  <style>
+  /* ===== 인트로 (화면 전용) ===== */
+  #intro{ position:fixed; inset:0; z-index:99999; background:#26282B; }
+  #intro.out{ opacity:0; transition:opacity .7s ease; pointer-events:none; }
+  #intro canvas{ position:absolute; inset:0; width:100%; height:100%; }
+  #intro .i-kpi{ position:absolute; left:0; right:0; top:53%; z-index:2; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; padding:0 18px; font-family:'Pretendard',system-ui,sans-serif; pointer-events:none; }
+  #intro .kchip{ background:#2F3236; border:1px solid #4A4B2E; border-radius:999px; padding:9px 17px; display:flex; align-items:center; gap:9px; opacity:0; transform:translateY(14px) scale(.9); box-shadow:0 10px 22px -12px rgba(0,0,0,.6); }
+  #intro .kchip.show{ animation:kRise .55s cubic-bezier(.34,1.56,.64,1) forwards; }
+  #intro .kchip .kk{ color:#C9B24A; font-weight:800; font-size:12.5px; letter-spacing:.02em; }
+  #intro .kchip .kv{ color:#F1F2F4; font-weight:800; font-size:17px; font-variant-numeric:tabular-nums; }
+  #intro .kchip .kv i{ color:#FEE500; font-style:normal; font-size:13px; }
+  @keyframes kRise{ to{ opacity:1; transform:none; } }
+  @media(max-width:560px){ #intro .i-kpi{ top:50%; } }
+  html.introjs #main{ opacity:0; }
+  body.go #main{ animation:introReveal .8s cubic-bezier(.2,.9,.2,1) both; }
+  @keyframes introReveal{ from{ opacity:0; transform:translateY(16px); } to{ opacity:1; transform:none; } }
+  @media (prefers-reduced-motion:reduce){ html.reduced body.go #main{ animation:introFade .5s ease both; } }
+  @keyframes introFade{ from{opacity:0} to{opacity:1} }
+</style>
 </head>
 <body>
   <a href="#main" class="skip-link">본문으로 건너뛰기</a>
@@ -68,5 +87,92 @@
       <a href="https://github.com/jiuk-bot">GitHub</a>
     </div>
   </footer>
+  <script>
+/* ===== 카카오 인트로 — 파티클 '윤지욱' + 지표 상승 그래프 + KPI (첫 접속) ===== */
+(function(){
+  var reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches);
+  var html = document.documentElement;
+  html.classList.add('introjs');
+  if(reduce) html.classList.add('reduced');
+  var revealed=false;
+  function reveal(){ if(revealed) return; revealed=true;
+    var i=document.getElementById('intro'); if(i){ i.classList.add('out'); setTimeout(function(){ if(i.parentNode) i.parentNode.removeChild(i); }, 760); }
+    document.body.classList.add('go'); }
+  var safety=setTimeout(reveal, 5200);
+  try{
+    var ov=document.createElement('div'); ov.id='intro';
+    var cv=document.createElement('canvas'); ov.appendChild(cv);
+    var kpi=document.createElement('div'); kpi.className='i-kpi';
+    kpi.innerHTML=
+      '<div class="kchip"><span class="kk">CTR</span><span class="kv"><i>&#9650;</i>&nbsp;<b data-to="42.7" data-dec="1">0.0</b>%</span></div>'+
+      '<div class="kchip"><span class="kk">&#51204;&#54872;</span><span class="kv"><i>&#9650;</i>&nbsp;<b data-to="31.3" data-dec="1">0.0</b>%</span></div>'+
+      '<div class="kchip"><span class="kk">&#50900;&#47588;&#52636;</span><span class="kv"><i>&#9650;</i>&nbsp;<b data-to="167" data-dec="0">0</b>%</span></div>';
+    ov.appendChild(kpi);
+    document.body.appendChild(ov);
+    (function(){
+      var bs=kpi.querySelectorAll('b[data-to]');
+      [].forEach.call(bs, function(b, idx){
+        setTimeout(function(){
+          b.parentNode.parentNode.classList.add('show');
+          var to=parseFloat(b.getAttribute('data-to')), dec=parseInt(b.getAttribute('data-dec'),10), s=null;
+          function st(t){ if(s==null)s=t; var p=Math.min(1,(t-s)/850), e=1-Math.pow(1-p,3);
+            b.textContent=(to*e).toFixed(dec); if(p<1) requestAnimationFrame(st); }
+          requestAnimationFrame(st);
+        }, 1180 + idx*150);
+      });
+    })();
+    var g=cv.getContext('2d'), DPR=Math.min(2,window.devicePixelRatio||1), W,H;
+    function size(){ W=cv.width=innerWidth*DPR; H=cv.height=innerHeight*DPR; cv.style.width=innerWidth+'px'; cv.style.height=innerHeight+'px'; }
+    size();
+    function build(){ var off=document.createElement('canvas'); off.width=W; off.height=H; var o=off.getContext('2d');
+      var fs=Math.min(W*0.14,170*DPR); o.fillStyle='#fff'; o.textAlign='center'; o.textBaseline='middle';
+      o.font='800 '+fs+'px "Pretendard Variable", Pretendard, system-ui, sans-serif';
+      o.fillText('윤지욱', W/2, H*0.38);
+      var d=o.getImageData(0,0,W,H).data, gap=Math.max(5,Math.round(7*DPR)), T=[];
+      for(var y=0;y<H;y+=gap) for(var x=0;x<W;x+=gap){ if(d[(y*W+x)*4+3]>130) T.push([x,y]); } return T; }
+    var T=build(), P=[];
+    function assign(){ P=T.map(function(t){ var a=Math.random()*6.2832, rad=Math.max(W,H)*(0.45+Math.random()*0.55);
+      return { x:W/2+Math.cos(a)*rad, y:H/2+Math.sin(a)*rad, tx:t[0], ty:t[1], h:Math.random() }; }); }
+    assign();
+    var CN=70, cpts=[]; for(var ci0=0;ci0<CN;ci0++){ var tt=ci0/(CN-1); cpts.push(0.92-0.8*tt+(Math.random()-0.5)*0.08); }
+    if(document.fonts && document.fonts.ready){ document.fonts.ready.then(function(){ try{ var n=build(); if(n.length>T.length*0.5){ T=n; assign(); } }catch(e){} }); }
+    addEventListener('resize', function(){ size(); T=build(); assign(); }, {passive:true});
+    var start=null, DUR=1300, HOLD=1600, done=false;
+    function ease(p){ return 1-Math.pow(1-p,3); }
+    function finish(){ if(done) return; done=true; clearTimeout(safety); reveal(); }
+    function frame(ts){
+      if(start==null) start=ts;
+      var el=ts-start, p=Math.min(1,el/DUR), e=ease(p);
+      g.clearRect(0,0,W,H);
+      if(e>0.15){ var gr=g.createRadialGradient(W/2,H*0.38,0,W/2,H*0.38,W*0.42);
+        gr.addColorStop(0,'rgba(254,229,0,'+(0.22*e)+')'); gr.addColorStop(1,'rgba(254,229,0,0)');
+        g.fillStyle=gr; g.fillRect(0,0,W,H); }
+      var ce=e, cPadX=W*0.15, cTop=H*0.64, cH=H*0.22, cW=W-cPadX*2;
+      var ck=Math.max(1,Math.floor(ce*(CN-1)));
+      function CX(ii){ return cPadX+cW*(ii/(CN-1)); }
+      function CY(ii){ return cTop+cH*cpts[ii]; }
+      g.beginPath(); g.moveTo(CX(0),CY(0));
+      for(var ca=1;ca<=ck;ca++) g.lineTo(CX(ca),CY(ca));
+      g.lineTo(CX(ck),cTop+cH); g.lineTo(CX(0),cTop+cH); g.closePath();
+      var cg=g.createLinearGradient(0,cTop,0,cTop+cH);
+      cg.addColorStop(0,'rgba(254,229,0,'+(0.42*ce)+')'); cg.addColorStop(1,'rgba(254,229,0,0)');
+      g.fillStyle=cg; g.fill();
+      g.beginPath(); g.moveTo(CX(0),CY(0));
+      for(var cb=1;cb<=ck;cb++) g.lineTo(CX(cb),CY(cb));
+      g.strokeStyle='#FEE500'; g.lineWidth=3*DPR; g.lineJoin='round';
+      g.shadowColor='rgba(254,229,0,0.6)'; g.shadowBlur=12*DPR; g.stroke(); g.shadowBlur=0;
+      g.beginPath(); g.arc(CX(ck),CY(ck),4.5*DPR,0,6.2832); g.fillStyle='#FEE500'; g.fill();
+      for(var i=0;i<P.length;i++){ var o=P[i];
+        var x=o.x+(o.tx-o.x)*e, y=o.y+(o.ty-o.y)*e;
+        if(p>=1){ x=o.tx+Math.sin((el+i*53)/330)*0.7*DPR; y=o.ty+Math.cos((el+i*41)/310)*0.7*DPR; }
+        g.beginPath(); g.arc(x,y,1.5*DPR,0,6.2832);
+        g.fillStyle='rgba('+Math.round(238-o.h*18)+','+Math.round(236-o.h*18)+',228,'+(0.5+0.45*e)+')'; g.fill();
+      }
+      if(el<DUR+HOLD){ requestAnimationFrame(frame); } else { finish(); }
+    }
+    requestAnimationFrame(frame);
+  }catch(e){ reveal(); }
+})();
+  </script>
 </body>
 </html>
