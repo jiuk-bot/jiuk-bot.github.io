@@ -165,7 +165,7 @@ figcaption { margin-top: 5px; font-size: 12px; line-height: 1.4; color: var(--mu
   .panel { padding: 12px; }
 }
 
-@page { size: 320mm 180mm; margin: 0; }
+@page { size: A4; margin: 0; }
 @media print {
   /* PDF는 전문적 화이트/뉴트럴로 출력 (화면은 다크) */
   :root { --bg:#fff; --bg-soft:#f3f3ee; --panel:#fff; --ink:#191919; --body:#333; --muted:#5f646b; --line:#deded7; --accent:#6c5900; --tint:#fff8cf; }
@@ -176,10 +176,10 @@ figcaption { margin-top: 5px; font-size: 12px; line-height: 1.4; color: var(--mu
   .portfolio-main { max-width: none; padding: 0; margin: 0; }
   .project { display: contents; }
   .cover, .sheet {
-    width: 320mm;
-    height: 179.7mm;
+    width: 210mm;
+    height: 296.5mm;
     margin: 0;
-    padding: 11mm 13mm 8mm;
+    padding: 17mm 15mm 14mm;
     border: 0;
     border-radius: 0;
     break-after: page;
@@ -187,14 +187,14 @@ figcaption { margin-top: 5px; font-size: 12px; line-height: 1.4; color: var(--mu
     display: flex;
     flex-direction: column;
   }
-  .cover { justify-content: center; border-left: 4mm solid var(--yellow); padding-left: 20mm; }
+  .cover { justify-content: center; border-left: 5mm solid var(--yellow); padding-left: 18mm; }
   .project:last-child .sheet:last-child { break-after: auto; }
-  .sheet > header { margin-bottom: 19px; }
-  .sheet h2 { font-size: 42px; }
-  .sheet h3 { font-size: 19px; }
-  .sheet p, .sheet li { font-size: 18px; }
-  .sheet .fine { font-size: 15px; }
-  .sheet .lead { font-size: 19px; }
+  .sheet > header { margin-bottom: 16px; }
+  .sheet h2 { font-size: 30px; }
+  .sheet h3 { font-size: 16px; }
+  .sheet p, .sheet li { font-size: 14.5px; }
+  .sheet .fine { font-size: 12.5px; }
+  .sheet .lead { font-size: 16px; }
   .sheet footer { margin-top: auto; padding-top: 9px; }
   .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .panel, .callout { padding: 18px 20px; }
@@ -270,3 +270,8 @@ figcaption { margin-top: 5px; font-size: 12px; line-height: 1.4; color: var(--mu
 /* 흰 카드 위 큰 숫자 — 어둡게(특이도 보정) */
 .sheet .big-number { color: #15181D; }
 @media print { .sheet .big-number { color: #15181D; } }
+
+/* 커버 대표 키워드 칩 */
+.cover-keys { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+.cover-keys span { font-size: 13px; font-weight: 800; color: #15181D; background: var(--yellow); border-radius: 999px; padding: 7px 14px; line-height: 1.2; }
+@media print { .cover-keys span { color: #15181D; background: var(--yellow); } }
