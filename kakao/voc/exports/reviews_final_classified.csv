@@ -959,39 +959,6 @@ gp_15acad03-4274-4ed1-84b7-e7606315527a,Google Play,2026-06-05,1,불편,False,�
 gp_df2f327f-12e5-47ea-b4b3-702bf69ed0f4,Google Play,2026-06-04,1,불편,False,신분증 및 안면인증;앱 성능 및 시스템 오류,yes,안면인증,S2,인증 및 보안,False,False,False,0.85,False,https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=ko
 gp_a088701a-fe8f-4df5-ad32-88cddf3892e9,Google Play,2026-06-03,5,긍정,False,기타,no,,Unknown,긍정적 평가,False,False,False,0.95,False,https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=ko
 gp_2fbcd435-675b-44b4-bad8-8e85408dfcc1,Google Play,2026-06-01,1,불편,False,UI·UX;로그인 및 계정 복구;상품 및 혜택,yes,패턴 인증,S4,인증 및 보안,True,False,False,0.88,False,https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=ko
-gp_d3d6cb00-88a7-4303-b47d-79a669769ee4,Google Play,2026-05-31,1,불편,False,앱 성능 및 시스템 오류,no,,S4,앱 성능 및 오류,False,False,False,0.75,False,https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=ko
-gp_55d159e7-a33e-45b2-bd04-95f670460361,Google Play,2026-05-31,1,불편,False,UI·UX,no,,S4,앱 UI/UX,True,False,False,0.85,False,https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=ko
-gp_6e427be2-76a3-433b-bb46-32da2e41129e,Google Play,2026-05-31,2,불편,False,상품 및 혜택,no,,Unknown,혜택 및 이벤트,False,False,False,0.7,False,https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=ko
-gp_d8a7f848-8f19-4dbd-992e-6c72e96b6bad,Google Play,2026-05-30,1,불편,False,UI·UX;앱 성능 및 시스템 오류,no,,S4,앱 성능 및 오류,True,False,False,0.8,False,https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=ko
-gp_3a428079-6366-4ff5-8056-a2ded9db5e3d,Google Play,2026-05-30,5,불편,False,상품 및 혜택,no,,S4,서비스 개선 요청,True,False,False,0.9,False,https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=ko
-gp_913736e4-1702-4e98-83f8-a457b1837a94,Google Play,2026-05-30,5,불편,False,신분증 및 안면인증,yes,생체인증,S2,인증 및 보안,False,False,False,0.82,False,https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=ko
-gp_92af3ee5-6626-4f3a-803c-456bfdc16167,Google Play,2026-05-29,2,불편,False,로그인 및 계정 복구,uncertain,기기 변경,S4,서비스 개선 요청,True,False,False,0.55,True,https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=ko
-gp_73c84034-71fe-4e44-a04a-593e589191b6,Google Play,2026-05-29,1,불편,False,UI·UX,no,,S4,앱 UI/UX,True,False,False,0.7,False,https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=ko
-gp_caf3afa1-25dd-41a6-acac-3eb88d8ba2d2,Google Play,2026-05-29,1,불편,False,UI·UX,no,,S4,앱 UI/UX,True,False,False,0.8,False,https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=ko
-gp_94d32dce-e681-4f9d-9488-6da875478f19,Google Play,2026-05-29,1,불편,False,UI·UX,no,,S4,앱 UI/UX,False,False,False,0.65,False,https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=ko
-gp_5c72738e-82a6-4cd1-a6f1-92bc10b68116,Google Play,2026-05-29,1,불편,False,송금 및 결제,no,,S4,카드 및 결제,False,False,False,0.78,False,https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=ko
-gp_09cb1934-2d5c-480e-80ac-c65f41041a03,Google Play,2026-05-28,1,불편,False,UI·UX;송금 및 결제,no,,S4,서비스 개선 요청,True,False,False,0.82,False,https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=ko
-gp_17ecb564-6f0d-4678-af77-41b2527304b3,Google Play,2026-05-28,5,긍정,False,기타,no,,Unknown,긍정적 평가,False,False,False,0.9,False,https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=ko
-gp_307758f9-80e7-46ac-beaf-f1c17c977370,Google Play,2026-05-28,1,불편,False,앱 성능 및 시스템 오류,no,,S3,앱 성능 및 오류,False,False,False,0.82,False,https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=ko
-gp_09b55be4-32e1-45c2-ba8a-d69cfde5d208,Google Play,2026-05-28,5,무내용,False,기타,no,,Unknown,긍정적 평가,False,False,False,0.9,False,https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=ko
-gp_9c61539d-c4b3-4aa8-a8cb-0e01a42602a4,Google Play,2026-05-27,1,불편,False,상품 및 혜택,no,,S4,예적금,True,False,False,0.8,False,https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=ko
-gp_042e8385-996b-417d-a667-509906f7ced5,Google Play,2026-05-27,3,불편,False,상품 및 혜택;송금 및 결제,no,,S2,기타 금융 서비스,True,True,False,0.8,False,https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=ko
-gp_4efbc60d-39ab-44d3-a363-48ed48e30e72,Google Play,2026-05-27,1,불편,False,신분증 및 안면인증,yes,신분증 인증,S3,인증 및 보안,True,False,False,0.85,False,https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=ko
-gp_87a0de15-8486-4c46-9927-60b1c47703b3,Google Play,2026-05-26,1,불편,False,고객지원,no,,S4,고객센터,True,False,True,0.9,False,https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=ko
-gp_71d2dc91-044f-4b9c-b428-77362d9618fe,Google Play,2026-05-24,5,긍정,False,기타,no,,Unknown,긍정적 평가,False,False,False,0.7,False,https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=ko
-gp_df479282-2116-4aef-8126-b9dc238179f8,Google Play,2026-05-21,5,무내용,False,기타,no,,Unknown,긍정적 평가,False,False,False,0.9,False,https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=ko
-gp_32bdee8f-23d1-45f8-86b2-afa2ddf3081c,Google Play,2026-05-21,5,긍정,False,기타,no,,Unknown,긍정적 평가,False,False,False,0.9,False,https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=ko
-gp_9fa1d3ae-8eda-4c92-ad14-d30ddc2d2e2a,Google Play,2026-05-21,1,불편,False,앱 성능 및 시스템 오류,no,,S4,앱 성능 및 오류,False,False,False,0.7,False,https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=ko
-gp_37f9eb96-6dc4-4d3e-aa8b-7295f4818e18,Google Play,2026-05-21,1,불편,False,상품 및 혜택,no,,S4,예적금,False,False,False,0.7,False,https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=ko
-gp_bad88694-f9dc-4e03-8be2-b531271e672e,Google Play,2026-05-20,2,불편,False,UI·UX;고객지원;반복적인 본인확인,yes,반복 인증,S4,인증 및 보안,True,False,True,0.85,False,https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=ko
-gp_45d897f8-c280-4ba5-a8f8-70d470dc0dc4,Google Play,2026-05-20,5,무내용,False,기타,no,,Unknown,긍정적 평가,False,False,False,0.95,False,https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=ko
-gp_7c2bcf3a-01ee-4e53-b069-b9cac356c04d,Google Play,2026-05-17,5,무내용,False,기타,no,,Unknown,긍정적 평가,False,False,False,0.95,False,https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=ko
-gp_ca346883-432a-44a7-acf8-5cd8db6d9caa,Google Play,2026-05-17,1,불편,False,기타;상품 및 혜택;송금 및 결제,uncertain,기타,Unknown,기타 금융 서비스,False,False,False,0.55,True,https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=ko
-gp_3b616eda-58f8-4825-b70a-c6c4bc63eba0,Google Play,2026-05-13,5,개선요청,True,기타,no,,Unknown,서비스 개선 요청,True,False,False,0.7,False,https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=ko
-gp_bd57ed96-66d1-459d-807f-bdf46d10e6b2,Google Play,2026-05-13,1,불편,False,UI·UX,no,,S4,앱 UI/UX,False,False,False,0.85,False,https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=ko
-gp_ef9c38e8-34dd-44d4-8de8-e832d4da0eb0,Google Play,2026-05-12,1,불편,False,고객지원;송금 및 결제,no,,S2,카드 및 결제,False,True,True,0.7,False,https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=ko
-gp_7352a836-44e0-4f2f-b001-04c08f94a8ba,Google Play,2026-05-12,3,불편,False,보안 검사 및 이용 제한,uncertain,보안 검사,Unknown,서비스 개선 요청,True,False,False,0.5,True,https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=ko
-gp_d2d41b78-27a4-43b5-b414-4d75824f4f4c,Google Play,2026-05-10,5,판단불가,True,기타,no,,Unknown,분류 불가,False,False,False,0.6,False,https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=ko
 as_14859612702,App Store,2026-12-01,1,불편,False,UI·UX,no,,S4,앱 UI/UX,True,False,False,0.85,False,https://apps.apple.com/kr/app/id1258016944
 as_14856865724,App Store,2026-11-30,1,불편,False,UI·UX,no,,S4,앱 UI/UX,True,False,False,0.85,False,https://apps.apple.com/kr/app/id1258016944
 as_14852247027,App Store,2026-11-29,1,불편,False,UI·UX,no,,S4,앱 UI/UX,True,False,False,0.8,False,https://apps.apple.com/kr/app/id1258016944
