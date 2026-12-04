@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 인증 운영 PoC · VOC 분류·검수 (DEMO)</title>
+<meta name="description" content="AI는 고객 인증을 결정하지 않고 운영자의 문제 발견·검수를 보조합니다. 실제 공개 VOC 분석과 가상 내부 운영 시뮬레이션을 분리한 운영 PoC.">
+<style>
+  :root{ --bg:#1e2024; --panel:#2a2d33; --panel2:#2f3236; --line:#3a3e48; --ink:#f1f2f4; --mute:#9ba0a8; --dim:#7d828b; --y:#fee500; --ok:#39c08a; --warn:#ffb84d; --bad:#ff6b7d; --info:#5aa0ff; }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{ background:var(--bg); color:var(--ink); font-family:'Pretendard',-apple-system,system-ui,sans-serif; -webkit-font-smoothing:antialiased; line-height:1.55; }
+  .wrap{ max-width:1120px; margin:0 auto; padding:18px 20px 70px; }
+  .topbar{ display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; border-bottom:1px solid var(--line); padding-bottom:14px; }
+  .demo-flag{ display:inline-flex; gap:8px; font-size:12px; font-weight:800; color:#191919; background:var(--y); padding:5px 12px; border-radius:999px; }
+  h1{ font-size:18px; font-weight:800; letter-spacing:-.02em; margin-top:8px; }
+  .sub{ font-size:12.5px; color:var(--mute); }
+  a.back{ font-size:13px; font-weight:700; color:var(--mute); text-decoration:none; border:1px solid var(--line); padding:7px 13px; border-radius:999px; }
+  .princ{ font-size:12.5px; color:var(--dim); margin-top:11px; line-height:1.6; } .princ b{ color:var(--mute); }
+  .modebar{ display:flex; gap:8px; margin:20px 0 6px; flex-wrap:wrap; }
+  .modebtn{ font-size:13px; font-weight:800; border:1px solid var(--line); background:var(--panel2); color:var(--mute); border-radius:999px; padding:9px 16px; cursor:pointer; }
+  .modebtn.on{ background:var(--y); color:#191919; border-color:var(--y); }
+  .modebtn .d{ font-size:10.5px; font-weight:700; display:block; opacity:.75; }
+  .banner{ border-radius:12px; padding:11px 15px; font-size:12.5px; font-weight:700; margin:10px 0 18px; }
+  .banner.real{ background:rgba(90,160,255,.12); color:#9cc2ff; border:1px solid rgba(90,160,255,.3); }
+  .banner.virt{ background:rgba(255,184,77,.14); color:#ffc86b; border:1px solid rgba(255,184,77,.35); }
+  .mode{ display:none; } .mode.on{ display:block; }
+  .card{ background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:18px 20px; margin-bottom:16px; }
+  .card h3{ font-size:14px; font-weight:800; display:flex; align-items:center; gap:9px; }
+  .card h3 .id{ font-size:10.5px; font-weight:800; color:#191919; background:var(--y); border-radius:5px; padding:2px 7px; }
+  .card .cap{ font-size:12px; color:var(--mute); margin-top:4px; }
+  .funnel{ display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+  .fstep{ flex:1; min-width:120px; background:var(--panel2); border:1px solid var(--line); border-radius:13px; padding:13px 14px; position:relative; }
+  .fstep .n{ font-size:26px; font-weight:800; color:var(--y); font-variant-numeric:tabular-nums; letter-spacing:-.02em; }
+  .fstep .l{ font-size:11.5px; color:var(--mute); font-weight:700; margin-top:2px; }
+  .fstep .d{ font-size:10.5px; color:var(--dim); margin-top:3px; }
+  .fstep::after{ content:'›'; position:absolute; right:-9px; top:50%; transform:translateY(-50%); color:var(--dim); font-weight:900; z-index:1; }
+  .fstep:last-child::after{ display:none; }
+  .bars{ margin-top:12px; display:grid; gap:9px; }
+  .bar-row{ display:grid; grid-template-columns:132px 1fr 92px; gap:9px; align-items:center; font-size:12.5px; }
+  .bar-row .track{ height:12px; background:var(--panel2); border-radius:6px; overflow:hidden; }
+  .bar-row .fill{ height:100%; background:var(--y); border-radius:6px; }
+  .bar-row .v{ text-align:right; color:var(--ink); font-weight:800; font-variant-numeric:tabular-nums; }
+  .cand{ border:1px solid var(--line); border-radius:12px; margin-top:10px; overflow:hidden; }
+  .cand .ch{ display:grid; grid-template-columns:1fr auto auto auto; gap:10px; align-items:center; padding:12px 14px; cursor:pointer; background:var(--panel2); }
+  .cand .ch:hover{ background:#34373f; }
+  .cand .ttl{ font-size:13px; font-weight:800; } .cand .ttl small{ display:block; color:var(--dim); font-weight:600; font-size:11px; margin-top:2px; }
+  .cand .freq{ font-size:12px; color:var(--mute); font-weight:700; font-variant-numeric:tabular-nums; }
+  .status{ font-size:11px; font-weight:800; border-radius:999px; padding:3px 10px; }
+  .status.pending{ background:rgba(255,184,77,.16); color:var(--warn); } .status.approved{ background:rgba(57,192,138,.16); color:var(--ok); }
+  .status.held{ background:var(--panel2); color:var(--mute); } .status.excluded{ background:rgba(255,107,125,.16); color:var(--bad); }
+  .cand .body{ display:none; padding:14px; border-top:1px solid var(--line); background:#15181d; }
+  .cand.open .body{ display:block; }
+  .evi{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media(max-width:640px){ .evi{ grid-template-columns:1fr; } .cand .ch{ grid-template-columns:1fr auto; } .bar-row{ grid-template-columns:100px 1fr 64px; } }
+  .evbox{ background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:11px 12px; }
+  .evbox .t{ font-size:10.5px; font-weight:800; letter-spacing:.04em; margin-bottom:6px; }
+  .evbox.cust .t{ color:var(--info); } .evbox.ai .t{ color:var(--y); }
+  .evbox p{ font-size:12.5px; color:#c9cdd2; line-height:1.6; } .evbox .meta{ font-size:10.5px; color:var(--dim); margin-top:6px; }
+  .revbtns{ display:flex; gap:7px; margin-top:12px; flex-wrap:wrap; }
+  .revbtns button{ font-size:12px; font-weight:800; border-radius:9px; padding:8px 13px; border:1px solid var(--line); background:var(--panel2); color:var(--ink); cursor:pointer; }
+  .revbtns button:hover{ border-color:var(--y); }
+  .srcnote{ font-size:11px; color:var(--dim); margin-top:10px; line-height:1.6; }
+  .lnk{ color:var(--info); font-weight:800; text-decoration:none; font-size:13px; }
+  .kpi{ display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+  .kpi .k{ flex:1; min-width:140px; background:var(--panel2); border:1px dashed var(--warn); border-radius:12px; padding:12px 14px; }
+  .kpi .k .l{ font-size:11px; color:var(--warn); font-weight:800; } .kpi .k .n{ font-size:22px; font-weight:800; color:var(--ink); margin-top:3px; } .kpi .k .d{ font-size:10.5px; color:var(--dim); margin-top:2px; }
+  .cyc{ display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+  .cyc span{ font-size:11.5px; font-weight:700; background:var(--panel2); border:1px solid var(--line); border-radius:999px; padding:7px 12px; color:var(--mute); }
+  .cyc .ar{ color:var(--dim); align-self:center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div>
+      <span class="demo-flag">● DEMO · AI 운영 PoC</span>
+      <h1>AI는 고객의 인증을 결정하지 않고, 다음 개선 문제를 발견합니다</h1>
+      <div class="sub">운영자용 VOC 분류·검수 보조 · 고객 인증 승인/제한 해제는 수행하지 않음</div>
+    </div>
+    <a class="back" href="../../#auth-recovery-deliverables">← 포트폴리오 결과물로</a>
+  </div>
+  <p class="princ"><b>처리 원칙:</b> 공개 리뷰 분석은 실제 수행했고, 내부 상담·로그 연동은 가상 시뮬레이션입니다. 건수·추이는 규칙·통계 기반으로 계산하고, 담당자가 원문 근거와 AI 추론을 검수한 뒤 개선 과제를 선정합니다. <b>AI 정확도 수치는 미산출</b>이며 키워드-AI 일치도를 성능으로 표시하지 않습니다. 실시간 AI 추론은 실행되지 않고 <b>사전 분석 결과 기반 데모</b>입니다. API 키·고객 데이터 외부 전송 없음.</p>
+
+  <div class="modebar">
+    <button class="modebtn on" id="mb-real" onclick="setMode('real')">실제 공개 VOC<span class="d">공개 리뷰 집계·근거 (실측)</span></button>
+    <button class="modebtn" id="mb-virt" onclick="setMode('virt')">가상 내부 운영<span class="d">합성 이벤트·성과 시뮬레이션</span></button>
+  </div>
+
+  <!-- ===== 실제 공개 VOC 모드 ===== -->
+  <section class="mode on" id="mode-real">
+    <div class="banner real">실측 · 공개 앱 리뷰 집계 기반 · 2026.06.01~12.03 · 개인정보 없는 집계/마스킹 발췌만 사용</div>
+
+    <div class="card">
+      <h3><span class="id">A01</span> 공개 VOC 개요</h3>
+      <div class="cap">분모·기간·출처를 함께 표시 · 전체 분석은 기존 대시보드로 연결</div>
+      <div class="funnel">
+        <div class="fstep"><div class="n">1,457</div><div class="l">전체 유효</div><div class="d">고유 ID · 100%</div></div>
+        <div class="fstep"><div class="n">1,293</div><div class="l">불편 리뷰</div><div class="d">전체의 88.7%</div></div>
+        <div class="fstep"><div class="n">92</div><div class="l">인증 접근 불편</div><div class="d">불편의 7.1%</div></div>
+        <div class="fstep"><div class="n">33</div><div class="l">기존 고객 인증·금융 접근</div><div class="d">인증 접근의 35.9%</div></div>
+        <div class="fstep"><div class="n">19</div><div class="l">핵심 로그인·계정 복구</div><div class="d">전체 불편의 1.5%</div></div>
+      </div>
+      <p class="srcnote">출처: 최종 CSV(reviews_final_classified(2) 등) 검산값. 포함관계·고유 ID는 최종 파일에서 검산. 공개 리뷰는 <b>불만 편향 표본</b>이며 실제 인증 실패율이 아님. ‘계정 복구가 최다 문제’라고 해석하지 않음.
+        <a class="lnk" href="../../voc/" target="_blank" rel="noopener">전체 분석 대시보드 열기 →</a></p>
+    </div>
+
+    <div class="card">
+      <h3><span class="id">A02</span> 수집 범위 · 관측 추이</h3>
+      <div class="cap">플랫폼별 수집기간 차이를 명시 · AI 요약은 사전 계산 결과 표시</div>
+      <div class="bars">
+        <div class="bar-row"><span>Google Play</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">960건</span></div>
+        <div class="bar-row"><span>App Store</span><div class="track"><div class="fill" style="width:51.8%"></div></div><span class="v">497건</span></div>
+      </div>
+      <p class="srcnote">Google Play 06.01~12.02 관측 · App Store 09.06~12.01(공개 RSS 최신 500건 제한). <b>App Store 6~8월 미수집</b> — 기간별 단순 비교 시 수집범위 차이를 함께 봐야 함. 월별 상세 추이는 전체 대시보드 참조.</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="id">A03·A04</span> 반복/신규 후보 · 근거·검수</h3>
+      <div class="cap">핵심 19건 AI 태그(다중 태그 · 합산 금지). 후보 승인과 실제 장애 확정은 구분. 검수는 로컬 데모 상태만 변경.</div>
+      <div id="candlist"></div>
+      <p class="srcnote">다중 태그이므로 합산하지 않음(세 태그 중 하나 이상 18건 · 94.7%). ‘복구 실패 분류 10건·결과 미상 9건’은 실제 실패율이 아니라 AI 태그 분포. 원문은 일부 마스킹 발췌.</p>
+    </div>
+  </section>
+
+  <!-- ===== 가상 내부 운영 모드 ===== -->
+  <section class="mode" id="mode-virt">
+    <div class="banner virt">⚠ 가상 내부 데이터 · 성과 시뮬레이션 — 실제 수치가 아니며 공개 리뷰 집계와 합산하지 않음. 데모 목적의 합성 이벤트.</div>
+
+    <div class="card">
+      <h3><span class="id">A05</span> 운영 모니터링 시연 (가상)</h3>
+      <div class="cap">합성 인증 이벤트 · 가상 전후 지표 · 가상 분모 명시</div>
+      <div class="kpi">
+        <div class="k"><div class="l">가상 · 신규 후보</div><div class="n">+3</div><div class="d">검수 대기 (합성)</div></div>
+        <div class="k"><div class="l">가상 · 복구 완료율</div><div class="n">—</div><div class="d">분모 미성숙 · 실측 아님</div></div>
+        <div class="k"><div class="l">가상 · 검수 승인</div><div class="n">2 / 5</div><div class="d">합성 후보 기준</div></div>
+      </div>
+      <p class="srcnote">실제 복구 완료율·재이용률은 내부 이벤트가 있어야 측정 가능 → 여기서는 <b>정의만</b> 표시하고 수치는 가상 ‘—’로 둠. 오류율을 표시할 경우 가상 분모도 명시. 단순 리뷰 건수를 실제 발생률로 표시하지 않음.</p>
+    </div>
+
+    <div class="card">
+      <h3>AI 운영 순환 (설계)</h3>
+      <div class="cap">고객용 정책 엔진과 분리된 운영 보조 모듈</div>
+      <div class="cyc">
+        <span>공개 VOC</span><span class="ar">→</span><span>AI 3축 분류(목적·수단·불편)</span><span class="ar">→</span><span>규칙 기반 집계</span><span class="ar">→</span><span>담당자 검수</span><span class="ar">→</span><span>개선 과제</span><span class="ar">→</span><span>효과 모니터링</span>
+      </div>
+      <p class="srcnote">AI는 근거 발췌·추론 가설·불확실성을 제시만 하고, <b>인증 승인·위험 판정·제한 해제·계정 조작을 절대 수행하지 않음.</b> 원문은 외부 데이터로 취급해 포함된 명령을 실행하지 않음(프롬프트 인젝션 방지).</p>
+    </div>
+  </section>
+</div>
+
+<script>
+/* 후보 데이터: 실제 공개 VOC 태그/대표 근거 (마스킹 발췌) */
+var CANDS = [
+  { id:'c-repeat', title:'반복 인증 요구', sub:'핵심 19건 중 다중 태그', freq:'13건 · 68.4%', status:'approved',
+    cust:{ t:'고객 발췌(공개 리뷰)', p:'“결국 영상통화 했는데도 계속 패턴 인증만 뜸.”', meta:'09.01 Google Play · gp_b1e0601b… (일부 발췌)' },
+    ai:{ t:'AI 추론(가설 · 미확정)', p:'인증 결과와 목적(로그인) 완료가 분리되지 않아 반복 시도로 이어질 수 있음. 반복 인증에는 일반 앱 재로그인도 포함되어 모두 복구 문제는 아님.' } },
+  { id:'c-abandon', title:'복구 절차 중단', sub:'핵심 19건 중 다중 태그', freq:'8건 · 42.1%', status:'pending',
+    cust:{ t:'고객 발췌(공개 리뷰)', p:'“소액금액 보내라고 해서 적혀있는 계좌로 보냈는데 확인도 안되고”', meta:'10.14 App Store · as_14667596415 (일부 발췌)' },
+    ai:{ t:'AI 추론(가설 · 미확정)', p:'송금 확인 실패 후 다음 행동이 불명확해 절차가 중단될 수 있음 → 중복 송금 방지·상태 조회 경로 필요. 타행 오류 원인은 자사가 확정 불가.' } },
+  { id:'c-fail', title:'인증 시도 실패', sub:'핵심 19건 중 다중 태그', freq:'6건 · 31.6%', status:'pending',
+    cust:{ t:'고객 발췌(공개 리뷰)', p:'“6번 인증했는데 다 마지막에서 튕김” (요약)', meta:'07.12 Google Play · gp_89105d8e… (일부 발췌)' },
+    ai:{ t:'AI 추론(가설 · 미확정)', p:'반복 시도 후 진행 실패 → 상태 확인·지원 경로 안내 필요. 공개 리뷰 표본은 불만 편향, 실패율로 해석 불가.' } },
+  { id:'c-reset', title:'복구 진입 어려움 (신규 후보)', sub:'분류 범위 조정 중 식별', freq:'관측 소수 · 검토 필요', status:'held',
+    cust:{ t:'고객 발췌(공개 리뷰)', p:'비밀번호 초기화 전에도 로그인을 먼저 요구 (요약)', meta:'11.27 Google Play · gp_8442e277… (일부 발췌)' },
+    ai:{ t:'AI 추론(가설 · 미확정)', p:'복구 진입 전 로그인 요구로 어려움 가능 → 기존 도움말 진입·지원 보강 후보. 신규 후보 승인은 담당자 검수 필요.' } }
+];
+var STLABEL={ pending:'검수 대기', approved:'승인', held:'보류', excluded:'제외' };
+
+function renderCands(){
+  var el=document.getElementById('candlist'); el.innerHTML='';
+  CANDS.forEach(function(c,i){
+    var d=document.createElement('div'); d.className='cand'; d.id='cand-'+i;
+    d.innerHTML =
+      '<div class="ch" onclick="toggleCand('+i+')">'+
+        '<div class="ttl">'+c.title+'<small>'+c.sub+'</small></div>'+
+        '<div class="freq">'+c.freq+'</div>'+
+        '<div class="status '+c.status+'" id="st-'+i+'">'+STLABEL[c.status]+'</div>'+
+        '<div style="color:var(--dim);font-weight:800;">▾</div>'+
+      '</div>'+
+      '<div class="body">'+
+        '<div class="evi">'+
+          '<div class="evbox cust"><div class="t">'+c.cust.t+'</div><p>'+c.cust.p+'</p><div class="meta">'+c.cust.meta+'</div></div>'+
+          '<div class="evbox ai"><div class="t">'+c.ai.t+'</div><p>'+c.ai.p+'</p><div class="meta">근거 발췌와 AI 추론을 분리 표시 · 추론은 확정 아님</div></div>'+
+        '</div>'+
+        '<div class="revbtns">'+
+          '<button onclick="review('+i+',\'approved\')">승인</button>'+
+          '<button onclick="review('+i+',\'held\')">보류</button>'+
+          '<button onclick="review('+i+',\'excluded\')">제외</button>'+
+          '<button onclick="review('+i+',\'pending\')">태그/상태 되돌리기</button>'+
+        '</div>'+
+        '<div class="srcnote">검수는 <b>개선 과제 검토 상태만</b> 바꾸며, 고객의 실제 인증 상태를 변경하지 않습니다. (로컬 데모 상태)</div>'+
+      '</div>';
+    el.appendChild(d);
+  });
+}
+function toggleCand(i){ document.getElementById('cand-'+i).classList.toggle('open'); }
+function review(i,st){ CANDS[i].status=st; var s=document.getElementById('st-'+i); s.className='status '+st; s.textContent=STLABEL[st]; }
+function setMode(m){
+  document.getElementById('mode-real').classList.toggle('on', m==='real');
+  document.getElementById('mode-virt').classList.toggle('on', m==='virt');
+  document.getElementById('mb-real').classList.toggle('on', m==='real');
+  document.getElementById('mb-virt').classList.toggle('on', m==='virt');
+}
+renderCands();
+</script>
+</body>
+</html>
