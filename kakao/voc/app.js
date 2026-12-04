@@ -183,7 +183,7 @@ function toast(title,sub,ms){
   _toastT=setTimeout(()=>t.classList.remove('show'),ms||3000);
 }
 
-const TITLES={overview:['Overview','전체 VOC 현황'],auth:['Authentication VOC','인증·보안 문제 집중 분석'],
+const TITLES={overview:['Overview','전체 VOC 현황'],final:['Final Analysis','최종 문제 발굴 — 불편 성격·12영역·로그인 계정복구'],auth:['Authentication VOC','인증·보안 문제 집중 분석'],
   discovery:['Problem Discovery','유사 VOC 통합 고객 문제 그룹'],matrix:['Priority Matrix','개선 우선순위 비교'],
   explorer:['VOC Explorer','전체 리뷰·AI 분석 탐색'],report:['Discovery Report','문제 발굴 보고서'],data:['Data Management','데이터 수집·관리']};
 
@@ -194,7 +194,7 @@ function route(s){
   $('#pageTitle').textContent=TITLES[s][0]; $('#pageSub').textContent=TITLES[s][1];
   disposeCharts();
   ({overview:renderOverview,auth:renderAuth,discovery:renderDiscovery,matrix:renderMatrix,
-    explorer:renderExplorer,report:renderReport,data:renderData}[s])();
+    explorer:renderExplorer,report:renderReport,data:renderData,final:renderFinal}[s])();
   $('#content').scrollIntoView();
 }
 
@@ -570,6 +570,78 @@ function openReview(id){
 }
 
 /* ================= DISCOVERY REPORT ================= */
+/* ================= FINAL ANALYSIS ================= */
+const AREAS12=["로그인 및 계정 복구","신분증 및 안면인증","반복적인 본인확인","인증서 및 모바일 신분증","보안 검사 및 이용 제한","고객정보 재확인","송금 및 결제","상품 및 혜택","UI·UX","앱 성능 및 시스템 오류","고객지원","기타"];
+const SUBITEMS13=["로그인 패턴 분실","계좌 비밀번호 분실","인증 비밀번호 분실","인증정보 간 혼동","복수 인증정보 분실","반복적인 인증 및 재시도","신분증 인증 실패","타행 계좌 인증 오류","영상통화 인증 및 관련 불편","복구 절차 중단","복구 완료 이후 이용 불가","고객센터 문의 이후 미해결","기타 계정 접근 실패"];
+function renderFinal(){
+  const F=DATA.final_analysis; const c=$('#content');
+  if(!F){c.innerHTML='<div class="empty"><div class="big">—</div>final_analysis 데이터가 없습니다. python3 -m src.final_report 실행 후 갱신하세요.</div>';return;}
+  const lr=F.login_recovery_deep;
+  c.innerHTML=disclaimer()+`
+  <div class="disclaimer" style="background:#EEF6FF;border-color:#BBD6F5;color:#2A5A8A">✔ 데이터 검증: 유효 <b>${num(F.total_valid)}건</b> (고유 ID ${num(F.total_valid)}, 중복 0·누락 0) · 분석기준일 ${F.analysis_base_date} · '1,460'은 줄수 오계산(본문 줄바꿈)로 확인</div>
+  <div class="kpis">
+    <div class="kpi"><div class="l">전체 불편 리뷰</div><div class="v">${num(F.discomfort_reviews)}</div><div class="d">${F.discomfort_ratio}% (표본 불만편향)</div></div>
+    <div class="kpi"><div class="l">불편 중 인증</div><div class="v">${num(F.auth_discomfort_reviews)}</div><div class="d">불편의 ${F.auth_discomfort_ratio_of_discomfort}%</div></div>
+    <div class="kpi accent"><div class="l">🔑 로그인·계정복구</div><div class="v">${num(lr.confirmed_access_recovery)}</div><div class="d">인증불편의 <b>${lr.ratio_of_auth_discomfort}%</b> / 불편의 ${lr.ratio_of_discomfort}%</div></div>
+    <div class="kpi"><div class="l">거래·접근 제한</div><div class="v">${num(F.transaction_blocked_reviews)}</div></div>
+    <div class="kpi"><div class="l">복구 실패</div><div class="v">${num(lr.recovery_failed)}</div><div class="d">접근차단 ${lr.access_blocked}</div></div>
+    <div class="kpi"><div class="l">고객센터 후 미해결</div><div class="v">${num(F.support_unresolved_reviews)}</div><div class="d">개발자답변 없음</div></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>리뷰 불편 성격 (6버킷)</h3><div class="cap">별점 아닌 원문 기준 · 전체 ${num(F.total_valid)}건 · 규칙 하단 공개</div><div class="chart sm" id="chNature"></div></div>
+    <div class="card"><h3>불편 세부 영역 (12, 다중분류)</h3><div class="cap">불편 ${num(F.discomfort_reviews)}건 · 영역 태그 총 ${F.total_area_tags}개 (리뷰수≠태그수) · 막대 클릭 시 리뷰</div><div class="chart" id="chArea"></div></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h3>🔑 로그인·계정 복구 13세부</h3><div class="cap">접근관련 후보 ${lr.candidates_analyzed}건 중 확정 ${lr.confirmed_access_recovery}건 · 고객언급 ${lr.customer_stated}/추론 ${lr.with_inferred_cause} 분리 · 막대 클릭 시 대표 VOC</div><div class="chart" id="chSub13"></div></div>
+    <div class="card"><h3>월별 불편 발생 추이</h3><div class="cap">불편 전체 vs 인증 vs 로그인·복구 · 최근 로그인 30일 ${F.login_recent.d30}/90일 ${F.login_recent.d90}</div><div class="chart" id="chMonthly"></div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>⚖️ 있는 그대로의 결론 (기획 방향에 맞춰 왜곡 안 함)</h3>
+    <div class="kv"><span class="k">핵심</span>로그인·계정복구는 <b>인증 문제의 다수(${lr.ratio_of_auth_discomfort}%)</b>이나 <b>전체 리뷰의 소수(${lr.ratio_of_discomfort}%)</b>. 전체는 9월 UI 개편 불만이 압도.</div>
+    <div class="kv"><span class="k">함의</span>데이터는 '계정복구가 전체 1순위'를 뒷받침하지 않음. 단, <b>인증 개선 주제로 한정하면 반복 인증·신분증 인증 실패가 최다</b>이며 복구 실패 ${lr.recovery_failed}건·접근차단 ${lr.access_blocked}건으로 영향 큼.</div>
+    <div class="kv"><span class="k">수동검수</span>${num(F.manual_review_count)}건(성격 경계·인증 모호·확신도<0.6) 별도 제공 → manual_review_list.csv</div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>불편 성격 분류 규칙(공개)</h3><div id="natRules"></div></div>
+  <div class="card" style="margin-top:16px"><h3>최종 산출물 다운로드</h3>
+    <div class="dl-grid">
+      <a class="dl" href="exports/reviews_final_classified.csv" download><span class="fi">📄</span>reviews_final_classified.csv</a>
+      <a class="dl" href="exports/login_recovery_voc.csv" download><span class="fi">🔑</span>login_recovery_voc.csv</a>
+      <a class="dl" href="exports/manual_review_list.csv" download><span class="fi">🔍</span>manual_review_list.csv</a>
+      <a class="dl" href="exports/discovery_report_final.md" download><span class="fi">📝</span>discovery_report_final.md</a>
+    </div></div>`;
+  // 성격 도넛
+  const nd=F.nature_distribution;
+  mkChart('chNature',{tooltip:{trigger:'item'},series:[{type:'pie',radius:['40%','72%'],data:Object.entries(nd).sort((a,b)=>b[1]-a[1]).map(([k,v],i)=>({name:k,value:v,itemStyle:{color:['#E6A700','#5B9BD5','#9AA0A6','#C0C4C9','#2E9E5B','#D98BA0'][i]||'#ccc'}})),label:{formatter:'{b} {c}',fontSize:11}}]});
+  // 12영역 bar (클릭 → 리뷰)
+  const ar=AREAS12.map(a=>({a,n:F.area_review_counts[a]||0})).sort((x,y)=>y.n-x.n);
+  mkChart('chArea',{grid:{...baseGrid,left:130},tooltip:{trigger:'axis'},xAxis:{type:'value',...AX},yAxis:{type:'category',inverse:true,data:ar.map(x=>x.a),...AX,axisLabel:{...AX.axisLabel,width:120,overflow:'truncate'}},
+    series:[{type:'bar',data:ar.map(x=>x.n),itemStyle:{color:'#FEE500',borderRadius:[0,4,4,0]},label:{show:true,position:'right',fontSize:11,color:'#6B7075'}}]}).on('click',p=>{const a=ar[p.dataIndex];if(a)openReviewList(r=>r.nature==='불편'&&(r.areas||[]).includes(a.a),`불편 영역: ${a.a}`);});
+  // 13세부 bar (클릭 → 대표 VOC)
+  const sd=F.login_recovery_deep.subitem_distribution;
+  const si=SUBITEMS13.map(s=>({s,n:sd[s]||0})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n);
+  mkChart('chSub13',{grid:{...baseGrid,left:150},tooltip:{trigger:'axis'},xAxis:{type:'value',...AX},yAxis:{type:'category',inverse:true,data:si.map(x=>x.s),...AX,axisLabel:{...AX.axisLabel,width:140,overflow:'truncate'}},
+    series:[{type:'bar',data:si.map(x=>x.n),itemStyle:{color:'#E6A700',borderRadius:[0,4,4,0]},label:{show:true,position:'right',fontSize:11,color:'#6B7075'}}]}).on('click',p=>{const s=si[p.dataIndex];if(s)openLoginSample(s.s);});
+  // 월별 추이
+  const mt=F.monthly_trend;
+  mkChart('chMonthly',{grid:{...baseGrid,bottom:40},legend:{bottom:0,textStyle:{fontSize:10}},tooltip:{trigger:'axis'},xAxis:{type:'category',data:mt.map(x=>x.ym),...AX,axisLabel:{...AX.axisLabel,rotate:30}},yAxis:{type:'value',...AX},
+    series:[{name:'불편 전체',type:'line',smooth:true,data:mt.map(x=>x.disc),showSymbol:false,lineStyle:{color:'#C9CDD2'},areaStyle:{color:'rgba(201,205,210,.15)'}},
+      {name:'인증',type:'line',smooth:true,data:mt.map(x=>x.auth),showSymbol:false,lineStyle:{color:'#5B9BD5'}},
+      {name:'로그인·복구',type:'line',smooth:true,data:mt.map(x=>x.login),showSymbol:true,lineStyle:{color:'#E6A700',width:2.5}}]});
+  // 규칙
+  $('#natRules').innerHTML=Object.entries(F.nature_rules).map(([k,v])=>`<div class="kv"><span class="k">${esc(k)}</span>${esc(v)}</div>`).join('');
+}
+function openLoginSample(sub){
+  const s=(DATA.final_analysis.login_samples||{})[sub];
+  if(!s){openReviewList(r=>false,sub);return;}
+  const body=`<div class="sec"><div class="lbl">세부 문제</div><p style="margin:0;font-weight:700">${esc(sub)}</p></div>
+    <div class="sec"><div class="lbl">고객이 실제 언급(사실)</div><div class="fact">${esc(s.customer_stated||'—')}</div></div>
+    <div class="sec"><div class="lbl">분석가 추론 원인(사실 아님)</div><div class="hypo">${esc(s.inferred_cause||'— (추론 없음)')}</div></div>
+    <div class="sec"><div class="lbl">복구 결과</div><p style="margin:0">${esc(s.recovery_outcome||'미상')}</p></div>
+    <div class="sec"><div class="lbl">근거(원문 구절)</div><div class="quote"><div class="qtext">"${esc(s.evidence||'')}"</div>
+      <div class="mini" style="margin-top:6px">${esc(s.platform||'')} · ${esc(s.date||'')} · ★${esc(s.rating||'')} · ID ${esc(s.review_id||'')} ${s.source_url?`· <a href="${esc(s.source_url)}" target="_blank" rel="noopener">출처 ↗</a>`:''}</div></div></div>
+    <div class="mini">※ 세부별 대표 1건. 전체 목록은 login_recovery_voc.csv</div>`;
+  openDrawer(`로그인·계정복구: ${sub}`,'대표 VOC · 고객언급 vs 추론 분리',body);
+}
+
 function renderReport(){
   const o=DATA.overview,au=DATA.auth,cl=DATA.clusters.clusters,v=DATA.validation;
   const vv=(DATA.v1_vs_v2||{}).v1_vs_v2||{}; const ov=DATA.platform_overlap||{};
