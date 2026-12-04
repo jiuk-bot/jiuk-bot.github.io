@@ -21,7 +21,7 @@
       "2026-09-06",
       "2026-12-01"
     ],
-    "generated_at": "2026-12-04T18:45:31"
+    "generated_at": "2026-12-04T19:17:51"
   },
   "overview": {
     "total_raw": 1500,
@@ -991,34 +991,36 @@
       "missing_ids": []
     },
     "auth_distribution": {
-      "yes": 106,
-      "uncertain": 27,
-      "no": 1357
+      "yes": 103,
+      "uncertain": 24,
+      "no": 1330
     },
     "keyword_vs_full_llm": {
-      "basis": "전수 LLM(v2.0) authentication_related=yes 를 정답으로, 키워드 auth 후보의 성능. uncertain 제외.",
-      "uncertain_excluded": 27,
+      "basis": "기간필터(1,457) 전수 LLM auth=yes 기준 키워드 분류 성능. uncertain 제외. (이전 1,490 기준 수치 대체)",
+      "uncertain_excluded": 24,
       "confusion": {
-        "tp": 86,
+        "tp": 83,
         "fp": 23,
         "fn": 20,
-        "tn": 1334
+        "tn": 1307
       },
-      "precision": 0.7889908256880734,
-      "recall": 0.8113207547169812,
-      "f1": 0.7999999999999999
+      "precision": 0.783,
+      "recall": 0.806,
+      "f1": 0.794
     },
     "v1_vs_v2": {
       "v1_auth_confirmed": 96,
-      "v2_auth_yes": 106,
+      "v2_auth_yes": 103,
       "v1_analyzed": 202,
       "newly_found_vs_v1_auth": 16,
       "newly_found_in_unanalyzed": 15,
       "newly_found_subtypes": {
         "보안 검사": 15
-      }
+      },
+      "note": "v2_auth_yes는 기간필터(1,457) 기준 103. 과거 106은 기간필터 전(1,490, 5월 포함) 수치였음."
     },
-    "computed_at": "2026-12-03T23:47:45"
+    "computed_at": "2026-12-03T23:47:45",
+    "period": "2026-06-01~2026-12-03 (1457건 기준)"
   },
   "auth": {
     "subtypes": [
@@ -54467,17 +54469,17 @@
     }
   },
   "validation": {
-    "basis": "전수 LLM(v2.0) authentication_related=yes 를 정답으로, 키워드 auth 후보의 성능. uncertain 제외.",
-    "uncertain_excluded": 27,
+    "basis": "기간필터(1,457) 전수 LLM auth=yes 기준 키워드 분류 성능. uncertain 제외. (이전 1,490 기준 수치 대체)",
+    "uncertain_excluded": 24,
     "confusion": {
-      "tp": 86,
+      "tp": 83,
       "fp": 23,
       "fn": 20,
-      "tn": 1334
+      "tn": 1307
     },
-    "precision": 0.7889908256880734,
-    "recall": 0.8113207547169812,
-    "f1": 0.7999999999999999
+    "precision": 0.783,
+    "recall": 0.806,
+    "f1": 0.794
   },
   "limitations": [
     "공개 앱 리뷰는 전체 고객의 무작위 표본이 아니며, 불편을 겪은 고객이 리뷰를 남길 가능성이 상대적으로 높습니다.",
@@ -54546,6 +54548,7 @@
     "total_area_tags": 1696,
     "auth_access_discomfort": 92,
     "account_recovery_strict": {
+      "display_name": "기존 고객 인증 및 금융 서비스 접근 불편",
       "candidates": 133,
       "buckets": {
         "목적 미상 인증 실패": 29,
@@ -54557,6 +54560,14 @@
       },
       "auth_access_discomfort": 92,
       "existing_account_recovery": 33,
+      "core_19": 19,
+      "core_other_14": 14,
+      "reconcile_92_94": {
+        "bucket_sum_auth": 94,
+        "excluded_is_access_false": 4,
+        "added_review_needed_or_na_but_access": 2,
+        "formula": "94 − 4 + 2 = 92"
+      },
       "ratio_recovery_of_discomfort": 2.6,
       "ratio_recovery_of_auth": 35.9,
       "axis_goal": {
@@ -54605,38 +54616,60 @@
       "note": "기존 계정 복구=이미 가입한 고객이 재로그인/비번·패턴 복구/반복 인증/기기변경 재접근/인증서·신분증 갱신으로 기존 계정 접근이 막힌 엄격 집합. 신규 가입 실패·목적 미상 인증 실패·보안검사 차단은 별도(auth_access_other.csv). 범위 임의 확대·수치 부풀림 없음."
     },
     "recov_samples": {
-      "반복 인증 요구": {
-        "review_id": "gp_89105d8e-3746-4b8d-8b7d-7ce53a73ef20",
-        "platform": "Google Play",
-        "date": "2026-07-12",
-        "rating": "1",
-        "customer_stated": "비밀번호를 바꿔 로그인하려 6번 인증했으나 마지막에서 모두 튕기고 보안 스텝과 오류가 많다",
-        "inferred_cause": "추론: 비밀번호 변경 후 로그인 인증 플로우 마지막 단계에서 반복 실패(튕김)",
-        "recovery_outcome": "실패",
-        "evidence": "비번 바꿔서 로그인하려고 6번 인증했는데 다 마지막에서 튕김",
-        "source_url": "https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=ko"
-      },
       "인증 시도 실패": {
-        "review_id": "gp_89105d8e-3746-4b8d-8b7d-7ce53a73ef20",
-        "platform": "Google Play",
-        "date": "2026-07-12",
+        "review_id": "as_14603294526",
+        "platform": "App Store",
+        "date": "2026-09-28",
         "rating": "1",
-        "customer_stated": "비밀번호를 바꿔 로그인하려 6번 인증했으나 마지막에서 모두 튕기고 보안 스텝과 오류가 많다",
-        "inferred_cause": "추론: 비밀번호 변경 후 로그인 인증 플로우 마지막 단계에서 반복 실패(튕김)",
+        "customer_stated": "모바일 신분증 안면 인증 시 정면을 봐도 얼굴을 인식 못하고 계속 실패한다",
+        "inferred_cause": "추론: 안면인식 미작동으로 모바일 신분증 발급·이용 실패",
         "recovery_outcome": "실패",
-        "evidence": "비번 바꿔서 로그인하려고 6번 인증했는데 다 마지막에서 튕김",
-        "source_url": "https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=ko"
+        "evidence": "모바일민증 얼굴 인증 쳐하는데 정면 봐도 인식 못해",
+        "source_url": "https://apps.apple.com/kr/app/id1258016944"
+      },
+      "준비사항 및 절차 안내 부족": {
+        "review_id": "as_14617748651",
+        "platform": "App Store",
+        "date": "2026-10-01",
+        "rating": "1",
+        "customer_stated": "확인 기한이 한 달 남았는데 그 전에 사용할 수 있는 버튼은 안 만들고 '지금 확인하기'만 만들어놨다",
+        "inferred_cause": "추론: 고객확인(본인확인) 미완료 전까지 이용 제한 UI로 기존 이용 차단 체감",
+        "recovery_outcome": "미상",
+        "evidence": "본인 확인 안하면 10월 30일부터 사용정지 된다면서 '지금 확인하기' 만 만들어놨어요?",
+        "source_url": "https://apps.apple.com/kr/app/id1258016944"
       },
       "복구 절차 중단": {
-        "review_id": "gp_89105d8e-3746-4b8d-8b7d-7ce53a73ef20",
-        "platform": "Google Play",
-        "date": "2026-07-12",
+        "review_id": "as_14617748651",
+        "platform": "App Store",
+        "date": "2026-10-01",
         "rating": "1",
-        "customer_stated": "비밀번호를 바꿔 로그인하려 6번 인증했으나 마지막에서 모두 튕기고 보안 스텝과 오류가 많다",
-        "inferred_cause": "추론: 비밀번호 변경 후 로그인 인증 플로우 마지막 단계에서 반복 실패(튕김)",
+        "customer_stated": "확인 기한이 한 달 남았는데 그 전에 사용할 수 있는 버튼은 안 만들고 '지금 확인하기'만 만들어놨다",
+        "inferred_cause": "추론: 고객확인(본인확인) 미완료 전까지 이용 제한 UI로 기존 이용 차단 체감",
+        "recovery_outcome": "미상",
+        "evidence": "본인 확인 안하면 10월 30일부터 사용정지 된다면서 '지금 확인하기' 만 만들어놨어요?",
+        "source_url": "https://apps.apple.com/kr/app/id1258016944"
+      },
+      "복구 완료 이후 이용 불가": {
+        "review_id": "gp_7788f73d-5dd8-4939-a56e-f907e1a020c5",
+        "platform": "Google Play",
+        "date": "2026-10-02",
+        "rating": "1",
+        "customer_stated": "고객정보 확인 기한이 10월 30일인데 신분증이 없으면 그 전에도 앱을 아예 못 쓰게 막는다",
+        "inferred_cause": "추론: 고객확인(KYC) 재이행 미완료로 기존 계정 이용 제한",
         "recovery_outcome": "실패",
-        "evidence": "비번 바꿔서 로그인하려고 6번 인증했는데 다 마지막에서 튕김",
+        "evidence": "고객정보 확인 기한이 10월 30일 까지면 쓸수는 있게 해야지 신분증 없으면 걍 앱 쓰지도 못하게",
         "source_url": "https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=ko"
+      },
+      "반복 인증 요구": {
+        "review_id": "as_14673070479",
+        "platform": "App Store",
+        "date": "2026-10-16",
+        "rating": "1",
+        "customer_stated": "만료 전인데도 인증서 갱신 안내가 반복되고 갱신해도 며칠째 오류로 다른 기능을 못 쓴다",
+        "inferred_cause": "",
+        "recovery_outcome": "실패",
+        "evidence": "인증서 갱신하려고 하니 오류만 며칠째 계속입니다 KC2201",
+        "source_url": "https://apps.apple.com/kr/app/id1258016944"
       },
       "고객지원 이후 미해결": {
         "review_id": "gp_15581a4c-5a5b-474a-8327-f0326821e8f4",
@@ -54670,28 +54703,6 @@
         "recovery_outcome": "실패",
         "evidence": "패턴 잊어버려서 못 들어가고 있음",
         "source_url": "https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=ko"
-      },
-      "복구 완료 이후 이용 불가": {
-        "review_id": "as_14551158824",
-        "platform": "App Store",
-        "date": "2026-09-14",
-        "rating": "1",
-        "customer_stated": "폰도 본인 명의이고 PASS도 개명 후 이름으로 인증하는데 이름·주민번호로 본인확인이 안 되는 프로세스가 이해 안 된다",
-        "inferred_cause": "추론: 9년 전 개명·과거 번호 불일치로 기존 계정 본인확인 실패, 탈퇴/재가입 상태 꼬임",
-        "recovery_outcome": "실패",
-        "evidence": "그때 당시 사용하던 계좌번호 확인하니 탈퇴했다하고 재가입하려 카뱅로그인하려하면 사용중인 고객이라 뜨고",
-        "source_url": "https://apps.apple.com/kr/app/id1258016944"
-      },
-      "준비사항 및 절차 안내 부족": {
-        "review_id": "as_14617748651",
-        "platform": "App Store",
-        "date": "2026-10-01",
-        "rating": "1",
-        "customer_stated": "확인 기한이 한 달 남았는데 그 전에 사용할 수 있는 버튼은 안 만들고 '지금 확인하기'만 만들어놨다",
-        "inferred_cause": "추론: 고객확인(본인확인) 미완료 전까지 이용 제한 UI로 기존 이용 차단 체감",
-        "recovery_outcome": "미상",
-        "evidence": "본인 확인 안하면 10월 30일부터 사용정지 된다면서 '지금 확인하기' 만 만들어놨어요?",
-        "source_url": "https://apps.apple.com/kr/app/id1258016944"
       }
     },
     "monthly_trend": [
@@ -54740,6 +54751,7 @@
     ],
     "transaction_blocked_reviews": 73,
     "manual_review_count": 105,
-    "standard_note": "최종 단일 기준: 전체 유효 1,457(06-01~12-03) → 불편 1,293 → 인증 접근 불편 92(is_account_access∩불편) → 기존 계정 복구 33(엄격). 상위 미포함 리뷰는 하위 집계 안 함."
+    "standard_note": "최종 단일 기준: 전체 유효 1,457(06-01~12-03) → 불편 1,293 → 인증 접근 불편 92(is_account_access∩불편) → 기존 고객 인증 및 금융 서비스 접근 불편 33(엄격, 핵심 접근·복구 19 + 금융서비스 접근 14). 상위 미포함 리뷰는 하위 집계 안 함.",
+    "clusters_v1_note": "problem_clusters.csv(_v1)는 v1.0 분석(12그룹) 결과로, 최신 전수(v2) 집계·계정복구 재분류와 혼용하지 않음."
   }
 }

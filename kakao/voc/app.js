@@ -583,8 +583,8 @@ function renderFinal(){
   <div class="kpis">
     <div class="kpi"><div class="l">전체 불편 리뷰</div><div class="v">${num(F.discomfort_reviews)}</div><div class="d">${F.discomfort_ratio}% (표본 불만편향)</div></div>
     <div class="kpi"><div class="l">인증 접근 불편</div><div class="v">${num(F.auth_access_discomfort)}</div><div class="d">불편의 ${(F.auth_access_discomfort/F.discomfort_reviews*100).toFixed(1)}% (단일기준)</div></div>
-    <div class="kpi accent"><div class="l">🔑 기존 계정 복구(엄격)</div><div class="v">${num(ar.existing_account_recovery)}</div><div class="d">인증접근의 <b>${ar.ratio_recovery_of_auth}%</b> / 불편의 ${ar.ratio_recovery_of_discomfort}%</div></div>
-    <div class="kpi"><div class="l">접근 차단 / 복구 실패</div><div class="v">${num(ar.access_blocked)}<small>/${ar.recovery_failed}</small></div></div>
+    <div class="kpi accent"><div class="l">🔑 기존 고객 인증·금융서비스 접근 불편</div><div class="v">${num(ar.existing_account_recovery)}</div><div class="d">핵심 접근·복구 <b>${ar.core_19}</b> + 금융서비스 ${ar.core_other_14} · 인증접근의 ${ar.ratio_recovery_of_auth}%</div></div>
+    <div class="kpi"><div class="l">접근 차단 / 복구 실패 관측</div><div class="v">${num(ar.access_blocked)}<small>/${ar.recovery_failed}</small></div><div class="d">관측 건수(실패율 아님)</div></div>
     <div class="kpi"><div class="l">최근 30 / 90일</div><div class="v">${num(ar.recent_30d)}<small>/${ar.recent_90d}</small></div><div class="d">기존 계정 복구</div></div>
     <div class="kpi"><div class="l">별도·검토</div><div class="v">${num((ar.buckets['목적 미상 인증 실패']||0)+(ar.buckets['신규 가입 실패']||0)+(ar.buckets['보안검사 차단']||0))}</div><div class="d">별도 집합 + 검토 ${ar.review_needed}</div></div>
   </div>
@@ -593,14 +593,14 @@ function renderFinal(){
     <div class="card"><h3>불편 세부 영역 (12, 다중분류)</h3><div class="cap">불편 ${num(F.discomfort_reviews)}건 · 영역 태그 총 ${F.total_area_tags}개 (리뷰수≠태그수) · 막대 클릭 시 리뷰</div><div class="chart" id="chArea"></div></div>
   </div>
   <div class="grid g2" style="margin-top:16px">
-    <div class="card"><h3>🔑 기존 계정 복구 — C.고객 불편 유형 (다중)</h3><div class="cap">엄격 ${ar.existing_account_recovery}건 · 고객언급 ${ar.customer_stated}/추론 ${ar.with_inferred_cause} 분리 · 막대 클릭 시 대표 VOC</div><div class="chart" id="chProb"></div></div>
-    <div class="card"><h3>계정 접근 bucket 분해 (엄격 분리)</h3><div class="cap">범위 임의 확대·수치 부풀림 없음 · 기존 복구만 집계</div><div class="chart" id="chBucket"></div>
+    <div class="card"><h3>🔑 기존 고객 접근 불편 — C.고객 불편 유형 (다중)</h3><div class="cap">엄격 ${ar.existing_account_recovery}건(핵심 ${ar.core_19}+금융 ${ar.core_other_14}) · 고객언급 ${ar.customer_stated}/추론 ${ar.with_inferred_cause} 분리 · 막대 클릭 시 대표 VOC</div><div class="chart" id="chProb"></div></div>
+    <div class="card"><h3>계정 접근 bucket 분해 (엄격 분리)</h3><div class="cap">92 vs 94 검산: ${ar.reconcile_92_94.formula} · bucket·is_account_access 독립 축</div><div class="chart" id="chBucket"></div>
       <div style="margin-top:10px" class="mini"><b>A.목적</b> ${GOALS_TOP(ar.axis_goal)} · <b>B.수단</b> ${GOALS_TOP(ar.axis_method)}</div></div>
   </div>
   <div class="card" style="margin-top:16px"><h3>⚖️ 있는 그대로의 결론 (기획 방향에 맞춰 왜곡 안 함)</h3>
-    <div class="kv"><span class="k">핵심</span>기존 고객 계정 복구는 <b>인증 접근 불편의 ${ar.ratio_recovery_of_auth}%</b>, <b>전체 불편의 ${ar.ratio_recovery_of_discomfort}%</b>. 엄격 적용 시 72→<b>${ar.existing_account_recovery}건</b>으로 축소(보안검사·목적미상·신규가입·광고 제외).</div>
-    <div class="kv"><span class="k">함의</span>데이터는 '계정 복구가 전체 1순위'를 뒷받침하지 않음. 단 복구 실패 ${ar.recovery_failed}·접근 차단 ${ar.access_blocked}건으로 영향 크고, 세부는 복구 절차 중단·반복 인증 요구·인증 시도 실패가 핵심.</div>
-    <div class="kv"><span class="k">106 vs 116</span>106=전수 LLM auth=yes 플래그(1,490) / 116=영역 다중태그(uncertain 포함). 최종 단일 기준 = <b>인증 접근 불편 ${F.auth_access_discomfort}건</b>(is_account_access∩불편, 기간필터).</div>
+    <div class="kv"><span class="k">핵심</span>기존 고객 인증·금융서비스 접근 불편은 <b>인증 접근 불편의 ${ar.ratio_recovery_of_auth}%</b>, <b>전체 불편의 ${ar.ratio_recovery_of_discomfort}%</b>. 엄격 적용 시 72→<b>${ar.existing_account_recovery}건</b>(핵심 ${ar.core_19}+금융 ${ar.core_other_14})으로 축소.</div>
+    <div class="kv"><span class="k">함의</span>데이터는 '계정 복구가 전체 1순위'를 뒷받침하지 않음. 단 <b>복구 실패 관측 ${ar.recovery_failed}건·접근 차단 ${ar.access_blocked}건</b>(관측 건수이며 서비스 복구 실패율 아님), 세부는 복구 절차 중단·반복 인증 요구·인증 시도 실패가 핵심.</div>
+    <div class="kv"><span class="k">기준 통일</span>인증 auth=yes는 기간필터 후 <b>103</b>(과거 106은 1,490 기준·폐기). 최종 단일 기준 = <b>인증 접근 불편 ${F.auth_access_discomfort}건</b>(is_account_access∩불편). problem_clusters_v1.csv는 v1.0(혼용 금지).</div>
     <div class="kv"><span class="k">별도 제공</span>목적 미상 인증 실패·보안검사 차단·신규 가입 → auth_access_other.csv · 수동검수 ${num(F.manual_review_count)}건 → manual_review_list.csv</div>
   </div>
   <div class="card" style="margin-top:16px"><h3>불편 성격 분류 규칙(공개)</h3><div id="natRules"></div></div>
@@ -622,7 +622,8 @@ function renderFinal(){
   mkChart('chProb',{grid:{...baseGrid,left:150},tooltip:{trigger:'axis'},xAxis:{type:'value',...AX},yAxis:{type:'category',inverse:true,data:si.map(x=>x.s),...AX,axisLabel:{...AX.axisLabel,width:140,overflow:'truncate'}},
     series:[{type:'bar',data:si.map(x=>x.n),itemStyle:{color:'#E6A700',borderRadius:[0,4,4,0]},label:{show:true,position:'right',fontSize:11,color:'#6B7075'}}]}).on('click',p=>{const s=si[p.dataIndex];if(s)openRecovSample(s.s);});
   const bk=Object.entries(ar.buckets).sort((a,b)=>b[1]-a[1]);
-  mkChart('chBucket',{grid:{...baseGrid,left:120},tooltip:{trigger:'axis'},xAxis:{type:'value',...AX},yAxis:{type:'category',inverse:true,data:bk.map(x=>x[0]),...AX,axisLabel:{...AX.axisLabel,width:110,overflow:'truncate'}},
+  const bkLabel=k=>k==='기존 계정 복구'?'기존 고객 접근 불편':k;
+  mkChart('chBucket',{grid:{...baseGrid,left:120},tooltip:{trigger:'axis'},xAxis:{type:'value',...AX},yAxis:{type:'category',inverse:true,data:bk.map(x=>bkLabel(x[0])),...AX,axisLabel:{...AX.axisLabel,width:110,overflow:'truncate'}},
     series:[{type:'bar',data:bk.map(x=>x[1]),itemStyle:{color:(p)=>bk[p.dataIndex][0]==='기존 계정 복구'?'#E6A700':'#C9CDD2',borderRadius:[0,4,4,0]},label:{show:true,position:'right',fontSize:11,color:'#6B7075'}}]});
   $('#natRules').innerHTML=Object.entries(F.nature_rules).map(([k,v])=>`<div class="kv"><span class="k">${esc(k)}</span>${esc(v)}</div>`).join('');
 }
@@ -637,7 +638,7 @@ function openRecovSample(sub){
     <div class="sec"><div class="lbl">근거(원문 구절)</div><div class="quote"><div class="qtext">"${esc(s.evidence||'')}"</div>
       <div class="mini" style="margin-top:6px">${esc(s.platform||'')} · ${esc(s.date||'')} · ★${esc(s.rating||'')} · ID ${esc(s.review_id||'')} ${s.source_url?`· <a href="${esc(s.source_url)}" target="_blank" rel="noopener">출처 ↗</a>`:''}</div></div></div>
     <div class="mini">※ 불편유형별 대표 1건. 전체는 login_recovery_voc.csv</div>`;
-  openDrawer(`기존 계정 복구: ${sub}`,'대표 VOC · 고객언급 vs 추론 분리',body);
+  openDrawer(`기존 고객 접근 불편: ${sub}`,'대표 VOC · 고객언급 vs 추론 분리',body);
 }
 
 function renderReport(){
@@ -686,7 +687,7 @@ function o_period(){return DATA.meta.base_period[0]+' ~ '+DATA.meta.base_period[
 /* ================= DATA MANAGEMENT ================= */
 function renderData(){
   const o=DATA.overview,m=DATA.meta,v=DATA.validation;
-  const files=['reviews_classified_v2.csv','authentication_voc_v2.csv','authentication_uncertain_v2.csv','reviews_classified.csv','authentication_voc.csv','problem_clusters.csv','voc_summary.csv'];
+  const files=['reviews_final_classified.csv','login_recovery_voc.csv','auth_access_other.csv','authentication_voc_v2.csv','manual_review_list.csv','problem_clusters_v1.csv','voc_summary.csv'];
   const c=$('#content');
   c.innerHTML=disclaimer()+`
   <div class="grid g2">
