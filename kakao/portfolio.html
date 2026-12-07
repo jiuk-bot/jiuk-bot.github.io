@@ -1207,6 +1207,10 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
       .c6-obs{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; } @media(max-width:720px){ .c6-obs{ grid-template-columns:1fr; } }
       .c6-ob{ background:#20242a; border:1px solid var(--line); border-radius:14px; padding:17px 18px; } .c6-ob svg{ width:28px; height:28px; stroke:var(--signal); margin-bottom:10px; } .c6-ob .t{ font-size:14px; font-weight:800; color:var(--ink); } .c6-ob .d{ font-size:13px; color:var(--mute); margin-top:6px; line-height:1.55; } .c6-ob .d b{ color:var(--ink); }
       .c6-hyp{ margin-top:14px; background:rgba(254,229,0,.08); border:1px solid #4a4b2e; border-left:3px solid var(--signal); border-radius:12px; padding:14px 16px; font-size:14.5px; color:var(--ink); line-height:1.6; } .c6-hyp b{ color:var(--signal); }
+      .c6-stat2{ display:grid; grid-template-columns:1fr 1fr; gap:12px; } @media(max-width:600px){ .c6-stat2{ grid-template-columns:1fr; } }
+      .c6-st{ background:#20242a; border:1px solid var(--line); border-radius:14px; padding:20px 22px; } .c6-st .k{ font-size:13px; font-weight:800; color:var(--mute); } .c6-st .n{ font-size:46px; font-weight:800; color:var(--signal); letter-spacing:-.03em; line-height:1; margin:8px 0 5px; } .c6-st .d{ font-size:12px; color:var(--dim); } .c6-st.zero .n{ color:#ff9b9b; }
+      .c6-q{ margin-top:14px; background:rgba(254,229,0,.06); border:1px solid #4a4b2e; border-radius:14px; padding:18px 20px; } .c6-q .ql{ font-size:12px; font-weight:800; color:var(--signal); letter-spacing:.04em; } .c6-q .qq{ font-size:19px; font-weight:800; color:var(--ink); margin:7px 0 8px; line-height:1.4; } .c6-q .qd{ font-size:13.5px; color:var(--mute); line-height:1.6; margin:0; } .c6-q .qd b{ color:var(--ink); }
+      .c6-obs2{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; } @media(max-width:600px){ .c6-obs2{ grid-template-columns:1fr; } }
       .c6-jrny{ display:grid; gap:12px; }
       .c6-jr{ background:#20242a; border:1px solid var(--line); border-radius:14px; padding:16px 18px; } .c6-jr .jt{ font-size:13px; font-weight:800; margin-bottom:12px; } .c6-jr.asis .jt{ color:#ff9b9b; } .c6-jr.tobe .jt{ color:var(--signal); }
       .c6-steps{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; } .c6-steps .st{ background:#2a2f36; border:1px solid var(--line); border-radius:10px; padding:10px 14px; font-size:13.5px; font-weight:700; color:var(--ink); }
@@ -1406,13 +1410,17 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
       <div class="body">
 
         <div class="sec">
-          <div class="sh"><span class="bar"></span>문제 발견 — 고객 행동 데이터로 병목을 찾았습니다</div>
-          <div class="c6-obs">
-            <div class="c6-ob"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><path d="M7 14l3-3 3 2 4-6"/></svg><div class="t">GA4 분석</div><div class="d">예약 페이지 조회는 있었지만 <b>온라인 결제 0건</b>.</div></div>
-            <div class="c6-ob"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="7" height="16" rx="1.5"/><rect x="13.5" y="4" width="7" height="16" rx="1.5"/></svg><div class="t">경쟁사 분석</div><div class="d">확인한 경쟁 서비스는 <b>페이지에서 바로 예약·결제</b> 가능.</div></div>
-            <div class="c6-ob"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg><div class="t">고객 행동 관찰</div><div class="d">당일에도 <b>예약 가능 시간대가 빠르게 소진</b>.</div></div>
+          <div class="sh"><span class="bar"></span>데이터 기반 문제 발견 — 유입은 확보했지만, 결제가 발생하지 않았습니다</div>
+          <div class="c6-stat2">
+            <div class="c6-st"><div class="k">GA4 예약 페이지 조회</div><div class="n">1,698건</div><div class="d">유입은 충분히 발생</div></div>
+            <div class="c6-st zero"><div class="k">페이지 내 온라인 결제</div><div class="n">0건</div><div class="d">고객센터 경유 예약과는 별개</div></div>
           </div>
-          <div class="c6-hyp"><b>개선 가설</b> — 결제 전 고객센터 문의가 필요한 구조가 고객의 예약·결제를 방해할 수 있다고 판단했습니다.</div>
+          <div class="c6-q"><div class="ql">기획자의 고민</div><div class="qq">“유입을 더 늘려야 할까, 결제 과정을 개선해야 할까?”</div><p class="qd">충분한 노출에도 결제가 없어, 추가 광고 집행보다 <b>서비스 이용 과정의 문제</b>를 먼저 살펴봤습니다.</p></div>
+          <div class="c6-obs2">
+            <div class="c6-ob"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg><div class="t">고객 수요 확인</div><div class="d">오전에 비어 있던 예약 시간대가 오후엔 대부분 마감 · 당일에도 빠르게 예약이 결정되는 서비스.</div></div>
+            <div class="c6-ob"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="7" height="16" rx="1.5"/><rect x="13.5" y="4" width="7" height="16" rx="1.5"/></svg><div class="t">경쟁 서비스 비교</div><div class="d">경쟁사는 <b>페이지 내 즉시 예약·결제</b>, 자사는 <b>고객센터 문의 후 예약·결제</b> — 결제 동선 차이를 발견.</div></div>
+          </div>
+          <div class="c6-hyp"><b>최종 판단</b> — 추가 유입 확보보다 <b>결제 동선 개선</b>이 우선이라고 판단했습니다.<br><span style="display:inline-block;margin-top:6px;color:var(--mute);font-size:13.5px;font-weight:400;"><b style="color:var(--signal);font-weight:800;">개선 가설</b> · 고객센터 문의 단계를 줄이면, 고객이 예약을 결정한 순간 바로 결제할 수 있을 것이다.</span></div>
         </div>
 
         <div class="sec">
