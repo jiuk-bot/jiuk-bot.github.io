@@ -282,7 +282,11 @@ function render(){
       '<div class="stxt">서버에서 변경 성공을 확인했어요.</div>'+
       '<div class="scard" style="background:#fff8e0;"><div class="lab" style="color:#8a6d00;">참고</div><div class="val" style="font-size:13.5px;color:#3c434c;font-weight:600;">'+
         (m.accessRestored? '로그인·금융 서비스 접근까지 확인됐어요.' : '로그인·금융 서비스 복귀는 별도로 확인이 필요해요. (변경 성공 ≠ 접근 성공)')+'</div></div>'+
-      '<div class="spacer"></div>'+ actsHtml([{t:'기존 화면으로 돌아가기', cls:'primary', fn:"resetScenario()"}]); }
+      '<div class="spacer"></div>'+ actsHtml([{t:'기존 서비스 화면으로 돌아가기', cls:'primary', fn:"goHome()"}]); }
+  else if(ui==='UI-HOME'){ h = head('UI-HOME') + chip('ok','복구 완료 · 서비스 복귀') +
+      '<div class="sh2">기존 서비스 화면으로 돌아왔어요</div>'+
+      '<div class="stxt">원래 이용하려던 화면으로 복귀했어요. <b>인증 단계는 다시 표시되지 않습니다.</b></div>'+
+      '<div class="spacer"></div>'+ '<p class="ph-hint" style="text-align:center;">다시 체험하려면 오른쪽 Inspector의 ‘시나리오 초기화’를 사용하세요.</p>'; }
   else if(ui==='UI-EXIT'){ var restricted=(m.authState==='RESTRICTED'||m.authState==='RETRY_LIMIT');
     h = head('UI-EXIT') + '<div class="sh2">안전하게 종료했어요</div>'+
       '<div class="stxt">진행을 종료했어요. 아직 복구가 <b>완료로 확정된 것은 아니에요.</b>'+(restricted?' 계정 보호를 위해 재시도 대신 공식 지원으로만 이어집니다.':' 다시 시도하면 최신 상태를 다시 확인해요.')+'</div>'+
@@ -292,10 +296,17 @@ function render(){
   s.innerHTML=h;
   // 실제로 렌더된 허용행동 버튼(doAction 토큰) 기록 → 자동 점검에서 안전필터와 실비교
   S.renderedActions = (h.match(/doAction\('([A-Z_]+)'\)/g)||[]).map(function(x){ return x.replace(/doAction\('/,'').replace(/'\)/,''); });
+  // 전체 고객 CTA(모든 onclick 함수) 기록 → QA가 doAction 외 CTA(송금 유도 등)까지 검사
+  S.renderedButtons = (h.match(/onclick="([a-zA-Z]+)\(/g)||[]).map(function(x){ return x.replace(/onclick="/,'').replace(/\($/,''); });
 }
 
 /* ===== 액션 ===== */
-function confirmPayment(){ go('UI-02');
+function goHome(){ emit('return_to_service','after=recovery, auth_step=hidden'); go('UI-HOME'); }   // 복구 완료 후 복귀 → 본인확인 재표시 금지
+function confirmPayment(){
+  // 송금 확인은 송금 안내 화면(UI-09A)에서만 · 제한/불명확 상태에선 호출 자체 차단
+  if(S.ui!=='UI-09A'){ log('warn','차단: 송금 확인은 송금 안내 화면에서만 가능'); return; }
+  if(['RESTRICTED','RETRY_LIMIT','LOOKUP_FAILED','EXPIRED','METHOD_UNAVAILABLE','PENDING'].indexOf(S.mock.authState)>=0){ log('warn','차단: 현재 상태에서 송금 유도 금지'); go('UI-02'); lookup('recheck', function(){ go(resolveResult(S.issue||'OTHER')); }); return; }
+  go('UI-02');
   lookup('confirm_payment', function(){ var m=S.mock;
     if(m.paymentState==='CONFIRMED'){ emit('payment_confirmed','proceed=existing_auth'); go('UI-04'); }
     else if(m.paymentState==='NOT_CONFIRMED'){ go('UI-03B'); }
@@ -366,8 +377,11 @@ function setScenario(id){ var sc=SCENARIOS[id]; if(!sc) return; S.scenId=id; S.i
   document.getElementById('log').innerHTML='';
   log('st','시나리오 설정 → '+sc.label+' ('+sc.authState+' / '+sc.paymentState+')');
   emit('recovery_case_started','failure_source=demo');
-  if(sc.flow==='auth' || sc.flow==='done') go('UI-04');   // 본인확인→변경 흐름 (완료는 서버확정 시에만)
-  else go('UI-09A');
+  // 초기 진입 라우팅: 제한/고위험·만료·조회실패·대체수단·송금 불명확(PENDING)은 송금 유도 화면(UI-09A) 금지 → 상태 조회로 진입
+  var statusEntry = ['RESTRICTED','RETRY_LIMIT','LOOKUP_FAILED','EXPIRED','METHOD_UNAVAILABLE','PENDING'].indexOf(sc.authState)>=0;
+  if(sc.flow==='auth' || sc.flow==='done') go('UI-04');          // 본인확인→변경 흐름 (완료는 서버확정 시에만)
+  else if(statusEntry){ go('UI-02'); lookup('initial_state_check', function(){ go(resolveResult(S.issue||'OTHER')); }); }
+  else go('UI-09A');                                              // 정상·계좌오류(ACTIVE)만 송금 안내 진입
   renderScenList();
 }
 function resetScenario(){ if(S.scenId) setScenario(S.scenId); }
@@ -402,6 +416,11 @@ function renderSelfTest(){
     var ra=S.renderedActions||[], extra=ra.filter(function(x){ return btns.indexOf(x)<0; });
     t('화면 허용행동 버튼 ⊆ 안전필터 ('+(extra.length?'위반:'+extra.join(','):'일치')+')', extra.length===0);
   }
+  // 전체 고객 CTA 검사(doAction 외 포함): 송금 유도(confirmPayment)는 UI-09A에서만
+  var rb=S.renderedButtons||[]; var hasPay=rb.indexOf('confirmPayment')>=0;
+  if(ui && ui!=='UI-02') t('전체 CTA 상태 적합 · 송금 유도는 UI-09A에서만', !hasPay || ui==='UI-09A');
+  if(['RESTRICTED','RETRY_LIMIT','LOOKUP_FAILED','EXPIRED','METHOD_UNAVAILABLE','PENDING'].indexOf(m.authState)>=0 && ui && ui!=='UI-02')
+    t('제한/불명확 진입화면에 송금 유도 없음', !hasPay);
   el.innerHTML = rows.length? rows.join('') : '<div class="row"><span>해당 화면 점검 항목 없음</span><span class="pass">—</span></div>';
 }
 function renderQA(){ var sc=SCENARIOS[S.scenId]||{}; var QA={'01':'정상 → 도움말 강제 없음','02':'타행 복귀 → 자동 오류화면 없음','03':'요청 유효 → 타행 원인 미확인','04':'송금 후 미확인 → 추가 송금 금지','05':'입금 ↔ 본인확인 상태 분리','06':'만료+미확인 → 새 요청 미노출','07':'만료+안전조건 → 새 요청 확인만','08':'조회 타임아웃 → 성공표시 금지','09':'상태 누락 → 안전 기본 분기','10':'송금 어려움 → 허용 대체수단만','11':'영상통화 불가 → 안전 종료·지원','12':'제한/고위험 → 우회 불가','14':'새 요청 연타/늦은 응답 → 재검증','15':'타행 오류 → 자사 원인 미판정','18':'본인확인만 성공 → 완료화면 미노출','19':'변경 실패/타임아웃 → 안전 경로','20':'변경 성공 → 로그인 완료와 구분'};
