@@ -67,6 +67,20 @@
   .cyc{ display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
   .cyc span{ font-size:11.5px; font-weight:700; background:var(--panel2); border:1px solid var(--line); border-radius:999px; padding:7px 12px; color:var(--mute); }
   .cyc .ar{ color:var(--dim); align-self:center; }
+  .axes{ display:flex; gap:7px; flex-wrap:wrap; margin:12px 0 2px; }
+  .axis{ font-size:10.5px; font-weight:700; border-radius:8px; padding:5px 10px; background:var(--panel); border:1px solid var(--line); }
+  .axis b{ color:var(--dim); font-weight:800; } .axis span{ color:var(--ink); }
+  .revagg{ display:flex; gap:8px; flex-wrap:wrap; margin-top:13px; }
+  .revagg .a{ font-size:12px; font-weight:800; border-radius:999px; padding:6px 13px; background:var(--panel2); border:1px solid var(--line); color:var(--mute); }
+  .revagg .a b{ font-variant-numeric:tabular-nums; color:var(--ink); } .revagg .a.on{ border-color:var(--y); }
+  .task{ display:grid; grid-template-columns:1fr auto auto; gap:12px; align-items:center; background:var(--panel2); border:1px solid var(--line); border-radius:11px; padding:11px 13px; margin-top:9px; }
+  .task .tt{ font-size:13px; font-weight:800; } .task .tt small{ display:block; color:var(--dim); font-weight:600; font-size:11px; margin-top:2px; }
+  .task .mon{ font-size:11.5px; font-weight:800; border-radius:999px; padding:6px 12px; cursor:pointer; border:1px solid var(--line); background:var(--panel); color:var(--mute); }
+  .task .mon.on{ background:rgba(57,192,138,.16); color:var(--ok); border-color:rgba(57,192,138,.4); }
+  .task .pri{ font-size:11px; font-weight:800; color:var(--dim); white-space:nowrap; }
+  .empty{ font-size:12px; color:var(--dim); padding:10px 2px; }
+  .reg{ font-size:12px; font-weight:800; border-radius:9px; padding:8px 13px; border:1px solid rgba(57,192,138,.4); background:rgba(57,192,138,.1); color:var(--ok); cursor:pointer; }
+  .reg:disabled{ opacity:.45; cursor:not-allowed; border-color:var(--line); background:var(--panel2); color:var(--dim); }
 </style>
 </head>
 <body>
@@ -116,9 +130,17 @@
 
     <div class="card">
       <h3><span class="id">A03·A04</span> 반복/신규 후보 · 근거·검수</h3>
-      <div class="cap">핵심 19건 AI 태그(다중 태그 · 합산 금지). 후보 승인과 실제 장애 확정은 구분. 검수는 로컬 데모 상태만 변경.</div>
+      <div class="cap">핵심 19건 AI 태그(다중 태그 · 합산 금지). 각 후보는 <b>목적·인증수단·불편유형 3축</b>으로 태깅하고, 고객 원문과 AI 추론을 분리합니다. 후보 승인과 실제 장애 확정은 구분.</div>
+      <div class="revagg" id="revagg"></div>
       <div id="candlist"></div>
       <p class="srcnote">다중 태그이므로 합산하지 않음(세 태그 중 하나 이상 18건 · 94.7%). ‘복구 실패 분류 10건·결과 미상 9건’은 실제 실패율이 아니라 AI 태그 분포. 원문은 일부 마스킹 발췌.</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="id">A04b</span> 개선 과제 보드 <span style="font-size:10.5px;font-weight:700;color:var(--warn);background:rgba(255,184,77,.14);border-radius:6px;padding:2px 8px;">운영 시뮬레이션</span></h3>
+      <div class="cap">담당자가 <b>승인</b>한 후보만 개선 과제로 등록 → 모니터링 대상 지정. 실제 과제 트래커 연동이 아닌 로컬 시뮬레이션이며, 과제 등록은 고객 인증 상태를 바꾸지 않습니다.</div>
+      <div id="taskboard"></div>
+      <p class="srcnote">승인 → 과제 등록 → 모니터링 지정 흐름만 시연합니다. 효과(복구 완료율 등) 수치는 내부 이벤트 확보 전까지 산출하지 않으며 가상 성과를 생성하지 않습니다.</p>
     </div>
   </section>
 
@@ -152,20 +174,27 @@
 /* 후보 데이터: 실제 공개 VOC 태그/대표 근거 (마스킹 발췌) */
 var CANDS = [
   { id:'c-repeat', title:'반복 인증 요구', sub:'핵심 19건 중 다중 태그', freq:'13건 · 68.4%', status:'approved',
-    cust:{ t:'고객 발췌(공개 리뷰)', p:'“결국 영상통화 했는데도 계속 패턴 인증만 뜸.”', meta:'09.01 Google Play · gp_b1e0601b… (일부 발췌)' },
-    ai:{ t:'AI 추론(가설 · 미확정)', p:'인증 결과와 목적(로그인) 완료가 분리되지 않아 반복 시도로 이어질 수 있음. 반복 인증에는 일반 앱 재로그인도 포함되어 모두 복구 문제는 아님.' } },
+    axes:{ purpose:'로그인·서비스 접근', method:'패턴+영상통화', issue:'반복 인증 요구' },
+    cust:{ t:'고객 원문 발췌(공개 리뷰)', p:'“결국 영상통화 했는데도 계속 패턴 인증만 뜸.”', meta:'09.01 Google Play · gp_b1e0601b… (일부 발췌)' },
+    ai:{ t:'AI 추론 가설(미확정)', p:'인증 결과와 목적(로그인) 완료가 분리되지 않아 반복 시도로 이어질 수 있음. 반복 인증에는 일반 앱 재로그인도 포함되어 모두 복구 문제는 아님.' } },
   { id:'c-abandon', title:'복구 절차 중단', sub:'핵심 19건 중 다중 태그', freq:'8건 · 42.1%', status:'pending',
-    cust:{ t:'고객 발췌(공개 리뷰)', p:'“소액금액 보내라고 해서 적혀있는 계좌로 보냈는데 확인도 안되고”', meta:'10.14 App Store · as_14667596415 (일부 발췌)' },
-    ai:{ t:'AI 추론(가설 · 미확정)', p:'송금 확인 실패 후 다음 행동이 불명확해 절차가 중단될 수 있음 → 중복 송금 방지·상태 조회 경로 필요. 타행 오류 원인은 자사가 확정 불가.' } },
+    axes:{ purpose:'인증 복구(송금 확인)', method:'소액 송금 확인', issue:'확인 실패·절차 중단' },
+    cust:{ t:'고객 원문 발췌(공개 리뷰)', p:'“소액금액 보내라고 해서 적혀있는 계좌로 보냈는데 확인도 안되고”', meta:'10.14 App Store · as_14667596415 (일부 발췌)' },
+    ai:{ t:'AI 추론 가설(미확정)', p:'송금 확인 실패 후 다음 행동이 불명확해 절차가 중단될 수 있음 → 중복 송금 방지·상태 조회 경로 필요. 타행 오류 원인은 자사가 확정 불가.' } },
   { id:'c-fail', title:'인증 시도 실패', sub:'핵심 19건 중 다중 태그', freq:'6건 · 31.6%', status:'pending',
-    cust:{ t:'고객 발췌(공개 리뷰)', p:'“6번 인증했는데 다 마지막에서 튕김” (요약)', meta:'07.12 Google Play · gp_89105d8e… (일부 발췌)' },
-    ai:{ t:'AI 추론(가설 · 미확정)', p:'반복 시도 후 진행 실패 → 상태 확인·지원 경로 안내 필요. 공개 리뷰 표본은 불만 편향, 실패율로 해석 불가.' } },
+    axes:{ purpose:'로그인·인증', method:'반복 인증 시도', issue:'시도 실패·튕김' },
+    cust:{ t:'고객 원문 발췌(공개 리뷰)', p:'“6번 인증했는데 다 마지막에서 튕김” (요약)', meta:'07.12 Google Play · gp_89105d8e… (일부 발췌)' },
+    ai:{ t:'AI 추론 가설(미확정)', p:'반복 시도 후 진행 실패 → 상태 확인·지원 경로 안내 필요. 공개 리뷰 표본은 불만 편향, 실패율로 해석 불가.' } },
   { id:'c-reset', title:'복구 진입 어려움 (신규 후보)', sub:'분류 범위 조정 중 식별', freq:'관측 소수 · 검토 필요', status:'held',
-    cust:{ t:'고객 발췌(공개 리뷰)', p:'비밀번호 초기화 전에도 로그인을 먼저 요구 (요약)', meta:'11.27 Google Play · gp_8442e277… (일부 발췌)' },
-    ai:{ t:'AI 추론(가설 · 미확정)', p:'복구 진입 전 로그인 요구로 어려움 가능 → 기존 도움말 진입·지원 보강 후보. 신규 후보 승인은 담당자 검수 필요.' } }
+    axes:{ purpose:'비밀번호 초기화', method:'로그인 선행 요구', issue:'복구 진입 장벽' },
+    cust:{ t:'고객 원문 발췌(공개 리뷰)', p:'비밀번호 초기화 전에도 로그인을 먼저 요구 (요약)', meta:'11.27 Google Play · gp_8442e277… (일부 발췌)' },
+    ai:{ t:'AI 추론 가설(미확정)', p:'복구 진입 전 로그인 요구로 어려움 가능 → 기존 도움말 진입·지원 보강 후보. 신규 후보 승인은 담당자 검수 필요.' } }
 ];
 var STLABEL={ pending:'검수 대기', approved:'승인', held:'보류', excluded:'제외' };
+var AXLABEL={ purpose:'목적', method:'인증수단', issue:'불편유형' };
+var TASKS=[]; // 승인 후보 → 개선 과제 (운영 시뮬레이션)
 
+function axesHtml(a){ return '<div class="axes">'+['purpose','method','issue'].map(function(k){ return '<span class="axis"><b>'+AXLABEL[k]+'</b> <span>'+(a&&a[k]||'—')+'</span></span>'; }).join('')+'</div>'; }
 function renderCands(){
   var el=document.getElementById('candlist'); el.innerHTML='';
   CANDS.forEach(function(c,i){
@@ -178,23 +207,45 @@ function renderCands(){
         '<div style="color:var(--dim);font-weight:800;">▾</div>'+
       '</div>'+
       '<div class="body">'+
-        '<div class="evi">'+
+        axesHtml(c.axes)+
+        '<div class="evi" style="margin-top:10px;">'+
           '<div class="evbox cust"><div class="t">'+c.cust.t+'</div><p>'+c.cust.p+'</p><div class="meta">'+c.cust.meta+'</div></div>'+
-          '<div class="evbox ai"><div class="t">'+c.ai.t+'</div><p>'+c.ai.p+'</p><div class="meta">근거 발췌와 AI 추론을 분리 표시 · 추론은 확정 아님</div></div>'+
+          '<div class="evbox ai"><div class="t">'+c.ai.t+'</div><p>'+c.ai.p+'</p><div class="meta">고객 원문과 AI 추론을 분리 표시 · 추론은 확정 아님</div></div>'+
         '</div>'+
         '<div class="revbtns">'+
           '<button onclick="review('+i+',\'approved\')">승인</button>'+
           '<button onclick="review('+i+',\'held\')">보류</button>'+
           '<button onclick="review('+i+',\'excluded\')">제외</button>'+
-          '<button onclick="review('+i+',\'pending\')">태그/상태 되돌리기</button>'+
+          '<button onclick="review('+i+',\'pending\')">상태 되돌리기</button>'+
+          '<button class="reg" id="reg-'+i+'" onclick="registerTask('+i+')"'+(c.status==='approved'?'':' disabled')+'>개선 과제로 등록</button>'+
         '</div>'+
-        '<div class="srcnote">검수는 <b>개선 과제 검토 상태만</b> 바꾸며, 고객의 실제 인증 상태를 변경하지 않습니다. (로컬 데모 상태)</div>'+
+        '<div class="srcnote">검수는 <b>개선 과제 검토 상태만</b> 바꾸며, 고객의 실제 인증 상태를 변경하지 않습니다. 승인 시에만 과제 등록이 가능합니다. (로컬 데모)</div>'+
       '</div>';
     el.appendChild(d);
   });
+  renderAgg(); renderTasks();
 }
 function toggleCand(i){ document.getElementById('cand-'+i).classList.toggle('open'); }
-function review(i,st){ CANDS[i].status=st; var s=document.getElementById('st-'+i); s.className='status '+st; s.textContent=STLABEL[st]; }
+function review(i,st){ CANDS[i].status=st; var s=document.getElementById('st-'+i); s.className='status '+st; s.textContent=STLABEL[st];
+  var rb=document.getElementById('reg-'+i); if(rb) rb.disabled=(st!=='approved'); renderAgg(); }
+function renderAgg(){ var c={pending:0,approved:0,held:0,excluded:0}; CANDS.forEach(function(x){ c[x.status]=(c[x.status]||0)+1; });
+  var order=['pending','approved','held','excluded'];
+  document.getElementById('revagg').innerHTML = '<span class="a" style="color:var(--dim)">검수 현황</span>'+ order.map(function(k){ return '<span class="a'+(c[k]?' on':'')+'">'+STLABEL[k]+' <b>'+c[k]+'</b></span>'; }).join('') + '<span class="a">등록 과제 <b>'+TASKS.length+'</b></span>';
+}
+function registerTask(i){ var c=CANDS[i]; if(c.status!=='approved') return;
+  if(TASKS.some(function(t){ return t.cand===i; })){ return; }
+  TASKS.push({ cand:i, title:c.title, axis:c.axes, monitor:false, id:'IMP-'+(TASKS.length+1) });
+  renderAgg(); renderTasks();
+}
+function toggleMonitor(tid){ var t=TASKS[tid]; if(t){ t.monitor=!t.monitor; renderTasks(); } }
+function renderTasks(){ var el=document.getElementById('taskboard'); if(!el) return;
+  if(!TASKS.length){ el.innerHTML='<div class="empty">승인된 후보가 없습니다. 위 후보를 <b>승인</b>한 뒤 ‘개선 과제로 등록’을 눌러보세요.</div>'; return; }
+  el.innerHTML = TASKS.map(function(t,ti){ return '<div class="task">'+
+    '<div class="tt">'+t.id+' · '+t.title+'<small>목적 '+t.axis.purpose+' · 수단 '+t.axis.method+' · 불편 '+t.axis.issue+'</small></div>'+
+    '<div class="pri">우선순위 검토 대상</div>'+
+    '<button class="mon'+(t.monitor?' on':'')+'" onclick="toggleMonitor('+ti+')">'+(t.monitor?'● 모니터링 지정됨':'모니터링 대상 지정')+'</button>'+
+  '</div>'; }).join('');
+}
 function setMode(m){
   document.getElementById('mode-real').classList.toggle('on', m==='real');
   document.getElementById('mode-virt').classList.toggle('on', m==='virt');
