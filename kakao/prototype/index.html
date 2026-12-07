@@ -75,6 +75,13 @@
   .selftest .pass{ color:var(--ok); font-weight:800; } .selftest .fail{ color:var(--bad); font-weight:800; }
   .qa{ font-size:11.5px; color:var(--mute); } .qa .row{ display:flex; justify-content:space-between; gap:10px; padding:3px 0; border-bottom:1px dashed var(--line); } .qa .lk{ color:var(--info); font-weight:700; }
   .matrix{ font-size:11px; width:100%; border-collapse:collapse; margin-top:4px; } .matrix th,.matrix td{ border:1px solid var(--line); padding:4px 7px; text-align:left; } .matrix th{ color:var(--mute); font-weight:700; background:var(--panel2); } .allow{ color:var(--ok); } .deny{ color:var(--bad); }
+  .story{ font-size:14.5px; line-height:1.6; color:var(--ink); } .story.y{ color:var(--y); font-weight:700; } .story b{ color:#fff; }
+  .isec.secure{ background:#2b2f26; border:1px solid #4a4030; border-radius:12px; padding:13px 15px 14px; margin-top:16px; } .isec.secure .h{ color:var(--y); }
+  .replay{ width:100%; margin-top:14px; font-size:14px; font-weight:800; border-radius:11px; padding:12px; border:1.5px solid var(--y); background:rgba(254,229,0,.1); color:var(--y); cursor:pointer; }
+  details.devpanel{ margin-top:16px; border-top:1px solid var(--line); padding-top:12px; }
+  details.devpanel>summary{ cursor:pointer; font-size:12px; font-weight:800; color:var(--dim); list-style:none; padding:8px 0; } details.devpanel>summary::-webkit-details-marker{ display:none; } details.devpanel>summary::before{ content:'▸ '; } details.devpanel[open]>summary::before{ content:'▾ '; }
+  details.devpanel .devbody{ opacity:.96; }
+  .scbtn{ text-align:center; }
 </style>
 </head>
 <body>
@@ -90,8 +97,7 @@
   <p class="note">
     <b>안전 고지:</b> 정적 웹 데모입니다. 실제 금융 API·본인확인·개인정보 입력·송금이 발생하지 않습니다.
     계좌는 <b>0000-00-XXXXXXX (가상 계좌)</b> 자리표시자이며 860원은 테스트 예시로 <b>실제 송금 금지</b>입니다.
-    고객 클릭은 가상 서버 권한을 바꾸지 않고, 서버 상태는 오른쪽 <b>PM Inspector</b>에서만 설정합니다.
-    모든 비동기 응답은 <b>requestVersion</b>으로 최신만 반영합니다.
+    오른쪽에서 <b>고객 상황을 선택</b>하면 해당 상황의 개선 기능을 체험할 수 있습니다. (개발·QA용 상세 검증은 하단 ‘상세 기능 검증’에서 확인)
   </p>
 
   <div class="stage">
@@ -101,38 +107,47 @@
     </div>
 
     <aside class="insp">
-      <h2>PM INSPECTOR <span class="k">· 가상 상태 (실제 정책/서버 아님)</span></h2>
-      <p class="lead">시나리오 선택 → 가상 서버 응답 설정. 화면 전이는 <b>단일 상태 테이블</b>로만 렌더되고, 허용 행동은 <b>서버 allowedActions ∩ 로컬 안전 규칙</b> 교집합입니다. 화면 버튼은 이 교집합으로만 생성됩니다.</p>
-      <div class="isec" style="border-top:none;padding-top:0;"><div class="h">시나리오 (10)</div><div class="scenwrap" id="scenlist"></div></div>
-      <div class="isec"><div class="h">현재 상태</div>
-        <dl class="igrid">
-          <dt>시나리오</dt><dd id="i-scen">—</dd><dt>화면 ID</dt><dd id="i-ui">—</dd>
-          <dt>고객 증상</dt><dd id="i-issue">—</dd><dt>authState</dt><dd id="i-auth">—</dd>
-          <dt>paymentState</dt><dd id="i-pay">—</dd><dt>goal</dt><dd id="i-goal">—</dd>
-          <dt>requestVersion</dt><dd id="i-ver">—</dd><dt>checkedAt</dt><dd id="i-checked">—</dd>
-        </dl>
-        <div class="h" style="margin-top:10px;">서버 확정 플래그</div>
-        <div class="flags" id="i-flags"></div>
-      </div>
-      <div class="isec"><div class="h">서버 allowedActions → 안전 필터 결과(=화면 버튼)</div>
-        <div id="i-server"></div><div style="margin-top:6px;"><span style="font-size:10.5px;color:var(--dim);">노출: </span><span id="i-safe"></span></div></div>
-      <div class="isec"><div class="h">적용 FR / POL</div><div id="i-fr"></div></div>
-      <div class="isec"><div class="h">상태별 허용 행동 매트릭스</div>
-        <table class="matrix"><thead><tr><th>행동</th><th>조건</th></tr></thead><tbody>
-          <tr><td>재조회·지원·종료</td><td class="allow">항상 허용(기본 안전경로) · 단 제한/고위험은 지원·종료만</td></tr>
-          <tr><td>추가 송금 유도</td><td class="deny">UNKNOWN·미확인·조회실패 금지</td></tr>
-          <tr><td>새 요청(CHECK_NEW_REQUEST)</td><td>EXPIRED/오류 + NOT_SENT 확정 + 정책 허용 모두 충족 시만</td></tr>
-          <tr><td>재시도·대체 우회</td><td class="deny">RETRY_LIMIT·RESTRICTED 금지</td></tr>
-        </tbody></table></div>
-      <div class="isec"><div class="h">상태 전이 · 이벤트 로그 (서버/앱 출처 표시)</div>
-        <div class="log" id="log"></div>
-        <div class="ictrl">
-          <button onclick="resetScenario()">시나리오 초기화</button>
-          <button onclick="reentry()">앱 이탈 후 재진입(최신 재조회)</button>
-          <button onclick="injectLate()">늦은 응답 주입(폐기 검증)</button>
-        </div></div>
-      <div class="isec"><div class="h">자동 점검 (현재 화면 ↔ 명세) · 실제 PASS/FAIL</div><div class="selftest" id="selftest"></div></div>
-      <div class="isec"><div class="h">QA 연결 (PRD 13·14장 · 설계 매핑)</div><div class="qa" id="qa"></div></div>
+      <h2>상황별 개선 기능 체험 <span class="k">· 고객 상황을 골라 개선 기능을 확인하세요</span></h2>
+      <div class="isec" style="border-top:none;padding-top:0;"><div class="h">고객 상황 선택 (10가지)</div><div class="scenwrap" id="scenlist"></div></div>
+      <div class="isec"><div class="h">고객이 겪는 문제</div><p class="story" id="st-problem">왼쪽에서 상황을 선택해보세요.</p></div>
+      <div class="isec"><div class="h">제공하는 해결 방법</div><p class="story" id="st-solution">—</p></div>
+      <div class="isec"><div class="h">이 기능의 기획 의도</div><p class="story y" id="st-intent">—</p></div>
+      <div class="isec secure"><div class="h">기존 보안 기준 유지</div><p class="story">인증 승인·보안 통과 기준은 그대로 둡니다. 개선한 것은 <b>실패 이후의 안내</b>뿐이며, 불필요한 재시도·중복 송금·보안 우회는 막습니다.</p></div>
+      <div class="ictrl"><button class="replay" onclick="resetScenario()">↺ 다시 체험하기</button></div>
+      <details class="devpanel">
+        <summary>상세 기능 검증 (개발·QA용) 펼치기</summary>
+        <div class="devbody">
+          <p class="lead" style="font-size:11.5px;margin:10px 0 0;">화면 전이는 단일 상태 테이블로만 렌더되고, 허용 행동은 서버 allowedActions ∩ 로컬 안전 규칙 교집합입니다.</p>
+          <div class="isec"><div class="h">현재 상태</div>
+            <dl class="igrid">
+              <dt>시나리오</dt><dd id="i-scen">—</dd><dt>화면 ID</dt><dd id="i-ui">—</dd>
+              <dt>고객 증상</dt><dd id="i-issue">—</dd><dt>authState</dt><dd id="i-auth">—</dd>
+              <dt>paymentState</dt><dd id="i-pay">—</dd><dt>goal</dt><dd id="i-goal">—</dd>
+              <dt>requestVersion</dt><dd id="i-ver">—</dd><dt>checkedAt</dt><dd id="i-checked">—</dd>
+            </dl>
+            <div class="h" style="margin-top:10px;">서버 확정 플래그</div><div class="flags" id="i-flags"></div>
+          </div>
+          <div class="isec"><div class="h">서버 allowedActions → 안전 필터 결과(=화면 버튼)</div>
+            <div id="i-server"></div><div style="margin-top:6px;"><span style="font-size:10.5px;color:var(--dim);">노출: </span><span id="i-safe"></span></div></div>
+          <div class="isec"><div class="h">적용 FR / POL</div><div id="i-fr"></div></div>
+          <div class="isec"><div class="h">상태별 허용 행동 매트릭스</div>
+            <table class="matrix"><thead><tr><th>행동</th><th>조건</th></tr></thead><tbody>
+              <tr><td>재조회·지원·종료</td><td class="allow">항상 허용(기본 안전경로) · 단 제한/고위험은 지원·종료만</td></tr>
+              <tr><td>추가 송금 유도</td><td class="deny">UNKNOWN·미확인·조회실패 금지</td></tr>
+              <tr><td>새 요청(CHECK_NEW_REQUEST)</td><td>EXPIRED/오류 + NOT_SENT 확정 + 정책 허용 모두 충족 시만</td></tr>
+              <tr><td>재시도·대체 우회</td><td class="deny">RETRY_LIMIT·RESTRICTED 금지</td></tr>
+            </tbody></table></div>
+          <div class="isec"><div class="h">상태 전이 · 이벤트 로그 (서버/앱 출처 표시)</div>
+            <div class="log" id="log"></div>
+            <div class="ictrl">
+              <button onclick="resetScenario()">시나리오 초기화</button>
+              <button onclick="reentry()">앱 이탈 후 재진입(최신 재조회)</button>
+              <button onclick="injectLate()">늦은 응답 주입(폐기 검증)</button>
+            </div></div>
+          <div class="isec"><div class="h">자동 점검 (현재 화면 ↔ 명세) · 실제 PASS/FAIL</div><div class="selftest" id="selftest"></div></div>
+          <div class="isec"><div class="h">QA 연결 (PRD 13·14장 · 설계 매핑)</div><div class="qa" id="qa"></div></div>
+        </div>
+      </details>
     </aside>
   </div>
 </div>
@@ -163,6 +178,19 @@ var SCENARIOS = {
   'reset-done': { label:'변경 성공', desc:'변경 완료·접근은 별도', authState:'RESET_DONE', paymentState:'CONFIRMED',
     allowedActions:['FINISH','SUPPORT','EXIT'], goal:'RESET_AUTH_PASSWORD',
     srvVerify:true, srvReset:true, srvRestore:false, flow:'done', qa:['20'] }
+};
+/* 상황별 스토리: 고객 문제 / 해결 방법 / 기획 의도 (고객·채용 담당자용 설명) */
+var STORY = {
+  'normal':             { p:'특별한 문제 없이 인증과 변경, 서비스 접근까지 정상적으로 이어지는 기준 상황.', s:'도움말 없이 기존 절차 그대로 진행하고, 서버가 확인했을 때만 완료를 안내합니다.', i:'정상 고객에게는 불필요한 안내를 더하지 않기 위해.' },
+  'invalid-account':    { p:'타행 앱에서 계좌번호가 맞지 않아 송금이 되지 않는 상황.', s:'인증 요청은 아직 유효함을 알리고, 타행 오류 원인은 단정하지 않은 채 재확인·상담으로 안내합니다.', i:'원인을 모르는 채 고객이 불필요하게 재시도·재송금하지 않도록.' },
+  'sent-unconfirmed':   { p:'송금은 했는데 입금 확인이 안 되는 상황.', s:'입금 처리 여부를 먼저 확인하도록 안내하고, 추가 송금 버튼은 보여주지 않습니다.', i:'중복 송금으로 인한 피해를 막기 위해.' },
+  'expired-unknown':    { p:'인증 요청이 만료됐는데 송금 처리 여부가 불확실한 상황.', s:'새 요청을 바로 주지 않고 상태 확인·상담으로 안내합니다.', i:'확인되지 않은 상태에서 무조건 재발급하지 않기 위해.' },
+  'expired-safe':       { p:'인증 요청이 만료됐고, 송금은 되지 않은 것이 확인된 상황.', s:'안전 조건이 맞을 때만 새 요청 가능 여부를 안내합니다.', i:'안전이 확인된 경우에만 재요청을 열어주기 위해.' },
+  'lookup-failed':      { p:'시스템에서 지금 상태를 확인하기 어려운 상황.', s:'성공으로 단정하지 않고 잠시 후 재확인하거나 상담으로 안내합니다.', i:'잘못된 인증 결과를 안내하지 않기 위해.' },
+  'method-unavailable': { p:'지금 쓰던 복구 수단을 쓰기 어려운 상황.', s:'정책상 허용된 기존 수단(영상통화)이나 공식 지원으로 안내합니다.', i:'검증되지 않은 새 수단을 함부로 열지 않기 위해.' },
+  'restricted':         { p:'반복 실패로 인증이 제한된 고위험 상황.', s:'재시도 대신 고객센터 연결 또는 안전한 종료만 제공합니다.', i:'보안 절차 우회를 막기 위해.' },
+  'identity-verified':  { p:'본인확인은 됐지만 비밀번호 변경은 아직 끝나지 않은 상황.', s:'완료로 표시하지 않고 변경을 마저 진행하도록 안내합니다.', i:'변경 성공 전에 완료로 오인하지 않도록.' },
+  'reset-done':         { p:'비밀번호 변경이 실제로 완료된 상황.', s:'서버가 확인했을 때만 완료를 안내하고, 로그인·접근 성공은 별도로 구분합니다.', i:'잘못된 완료 표시를 막기 위해.' }
 };
 var ISSUE_LABEL = { INVALID_ACCOUNT:'계좌번호가 유효하지 않다고 나와요', SENT_UNCONFIRMED:'송금했는데 확인되지 않아요', CANNOT_TRANSFER:'다른 은행에서 송금하기 어려워요', OTHER:'기타 문제가 발생했어요' };
 var ACTION_LABEL = { CHECK_NEW_REQUEST:'새 요청 가능 여부 확인', CONTACT_VIDEO:'영상통화 지원 연결(시연)', RECHECK:'다시 확인하기', SUPPORT:'공식 고객지원 연결', EXIT:'안전하게 종료' };
@@ -214,7 +242,7 @@ function go(ui){
 }
 function render(){
   var m=S.mock||{}, ui=S.ui, s=document.getElementById('screen'), h='';
-  function head(id){ return '<div class="kb-top"><span class="dot"></span><span class="ttl">카카오뱅크 · 인증</span><span class="scr-badge">'+id+'</span></div>'; }
+  function head(id){ return '<div class="kb-top"><span class="dot"></span><span class="ttl">카카오뱅크 · 인증</span></div>'; }  // 내부 화면 ID는 고객 화면에 노출하지 않음(상세 기능 검증에서만 확인)
   function chip(c,t){ return '<div style="margin-bottom:4px;"><span class="statechip '+c+'">'+t+'</span></div>'; }
   function actsHtml(list){ var o='<div class="acts">'; list.forEach(function(b){ o+='<button class="btn '+b.cls+'"'+(b.dis?' disabled':'')+' onclick="'+b.fn+'">'+b.t+'</button>'; }); return o+'</div>'; }
   function safeButtons(){ var list=[]; safeActions(m).forEach(function(a){
@@ -388,10 +416,14 @@ function setScenario(id){ var sc=SCENARIOS[id]; if(!sc) return; S.scenId=id; S.i
 function resetScenario(){ if(S.scenId) setScenario(S.scenId); }
 
 /* ===== Inspector ===== */
-function renderScenList(){ var el=document.getElementById('scenlist'); el.innerHTML=''; Object.keys(SCENARIOS).forEach(function(id){ var sc=SCENARIOS[id]; var b=document.createElement('button'); b.className='scbtn'+(S.scenId===id?' on':''); b.innerHTML=sc.label+'<small>'+sc.authState+' · '+sc.desc+'</small>'; b.onclick=function(){ setScenario(id); }; el.appendChild(b); }); }
+function renderScenList(){ var el=document.getElementById('scenlist'); el.innerHTML=''; Object.keys(SCENARIOS).forEach(function(id){ var sc=SCENARIOS[id]; var b=document.createElement('button'); b.className='scbtn'+(S.scenId===id?' on':''); b.innerHTML=sc.label; b.onclick=function(){ setScenario(id); }; el.appendChild(b); }); }
 function chips(arr,cls){ return (arr&&arr.length)? arr.map(function(x){ return '<span class="tag '+cls+'">'+x+'</span>'; }).join('') : '<span class="tag m">—</span>'; }
 function refreshInspector(){
   var m=S.mock||{}, sc=SCENARIOS[S.scenId]||{};
+  var story=STORY[S.scenId]||{};   // 상황별 개선 기능 체험(기본 화면)
+  document.getElementById('st-problem').textContent=story.p||'—';
+  document.getElementById('st-solution').textContent=story.s||'—';
+  document.getElementById('st-intent').textContent=story.i||'—';
   document.getElementById('i-scen').textContent=sc.label||'—'; document.getElementById('i-ui').textContent=S.ui||'—';
   document.getElementById('i-issue').textContent=S.issue||'—'; document.getElementById('i-auth').textContent=m.authState||'—';
   document.getElementById('i-pay').textContent=m.paymentState||'—'; document.getElementById('i-goal').textContent=m.goal||'—';
