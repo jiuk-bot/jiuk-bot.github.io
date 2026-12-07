@@ -1850,28 +1850,33 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
       <div class="ar-bh"><span class="ar-no">07</span><h3>인증에 실패했다면, <mark>다음에 무엇을 해야 할까?</mark></h3></div>
       <p class="ar-txt">타행 앱 오류는 자동 감지하지 않습니다. 기존 송금 안내의 ‘송금이 정상적으로 진행되지 않나요?’를 고객이 선택하면 증상을 입력하고, 카카오뱅크가 확인 가능한 상태에 따라 복구 경로를 제공합니다.</p>
       <div class="ar-shots">
-        <div class="ar-shot"><img src="assets/images/auth-recovery/screen_01_payment.png" alt="송금 안내 화면 UI-09A — 가상 계좌 0000-00-XXXXXXX, 860원 실제 송금 금지" loading="lazy"><div class="cap"><b>송금 안내 · UI-09A</b><span>가상 계좌·860원 자리표시자 · ‘송금이 안 되나요?’ 선택 진입</span></div></div>
-        <div class="ar-shot"><img src="assets/images/auth-recovery/screen_02_valid.png" alt="요청 유효 결과 화면 UI-03A — 타행 원인 미확인, 재조회·지원" loading="lazy"><div class="cap"><b>요청 유효·원인 미확인 · UI-03A</b><span>타행 오류 원인은 확정 안 함 · 재조회/지원만</span></div></div>
-        <div class="ar-shot"><img src="assets/images/auth-recovery/screen_03_restricted.png" alt="제한·고위험 화면 UI-06C — 지원·종료만 노출, 재시도·우회 없음" loading="lazy"><div class="cap"><b>제한·고위험 · UI-06C</b><span>안전필터로 지원·종료만 노출 · 재시도/우회 없음</span></div></div>
-        <div class="ar-shot"><img src="assets/images/auth-recovery/screen_04_done.png" alt="변경 완료 화면 UI-08 — 서버 변경확정 시에만, 접근 성공은 별도" loading="lazy"><div class="cap"><b>변경 완료 · UI-08</b><span>서버 변경확정 시에만 · 접근 성공은 별도 안내</span></div></div>
+        <div class="ar-shot"><img src="assets/images/auth-recovery/screen_01_payment.png" alt="송금 안내 화면 — 가상 계좌, 실제 송금 금지" loading="lazy"><div class="cap"><b>송금 안내</b><span>가상 계좌·860원 자리표시자 · ‘송금이 안 되나요?’ 선택 진입</span></div></div>
+        <div class="ar-shot"><img src="assets/images/auth-recovery/screen_02_valid.png" alt="요청 유효 결과 화면 — 타행 원인 미확인" loading="lazy"><div class="cap"><b>요청 유효·원인 미확인</b><span>타행 오류 원인은 확정 안 함 · 재조회/지원만</span></div></div>
+        <div class="ar-shot"><img src="assets/images/auth-recovery/screen_03_restricted.png" alt="제한·고위험 화면 — 지원·종료만" loading="lazy"><div class="cap"><b>제한·고위험</b><span>안전필터로 지원·종료만 노출 · 재시도/우회 없음</span></div></div>
+        <div class="ar-shot"><img src="assets/images/auth-recovery/screen_04_done.png" alt="변경 완료 화면 — 서버 확정 시에만" loading="lazy"><div class="cap"><b>변경 완료</b><span>서버 변경확정 시에만 · 접근 성공은 별도 안내</span></div></div>
       </div>
       <p class="ar-fine">실제 구현 프로토타입(10개 시나리오)에서 추출한 화면 · 좌측 고객 UI는 간결하게, 내부 상태값은 기능 검증 패널에서만 확인.</p>
     </article>
 
     <!-- H2. 상태 전이 정책 · PM Inspector -->
     <article class="ar-block reveal">
-      <div class="ar-bh"><span class="ar-no">08</span><h3><mark>인증 상태</mark>에 따라 가능한 행동을 안내합니다</h3></div>
-      <p class="ar-txt">화면·안내·버튼이 <b>인증 상태에 따른 하나의 규칙</b>으로 일치하도록 설계했습니다. 인증 상태에 따라 <b>허용된 행동만</b> 버튼으로 보여주고, <b>이전 인증 결과가 잘못 표시되지 않도록</b> 처리했습니다. 내부 상태값은 기능 검증 패널에서 확인합니다.</p>
-      <div class="ar-matrix">
-        <table class="ar-tbl2"><thead><tr><th>상태</th><th>허용 행동</th><th>금지</th></tr></thead><tbody>
-          <tr><td>ACTIVE</td><td>안내·재조회·지원</td><td>타행 원인 확정</td></tr>
-          <tr><td>PAYMENT_UNCONFIRMED</td><td>재조회·지원</td><td>추가 송금 유도</td></tr>
-          <tr><td>EXPIRED+NOT_SENT 확정</td><td>새 요청 확인</td><td>무조건 재발급</td></tr>
-          <tr><td>RETRY_LIMIT/RESTRICTED</td><td>지원·종료</td><td>재시도·우회</td></tr>
-        </tbody></table>
+      <div class="ar-bh"><span class="ar-no">08</span><h3>고객 상황에 맞는 <mark>안전한 해결 방법</mark>을 제공합니다</h3></div>
+      <p class="ar-txt">인증에 실패하더라도 고객이 불필요하게 인증을 반복하거나 중복 송금하지 않도록 <b>상황별 해결 방법</b>을 설계했습니다.</p>
+      <div class="ar-cols2" style="align-items:start;">
+        <div class="ar-matrix">
+          <table class="ar-tbl2"><thead><tr><th>고객 상황</th><th>제공할 안내</th><th>방지할 행동</th></tr></thead><tbody>
+            <tr><td>계좌번호 오류 발생</td><td style="color:#8fe3bf">인증 상태 확인·상담 연결</td><td style="color:#ff8a98">불필요한 재시도</td></tr>
+            <tr><td>송금 후 미확인</td><td style="color:#8fe3bf">입금 처리 여부 확인</td><td style="color:#ff8a98">중복 송금</td></tr>
+            <tr><td>인증 시간 만료</td><td style="color:#8fe3bf">미송금 확인 후 재요청 가능 여부</td><td style="color:#ff8a98">무조건 재발급</td></tr>
+            <tr><td>인증 상태 확인 불가</td><td style="color:#8fe3bf">상태 재확인·상담 연결</td><td style="color:#ff8a98">잘못된 인증 결과 안내</td></tr>
+            <tr><td>반복 실패로 인증 제한</td><td style="color:#8fe3bf">고객센터 연결·안전 종료</td><td style="color:#ff8a98">보안 절차 우회</td></tr>
+            <tr><td>비밀번호 변경 성공</td><td style="color:#8fe3bf">변경 완료 안내</td><td style="color:#ff8a98">잘못된 완료 표시</td></tr>
+          </tbody></table>
+        </div>
+        <div class="ar-panel" style="padding:0;overflow:hidden;"><img src="assets/images/auth-recovery/feature_panel.png" style="width:100%;display:block;" alt="상황별 개선 기능 체험 패널 — 상황을 고르면 문제·해결·기획 의도를 함께 확인" loading="lazy"></div>
       </div>
-      <p class="ar-concl">본인확인 완료 ≠ 비밀번호 변경 완료. <b>서버가 변경 성공을 확인한 경우에만</b> 완료 메시지를 제공합니다.</p>
-      <a class="ar-btn p" href="https://jiuk-bot.github.io/kakao/prototype/" target="_blank" rel="noopener">10개 시나리오 프로토타입 체험 ↗</a>
+      <p class="ar-concl">편의성을 높이되, <b>기존 보안 기준은 그대로 유지</b>합니다. (개발용 상태코드·세부 정책은 상세 PRD와 기능 검증 패널에만)</p>
+      <a class="ar-btn p" href="https://jiuk-bot.github.io/kakao/prototype/" target="_blank" rel="noopener">상황별 개선 기능 체험 ↗</a>
     </article>
 
     <!-- I. AI 운영 PoC -->
