@@ -58,11 +58,12 @@ async function setupRefresh(){
   btn.classList.remove('snapshot');
   btn.querySelector('.tx').textContent='최신 리뷰 수집';
   btn.onclick=live?runRefresh:clientRefresh;
-  btn.title=live?'Google Play+App Store 전체를 수집해 갱신(백엔드)':'App Store 최신 리뷰를 브라우저에서 직접 수집해 갱신(공개 URL은 CORS로 GP 제외 — 전체 수집은 로컬/호스팅 백엔드)';
+  btn.title=live?'Google Play+App Store 전체를 수집해 갱신(백엔드)':'공개 웹에서는 Apple이 브라우저 수집을 제한 — 현재 화면은 스냅샷. 전체 최신 수집은 로컬/호스팅 백엔드에서 실행';
 }
 
 /* ===== 클라이언트 실시간 최신화 (App Store RSS, 공개 URL에서 작동) ===== */
-const AS_RSS=p=>`https://itunes.apple.com/kr/rss/customerreviews/id=1258016944/sortBy=mostRecent/page=${p}/json`;
+// Apple이 sortBy=mostRecent/page 형식을 빈 피드로 반환하도록 변경 → 정상 동작하는 구 형식 사용(최신 50건, CORS 허용)
+const AS_RSS=p=>`https://itunes.apple.com/kr/rss/customerreviews/page=${p}/id=1258016944/sortby=mostrecent/json`;
 const JS_PII=[[/01[016789][-\s.]?\d{3,4}[-\s.]?\d{4}/g,'[전화번호]'],[/\d{6}[-\s]?[1-4]\d{6}/g,'[주민번호]'],[/[\w.+-]+@[\w-]+\.[\w.-]+/g,'[이메일]'],[/\b\d{3,6}[-\s]\d{2,6}[-\s]\d{2,8}\b/g,'[계좌번호]'],[/https?:\/\/\S+/g,'[링크]'],[/\b\d{9,}\b/g,'[숫자]']];
 function jsMask(t){if(!t)return t;let s=t;JS_PII.forEach(([rx,tag])=>s=s.replace(rx,tag));return s;}
 // 키워드 분류(JS 포트 — 집계/추이/Explorer용. 심층 LLM 분석은 별도)
@@ -133,10 +134,16 @@ function recomputeFromExplorer(){
 async function clientRefresh(){
   const btn=$('#refreshBtn');
   btn.classList.add('busy');btn.querySelector('.tx').textContent='수집 중…';
-  toast('App Store 최신 리뷰를 수집 중입니다','브라우저에서 Apple 공개 RSS 직접 수집 → 분류 → 집계',60000);
+  toast('App Store 최신 리뷰를 확인 중입니다','브라우저에서 Apple 공개 RSS 직접 조회',60000);
   try{
     const fresh=await fetchAppStoreLatest();
-    if(!fresh.length)throw new Error('App Store 응답이 비었습니다(일시적 제한일 수 있음). 잠시 후 재시도해 주세요.');
+    if(!fresh.length){
+      const at=(DATA.meta.collected_at||'').replace('T',' ').slice(0,16);
+      toast('현재 화면은 수집 스냅샷입니다 (기준 '+at+')',
+        'Apple이 공개 웹(브라우저) 교차출처 요청에는 App Store 리뷰를 반환하지 않도록 제한했습니다. Google Play 포함 전체 최신 수집은 로컬/호스팅 백엔드(python3 -m src.server)에서 실행됩니다. (deploy/backend_hosting.md)',8000);
+      btn.classList.remove('busy');btn.querySelector('.tx').textContent='최신 리뷰 수집';
+      return;
+    }
     const idx={};DATA.explorer.forEach(r=>idx[r.review_id]=r);
     let added=0,updated=0;
     const totalRawBefore=DATA.overview.total_raw;
