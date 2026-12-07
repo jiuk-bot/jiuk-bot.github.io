@@ -620,6 +620,17 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
   .ar-screens{ display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin:6px 0 8px; } @media(max-width:720px){ .ar-screens{ grid-template-columns:1fr 1fr; } }
   .ar-mini{ background:#fbfbfc; border-radius:12px; overflow:hidden; border:1px solid #e8eaee; } .ar-mini .mh{ font-size:12px; font-weight:800; color:#15181d; padding:9px 11px; background:#f3f4f7; } .ar-mini .mh small{ display:block; color:#8a6d00; font-weight:700; font-size:10px; margin-top:1px; } .ar-mini .mb{ font-size:11.5px; color:#3c434c; padding:10px 11px; line-height:1.5; }
   .ar-matrix{ margin-top:12px; } .ar-bignum{ font-size:22px; font-weight:800; color:#15181d; margin:2px 0 2px; }
+  .ar-shots{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:4px 0 10px; } @media(max-width:720px){ .ar-shots{ grid-template-columns:1fr 1fr; } }
+  .ar-shot{ background:#fbfbfc; border:1px solid #e8eaee; border-radius:14px; overflow:hidden; break-inside:avoid; }
+  .ar-shot img{ display:block; width:100%; height:auto; background:#fff; border-bottom:1px solid #eef0f3; }
+  .ar-shot .cap{ padding:10px 12px; } .ar-shot .cap b{ display:block; font-size:12.5px; font-weight:800; color:#15181d; } .ar-shot .cap span{ display:block; font-size:11px; color:#5b636d; margin-top:3px; line-height:1.5; }
+  .ar-hyp-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:4px; } @media(max-width:720px){ .ar-hyp-grid{ grid-template-columns:1fr 1fr; } }
+  .ar-hx{ background:#fbfbfc; border:1px solid #e8eaee; border-radius:14px; padding:14px 15px; break-inside:avoid; }
+  .ar-hx .hid{ font-size:11px; font-weight:800; color:#8a6d00; background:#fff6cc; border-radius:5px; padding:2px 8px; display:inline-block; }
+  .ar-hx .hq{ font-size:14px; font-weight:800; color:#15181d; margin:9px 0 7px; letter-spacing:-.01em; line-height:1.35; }
+  .ar-hx .hm{ font-size:11.5px; color:#3c434c; line-height:1.55; } .ar-hx .hm b{ color:#15181d; }
+  .ar-hx .hk{ font-size:11px; font-weight:800; color:#1d6f4f; background:#e4f7ef; border-radius:6px; padding:3px 8px; margin-top:9px; display:inline-block; }
+  .ar-scope{ background:#2f3236; border:1px solid #4a4030; border-left:3px solid #fee500; border-radius:12px; padding:14px 16px; margin-top:16px; } .ar-scope b{ color:#fee500; } .ar-scope p{ font-size:13px; color:#d6dadf; line-height:1.6; }
   .ar-panel.kpi{ border-left:4px solid #fdd835; }
   /* 결과물 */
   .ar-deliver{ background:#2a2d33; border:1px solid #fee500; border-radius:18px; padding:24px 26px; margin-top:22px; scroll-margin-top:70px; }
@@ -632,14 +643,10 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
   @media print{
     .web-only{ display:none !important; }
     .print-only{ display:inline-flex !important; } a.ar-dcard.print-only{ display:block !important; }
-    #auth-recovery{ background:#fff; color:#191919; border-top:2px solid #fee500; }
-    #auth-recovery .ar-title, #auth-recovery .ar-bh h3{ color:#15181d; }
-    #auth-recovery .ar-lead, .ar-txt{ color:#333; }
-    .ar-block, .ar-deliver, .ar-key{ background:#fff; border:1px solid #e5e8eb; break-inside:avoid; }
-    .ar-funnel .fs, .ar-flow.steps span, .ar-tbl2 td{ background:#f7f8fa; color:#20242a; border-color:#e5e8eb; }
-    .ar-funnel .fs .n{ color:#15181d; } .ar-roles span{ color:#555; }
-    .ar-dcard{ background:#f7f8fa; } .ar-dcard .t{ color:#15181d; } .ar-dcard .d{ color:#555; }
-    .ar-kicker, .ar-dh, .ar-dcard .go{ color:#8a6d00; } .ar-key .n, .ar-funnel .fs.hot .n{ color:#15181d; }
+    /* 인증 섹션: 다크 테마 유지 + 라이트 카드로 명암 대비 · 배경/색을 그대로 인쇄(색 정확) */
+    #auth-recovery, #auth-recovery *{ -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+    .ar-block, .ar-deliver, .ar-key, .ar-shot, .ar-hx, .ar-funnel .fs, .ar-flow.steps span, .ar-tbl2 td, .ar-mini{ break-inside:avoid; }
+    .ar-cols2{ break-inside:avoid; }
   }
 
 </style>
@@ -1712,7 +1719,7 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
     </div>
     <div class="ar-cta">
       <a class="ar-btn p" href="https://jiuk-bot.github.io/kakao/prototype/" target="_blank" rel="noopener">고객용 프로토타입 체험 ↗</a>
-      <a class="ar-btn" href="assets/documents/authentication_recovery_prd.pdf" download>상세 PRD 다운로드 ↓</a>
+      <a class="ar-btn web-only" href="assets/documents/authentication_recovery_prd.pdf" download>상세 PRD 다운로드 ↓</a>
       <a class="ar-btn print-only" href="https://jiuk-bot.github.io/kakao/portfolio.html#auth-recovery-deliverables">웹에서 PRD 확인하기 ↗</a>
       <a class="ar-jump" href="#auth-recovery-deliverables">결과물 바로가기 ↓</a>
     </div>
@@ -1834,19 +1841,26 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
       <div class="ar-princ">
         <span>인증 승인 기준 유지</span><span>정상 고객 추가 절차 없음</span><span>외부 앱 오류 자동 감지 없음</span><span>AI 인증 승인 없음</span>
       </div>
+      <div class="ar-scope"><p><b>MVP 범위</b> — 핵심 VOC 19건을 현재 MVP가 <b>모두 해결한다고 주장하지 않습니다.</b> 이번 MVP는 <b>계정 복구 과정의 인증 예외 대응</b>(송금 기반 인증 실패 이후의 상태 안내·안전한 다음 행동)에 집중하며, 반복 인증·세션·신분증 인식 등은 별도 과제로 구분합니다.</p></div>
     </article>
 
     <!-- H. 핵심 UI·프로토타입 -->
     <article class="ar-block reveal">
-      <div class="ar-bh"><span class="ar-no">07</span><h3>송금 오류는 <mark>고객의 선택</mark>으로, 다음 행동은 <mark>서버 상태</mark>로 결정합니다</h3></div>
+      <div class="ar-bh"><span class="ar-no">07</span><h3>실제 구현한 <mark>핵심 복구 화면</mark> — 상태에 따라 안전한 다음 행동만 노출</h3></div>
       <p class="ar-txt">타행 앱 오류는 자동 감지하지 않습니다. 기존 송금 안내의 ‘송금이 정상적으로 진행되지 않나요?’를 고객이 선택하면 증상을 입력하고, 카카오뱅크가 확인 가능한 상태에 따라 복구 경로를 제공합니다.</p>
-      <div class="ar-screens">
-        <div class="ar-mini"><div class="mh">송금 안내 <small>UI-09A</small></div><div class="mb">0000-00-XXXXXXX (가상)<br>860원 · 실제 송금 금지</div></div>
-        <div class="ar-mini"><div class="mh">증상 선택 <small>UI-09B</small></div><div class="mb">계좌 오류 / 미확인 / 송금 어려움 / 기타</div></div>
-        <div class="ar-mini"><div class="mh">요청 유효·원인 미확인 <small>UI-03A</small></div><div class="mb">“타행 오류 원인은 확인 불가” · 재조회/지원</div></div>
-        <div class="ar-mini"><div class="mh">송금 미확인 <small>UI-03B</small></div><div class="mb">“다시 송금하지 마세요” · 재송금 금지</div></div>
-        <div class="ar-mini"><div class="mh">변경 완료 <small>UI-08</small></div><div class="mb">서버 확인 시에만 · 접근 성공은 별도</div></div>
+      <div class="ar-shots">
+        <div class="ar-shot"><img src="assets/images/auth-recovery/screen_01_payment.png" alt="송금 안내 화면 UI-09A — 가상 계좌 0000-00-XXXXXXX, 860원 실제 송금 금지" loading="lazy"><div class="cap"><b>송금 안내 · UI-09A</b><span>가상 계좌·860원 자리표시자 · ‘송금이 안 되나요?’ 선택 진입</span></div></div>
+        <div class="ar-shot"><img src="assets/images/auth-recovery/screen_02_valid.png" alt="요청 유효 결과 화면 UI-03A — 타행 원인 미확인, 재조회·지원" loading="lazy"><div class="cap"><b>요청 유효·원인 미확인 · UI-03A</b><span>타행 오류 원인은 확정 안 함 · 재조회/지원만</span></div></div>
+        <div class="ar-shot"><img src="assets/images/auth-recovery/screen_03_restricted.png" alt="제한·고위험 화면 UI-06C — 지원·종료만 노출, 재시도·우회 없음" loading="lazy"><div class="cap"><b>제한·고위험 · UI-06C</b><span>안전필터로 지원·종료만 노출 · 재시도/우회 없음</span></div></div>
+        <div class="ar-shot"><img src="assets/images/auth-recovery/screen_04_done.png" alt="변경 완료 화면 UI-08 — 서버 변경확정 시에만, 접근 성공은 별도" loading="lazy"><div class="cap"><b>변경 완료 · UI-08</b><span>서버 변경확정 시에만 · 접근 성공은 별도 안내</span></div></div>
       </div>
+      <p class="ar-fine">실제 구현 프로토타입(10개 시나리오)에서 추출한 화면 · 좌측 고객 UI는 간결하게, 내부 상태코드·정책ID는 프로토타입의 PM Inspector에 표시.</p>
+    </article>
+
+    <!-- H2. 상태 전이 정책 · PM Inspector -->
+    <article class="ar-block reveal">
+      <div class="ar-bh"><span class="ar-no">08</span><h3>송금 오류는 <mark>고객의 선택</mark>으로, 다음 행동은 <mark>서버 상태</mark>로 결정합니다</h3></div>
+      <p class="ar-txt">화면·서버 응답·허용 행동·이벤트 로그를 <b>단일 상태 전이 규칙</b>으로 일치시키고, 모든 비동기 응답은 <b>requestVersion</b>으로 최신만 반영합니다. 허용 행동은 <b>서버 allowedActions ∩ 안전 규칙</b> 교집합으로만 화면에 노출되며, 내부 상태코드·정책ID는 PM Inspector에서 검증합니다.</p>
       <div class="ar-matrix">
         <table class="ar-tbl2"><thead><tr><th>상태</th><th>허용 행동</th><th>금지</th></tr></thead><tbody>
           <tr><td>ACTIVE</td><td>안내·재조회·지원</td><td>타행 원인 확정</td></tr>
@@ -1861,7 +1875,7 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
 
     <!-- I. AI 운영 PoC -->
     <article class="ar-block reveal">
-      <div class="ar-bh"><span class="ar-no">08</span><h3>AI는 고객의 인증을 결정하지 않고, <mark>다음 개선 문제</mark>를 발견합니다</h3></div>
+      <div class="ar-bh"><span class="ar-no">09</span><h3>AI는 고객의 인증을 결정하지 않고, <mark>다음 개선 문제</mark>를 발견합니다</h3></div>
       <div class="ar-flow steps">
         <span>공개 VOC</span><i>→</i><span>AI 3축 분류</span><i>→</i><span>규칙 기반 집계</span><i>→</i><span>담당자 검수</span><i>→</i><span>개선 과제</span><i>→</i><span>효과 모니터링</span>
       </div>
@@ -1874,12 +1888,14 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
 
     <!-- J. 성과 검증 -->
     <article class="ar-block reveal">
-      <div class="ar-bh"><span class="ar-no">09</span><h3>복구 완료율과 금융 서비스 재이용률로 개선 효과를 검증합니다</h3></div>
-      <div class="ar-cols2">
-        <div class="ar-panel kpi"><div class="ar-h4">Primary · 제품 지표</div><div class="ar-bignum">24h 복구 완료율</div><p class="ar-fine">최초 인증 실패 후 24시간 내 복구 완료 / 개선 대상 실패 전체(어시스턴트 미진입 포함). 가상 전환율 사용 안 함.</p></div>
-        <div class="ar-panel kpi"><div class="ar-h4">Business · 사업 지표</div><div class="ar-bignum">7d 금융 재이용률</div><p class="ar-fine">복구 후 7일 내 승인된 금융 이용 / 7일 관찰 경과 복구 완료 고객. 내부 기준선·실제 성과는 미확인.</p></div>
+      <div class="ar-bh"><span class="ar-no">10</span><h3>4개 가설(H1~H4)을 사용성 테스트와 비교 실험으로 검증합니다</h3></div>
+      <div class="ar-hyp-grid">
+        <div class="ar-hx"><span class="hid">H1 · 이해도</span><div class="hq">상태 안내가 다음 행동 이해도를 높이는가</div><p class="hm"><b>방법</b> 사용성 테스트(과업 시나리오)<br><b>지표</b> 올바른 행동 선택률·수행시간·혼란/중복 송금 의도</p><span class="hk">정성+행동 로그</span></div>
+        <div class="ar-hx"><span class="hid">H2 · 복구율</span><div class="hq">상태 기반 지원이 복구 완료율을 개선하는가</div><p class="hm"><b>방법</b> 기존 UI vs 개선 UI 비교 실험·단계적 배포<br><b>지표</b> 최초 실패 후 24h 내 복구 완료율 <b>(분모: 어시스턴트 미진입 포함)</b></p><span class="hk">실험군/대조군</span></div>
+        <div class="ar-hx"><span class="hid">H3 · 재이용</span><div class="hq">복구 경험 개선이 금융 재이용에 기여하는가</div><p class="hm"><b>방법</b> 복구 완료 고객 후속 이용 추적<br><b>지표</b> 복구 후 7일 내 재이용률 · (보조) 전체 실험 대상 기준 복구·재이용 달성률</p><span class="hk">후속 추적</span></div>
+        <div class="ar-hx"><span class="hid">H4 · AI 효율</span><div class="hq">AI가 분석·검수 효율을 개선하는가</div><p class="hm"><b>방법</b> 동일 리뷰 수동 분류 vs AI 보조 분류 비교<br><b>지표</b> 검수 시간·Precision·Recall</p><span class="hk">A/B 분류 비교</span></div>
       </div>
-      <p class="ar-fine">정상 인증·보안 정책 유지. 재시도·중복 송금·고객센터 문의·부정 이용 등 <b>가드레일</b>을 함께 확인. 정책 기반 단계적 배포/실험으로 검증.</p>
+      <p class="ar-fine" style="margin-top:12px;"><b>실험 설계 원칙</b> — 기준선·표본 규모·실험 기간·목표 개선율은 <b>실제 데이터 확보 이후</b> 결정. 실험군·대조군의 <b>실패 관측 기준과 금융 보안 승인 기준은 동일</b>하게 유지. <b>가상 성과 수치는 생성하지 않음.</b> 재시도·중복 송금·고객센터 문의·부정 이용은 가드레일로 함께 관측.</p>
     </article>
 
     <!-- 결과물 영역 -->
