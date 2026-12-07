@@ -46,7 +46,7 @@
   .shot{ background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
   .shot img{ width:100%; display:block; background:#fff; } .shot .cap{ padding:11px 14px; background:var(--card); } .shot .cap b{ font-size:15px; font-weight:800; color:var(--ink); display:block; } .shot .cap span{ font-size:12px; color:var(--dim); display:block; margin-top:3px; line-height:1.4; }
   .frame{ border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#fff; } .frame img{ width:100%; display:block; }
-  table.mx{ width:100%; border-collapse:collapse; font-size:16px; } table.mx th,table.mx td{ border:1px solid var(--line); padding:13px 15px; text-align:left; } table.mx th{ background:var(--card2); color:var(--mute); font-weight:800; } .mx .ok{ color:var(--ok); font-weight:700; }
+  table.mx{ width:100%; border-collapse:collapse; font-size:16px; } table.mx th,table.mx td{ border:1px solid var(--line); padding:13px 15px; text-align:left; } table.mx th{ background:var(--card2); color:var(--mute); font-weight:800; } .mx .ok{ color:var(--ok); font-weight:700; } .mx .no{ color:var(--bad); font-weight:700; } .mx.sm th,.mx.sm td{ padding:9px 13px; }
   .hyp{ background:#fbfbfc; border:1px solid #e6e8ec; border-radius:14px; padding:16px 17px; display:flex; flex-direction:column; }
   .hyp .hid{ font-size:13px; font-weight:800; color:#8a6d00; background:#fff6cc; border-radius:6px; padding:3px 10px; align-self:flex-start; }
   .hyp .hq{ font-size:16.5px; font-weight:800; color:#15181d; margin:11px 0 9px; line-height:1.3; }
@@ -98,12 +98,12 @@
     <div class="shead"><div><div class="kick">왜 지금인가</div><div class="stitle">Apple Pay 출시, <mark>기존 고객의 재방문 기회</mark></div></div><div class="sno">02</div></div>
     <div class="body cols c2a" style="align-items:center;">
       <div style="text-align:center;">
-        <div class="fine" style="font-size:16px;color:var(--mute);">Apple Pay 관련 온라인 언급 · 전년 같은 달 대비</div>
+        <div class="fine" style="font-size:16px;color:var(--mute);">카카오뱅크 관련 온라인 포스팅 · 전년 같은 달 대비</div>
         <div class="mega" style="margin:16px 0 10px;">+60.5%</div>
-        <div class="fine" style="font-size:16px;">2025.11 <b>27,396</b>건 → 2026.11 <b style="color:var(--y)">43,971</b>건</div>
+        <div class="fine" style="font-size:16px;">2025.11 <b>27,396</b>건 → 2026.11 <b style="color:var(--y)">43,971</b>건</div><div class="bars" style="margin-top:20px;text-align:left;max-width:390px;margin-left:auto;margin-right:auto;"><div class="bar" style="grid-template-columns:62px 1fr 76px;font-size:14px;"><span class="fine">2025.11</span><div class="track" style="height:16px;"><div class="fill" style="width:62.3%;background:#4a4d54;"></div></div><span class="v">27,396</span></div><div class="bar" style="grid-template-columns:62px 1fr 76px;font-size:14px;"><span class="fine">2026.11</span><div class="track" style="height:16px;"><div class="fill" style="width:100%;"></div></div><span class="v" style="color:var(--y)">43,971</span></div></div>
       </div>
       <div style="display:flex;flex-direction:column;gap:16px;">
-        <p class="lead">2026년 11월 카카오뱅크 <mark>Apple Pay</mark> 출시로 관심이 크게 늘었습니다. 이 관심을 실제 이용으로 잇는 길목이 <b>기존 고객의 인증·복구</b>입니다.</p>
+        <p class="lead">2026년 11월 <mark>Apple Pay</mark> 출시 시점과 맞물려 카카오뱅크 관련 온라인 관심이 늘었습니다. 출시가 원인이라고 단정하지는 않습니다. 이 관심을 실제 이용으로 잇는 길목이 <b>기존 고객의 인증·복구</b>입니다.</p>
         <div class="card">
           <div class="ct">기대하는 흐름 <span class="fine" style="font-weight:600;">— 아직 확인되지 않은 가설</span></div>
           <div class="hflow"><div class="hstep dash"><div class="n">관심·재방문</div></div><div class="harrow">⇢</div><div class="hstep dash"><div class="n">인증 필요</div></div><div class="harrow">⇢</div><div class="hstep dash"><div class="n">복구</div></div><div class="harrow">⇢</div><div class="hstep dash"><div class="n">재이용</div></div></div>
@@ -119,8 +119,8 @@
     <div class="shead"><div><div class="kick">고객 불편 분석</div><div class="stitle"><mark>AI를 활용해</mark> 고객 불편을 분류했습니다</div></div><div class="sno">03</div></div>
     <div class="body">
       <div class="hflow" style="margin-bottom:24px;">
-        <div class="hstep"><div class="n">공개 리뷰 모으기</div></div><div class="harrow">→</div>
-        <div class="hstep"><div class="n">AI로 전체 리뷰 읽고 분류</div></div><div class="harrow">→</div>
+        <div class="hstep"><div class="n">공개 리뷰 수집</div></div><div class="harrow">→</div>
+        <div class="hstep"><div class="n">전체 리뷰를 AI로 분류</div></div><div class="harrow">→</div>
         <div class="hstep hot"><div class="n">목적·인증수단·불편 3가지로 태그</div></div><div class="harrow">→</div>
         <div class="hstep"><div class="n">집계 후 원문으로 재확인</div></div>
       </div>
@@ -132,10 +132,10 @@
         <div class="card"><div class="ct">넓게 보고 핵심만 좁혔습니다</div>
           <div class="hflow" style="flex-direction:column;align-items:stretch;gap:9px;"><div class="hstep"><div class="n" style="font-size:19px;">72건 <span class="fine" style="font-weight:600;">넓은 후보</span></div></div><div class="harrow" style="align-self:flex-start;">↓</div><div class="hstep"><div class="n" style="font-size:19px;">33건 <span class="fine" style="font-weight:600;">기존 고객 접근</span></div></div><div class="harrow" style="align-self:flex-start;">↓</div><div class="hstep hot"><div class="n" style="font-size:19px;">19건 <span class="fine" style="font-weight:600;color:#e9ecb0;">핵심 복구</span></div></div></div>
         </div>
-        <div class="card"><div class="ct">짚고 넘어갈 한계</div>
+        <div class="card"><div class="ct">분석 한계</div>
           <div class="bars" style="gap:12px;"><div class="bar" style="grid-template-columns:86px 1fr 60px;font-size:15px;"><span class="fine">Google Play</span><div class="track" style="height:16px;"><div class="fill" style="width:100%;"></div></div><span class="v">960</span></div>
             <div class="bar" style="grid-template-columns:86px 1fr 60px;font-size:15px;"><span class="fine">App Store</span><div class="track" style="height:16px;"><div class="fill" style="width:51.8%;"></div></div><span class="v">497</span></div></div>
-          <p class="fine" style="margin-top:12px;">수집 기간이 달라(App Store 6~8월 빠짐) 단순 비교는 조심. 공개 리뷰라 불만에 치우친 표본입니다.</p>
+          <p class="fine" style="margin-top:12px;">Google Play 2026.06.01~12.02 · App Store 2026.09.06~12.01(6~8월 미수집). 수집 기간이 달라 단순 비교는 조심하고, 공개 리뷰라 불만에 치우친 표본입니다.</p>
         </div>
       </div>
     </div>
@@ -157,9 +157,9 @@
         <div class="card"><div class="ct">핵심 19건, 어떤 불편이 많았나</div>
           <div class="bars"><div class="bar"><span>반복 인증 요구</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">13건</span></div>
             <div class="bar"><span>복구 중간에 멈춤</span><div class="track"><div class="fill" style="width:61.5%"></div></div><span class="v">8건</span></div>
-            <div class="bar"><span>인증 시도 실패</span><div class="track"><div class="fill" style="width:46.2%"></div></div><span class="v">6건</span></div></div>
+            <div class="bar"><span>인증 시도 실패</span><div class="track"><div class="fill" style="width:46.2%"></div></div><span class="v">6건</span></div></div><p class="fine" style="margin-top:14px;">AI 다중 분류 결과이며 실제 인증 실패율이 아닙니다.</p>
         </div>
-        <div class="card" style="display:flex;flex-direction:column;"><div class="ct">숫자만 보지 않고 고른 문제</div>
+        <div class="card" style="display:flex;flex-direction:column;"><div class="ct">문제 선정 기준</div>
           <p class="lead">많다고 고르지 않았습니다. <b>금융 이용에 미치는 영향</b>이 크고, 직접 검증할 수 있으며, 보안을 유지하며 개선 가능한 <mark>‘기존 고객의 인증 실패 후 복구’</mark>를 골랐습니다.</p>
           <div class="hypbox" style="margin-top:auto;padding:14px 18px;"><div class="l">MVP 범위</div><div class="q" style="font-size:17px;">19건 전부가 아니라 <mark>인증 예외 상황</mark> 대응에 먼저 집중합니다.</div></div>
         </div>
@@ -173,7 +173,7 @@
     <div class="shead"><div><div class="kick">직접 검증</div><div class="stitle">고객이 겪은 <mark>인증 문제를 직접 경험</mark>했습니다</div></div><div class="sno">05</div></div>
     <div class="body">
       <div class="cols c3" style="align-items:stretch;margin-bottom:22px;">
-        <div class="card lite"><div class="ct i">고객 리뷰 (원문)</div><p class="lead" style="font-size:16px;">“소액 보내라고 해서 적힌 계좌로 보냈는데 확인도 안 되고…”</p><p class="fine" style="margin-top:12px;">송금은 했는데 확인이 안 되는 상황</p></div>
+        <div class="card lite"><div class="ct i">고객 리뷰 (원문)</div><p class="lead" style="font-size:16px;">“소액금액 보내라고 해서 적혀있는 계좌로 보냈는데 확인도 안되고”</p><p class="fine" style="margin-top:12px;">송금은 했는데 확인이 안 되는 상황</p></div>
         <div class="card lite"><div class="ct" style="color:#8a6d00;">직접 테스트</div><p class="lead" style="font-size:16px;">안내받은 계좌로 860원을 보내려 했더니 <b>타행 앱에서 계좌 오류</b>가 났습니다.</p><p class="fine" style="margin-top:12px;">증상은 다르지만 결국 같은 ‘인증 막힘’</p></div>
         <div class="card"><div class="ct w">복구 과정 관찰</div><p class="lead" style="font-size:15px;color:#d6dadf;">카카오뱅크에서 영상통화로 인증은 됐지만, <b>완료 안내 없이 홈으로 넘어갔습니다.</b></p><p class="fine" style="margin-top:12px;">실제 화면 캡처는 없어 관찰 기록으로만 남깁니다</p></div>
       </div>
@@ -191,7 +191,7 @@
           <div class="hflow" style="flex-direction:column;align-items:stretch;gap:11px;">
             <div class="hstep"><div class="n">타행 송금 인증 실패</div></div><div class="harrow" style="align-self:flex-start;">↓</div>
             <div class="hstep dash"><div class="n">지금 어떤 상태인지 알 수 없음</div></div><div class="harrow" style="align-self:flex-start;">↓</div>
-            <div class="hstep dash"><div class="n">뭘 해야 할지 몰라 이탈·재송금</div></div>
+            <div class="hstep dash"><div class="n">뭘 해야 할지 몰라 이탈·재송금 가능성</div></div>
           </div>
         </div>
         <div class="card" style="border-color:var(--y);"><div class="ct y">개선 (TO-BE)</div>
@@ -211,29 +211,37 @@
   <section class="slide">
     <div class="shead"><div><div class="kick">핵심 화면</div><div class="stitle">인증에 실패했다면, <mark>다음에 무엇을 해야 할까?</mark></div></div><div class="sno">07</div></div>
     <div class="body cols c3" style="align-items:start;">
-      <div class="shot"><img src="../assets/images/auth-recovery/screen_01_payment.png" style="height:492px;object-fit:contain;" alt="송금 안내 화면"><div class="cap"><b>① 송금 안내</b><span>‘송금이 안 되나요?’로 도움 시작</span></div></div>
-      <div class="shot"><img src="../assets/images/auth-recovery/screen_05_symptom.png" style="height:492px;object-fit:contain;" alt="증상 선택 화면"><div class="cap"><b>② 증상 선택</b><span>고객이 겪은 문제를 고릅니다</span></div></div>
-      <div class="shot"><img src="../assets/images/auth-recovery/screen_02_valid.png" style="height:492px;object-fit:contain;" alt="상태별 해결 안내 화면"><div class="cap"><b>③ 상태에 맞는 안내</b><span>지금 할 수 있는 안전한 행동만</span></div></div>
+      <div class="shot"><img src="../assets/images/auth-recovery/screen_01_payment.png" style="height:492px;object-fit:contain;" alt="송금 안내 화면"><div class="cap"><b style="color:var(--y)">① 신규 도움말 진입</b><span>‘송금이 안 되나요?’로 도움 시작</span></div></div>
+      <div class="shot"><img src="../assets/images/auth-recovery/screen_05_symptom.png" style="height:492px;object-fit:contain;" alt="증상 선택 화면"><div class="cap"><b style="color:var(--y)">② 증상 선택</b><span>고객이 겪은 문제를 고릅니다</span></div></div>
+      <div class="shot"><img src="../assets/images/auth-recovery/screen_02_valid.png" style="height:492px;object-fit:contain;" alt="상태별 해결 안내 화면"><div class="cap"><b style="color:var(--y)">③ 상태별 해결 안내</b><span>지금 할 수 있는 안전한 행동만</span></div></div>
     </div>
     <div class="foot"><span>고객 화면은 쉽게 · 내부 상태값은 검증 패널에서만 확인</span><span>07</span></div>
   </section>
 
-  <!-- 8. 상태별 안내 정책 -->
+  <!-- 8. 서비스 정책 -->
   <section class="slide">
-    <div class="shead"><div><div class="kick">해결 방법 설계</div><div class="stitle"><mark>인증 상태</mark>에 따라 가능한 행동을 안내합니다</div></div><div class="sno">08</div></div>
-    <div class="body cols c2a" style="align-items:stretch;">
-      <div style="display:flex;flex-direction:column;gap:14px;">
-        <table class="mx"><thead><tr><th>인증 상태</th><th>안내</th></tr></thead><tbody>
-          <tr><td>요청이 아직 유효</td><td class="ok">다시 확인 · 지원 연결</td></tr>
-          <tr><td>입금이 확인 안 됨</td><td class="ok">재송금 말고 상태 확인</td></tr>
-          <tr><td>요청이 만료됨</td><td class="ok">보낸 적 없을 때만 새 요청</td></tr>
-          <tr><td>반복 실패·제한</td><td class="ok">지원 연결 · 종료</td></tr>
-        </tbody></table>
-        <p class="lead" style="font-size:16px;">상태에 따라 <b>허용된 행동만</b> 버튼으로 보여줍니다. 추가 송금을 부추기거나 막다른 길로 안내하지 않습니다.</p>
+    <div class="shead"><div><div class="kick">해결 방법 설계</div><div class="stitle">고객 상황에 맞는 <mark>안전한 해결 방법</mark>을 제공합니다</div></div><div class="sno">08</div></div>
+    <div class="body" style="justify-content:flex-start;">
+      <p class="lead" style="font-size:15px;margin-bottom:13px;">인증에 실패하더라도 고객이 불필요하게 인증을 반복하거나 중복 송금하지 않도록 <b>상황별 해결 방법</b>을 설계했습니다.</p>
+      <div class="cols" style="grid-template-columns:1.5fr .82fr;gap:18px;align-items:stretch;">
+        <table class="mx sm" style="font-size:14px;">
+          <thead><tr><th>고객 상황</th><th>제공할 안내</th><th>방지할 행동</th></tr></thead><tbody>
+            <tr><td>계좌번호 오류 발생</td><td class="ok">인증 상태 확인·상담 연결</td><td class="no">불필요한 재시도</td></tr>
+            <tr><td>송금 후 미확인</td><td class="ok">입금 처리 여부 확인</td><td class="no">중복 송금</td></tr>
+            <tr><td>인증 시간 만료</td><td class="ok">미송금 확인 후 재요청 가능 여부</td><td class="no">무조건 재발급</td></tr>
+            <tr><td>인증 상태 확인 불가</td><td class="ok">상태 재확인·상담 연결</td><td class="no">잘못된 인증 결과 안내</td></tr>
+            <tr><td>반복 실패로 인증 제한</td><td class="ok">고객센터 연결·안전 종료</td><td class="no">보안 절차 우회</td></tr>
+            <tr><td>비밀번호 변경 성공</td><td class="ok">변경 완료 안내</td><td class="no">잘못된 완료 표시</td></tr>
+          </tbody>
+        </table>
+        <div class="frame" style="height:388px;overflow:hidden;"><img src="../assets/images/auth-recovery/feature_panel.png" style="width:100%;height:100%;object-fit:cover;object-position:top;" alt="상황별 개선 기능 체험 패널 — 상황을 고르면 문제·해결·기획 의도를 함께 확인"></div>
       </div>
-      <div class="frame"><img src="../assets/images/auth-recovery/inspector_panel.png" alt="기능 검증 패널 — 상태와 안내가 규칙대로 작동하는지 확인"></div>
+      <div class="card" style="margin-top:14px;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:#34371f;border-color:var(--y);">
+        <div style="font-size:17px;font-weight:800;color:var(--y);">편의성을 높이되, 기존 보안 기준은 그대로 유지합니다.</div>
+        <a href="https://jiuk-bot.github.io/kakao/prototype/" style="font-size:14px;font-weight:800;color:#191919;background:var(--y);border-radius:999px;padding:9px 16px;text-decoration:none;white-space:nowrap;">프로토타입 체험 ↗</a>
+      </div>
     </div>
-    <div class="foot"><span>기능 검증 패널로 상태·안내가 규칙대로 작동하는지 직접 확인 · 이전 결과가 잘못 표시되지 않도록 처리</span><span>08</span></div>
+    <div class="foot"><span>개발용 상태코드는 상세 PRD와 기능 검증 패널에만 유지합니다</span><span>08</span></div>
   </section>
 
   <!-- 9. AI 운영 -->
@@ -242,9 +250,9 @@
     <div class="body">
       <div class="cols c2" style="align-items:stretch;margin-bottom:18px;">
         <div class="card" style="display:flex;flex-direction:column;padding:16px 18px;"><div class="ct i">고객 불편 분석 <span class="fine" style="font-weight:600;color:var(--info);">· 실제 수행</span></div>
-          <div class="frame"><img src="../assets/images/auth-recovery/voc_dashboard.png" style="height:330px;object-fit:cover;object-position:top;" alt="실제 공개 리뷰 분석 대시보드"></div></div>
+          <div class="frame"><img src="../assets/images/auth-recovery/voc_dashboard.png" style="height:300px;object-fit:cover;object-position:top;" alt="실제 공개 리뷰 분석 대시보드"></div><p class="fine" style="margin-top:9px;">수집 1,500건 중 유효 1,457건 · 인증 VOC 103건 중 접근 불편 92건 기준.</p></div>
         <div class="card" style="display:flex;flex-direction:column;padding:16px 18px;"><div class="ct w">운영 제안 <span class="fine" style="font-weight:600;color:var(--warn);">· 향후</span></div>
-          <div class="frame"><img src="../assets/images/auth-recovery/poc_board.png" style="height:330px;object-fit:cover;object-position:top;" alt="AI 운영 제안 — 검수와 개선 과제 관리 화면"></div></div>
+          <div class="frame"><img src="../assets/images/auth-recovery/poc_board.png" style="height:300px;object-fit:cover;object-position:top;" alt="AI 운영 제안 — 검수와 개선 과제 관리 화면"></div><p class="fine" style="margin-top:9px;">VOC 검수(승인·보류·제외)와 개선 과제 등록 중심.</p></div>
       </div>
       <div class="hflow">
         <div class="hstep"><div class="n">AI가 불편 분류</div></div><div class="harrow">→</div>
@@ -263,19 +271,19 @@
     <div class="body">
       <div class="cols c4" style="margin-bottom:16px;">
         <div class="hyp"><span class="hid">H1 · 이해</span><div class="hq">안내가 다음 행동 이해를 높이나</div><p class="hm">사용성 테스트로 올바른 선택률·소요시간 확인</p><span class="hk">사용성 테스트</span></div>
-        <div class="hyp"><span class="hid">H2 · 복구율</span><div class="hq">복구 완료율이 오르나</div><p class="hm">기존 화면 vs 개선 화면 A/B 테스트</p><span class="hk">24시간 내 완료율</span></div>
-        <div class="hyp"><span class="hid">H3 · 재이용</span><div class="hq">복구 후 다시 쓰게 되나</div><p class="hm">복구 완료 고객의 7일 내 재이용 추적</p><span class="hk">7일 내 재이용률</span></div>
-        <div class="hyp"><span class="hid">H4 · AI</span><div class="hq">AI가 검수를 빠르게 하나</div><p class="hm">사람 분류와 AI 보조 분류 비교</p><span class="hk">검수 시간·정확도</span></div>
+        <div class="hyp"><span class="hid">H2 · 복구율</span><div class="hq">복구 완료율이 개선되나</div><p class="hm">기존 화면 vs 개선 화면 A/B 테스트</p><span class="hk">24시간 내 완료율</span></div>
+        <div class="hyp"><span class="hid">H3 · 재이용</span><div class="hq">복구 후 재이용으로 이어지나</div><p class="hm">복구 완료 고객의 7일 내 재이용 추적</p><span class="hk">7일 내 재이용률</span></div>
+        <div class="hyp"><span class="hid">H4 · AI</span><div class="hq">검수 효율이 개선되나</div><p class="hm">사람 분류와 AI 보조 분류 비교</p><span class="hk">검수 시간·정확도</span></div>
       </div>
       <div class="cols c2a" style="align-items:stretch;">
         <div class="cmp">
           <div class="cmpc ctl"><div class="h">대조군 · 기존 화면</div><div class="t">상태 안내 없음</div></div>
           <div class="cmpc exp"><div class="h">실험군 · 개선 화면</div><div class="t">상태 + 다음 행동 안내</div></div>
-          <div style="grid-column:1/3;" class="card" style="padding:13px 16px;"><p class="fine" style="font-size:12.5px;"><b style="color:var(--warn)">보안 검증 기준</b> 두 집단의 실패 판정·보안 통과 기준은 똑같이 둡니다. 재송금·부정 이용도 함께 지켜봅니다.</p></div>
+          <div style="grid-column:1/3;" class="card" style="padding:13px 16px;"><p class="fine" style="font-size:12.5px;"><b style="color:var(--warn)">보안 검증 기준</b> 도움말 이용 전 실험군·대조군 배정 · 전체 배정 고객 기준 분석 · 동일 기준으로 인증 실패 측정 · 양군 보안 통과 기준 동일. 재송금·부정 이용 함께 관측.</p></div>
         </div>
         <div style="display:flex;flex-direction:column;gap:12px;">
-          <div class="emphcard"><div class="n">24h</div><div class="l">복구 완료율 — 처음 실패 후 24시간 안에</div></div>
-          <div class="emphcard"><div class="n">7d</div><div class="l">재이용률 — 복구 후 7일 안에 (전체 대상 달성률과 구분)</div></div>
+          <div class="emphcard"><div class="n">24h</div><div class="l"><b style="color:#fff">핵심 KPI</b> · 복구 완료율 (처음 실패 후 24시간 내)</div></div>
+          <div class="emphcard"><div class="n">7d</div><div class="l"><b style="color:#fff">보조 지표</b> · 재이용률 (복구 후 7일 내 · 전체 대상 달성률과 구분)</div></div>
         </div>
       </div>
     </div>

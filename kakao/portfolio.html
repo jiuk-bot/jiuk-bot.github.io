@@ -860,7 +860,8 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
       .twophone{ display:flex; align-items:flex-end; justify-content:center; gap:18px; flex-wrap:wrap; }
       .twophone .pcol{ margin:0; display:flex; flex-direction:column; align-items:center; gap:10px; max-width:220px; }
       .twophone .phone-mock{ width:200px; }
-      .twophone figcaption{ font-size:12.5px; color:var(--mute); line-height:1.5; text-align:center; }
+      .twophone figcaption{ font-size:12.5px; color:var(--mute); line-height:1.5; display:flex; align-items:baseline; justify-content:center; gap:7px; text-align:left; }
+      .twophone figcaption .fcap{ display:inline-block; }
       .twophone figcaption b{ color:var(--ink); font-weight:700; }
       .twoarrow{ font-size:24px; font-weight:800; color:var(--signal); align-self:center; }
       @media(max-width:600px){ .twoarrow{ transform:rotate(90deg); } }
@@ -1059,13 +1060,13 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
           <div class="viz">
             <div class="twophone">
               <figure class="pcol">
-                <div class="phone-mock"><img src="/assets/cases/hobby_tobe.png" alt="개선 예약 화면 — 페이지 내 즉시결제 버튼"></div>
-                <figcaption><span class="flab good">개선</span> 예약 → <b>페이지 내 결제</b><br>(랜딩 내 실시간 결제)</figcaption>
+                <div class="phone-mock"><img src="/assets/cases/hobby_asis.png" alt="기존 예약 화면 — 고객센터 문의 후에야 예약 가능"></div>
+                <figcaption><span class="flab bad">기존</span><span class="fcap">예약 → <b>고객센터 문의</b> 경유<br>(즉시 결제 불가)</span></figcaption>
               </figure>
-              <div class="twoarrow">←</div>
+              <div class="twoarrow">→</div>
               <figure class="pcol">
-                <div class="phone-mock"><img src="/assets/cases/hobby_asis.png" alt="기존 예약 화면 — 고객센터 문의 후에야 예약 가능")></div>
-                <figcaption><span class="flab bad">기존</span> 예약 → <b>고객센터 문의</b> 경유<br>(즉시 결제 불가)</figcaption>
+                <div class="phone-mock"><img src="/assets/cases/hobby_tobe.png" alt="개선 예약 화면 — 페이지 내 즉시결제 버튼"></div>
+                <figcaption><span class="flab good">개선</span><span class="fcap">예약 → <b>페이지 내 결제</b><br>(랜딩 내 실시간 결제)</span></figcaption>
               </figure>
             </div>
             <p class="note">실제 화면 · 고객센터 문의 경유 단계 제거 + 예약 페이지를 홈 메인에 노출 + 랜딩에서 <strong class="key-phrase">페이지 내 즉시결제</strong>로 전환.</p>
