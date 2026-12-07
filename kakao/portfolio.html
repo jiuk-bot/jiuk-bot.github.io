@@ -1244,6 +1244,18 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
       .au-l5{ background:#20242a; border:1px solid var(--line); border-radius:12px; padding:14px 16px; } .au-l5 .t{ font-size:13.5px; font-weight:800; color:var(--signal); line-height:1.4; } .au-l5 .d{ font-size:12px; color:var(--mute); margin-top:5px; line-height:1.55; }
       .au-kpi{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; } @media(max-width:600px){ .au-kpi{ grid-template-columns:1fr; } }
       .au-k{ background:#20242a; border:1px solid var(--line); border-radius:14px; padding:18px 20px; text-align:center; } .au-k .n{ font-size:28px; font-weight:800; color:var(--signal); letter-spacing:-.02em; line-height:1.05; } .au-k .l{ font-size:12px; color:var(--mute); margin-top:8px; line-height:1.45; }
+      .au-mkt{ display:grid; grid-template-columns:1fr 1fr; gap:12px; } @media(max-width:720px){ .au-mkt{ grid-template-columns:1fr; } }
+      .au-mc{ background:#20242a; border:1px solid var(--line); border-radius:14px; padding:18px 18px 16px; display:flex; flex-direction:column; }
+      .au-mc .mh{ font-size:11.5px; font-weight:800; color:var(--signal); letter-spacing:.03em; } .au-mc .mt{ font-size:15px; font-weight:800; color:var(--ink); margin:5px 0 14px; line-height:1.4; }
+      .au-mbar{ display:grid; gap:8px; margin-bottom:6px; }
+      .au-mbar .row{ display:grid; grid-template-columns:52px 1fr; align-items:center; gap:10px; } .au-mbar .yr{ font-size:12px; color:var(--mute); font-weight:700; }
+      .au-mbar .bar{ height:26px; border-radius:7px; display:flex; align-items:center; justify-content:flex-end; padding:0 10px; font-size:13px; font-weight:800; color:#191919; background:var(--signal); min-width:52px; } .au-mbar .bar.dim{ background:#3a3f47; color:var(--ink); }
+      .au-mmul{ font-size:12.5px; color:var(--mute); margin:2px 0 12px; } .au-mmul b{ color:var(--signal); font-size:21px; font-weight:800; letter-spacing:-.02em; vertical-align:-1px; }
+      .au-mnum{ display:flex; gap:22px; margin-bottom:12px; } .au-mnum .n{ font-size:33px; font-weight:800; color:var(--signal); letter-spacing:-.02em; line-height:1; } .au-mnum .l{ font-size:11.5px; color:var(--mute); margin-top:7px; line-height:1.45; }
+      .au-mc .sub{ font-size:11.5px; color:var(--dim); margin:0 0 12px; line-height:1.55; } .au-mc .sub b{ color:var(--mute); }
+      .au-mc .jp{ font-size:12.5px; color:var(--mute); line-height:1.6; border-top:1px solid var(--line); padding-top:11px; margin-top:auto; } .au-mc .jp b{ color:var(--ink); }
+      .au-pcmp{ display:grid; grid-template-columns:1fr 1fr; gap:12px; } @media(max-width:600px){ .au-pcmp{ grid-template-columns:1fr; } }
+      .au-pc{ background:#20242a; border:1px solid var(--line); border-radius:14px; padding:16px 18px; } .au-pc .h{ font-size:13px; font-weight:800; color:var(--ink); margin-bottom:10px; } .au-pc ul{ margin:0; padding-left:1.05em; } .au-pc li{ font-size:12.5px; color:var(--mute); line-height:1.6; margin:4px 0; }
       @media(max-width:600px){ #c6b .imgab{ grid-template-columns:1fr; } #c6b .imgab .ar{ transform:rotate(90deg); } #c6b .imgab img{ height:300px; } }
       /* 4종 토너먼트 */
       #ccom .tngrid{ display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
@@ -1498,37 +1510,55 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
         <div class="sec">
           <div class="sh"><span class="bar"></span>01 시장 분석 및 고객 문제 발견</div>
 
-          <div class="au-sub">시장 분석 — 왜 커스터마이징 시장에 주목했나</div>
-          <div class="au-trend">
-            <div class="au-tc"><div class="t">개성·취향 중심 소비</div><div class="d">남과 다른 ‘나만의 상품’을 찾는 패션 소비 성향 확대</div></div>
-            <div class="au-tc"><div class="t">개인화·커스터마이징 확산</div><div class="d">대량생산 대신 개인화 상품을 찾는 수요 증가</div></div>
-            <div class="au-tc"><div class="t">커스터마이징 관심 상승</div><div class="d">관련 검색·콘텐츠가 늘며 소비자 관심도 상승</div></div>
-            <div class="au-tc"><div class="t">가치소비·업사이클링</div><div class="d">의미 있는 소비·재활용 가치에 대한 관심 확산</div></div>
+          <div class="au-sub">시장 분석 — 개인화 소비의 성장과 전문가의 일감 확보 문제에 주목했습니다</div>
+          <div class="au-mkt">
+            <div class="au-mc">
+              <div class="mh">소비자 시장 — 개인화 소비 확대</div>
+              <div class="mt">‘나만의 상품’을 찾는 수요가 빠르게 커지고 있었습니다</div>
+              <div class="au-mbar">
+                <div class="row"><span class="yr">2016</span><div class="bar dim" style="width:16%">12억</div></div>
+                <div class="row"><span class="yr">2019</span><div class="bar" style="width:100%">77억</div></div>
+              </div>
+              <div class="au-mmul">커스텀 프린팅 기업 <b>마플</b> 매출 · 3년간 약 <b>6.4배</b></div>
+              <p class="sub">보조 사례 — 삼성 <b>비스포크</b>: 출시 약 1년 6개월 만에 누적 판매 100만 대. (개인화 소비 확산의 방증이며, 패션 커스터마이징 시장의 직접 성장률은 아닙니다.)</p>
+              <div class="jp"><b>기획 판단</b> — 취향을 반영하는 소비가 확대되는 만큼, 패션에서도 더 다양한 커스터마이징 수요가 있을 것으로 봤습니다.</div>
+            </div>
+            <div class="au-mc">
+              <div class="mh">전문가 시장 — 새로운 고객 확보 채널의 필요성</div>
+              <div class="mt">프리랜서는 일감을 주로 인맥에 의존하고 있었습니다</div>
+              <div class="au-mnum">
+                <div><div class="n">52%</div><div class="l">생활고로 N잡 병행</div></div>
+                <div><div class="n">52.3%</div><div class="l">일감 수주 경로가 인맥</div></div>
+              </div>
+              <p class="sub">출처 — 경기콘텐츠진흥원 프리랜서 조사자료. <b>프리랜서 전반</b> 조사 결과이며, 커스터마이징 전문가만을 대상으로 한 수치는 아닙니다.</p>
+              <div class="jp"><b>기획 판단</b> — 인맥에 기대지 않고 신규 고객을 확보할 수 있는 <b>중개 채널</b>에 기회가 있다고 봤습니다.</div>
+            </div>
           </div>
-          <p class="note">2022년 사업 기획 당시 사업 기회로 주목한 시장 흐름입니다. 시장 규모·성장률은 별도 정량 검증을 거치지 않았으며, <b>검증된 정량 근거는 아래 자체 수요조사</b>입니다. (시장 관심 ≠ 실제 구매)</p>
+          <p class="note">위 시장 지표는 2022년 초기 사업계획서(BY YOU)에 수록된 당시 조사 자료입니다. 마플 12억→77억은 <b>약 6.4배</b>이며, 계획서의 ‘700% 성장’ 표현은 쓰지 않습니다. (외부 시장 데이터 ≠ 아래 직접 수요조사)</p>
 
-          <div class="au-sub au-subg">고객 수요 검증 — 직접 진행한 소비자 설문</div>
+          <div class="au-sub au-subg">시장 가설 — 트렌드만으로 판단하지 않고 직접 확인하기로 했습니다</div>
+          <div class="c6-q">
+            <div class="ql">핵심 질문</div>
+            <div class="qq">“소비자와 전문가를 연결하는 플랫폼에 실제 수요가 있을까?”</div>
+            <p class="qd">시장 트렌드와 외부 조사만으로 사업성을 단정하지 않고, <b>실제 소비자 수요를 직접 확인</b>하기 위해 설문조사를 진행했습니다.</p>
+          </div>
+
+          <div class="au-sub au-subg">직접 소비자 수요조사 — 190명 설문</div>
           <div class="au-stat">
-            <div class="au-st"><div class="n">190명</div><div class="l">수요조사 (현장 100·온라인 90)</div></div>
+            <div class="au-st"><div class="n">190명</div><div class="l">조사 규모 (현장 100·온라인 90)</div></div>
             <div class="au-st"><div class="n">78%</div><div class="l">제품 보면 구매 욕구 생김</div></div>
             <div class="au-st"><div class="n">84.2%</div><div class="l">중개 플랫폼 이용 의향</div></div>
-            <div class="au-st"><div class="n">70.3%</div><div class="l">실제 구매로는 이어지지 않음</div></div>
-          </div>
-          <div class="au-bars" style="margin-top:14px;">
-            <div class="au-bar"><div class="bl"><span>커스터마이징 경험 의향 ‘있다’</span><b>72.2%</b></div><div class="track"><div class="fill" style="width:72.2%"></div></div></div>
-            <div class="au-bar neg"><div class="bl"><span>구매하지 않은 이유 · 원하는 디자인을 찾지 못함</span><b>53.1%</b></div><div class="track"><div class="fill" style="width:53.1%"></div></div></div>
-            <div class="au-bar neg"><div class="bl"><span>구매하지 않은 이유 · 전문 제작자를 찾기 어려움</span><b>24.5%</b></div><div class="track"><div class="fill" style="width:24.5%"></div></div></div>
+            <div class="au-st"><div class="n">70.3%</div><div class="l">구매 욕구가 실제 구매로<br>이어지지 않음</div></div>
           </div>
           <div class="frame" style="max-width:640px;margin:14px auto 0;"><img src="assets/images/austem/survey.png" alt="2022년 6월 홍대입구 경의선숲길 현장 설문조사 사진" style="width:100%;height:auto;display:block;" loading="lazy"></div>
-          <p class="au-imgcap" style="text-align:center;">2022.06.26 홍대입구 경의선숲길 현장 설문 (100명) + 온라인 설문 (90명). 미구매 사유는 <b>복수응답</b> 기준이며, 설문 응답은 고객 전환 실적이 아닙니다.</p>
+          <p class="au-imgcap" style="text-align:center;">2022.06.26 홍대입구 경의선숲길 현장 설문 (100명) + 온라인 설문 (90명). 각 비율은 문항별 응답 결과로, 동일 분모의 전환 퍼널이 아닙니다.</p>
 
-          <div class="au-sub au-subg">문제 정의 — 관심은 있는데 왜 구매로 이어지지 않나</div>
-          <div class="au-reason">
-            <div class="au-rsn">원하는 디자인을 찾기 어렵다</div>
-            <div class="au-rsn">전문 제작자를 찾기 어렵다</div>
-            <div class="au-rsn">의뢰 방식이 체계화되어 있지 않다</div>
+          <div class="au-sub au-subg">최종 문제 정의 — 소비자와 전문가 양쪽의 문제를 연결</div>
+          <div class="au-pcmp">
+            <div class="au-pc"><div class="h">소비자</div><ul><li>원하는 디자인을 찾기 어렵다</li><li>전문 제작자를 찾기 어렵다</li><li>의뢰 방식이 체계화되어 있지 않다</li></ul></div>
+            <div class="au-pc"><div class="h">전문가</div><ul><li>일감 확보를 인맥에 의존한다</li><li>새로운 고객 확보 채널이 필요하다</li></ul></div>
           </div>
-          <div class="c6-hyp" style="margin-top:12px;"><b>핵심 기획 가설</b> — 다양한 전문가의 작업물을 한곳에서 <b>비교하고 직접 의뢰</b>할 수 있다면, 구매 과정의 불편을 줄일 수 있을 것이다.</div>
+          <div class="c6-hyp" style="margin-top:12px;"><b>최종 기획 방향</b> — 소비자에게는 <b>다양한 디자인 선택지</b>를, 전문가에게는 <b>새로운 수익 기회</b>를 제공하는 중개 플랫폼을 기획했습니다.</div>
         </div>
 
         <div class="sec">
