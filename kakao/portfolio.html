@@ -1226,6 +1226,24 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
       .au-rc{ background:#20242a; border:1px solid var(--line); border-radius:14px; padding:16px 18px; } .au-rc.pick{ border-color:var(--signal); background:#2b2f26; } .au-rc .h{ font-size:14px; font-weight:800; color:var(--ink); margin-bottom:9px; } .au-rc.pick .h{ color:var(--signal); } .au-rc ul{ margin:0; padding-left:1.1em; } .au-rc li{ font-size:12.5px; color:var(--mute); line-height:1.6; margin:4px 0; }
       .au-res{ display:grid; gap:8px; } .au-res .r{ display:flex; gap:10px; align-items:center; font-size:13.5px; background:#20242a; border:1px solid var(--line); border-radius:10px; padding:11px 14px; color:var(--ink); } .au-res .r .dot{ color:var(--signal); font-weight:900; flex:0 0 auto; } .au-res .r b{ color:var(--signal); }
       .au-imgcap{ font-size:11.5px; color:var(--dim); margin-top:8px; line-height:1.55; } .au-imgcap b{ color:var(--mute); }
+      .au-sub{ font-size:12px; font-weight:800; color:var(--signal); letter-spacing:.02em; margin:0 0 9px; display:flex; align-items:center; gap:7px; } .au-sub::before{ content:""; width:14px; height:2px; background:var(--signal); } .au-sub+.au-sub{ margin-top:4px; }
+      .au-subg{ margin-top:22px; }
+      .au-trend{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; } @media(max-width:720px){ .au-trend{ grid-template-columns:1fr 1fr; } }
+      .au-tc{ background:#20242a; border:1px solid var(--line); border-radius:12px; padding:14px 15px; } .au-tc .t{ font-size:13.5px; font-weight:800; color:var(--ink); line-height:1.42; } .au-tc .d{ font-size:11.5px; color:var(--mute); margin-top:6px; line-height:1.5; }
+      .au-bars{ display:grid; gap:10px; margin-top:4px; }
+      .au-bar .bl{ display:flex; justify-content:space-between; font-size:13px; color:var(--ink); margin-bottom:5px; } .au-bar .bl b{ color:var(--signal); font-weight:800; }
+      .au-bar .track{ height:11px; background:#2a2f36; border-radius:6px; overflow:hidden; } .au-bar .fill{ height:100%; background:var(--signal); border-radius:6px; }
+      .au-bar.neg .fill{ background:#ff9b9b; } .au-bar.neg .bl b{ color:#ff9b9b; }
+      .au-flow3{ display:grid; grid-template-columns:1fr auto 1fr; gap:12px; align-items:stretch; } @media(max-width:600px){ .au-flow3{ grid-template-columns:1fr; } }
+      .au-node{ background:#20242a; border:1px solid var(--line); border-radius:14px; padding:16px; text-align:center; display:flex; flex-direction:column; justify-content:center; } .au-node.hub{ border-color:var(--signal); background:#2b2f26; }
+      .au-node .nt{ font-size:15px; font-weight:800; color:var(--ink); } .au-node.hub .nt{ color:var(--signal); } .au-node .nd{ font-size:11.5px; color:var(--mute); margin-top:6px; line-height:1.5; }
+      .au-conn{ display:flex; align-items:center; justify-content:center; color:var(--signal); font-weight:900; font-size:18px; } @media(max-width:600px){ .au-conn{ transform:rotate(90deg); } }
+      .au-reason{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; } @media(max-width:600px){ .au-reason{ grid-template-columns:1fr; } }
+      .au-rsn{ background:#20242a; border:1px solid var(--line); border-radius:12px; padding:14px 15px; font-size:13.5px; font-weight:700; color:var(--ink); line-height:1.45; }
+      .au-learn5{ display:grid; grid-template-columns:1fr 1fr; gap:10px; } @media(max-width:600px){ .au-learn5{ grid-template-columns:1fr; } }
+      .au-l5{ background:#20242a; border:1px solid var(--line); border-radius:12px; padding:14px 16px; } .au-l5 .t{ font-size:13.5px; font-weight:800; color:var(--signal); line-height:1.4; } .au-l5 .d{ font-size:12px; color:var(--mute); margin-top:5px; line-height:1.55; }
+      .au-kpi{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; } @media(max-width:600px){ .au-kpi{ grid-template-columns:1fr; } }
+      .au-k{ background:#20242a; border:1px solid var(--line); border-radius:14px; padding:18px 20px; text-align:center; } .au-k .n{ font-size:28px; font-weight:800; color:var(--signal); letter-spacing:-.02em; line-height:1.05; } .au-k .l{ font-size:12px; color:var(--mute); margin-top:8px; line-height:1.45; }
       @media(max-width:600px){ #c6b .imgab{ grid-template-columns:1fr; } #c6b .imgab .ar{ transform:rotate(90deg); } #c6b .imgab img{ height:300px; } }
       /* 4종 토너먼트 */
       #ccom .tngrid{ display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
@@ -1478,56 +1496,106 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
       <div class="body">
 
         <div class="sec">
-          <div class="sh"><span class="bar"></span>01 고객 문제 발견 — 수요는 있지만 구매로 이어지지 않았습니다</div>
+          <div class="sh"><span class="bar"></span>01 시장 분석 및 고객 문제 발견</div>
+
+          <div class="au-sub">시장 분석 — 왜 커스터마이징 시장에 주목했나</div>
+          <div class="au-trend">
+            <div class="au-tc"><div class="t">개성·취향 중심 소비</div><div class="d">남과 다른 ‘나만의 상품’을 찾는 패션 소비 성향 확대</div></div>
+            <div class="au-tc"><div class="t">개인화·커스터마이징 확산</div><div class="d">대량생산 대신 개인화 상품을 찾는 수요 증가</div></div>
+            <div class="au-tc"><div class="t">커스터마이징 관심 상승</div><div class="d">관련 검색·콘텐츠가 늘며 소비자 관심도 상승</div></div>
+            <div class="au-tc"><div class="t">가치소비·업사이클링</div><div class="d">의미 있는 소비·재활용 가치에 대한 관심 확산</div></div>
+          </div>
+          <p class="note">2022년 사업 기획 당시 사업 기회로 주목한 시장 흐름입니다. 시장 규모·성장률은 별도 정량 검증을 거치지 않았으며, <b>검증된 정량 근거는 아래 자체 수요조사</b>입니다. (시장 관심 ≠ 실제 구매)</p>
+
+          <div class="au-sub au-subg">고객 수요 검증 — 직접 진행한 소비자 설문</div>
           <div class="au-stat">
             <div class="au-st"><div class="n">190명</div><div class="l">수요조사 (현장 100·온라인 90)</div></div>
-            <div class="au-st"><div class="n">78%</div><div class="l">커스터마이징 구매 욕구</div></div>
-            <div class="au-st"><div class="n">70.3%</div><div class="l">구매로 이어지지 않음</div></div>
+            <div class="au-st"><div class="n">78%</div><div class="l">제품 보면 구매 욕구 생김</div></div>
             <div class="au-st"><div class="n">84.2%</div><div class="l">중개 플랫폼 이용 의향</div></div>
+            <div class="au-st"><div class="n">70.3%</div><div class="l">실제 구매로는 이어지지 않음</div></div>
           </div>
-          <p class="note">2022.06.26 홍대입구 경의선숲길 현장 설문 + 온라인 설문. 구매하지 않은 이유는 ‘원하는 디자인·전문가를 찾기 어렵다’ — 복수응답 집계가 확인되기 전까지 세부 비율은 쓰지 않습니다. (설문 응답 ≠ 실제 이용 성과)</p>
+          <div class="au-bars" style="margin-top:14px;">
+            <div class="au-bar"><div class="bl"><span>커스터마이징 경험 의향 ‘있다’</span><b>72.2%</b></div><div class="track"><div class="fill" style="width:72.2%"></div></div></div>
+            <div class="au-bar neg"><div class="bl"><span>구매하지 않은 이유 · 원하는 디자인을 찾지 못함</span><b>53.1%</b></div><div class="track"><div class="fill" style="width:53.1%"></div></div></div>
+            <div class="au-bar neg"><div class="bl"><span>구매하지 않은 이유 · 전문 제작자를 찾기 어려움</span><b>24.5%</b></div><div class="track"><div class="fill" style="width:24.5%"></div></div></div>
+          </div>
+          <div class="frame" style="max-width:640px;margin:14px auto 0;"><img src="assets/images/austem/survey.png" alt="2022년 6월 홍대입구 경의선숲길 현장 설문조사 사진" style="width:100%;height:auto;display:block;" loading="lazy"></div>
+          <p class="au-imgcap" style="text-align:center;">2022.06.26 홍대입구 경의선숲길 현장 설문 (100명) + 온라인 설문 (90명). 미구매 사유는 <b>복수응답</b> 기준이며, 설문 응답은 고객 전환 실적이 아닙니다.</p>
+
+          <div class="au-sub au-subg">문제 정의 — 관심은 있는데 왜 구매로 이어지지 않나</div>
+          <div class="au-reason">
+            <div class="au-rsn">원하는 디자인을 찾기 어렵다</div>
+            <div class="au-rsn">전문 제작자를 찾기 어렵다</div>
+            <div class="au-rsn">의뢰 방식이 체계화되어 있지 않다</div>
+          </div>
+          <div class="c6-hyp" style="margin-top:12px;"><b>핵심 기획 가설</b> — 다양한 전문가의 작업물을 한곳에서 <b>비교하고 직접 의뢰</b>할 수 있다면, 구매 과정의 불편을 줄일 수 있을 것이다.</div>
         </div>
 
         <div class="sec">
-          <div class="sh"><span class="bar"></span>02 서비스 기획 — 소비자보다 전문가 확보를 먼저</div>
-          <div class="au-rev">
-            <div class="au-rc"><div class="h">소비자</div><div class="c6-steps"><span class="st">전문가 탐색</span><span class="ar">→</span><span class="st">포트폴리오 확인</span><span class="ar">→</span><span class="st">채팅</span><span class="ar">→</span><span class="st">커스터마이징 의뢰</span></div></div>
-            <div class="au-rc"><div class="h">전문가</div><div class="c6-steps"><span class="st">포트폴리오 등록</span><span class="ar">→</span><span class="st">고객 문의</span><span class="ar">→</span><span class="st">제작 의뢰 수락</span><span class="ar">→</span><span class="st">추가 수익</span></div></div>
+          <div class="sh"><span class="bar"></span>02 플랫폼 구조 및 초기 운영 전략</div>
+          <div class="au-flow3">
+            <div class="au-node"><div class="nt">소비자</div><div class="nd">원하는 디자인을<br>전문가에게 직접 의뢰</div></div>
+            <div class="au-conn">↔</div>
+            <div class="au-node hub"><div class="nt">USTOM</div><div class="nd">포트폴리오 비교 · 의뢰 ·<br>채팅을 잇는 중개 플랫폼</div></div>
+            <div class="au-conn">↔</div>
+            <div class="au-node"><div class="nt">전문 제작자</div><div class="nd">작업물을 등록하고<br>의뢰로 추가 수익</div></div>
           </div>
-          <div class="c6-hyp"><b>핵심 판단</b> — 직접 제작이 아닌 <b>중개 플랫폼</b>. 전문가 선택지가 부족하면 소비자가 유입돼도 이탈하므로, <b>소비자 유입보다 전문가 확보를 우선</b>했습니다.</div>
-          <p class="note" style="margin-top:12px;"><b style="color:var(--signal)">마마잉크(MAMA INK) MOU 체결</b> — 소속 아티스트 68명 규모의 프리랜서 디자이너 단체와 초기 파트너십. 68명을 플랫폼에 직접 확보했다는 의미는 아닙니다.</p>
+          <div class="au-sub au-subg">초기 운영 전략 — 공급(전문가)을 먼저 채운다</div>
+          <div class="c6-steps"><span class="st new">전문가 확보</span><span class="ar">→</span><span class="st">소비자 선택지 확대</span><span class="ar">→</span><span class="st">소비자 유입</span><span class="ar">→</span><span class="st">거래 활성화</span></div>
+          <div class="c6-hyp" style="margin-top:14px;"><b>소비자 유입보다 전문가 확보를 우선</b> — 전문가 선택지가 부족하면 소비자가 유입돼도 의뢰할 대상이 없어 이탈하므로, 초기에는 공급자 확보에 집중했습니다.</div>
+          <p class="note" style="margin-top:12px;"><b style="color:var(--signal)">마마잉크(MAMA INK) MOU 체결</b> — 소속 아티스트 68명 규모의 프리랜서 디자이너 단체와 맺은 <b>초기 공급자 확보용 파트너십</b>입니다. 68명을 플랫폼에 실제 입점시킨 성과는 아닙니다.</p>
         </div>
 
         <div class="sec">
-          <div class="sh"><span class="bar"></span>03 수익모델 — 구독료 대신 거래당 수수료</div>
+          <div class="sh"><span class="bar"></span>03 UI/UX 기획 — 소비자·전문가 역할 전환</div>
+          <p class="note" style="margin-top:0;">숨고(전문가 매칭 서비스)를 벤치마킹하면서, 한 사람이 <b>소비자이자 전문가</b>가 될 수 있다는 점에 주목했습니다. 역할마다 전혀 다른 페이지를 쓰면 화면 구조를 새로 익혀야 하는 불편이 생긴다고 판단했습니다.</p>
+          <div class="au-rev" style="margin-top:12px;">
+            <div class="au-rc"><div class="h">역할별 전용 페이지 (분리)</div><ul><li>소비자용·전문가용 화면이 완전히 분리</li><li>역할을 바꿀 때마다 새 화면을 다시 학습</li><li>겸업 이용자의 이동 동선이 길어짐</li></ul></div>
+            <div class="au-rc pick"><div class="h">동일 서비스 내 역할 전환 · 선택</div><ul><li>같은 화면에서 소비자·전문가 모드만 전환</li><li>익숙한 구조 그대로 역할만 바꿔 이용</li><li>겸업 이용자의 진입 장벽 완화</li></ul></div>
+          </div>
+          <p class="note">기획 구조를 설명하기 위한 도식이며, 역할 전환 UI를 실제 구현 완료한 것은 아닙니다.</p>
+        </div>
+
+        <div class="sec">
+          <div class="sh"><span class="bar"></span>04 수익모델 — 구독료 대신 거래당 수수료</div>
           <div class="au-rev">
             <div class="au-rc"><div class="h">구독료</div><ul><li>커스터마이징 구매 빈도가 높지 않을 것으로 판단</li><li>거래가 없어도 전문가에게 고정비 발생</li><li>초기 전문가 확보에 불리</li></ul></div>
-            <div class="au-rc pick"><div class="h">거래당 수수료 · 선택</div><ul><li>실제 거래가 발생할 때만 비용 부과</li><li>초기 전문가의 비용 부담 최소화</li><li>거래 활성화에 따라 수익</li></ul></div>
+            <div class="au-rc pick"><div class="h">거래당 수수료 · 선택</div><ul><li>실제 거래가 발생할 때만 비용 부과</li><li>초기 전문가의 비용 부담 최소화</li><li>거래 활성화에 따라 수익 증가</li></ul></div>
           </div>
+          <div class="c6-hyp" style="margin-top:14px;"><b>기획 의도</b> — 당시 구독경제가 주목받았지만, 구매 빈도가 낮고 전문가의 고정비 부담이 큰 서비스 특성상 <b>거래당 수수료</b>가 맞다고 판단했습니다. 유행이 아니라 구매 특성에 맞춰 설계했습니다.</div>
           <div class="c6-steps" style="margin-top:14px;"><span class="st">초기 무료 중개</span><span class="ar">→</span><span class="st">전문가·고객 확보</span><span class="ar">→</span><span class="st">거래 활성화</span><span class="ar">→</span><span class="st new">수수료 도입</span></div>
           <p class="note">단계별 수익모델을 기획했으며, 실제 수수료 도입·운영까지 진행하지는 않았습니다.</p>
         </div>
 
         <div class="sec">
-          <div class="sh"><span class="bar"></span>04 실제 실행 결과</div>
-          <div class="au-res">
-            <div class="r"><span class="dot">●</span><span>소비자 설문 190명 · 커스텀 펀딩 전문가 심층 인터뷰 3명</span></div>
-            <div class="r"><span class="dot">●</span><span>마마잉크 단체 MOU 체결 · 웹사이트 UI/UX 구축</span></div>
-            <div class="r"><span class="dot">●</span><span>출시 전 SNS 기반 중개 거래 1건 성사 · <b>실수익 4만원</b></span></div>
-            <div class="r"><span class="dot">●</span><span>정부 창업지원금 1,000만원 확보</span></div>
+          <div class="sh"><span class="bar"></span>05 실제 실행 결과</div>
+          <div class="au-kpi">
+            <div class="au-k"><div class="n">1,000만원</div><div class="l">정부 창업지원금 확보</div></div>
+            <div class="au-k"><div class="n">1건</div><div class="l">SNS 기반 중개 거래 성사<br>(실수익 4만원)</div></div>
+            <div class="au-k"><div class="n">단체 MOU</div><div class="l">마마잉크 디자이너 단체<br>초기 공급자 파트너십</div></div>
           </div>
-          <div class="frame" style="max-width:640px;margin:14px auto 0;"><img src="assets/images/austem/ui.png" alt="어스텀(USTOM) 웹사이트 홈화면 — 신발 커스텀 의뢰 서비스" style="width:100%;height:auto;display:block;object-fit:contain;" loading="lazy"></div>
+          <div class="c6-steps" style="margin-top:14px;"><span class="st">시장조사</span><span class="ar">→</span><span class="st">서비스 기획</span><span class="ar">→</span><span class="st">중개 거래 검증</span><span class="ar">→</span><span class="st">웹 UI/UX 구축</span><span class="ar">→</span><span class="st warn">정식 출시 미진행</span></div>
+          <div class="frame" style="max-width:720px;margin:16px auto 0;"><img src="assets/images/austem/ui.png" alt="어스텀(USTOM) 웹사이트 홈화면 — 신발 커스텀 의뢰 서비스" style="width:100%;height:auto;display:block;object-fit:contain;" loading="lazy"></div>
           <p class="au-imgcap" style="text-align:center;">실제 제작한 웹사이트 홈화면 — 신발 커스텀 의뢰 서비스. <b>화면 속 상품·후기는 디자인 예시이며 실적이 아닙니다.</b></p>
-          <p class="vnote">정식 출시·본격 사업화 이전에 종료한 프로젝트입니다. 사업계획서의 예상 매출·향후 계획은 실제 성과에 포함하지 않습니다.</p>
+          <p class="vnote">정식 출시 이전에 종료한 프로젝트로, 사업계획서의 예상 매출·향후 계획은 실제 성과에 포함하지 않습니다.</p>
         </div>
 
         <div class="sec">
-          <div class="sh"><span class="bar"></span>05 사업 종료 · 무엇을 배웠나</div>
+          <div class="sh"><span class="bar"></span>06 사업 종료 및 프로젝트를 통해 배운 점</div>
+          <div class="au-sub">사업 종료 사유</div>
           <div class="c6-learn">
-            <div class="c6-lc"><div class="n">01</div><div class="t">법률적 리스크 검토 부족</div><div class="d">브랜드 상품 커스터마이징에서 발생할 수 있는 상표권 문제를 초기에 충분히 검토하지 못했고, 운영 방안을 마련하기 어려웠습니다.</div></div>
-            <div class="c6-lc"><div class="n">02</div><div class="t">기술적 실행 가능성 검토 부족</div><div class="d">팀에 개발자·디자이너가 있었지만 구현에 필요한 전문성·경험이 부족해 외주 개발 의존도가 높았습니다.</div></div>
+            <div class="c6-lc"><div class="n">01</div><div class="t">상표권 법률 리스크</div><div class="d">브랜드 상품 커스터마이징에서 발생할 수 있는 상표권 문제를 초기에 충분히 검토하지 못했고, 해결 방안을 마련하기 어려웠습니다.</div></div>
+            <div class="c6-lc"><div class="n">02</div><div class="t">전문성 부족·외주 의존</div><div class="d">팀에 개발·디자인 인력이 있었지만 구현에 필요한 전문성·경험이 부족해 외주 개발 의존도가 높았습니다.</div></div>
           </div>
-          <div class="c6-hyp" style="margin-top:12px;"><b>배운 점</b> — 고객 수요만큼 <b>법률적 제약과 기술적 실행 가능성</b>을 기획 초기부터 함께 검토해야 한다는 것을 배웠습니다.</div>
+          <div class="au-sub au-subg">배운 점</div>
+          <div class="au-learn5">
+            <div class="au-l5"><div class="t">관심과 실제 구매는 다르다</div><div class="d">시장 성장과 이용 의향만으로 사업성을 판단하지 않고, 실제 거래 행동으로 검증해야 합니다.</div></div>
+            <div class="au-l5"><div class="t">이용자의 역할은 고정되어 있지 않다</div><div class="d">사용자를 하나의 유형으로 정의하기보다 다양한 이용 목적과 상황을 고려해야 합니다.</div></div>
+            <div class="au-l5"><div class="t">유행보다 서비스 특성이 중요하다</div><div class="d">수익모델은 시장 유행이 아니라 고객의 구매 특성과 초기 운영 전략에 맞춰 설계해야 합니다.</div></div>
+            <div class="au-l5"><div class="t">서비스 정책은 기획의 출발점이다</div><div class="d">고객이 원하는 기능이라도 법률적 제약과 운영 정책을 초기 단계부터 검토해야 합니다.</div></div>
+            <div class="au-l5" style="grid-column:1/-1;"><div class="t">좋은 기획은 실행할 수 있는 기획이다</div><div class="d">가용 인력·비용·기술 여건을 고려해 우선 구현할 기능과 검증 범위를 정해야 합니다.</div></div>
+          </div>
+          <div class="c6-hyp" style="margin-top:14px;"><b>다시 서비스를 기획한다면</b> — 시장 수요, 법률적 제약, 개발 가능성을 먼저 검토하고 <b>최소 기능으로 실제 거래부터 검증</b>하겠습니다.</div>
         </div>
       </div>
     </section>
