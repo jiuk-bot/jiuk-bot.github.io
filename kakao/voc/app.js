@@ -47,8 +47,20 @@ const AX={axisLine:{lineStyle:{color:'#E6E8EB'}},axisLabel:{color:'#6B7075',font
    없으면(정적 배포) App Store 공개 RSS를 브라우저에서 직접 수집(CORS 허용)해 실제 최신화.
    Google Play는 CORS 미허용이라 클라이언트에서 수집 불가 → 직전 수집분 유지(정직 표기). */
 let BACKEND='';  // 비어있으면 same-origin. ?backend=URL 또는 localStorage.voc_backend 로 원격 백엔드(GP+AS 전체) 지정 가능
+// 수집기간 입력값 읽기(없으면 기본값). 반환 {from,to}
+function collectRange(){
+  const f=$('#collectFrom'), t=$('#collectTo');
+  const to=(t&&t.value)||new Date().toISOString().slice(0,10);
+  const from=(f&&f.value)||DATA.meta.base_period[0];
+  return from<=to?{from,to}:{from:to,to:from};
+}
 async function setupRefresh(){
   const btn=$('#refreshBtn'); if(!btn)return;
+  // 수집기간 날짜 선택기 기본값/범위 세팅
+  const today=new Date().toISOString().slice(0,10);
+  const f=$('#collectFrom'), t=$('#collectTo');
+  if(f){ f.min=DATA.meta.base_period[0]; f.max=today; if(!f.value)f.value=DATA.meta.base_period[0]; }
+  if(t){ t.min=DATA.meta.base_period[0]; t.max=today; if(!t.value)t.value=today; }
   const q=new URLSearchParams(location.search).get('backend');
   if(q!=null){ if(q) localStorage.setItem('voc_backend',q); else localStorage.removeItem('voc_backend'); }
   BACKEND=(localStorage.getItem('voc_backend')||'').trim();
@@ -56,9 +68,9 @@ async function setupRefresh(){
   let live=false;
   try{const r=await fetch(BACKEND+'api/status',{cache:'no-store'});if(r.ok){const j=await r.json();live=j.ok;}}catch(e){live=false;}
   btn.classList.remove('snapshot');
-  btn.querySelector('.tx').textContent='최신 리뷰 수집';
+  btn.querySelector('.tx').textContent='리뷰수집';
   btn.onclick=live?runRefresh:clientRefresh;
-  btn.title=live?'Google Play+App Store 전체를 수집해 갱신(백엔드)':'공개 웹에서는 Apple이 브라우저 수집을 제한 — 현재 화면은 스냅샷. 전체 최신 수집은 로컬/호스팅 백엔드에서 실행';
+  btn.title=live?'설정한 기간의 Google Play+App Store 전체를 수집해 갱신(백엔드)':'설정한 기간의 App Store 공개 리뷰를 브라우저에서 직접 수집. Google Play는 교차출처 제한으로 직전 수집분 유지(백엔드 연결 시 전체 수집)';
 }
 
 /* ===== 클라이언트 실시간 최신화 (App Store RSS, 공개 URL에서 작동) ===== */
@@ -91,26 +103,35 @@ function jsClassify(text){
   const primary=ranked.find(c=>c!=="긍정적 평가")||ranked[0];
   return{category:primary,auth:cats.includes("인증 및 보안")};
 }
-async function fetchAppStoreLatest(){
-  const out=[];
+// App Store 공개 RSS에서 [from,to] 기간의 리뷰만 수집.
+// RSS는 최신순 → 페이지의 가장 오래된 리뷰가 from 이전이면 더 과거이므로 조기 종료.
+// reach: 수집 가능했던 가장 오래된 날짜(기간 커버리지 안내용)
+async function fetchAppStoreRange(from,to){
+  const out=[]; let oldest=null;
   for(let p=1;p<=10;p++){
     let d;try{const r=await fetch(AS_RSS(p),{cache:'no-store'});if(!r.ok)break;d=await r.json();}catch(e){break;}
     const ents=((d.feed&&d.feed.entry)||[]).filter(e=>e['im:rating']);
     if(!ents.length)break;
+    let pageOldest='9999';
     for(const e of ents){
+      const date=(e.updated&&e.updated.label||'').slice(0,10);
+      if(date&&date<pageOldest)pageOldest=date;
+      if(date<from||date>to)continue; // 기간 밖 스킵
       const content=jsMask((e.content&&e.content.label||'').trim());
       const title=(e.title&&e.title.label||'').trim();
       const cl=jsClassify((title+' '+content));
       out.push({review_id:'as_'+(e.id&&e.id.label||''),platform:'App Store',
-        date:(e.updated&&e.updated.label||'').slice(0,10),rating:+(e['im:rating'].label||0)||null,
+        date,rating:+(e['im:rating'].label||0)||null,
         app_version:(e['im:version']&&e['im:version'].label)||null,title:title||null,content:content||null,
         developer_reply:null,source_url:'https://apps.apple.com/kr/app/id1258016944',helpful_count:null,
         category:cl.category,method:'keyword',auth:cl.auth,auth_confirmed:null,auth_subtype:null,
         severity:null,journey_stage:null,confidence:null,manual_review_required:null,
         problem_summary:null,evidence_excerpt:null,transaction_blocked:null,root_cause_status:null});
     }
+    if(pageOldest!=='9999'&&(oldest===null||pageOldest<oldest))oldest=pageOldest;
+    if(pageOldest<from)break; // 이 페이지가 이미 from 이전까지 내려감 → 더 과거 페이지 불필요
   }
-  return out;
+  return {reviews:out,reach:oldest};
 }
 function recomputeFromExplorer(){
   const o=DATA.overview, ex=DATA.explorer;
@@ -133,15 +154,18 @@ function recomputeFromExplorer(){
 }
 async function clientRefresh(){
   const btn=$('#refreshBtn');
+  const {from,to}=collectRange();
   btn.classList.add('busy');btn.querySelector('.tx').textContent='수집 중…';
-  toast('App Store 최신 리뷰를 확인 중입니다','브라우저에서 Apple 공개 RSS 직접 조회',60000);
+  toast(`App Store 리뷰 수집 중 (${from} ~ ${to})`,'브라우저에서 Apple 공개 RSS 직접 조회',60000);
   try{
-    const fresh=await fetchAppStoreLatest();
+    const {reviews:fresh,reach}=await fetchAppStoreRange(from,to);
+    // RSS 커버리지 밖(reach보다 과거)을 요청했는지 안내
+    const coverNote=(reach&&from<reach)?` · App Store 공개 RSS는 ${reach}까지만 제공(이전 기간은 백엔드 필요)`:'';
     if(!fresh.length){
       const at=(DATA.meta.collected_at||'').replace('T',' ').slice(0,16);
-      toast('현재 화면은 수집 스냅샷입니다 (기준 '+at+')',
-        'Apple이 공개 웹(브라우저) 교차출처 요청에는 App Store 리뷰를 반환하지 않도록 제한했습니다. Google Play 포함 전체 최신 수집은 로컬/호스팅 백엔드(python3 -m src.server)에서 실행됩니다. (deploy/backend_hosting.md)',8000);
-      btn.classList.remove('busy');btn.querySelector('.tx').textContent='최신 리뷰 수집';
+      toast(`해당 기간 App Store 신규 리뷰 없음 (${from} ~ ${to})`,
+        `App Store 공개 RSS 최신 약 500건 범위에서 선택 기간에 해당하는 신규 리뷰를 찾지 못했습니다${coverNote}. Google Play 포함 전체·장기 수집은 로컬/호스팅 백엔드(python3 -m src.server)에서 실행됩니다. (현재 스냅샷 기준 ${at})`,8000);
+      btn.classList.remove('busy');btn.querySelector('.tx').textContent='리뷰수집';
       return;
     }
     const idx={};DATA.explorer.forEach(r=>idx[r.review_id]=r);
@@ -155,19 +179,20 @@ async function clientRefresh(){
       <div>수집시점<br><b>${DATA.meta.collected_at.replace('T',' ').slice(0,16)}</b></div>
       <div>유효리뷰<br><b>${num(DATA.overview.total_valid)}건</b></div>`;
     route(location.hash.replace('#','')||'overview');
-    toast('최신화 완료 ✓',`App Store 신규 ${added}건 반영(갱신 ${updated}) · 전체 ${num(DATA.overview.total_valid)}건 · ${DATA.meta.collected_at.replace('T',' ').slice(0,16)} · Google Play는 직전 수집분 유지`,6000);
+    toast('수집 완료 ✓',`App Store ${from}~${to} 신규 ${added}건 반영(갱신 ${updated}) · 전체 ${num(DATA.overview.total_valid)}건 · ${DATA.meta.collected_at.replace('T',' ').slice(0,16)} · Google Play는 직전 수집분 유지${coverNote}`,7000);
   }catch(e){
-    toast('최신화 실패',esc(e.message),5000);
+    toast('수집 실패',esc(e.message),5000);
   }finally{
-    btn.classList.remove('busy');btn.querySelector('.tx').textContent='최신 리뷰 수집';
+    btn.classList.remove('busy');btn.querySelector('.tx').textContent='리뷰수집';
   }
 }
 async function runRefresh(){
   const btn=$('#refreshBtn');
+  const {from,to}=collectRange();
   btn.classList.add('busy');btn.querySelector('.tx').textContent='수집 중…';
-  toast('최신 리뷰를 수집하고 있습니다','Google Play·App Store 실제 수집 → 재분류 → 집계 (수십 초 소요)',60000);
+  toast(`리뷰를 수집하고 있습니다 (${from} ~ ${to})`,'Google Play·App Store 실제 수집 → 재분류 → 집계 (수십 초 소요)',60000);
   try{
-    const r=await fetch(BACKEND+'api/refresh',{method:'POST'});
+    const r=await fetch(BACKEND+`api/refresh?from=${from}&to=${to}`,{method:'POST'});
     const j=await r.json();
     if(!r.ok||j.error)throw new Error(j.error||('HTTP '+r.status));
     const nd=await (await fetch(BACKEND+'dashboard_data.json?t='+Date.now(),{cache:'no-store'})).json();
@@ -177,11 +202,11 @@ async function runRefresh(){
       <div>유효리뷰<br><b>${num(DATA.overview.total_valid)}건</b></div>`;
     route(location.hash.replace('#','')||'overview');
     const added=j.new_reviews!=null?j.new_reviews:0;
-    toast('최신화 완료 ✓',`신규 반영 ${added}건 · 전체 유효 ${num(j.total_valid)}건 · 수집 ${(j.collected_at||'').replace('T',' ').slice(0,16)}`,5000);
+    toast('수집 완료 ✓',`${from}~${to} 신규 반영 ${added}건 · 전체 유효 ${num(j.total_valid)}건 · 수집 ${(j.collected_at||'').replace('T',' ').slice(0,16)}`,5000);
   }catch(e){
-    toast('최신화 실패',esc(e.message),5000);
+    toast('수집 실패',esc(e.message),5000);
   }finally{
-    btn.classList.remove('busy');btn.querySelector('.tx').textContent='최신 리뷰 수집';
+    btn.classList.remove('busy');btn.querySelector('.tx').textContent='리뷰수집';
   }
 }
 let _toastT=null;
