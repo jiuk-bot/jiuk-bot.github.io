@@ -723,9 +723,9 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
       </div>
     </div>
     <div class="readout hero-anim d4">
-      <div class="rd"><div class="cap">짐보관 AI영상 · 전후 비교</div><div class="val num"><span class="kpi">CTR</span>+<span class="n" data-to="42.7">42.7</span><span class="u">%</span></div><div class="delta num">클릭률 6.7% → 9.56%</div></div>
-      <div class="rd"><div class="cap">의료 마케팅</div><div class="val num"><span class="kpi">ROAS</span><span class="n" data-to="336">336</span><span class="u">%</span></div><div class="delta num">103% → 336% (약 3.3배)</div></div>
-      <div class="rd"><div class="cap">고객군 재정의</div><div class="val num" style="white-space:nowrap"><span class="kpi">메인 타깃</span>+<span class="n" data-to="30">30</span><span class="u">%p</span></div><div class="delta num">전체 리드 중 임대인 비중 40% → 70%</div></div>
+      <div class="rd"><div class="cap">카카오뱅크 인증 복구 · 지원 프로젝트</div><div class="val num"><span class="kpi">공개 리뷰</span><span class="n" data-to="1457">1,457</span><span class="u">건</span></div><div class="delta num">인증 복구 VOC 분석 → 복구 정책·UI/UX 기획</div></div>
+      <div class="rd"><div class="cap">공유창고 · 예약 동선 개선</div><div class="val num" style="white-space:nowrap"><span class="kpi">매출</span><span class="n" data-to="16">16</span><span class="u">배↑</span></div><div class="delta num">페이지 내 즉시결제 도입 → 결제 0건 → 실매출</div></div>
+      <div class="rd"><div class="cap">어스텀 · 커스터마이징 플랫폼 창업</div><div class="val num" style="white-space:nowrap"><span class="kpi">창업지원금</span><span class="n" data-to="1000">1,000</span><span class="u">만원</span></div><div class="delta num">수요조사 190명 → 서비스 기획·단체 MOU·거래 검증</div></div>
     </div>
   </header>
 
@@ -2253,7 +2253,8 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
       var p = Math.min((t-start)/dur, 1);
       var eased = 1 - Math.pow(1-p, 3);
       var v = to * eased;
-      el.textContent = (neg && v>0 ? '−' : '') + Math.abs(v).toFixed(dec);
+      var disp = (dec===0) ? Math.round(Math.abs(v)).toLocaleString('en-US') : Math.abs(v).toFixed(dec);
+      el.textContent = (neg && v>0 ? '−' : '') + disp;
       if(p<1) requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
