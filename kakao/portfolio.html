@@ -656,6 +656,20 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
   .ar-more{ display:grid; gap:8px; margin-top:16px; }
   .ar-more .mrow{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:13.5px; background:#fbfbfc; border:1px solid #e6e8ec; border-radius:10px; padding:11px 15px; color:#3c434c; } .ar-more .mrow b{ color:#15181d; } .ar-more .mrow .arr{ color:#fdd835; font-weight:900; }
   .ar-close{ margin-top:16px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; background:#34371f; border:1px solid #4a4b2e; border-radius:12px; padding:14px 18px; } .ar-close .msg{ font-size:15px; font-weight:800; color:#fee500; }
+  .ar-kpi2{ background:#34371f; border:1px solid #4a4b2e; border-radius:14px; padding:18px 22px; }
+  .ar-kpi2 .k{ font-size:11.5px; font-weight:800; color:#fdd835; letter-spacing:.04em; }
+  .ar-kpi2 .n{ font-size:30px; font-weight:800; color:#fee500; letter-spacing:-.02em; margin:5px 0 2px; }
+  .ar-kpi2 .l{ font-size:15px; font-weight:700; color:#f1f2f4; }
+  .ab-viz{ display:flex; flex-direction:column; align-items:center; gap:7px; margin-top:6px; }
+  .ab-node{ font-size:13.5px; font-weight:700; color:#20242a; background:#eef0f3; border:1px solid #e0e3e8; border-radius:9px; padding:9px 14px; text-align:center; }
+  .ab-arr{ color:#8a929c; font-size:12px; font-weight:700; }
+  .ab-split{ display:grid; grid-template-columns:1fr 1fr; gap:12px; width:100%; margin-top:2px; }
+  .ab-c{ border-radius:10px; padding:12px 14px; text-align:center; font-size:13.5px; font-weight:700; } .ab-c b{ display:block; font-size:12px; margin-bottom:3px; }
+  .ab-c.ctl{ background:#eef0f3; border:1px solid #e0e3e8; color:#5b636d; } .ab-c.ctl b{ color:#8a929c; }
+  .ab-c.exp{ background:#fff8d6; border:1px solid #f0dd7a; color:#5a4a00; } .ab-c.exp b{ color:#8a6d00; }
+  .ar-learn-h{ font-size:13px; font-weight:800; letter-spacing:.14em; color:#fdd835; margin:34px 0 14px; }
+  .ar-learn{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; } @media(max-width:720px){ .ar-learn{ grid-template-columns:1fr; } }
+  .ar-lc{ background:#2a2d33; border:1px solid #3a3e48; border-radius:14px; padding:18px 20px; } .ar-lc .num{ font-size:20px; font-weight:800; color:#fee500; } .ar-lc .t{ font-size:15.5px; font-weight:800; color:#f1f2f4; margin:8px 0 9px; line-height:1.35; } .ar-lc .d{ font-size:13px; color:#aab0b8; line-height:1.65; }
   .ar-panel.kpi{ border-left:4px solid #fdd835; }
   /* 결과물 */
   .ar-deliver{ background:#2a2d33; border:1px solid #fee500; border-radius:18px; padding:24px 26px; margin-top:22px; scroll-margin-top:70px; }
@@ -945,27 +959,63 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
 
     <!-- I. AI 운영 PoC -->
     <article class="ar-block reveal">
-      <div class="ar-bh"><span class="ar-no">09</span><h3><mark>AI로 고객 불편</mark>을 발견하고 개선합니다</h3></div>
-      <div class="ar-flow steps">
-        <span>공개 VOC</span><i>→</i><span>AI 3축 분류</span><i>→</i><span>규칙 기반 집계</span><i>→</i><span>담당자 검수</span><i>→</i><span>개선 과제</span><i>→</i><span>효과 모니터링</span>
+      <div class="ar-bh"><span class="ar-no">09</span><h3><mark>AI를 활용해</mark> 지속적으로 서비스를 개선합니다</h3></div>
+      <div class="ar-proc">
+        <div class="ps"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><div class="pl">고객 불편 수집</div><div class="pd">공개 앱 리뷰</div></div>
+        <i class="pa">→</i>
+        <div class="ps"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5 10.1 11.9 4.5 10l5.6-1.4L12 3z"/></svg><div class="pl">AI 분석</div><div class="pd">목적·수단·불편</div></div>
+        <i class="pa">→</i>
+        <div class="ps"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.3 12.2l2.5 2.5 5-5.4"/></svg><div class="pl">담당자 검토</div><div class="pd">원문 근거 확인</div></div>
+        <i class="pa">→</i>
+        <div class="ps"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/></svg><div class="pl">개선 효과 확인</div><div class="pd">과제·효과 추적</div></div>
       </div>
-      <p class="ar-fine">건수·추이는 규칙·통계 기반 · 담당자가 원문 근거와 AI 추론을 검수 후 과제 선정. <b>공개 리뷰 분석은 실제 수행, 내부 상담/로그는 가상 시뮬레이션.</b> AI는 인증 승인·위험 판정·제한 해제를 수행하지 않음.</p>
-      <div class="ar-cta2">
-        <a class="ar-btn" href="https://jiuk-bot.github.io/kakao/voc/" target="_blank" rel="noopener">실제 VOC 분석 결과 ↗</a>
-        <a class="ar-btn" href="https://jiuk-bot.github.io/kakao/prototype/monitoring/" target="_blank" rel="noopener">AI 운영 PoC 체험 ↗</a>
+      <div class="ar-cols2">
+        <div class="ar-panel"><div class="ar-h4 info">실제 수행 — AI 기반 고객 불편 분석</div>
+          <p class="ar-fine">공개 리뷰 1,457건을 분석해 핵심 문제를 발굴했습니다.</p>
+          <a class="ar-ilink" href="voc/" target="_blank" rel="noopener">실제 VOC 분석 결과 보기 →</a>
+        </div>
+        <div class="ar-panel"><div class="ar-h4">향후 운영 제안 — AI 기반 개선 과제 관리</div>
+          <p class="ar-fine">문제 발견·검토 → 개선 과제 등록 → 개선 효과 추적.</p>
+          <a class="ar-ilink" href="prototype/monitoring/" target="_blank" rel="noopener">AI 운영 데모 체험하기 →</a>
+        </div>
       </div>
+      <p class="ar-fine" style="margin-top:12px;">AI는 고객 불편 분석에 활용하며 인증 승인 및 보안 판단에는 개입하지 않습니다. 운영 데모는 사전 분석 결과와 가상 운영 데이터를 활용합니다.</p>
     </article>
 
     <!-- J. 성과 검증 -->
     <article class="ar-block reveal">
       <div class="ar-bh"><span class="ar-no">10</span><h3>실제로 고객의 <mark>복구와 재이용</mark>이 늘어날까?</h3></div>
-      <div class="ar-hyp-grid">
-        <div class="ar-hx"><span class="hid">H1 · 이해도</span><div class="hq">상태 안내가 다음 행동 이해도를 높이는가</div><p class="hm"><b>방법</b> 사용성 테스트(과업 시나리오)<br><b>지표</b> 올바른 행동 선택률·수행시간·혼란/중복 송금 의도</p><span class="hk">정성+행동 로그</span></div>
-        <div class="ar-hx"><span class="hid">H2 · 복구율</span><div class="hq">상태 기반 지원이 복구 완료율을 개선하는가</div><p class="hm"><b>방법</b> 기존 UI vs 개선 UI 비교 실험·단계적 배포<br><b>지표</b> 최초 실패 후 24h 내 복구 완료율 <b>(분모: 어시스턴트 미진입 포함)</b></p><span class="hk">실험군/대조군</span></div>
-        <div class="ar-hx"><span class="hid">H3 · 재이용</span><div class="hq">복구 경험 개선이 금융 재이용에 기여하는가</div><p class="hm"><b>방법</b> 복구 완료 고객 후속 이용 추적<br><b>지표</b> 복구 후 7일 내 재이용률 · (보조) 전체 실험 대상 기준 복구·재이용 달성률</p><span class="hk">후속 추적</span></div>
-        <div class="ar-hx"><span class="hid">H4 · AI 효율</span><div class="hq">AI가 분석·검수 효율을 개선하는가</div><p class="hm"><b>방법</b> 동일 리뷰 수동 분류 vs AI 보조 분류 비교<br><b>지표</b> 검수 시간·Precision·Recall</p><span class="hk">A/B 분류 비교</span></div>
+      <div class="ar-cols2">
+        <div class="ar-kpi2"><div class="k">핵심 지표 1</div><div class="n">24시간 내</div><div class="l">계정 복구 완료율</div></div>
+        <div class="ar-kpi2"><div class="k">핵심 지표 2</div><div class="n">7일 내</div><div class="l">금융 서비스 재이용률</div></div>
       </div>
-      <p class="ar-fine" style="margin-top:12px;"><b>실험 설계 원칙</b> — 기준선·표본 규모·실험 기간·목표 개선율은 <b>실제 데이터 확보 이후</b> 결정. 실험군·대조군의 <b>실패 관측 기준과 금융 보안 승인 기준은 동일</b>하게 유지. <b>가상 성과 수치는 생성하지 않음.</b> 재시도·중복 송금·고객센터 문의·부정 이용은 보안 검증 기준으로 함께 관측.</p>
+      <div class="ar-panel" style="margin-top:14px;"><div class="ar-h4">A/B 테스트 구조</div>
+        <div class="ab-viz">
+          <div class="ab-node">동일한 인증 복구 진입 고객</div>
+          <div class="ab-arr">↓ 도움말 이용 전 무작위 배정</div>
+          <div class="ab-split">
+            <div class="ab-c ctl"><b>대조군</b>기존 인증 화면</div>
+            <div class="ab-c exp"><b>실험군</b>개선된 복구 안내 화면</div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:14px;">
+        <table class="ar-tbl2"><thead><tr><th>검증 가설</th><th>검증 방법</th><th>측정 지표</th></tr></thead><tbody>
+          <tr><td><b>H1</b> 다음 행동 이해도</td><td>사용성 테스트</td><td>올바른 선택률·소요시간</td></tr>
+          <tr><td><b>H2</b> 복구 완료율 개선</td><td>A/B 테스트</td><td>24시간 내 복구 완료율</td></tr>
+          <tr><td><b>H3</b> 금융 서비스 재이용</td><td>후속 행동 추적</td><td>7일 내 재이용률</td></tr>
+          <tr><td><b>H4</b> AI 분석 효율</td><td>수동 vs AI 보조 분석</td><td>검수시간·분류 정확도</td></tr>
+        </tbody></table>
+      </div>
+      <div class="ar-princ" style="margin-top:14px;"><span>비인가 접근</span><span>중복 송금</span><span>잘못된 완료 안내</span><span>기존 인증 기준 유지</span></div>
+      <p class="ar-fine" style="margin-top:10px;">전체 배정 고객 기준으로 분석하고, 양 집단의 <b>실패 관측 기준과 기존 보안 기준은 동일</b>하게 유지합니다. 아직 실제 성과가 아닌 검증 계획입니다.</p>
+
+      <div class="ar-learn-h">PROJECT LEARNINGS · 프로젝트를 통해 배운 점</div>
+      <div class="ar-learn">
+        <div class="ar-lc"><div class="num">01</div><div class="t">발생 빈도가 문제의 중요도를 결정하지 않는다</div><div class="d">불편이 많이 발생하는 문제뿐 아니라 고객의 금융 서비스 이용에 미치는 영향과 개선 가능성도 함께 고려해야 한다는 점을 배웠습니다.</div></div>
+        <div class="ar-lc"><div class="num">02</div><div class="t">편의성을 위해 보안을 낮출 필요는 없다</div><div class="d">인증 절차를 줄이지 않더라도 실패 이후의 안내와 해결 과정에서 고객 경험을 개선할 수 있다는 점을 발견했습니다.</div></div>
+        <div class="ar-lc"><div class="num">03</div><div class="t">AI의 분석과 기획자의 판단은 다르다</div><div class="d">AI로 많은 고객 리뷰를 분석할 수 있었지만, 실제 문제 선정에는 원문 검토와 직접 검증, 서비스에 대한 이해가 필요했습니다.</div></div>
+      </div>
     </article>
 
     <!-- 결과물 영역 -->
