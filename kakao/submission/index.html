@@ -11,75 +11,61 @@
   *{ box-sizing:border-box; margin:0; padding:0; }
   html,body{ background:#15171a; color:var(--ink); font-family:'Pretendard',-apple-system,system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
   .deck{ display:flex; flex-direction:column; align-items:center; gap:26px; padding:26px 0 60px; }
-  /* 16:9 슬라이드 = 1280x720 (338.67mm x 190.5mm @96dpi) */
-  .slide{ width:1280px; height:720px; background:var(--slide); position:relative; overflow:hidden; padding:46px 54px 40px; display:flex; flex-direction:column;
-          background-image:radial-gradient(1100px 500px at 88% -12%, rgba(254,229,0,.06), transparent 60%); }
-  .shead{ display:flex; align-items:flex-end; justify-content:space-between; gap:20px; border-bottom:1px solid var(--line); padding-bottom:16px; margin-bottom:22px; }
+  .slide{ width:1280px; height:720px; background:var(--slide); position:relative; overflow:hidden; padding:42px 52px 38px; display:flex; flex-direction:column;
+          background-image:radial-gradient(1100px 500px at 90% -14%, rgba(254,229,0,.06), transparent 60%); }
+  .shead{ display:flex; align-items:flex-end; justify-content:space-between; gap:20px; border-bottom:1px solid var(--line); padding-bottom:14px; margin-bottom:20px; }
   .kick{ font-size:14px; font-weight:800; letter-spacing:.14em; color:var(--y); text-transform:uppercase; }
-  .stitle{ font-size:34px; font-weight:800; letter-spacing:-.025em; line-height:1.18; margin-top:7px; }
+  .stitle{ font-size:33px; font-weight:800; letter-spacing:-.025em; line-height:1.16; margin-top:7px; }
   .stitle mark{ background:none; color:var(--y); }
   .sno{ font-size:15px; font-weight:800; color:var(--dim); white-space:nowrap; letter-spacing:.04em; }
-  .body{ flex:1; min-height:0; }
-  .foot{ position:absolute; left:54px; right:54px; bottom:16px; display:flex; justify-content:space-between; font-size:12.5px; color:var(--dim); font-weight:600; }
-  .flag{ display:inline-flex; gap:8px; align-items:center; font-size:13px; font-weight:800; color:#191919; background:var(--y); padding:5px 13px; border-radius:999px; }
-  mark{ color:var(--y); background:none; }
-  b{ color:var(--ink); }
-  /* 공통 요소 */
-  .cols{ display:grid; gap:22px; height:100%; }
-  .c2{ grid-template-columns:1fr 1fr; } .c2a{ grid-template-columns:1.15fr .85fr; } .c3{ grid-template-columns:1fr 1fr 1fr; } .c5{ grid-template-columns:repeat(5,1fr); } .c4{ grid-template-columns:repeat(4,1fr); }
-  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px 22px; }
-  .card.lite{ background:#fbfbfc; border-color:#e6e8ec; } .card.lite *{ color:#20242a; } .card.lite .ct{ color:#15181d; } .card.lite .fine{ color:#5b636d; }
-  .ct{ font-size:16px; font-weight:800; color:var(--ink); margin-bottom:12px; } .ct.y{ color:var(--y); } .ct.i{ color:var(--info); }
-  .big{ font-size:46px; font-weight:800; letter-spacing:-.03em; color:var(--y); line-height:1; font-variant-numeric:tabular-nums; }
-  .lead{ font-size:19px; line-height:1.55; color:#d6dadf; } .lead b{ color:#fff; }
+  .body{ flex:1; min-height:0; display:flex; flex-direction:column; justify-content:center; gap:2px; }
+  .foot{ position:absolute; left:52px; right:52px; bottom:15px; display:flex; justify-content:space-between; align-items:center; font-size:12.5px; color:var(--dim); font-weight:600; }
+  .flag{ display:inline-flex; gap:8px; align-items:center; font-size:13px; font-weight:800; color:#191919; background:var(--y); padding:5px 13px; border-radius:999px; white-space:nowrap; }
+  mark{ color:var(--y); background:none; } b{ color:var(--ink); }
+  .cols{ display:grid; gap:20px; } .fill{ flex:1; min-height:0; }
+  .c2{ grid-template-columns:1fr 1fr; } .c2a{ grid-template-columns:1fr 1.05fr; } .c3{ grid-template-columns:1fr 1fr 1fr; } .c4{ grid-template-columns:repeat(4,1fr); } .c5{ grid-template-columns:repeat(5,1fr); }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px 20px; }
+  .card.lite{ background:#fbfbfc; border-color:#e6e8ec; } .card.lite .ct{ color:#15181d; } .card.lite .fine{ color:#5b636d; } .card.lite .lead{ color:#20242a; }
+  .ct{ font-size:16px; font-weight:800; color:var(--ink); margin-bottom:12px; } .ct.y{ color:var(--y); } .ct.i{ color:var(--info); } .ct.w{ color:var(--warn); }
+  .big{ font-size:44px; font-weight:800; letter-spacing:-.03em; color:var(--y); line-height:1; font-variant-numeric:tabular-nums; }
+  .mega{ font-size:128px; font-weight:800; letter-spacing:-.04em; color:var(--y); line-height:.9; font-variant-numeric:tabular-nums; }
+  .lead{ font-size:18px; line-height:1.55; color:#d6dadf; } .lead b{ color:#fff; }
   .fine{ font-size:13px; color:var(--dim); line-height:1.55; } .fine b{ color:var(--mute); }
   .chips{ display:flex; flex-wrap:wrap; gap:9px; } .chip{ font-size:13.5px; font-weight:800; color:#191919; background:var(--y); border-radius:999px; padding:7px 14px; } .chip.g{ background:var(--card2); color:var(--mute); border:1px solid var(--line); }
-  /* 가로 플로우 */
-  .hflow{ display:flex; align-items:stretch; gap:10px; flex-wrap:wrap; }
-  .hstep{ flex:1; min-width:0; background:var(--card2); border:1px solid var(--line); border-radius:13px; padding:14px 14px; display:flex; flex-direction:column; justify-content:center; }
+  .hflow{ display:flex; align-items:stretch; gap:9px; flex-wrap:wrap; }
+  .hstep{ flex:1; min-width:0; background:var(--card2); border:1px solid var(--line); border-radius:12px; padding:13px 13px; display:flex; flex-direction:column; justify-content:center; }
   .hstep .n{ font-size:15px; font-weight:800; color:var(--ink); } .hstep .d{ font-size:12px; color:var(--dim); margin-top:4px; line-height:1.4; }
   .hstep.hot{ border-color:var(--y); background:#34371f; } .hstep.hot .n{ color:var(--y); }
-  .harrow{ align-self:center; color:var(--dim); font-weight:900; font-size:18px; }
   .hstep.dash{ border-style:dashed; background:transparent; } .hstep.dash .n{ color:var(--mute); }
-  /* 퍼널 */
+  .harrow{ align-self:center; color:var(--dim); font-weight:900; font-size:18px; }
   .funnel{ display:flex; gap:10px; align-items:stretch; }
-  .fs{ flex:1; background:var(--card2); border:1px solid var(--line); border-radius:13px; padding:15px 14px; text-align:center; position:relative; }
-  .fs .n{ font-size:30px; font-weight:800; color:var(--y); font-variant-numeric:tabular-nums; letter-spacing:-.02em; } .fs .l{ font-size:13px; color:var(--mute); font-weight:700; margin-top:4px; } .fs .d{ font-size:11.5px; color:var(--dim); margin-top:3px; }
+  .fs{ flex:1; background:var(--card2); border:1px solid var(--line); border-radius:13px; padding:16px 12px; text-align:center; position:relative; }
+  .fs .n{ font-size:34px; font-weight:800; color:var(--y); font-variant-numeric:tabular-nums; letter-spacing:-.02em; } .fs .l{ font-size:14px; color:var(--mute); font-weight:700; margin-top:5px; } .fs .d{ font-size:12px; color:var(--dim); margin-top:3px; }
   .fs.hot{ border-color:var(--y); } .fs::after{ content:'›'; position:absolute; right:-9px; top:50%; transform:translateY(-50%); color:var(--dim); font-weight:900; z-index:2; } .fs:last-child::after{ display:none; }
-  /* 막대 */
-  .bars{ display:grid; gap:12px; margin-top:4px; }
-  .bar{ display:grid; grid-template-columns:150px 1fr 96px; gap:12px; align-items:center; font-size:15px; }
-  .bar .track{ height:16px; background:var(--card2); border-radius:8px; overflow:hidden; } .bar .fill{ height:100%; background:var(--y); border-radius:8px; }
-  .bar .v{ text-align:right; font-weight:800; font-variant-numeric:tabular-nums; }
-  .barpair{ display:grid; gap:12px; margin-top:6px; } .bpr{ display:grid; grid-template-columns:72px 1fr 96px; gap:12px; align-items:center; font-size:15px; }
-  /* 이미지 */
+  .bars{ display:grid; gap:14px; } .bar{ display:grid; grid-template-columns:150px 1fr 100px; gap:12px; align-items:center; font-size:16px; }
+  .bar .track{ height:20px; background:var(--card2); border-radius:10px; overflow:hidden; } .bar .fill{ height:100%; background:var(--y); border-radius:10px; } .bar .v{ text-align:right; font-weight:800; font-variant-numeric:tabular-nums; }
   .shot{ background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
-  .shot img{ width:100%; display:block; object-fit:cover; object-position:top; }
-  .shot .cap{ padding:11px 14px; background:var(--card); } .shot .cap b{ font-size:15px; font-weight:800; color:var(--ink); display:block; } .shot .cap span{ font-size:12.5px; color:var(--dim); display:block; margin-top:3px; line-height:1.45; }
+  .shot img{ width:100%; display:block; background:#fff; } .shot .cap{ padding:11px 14px; background:var(--card); } .shot .cap b{ font-size:15px; font-weight:800; color:var(--ink); display:block; } .shot .cap span{ font-size:12px; color:var(--dim); display:block; margin-top:3px; line-height:1.4; }
   .frame{ border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#fff; } .frame img{ width:100%; display:block; }
-  /* 표 */
-  table.mx{ width:100%; border-collapse:collapse; font-size:14px; } table.mx th,table.mx td{ border:1px solid var(--line); padding:9px 12px; text-align:left; } table.mx th{ background:var(--card2); color:var(--mute); font-weight:800; } .mx .ok{ color:var(--ok); font-weight:700; } .mx .no{ color:var(--bad); font-weight:700; }
-  /* 가설 카드 */
-  .hyp{ background:#fbfbfc; border:1px solid #e6e8ec; border-radius:14px; padding:16px 17px; display:flex; flex-direction:column; }
+  table.mx{ width:100%; border-collapse:collapse; font-size:15px; } table.mx th,table.mx td{ border:1px solid var(--line); padding:11px 13px; text-align:left; } table.mx th{ background:var(--card2); color:var(--mute); font-weight:800; } .mx .ok{ color:var(--ok); font-weight:700; } .mx .no{ color:var(--bad); font-weight:700; }
+  .hyp{ background:#fbfbfc; border:1px solid #e6e8ec; border-radius:14px; padding:15px 16px; display:flex; flex-direction:column; }
   .hyp .hid{ font-size:13px; font-weight:800; color:#8a6d00; background:#fff6cc; border-radius:6px; padding:3px 10px; align-self:flex-start; }
-  .hyp .hq{ font-size:16.5px; font-weight:800; color:#15181d; margin:11px 0 9px; line-height:1.32; }
-  .hyp .hm{ font-size:13px; color:#3c434c; line-height:1.55; } .hyp .hm b{ color:#15181d; }
-  .hyp .hk{ font-size:12.5px; font-weight:800; color:#1d6f4f; background:#e4f7ef; border-radius:6px; padding:3px 9px; margin-top:auto; align-self:flex-start; }
-  .emph{ display:flex; gap:16px; margin-top:14px; } .emphcard{ flex:1; background:#34371f; border:1px solid var(--y); border-radius:14px; padding:16px 18px; } .emphcard .n{ font-size:38px; font-weight:800; color:var(--y); letter-spacing:-.02em; } .emphcard .l{ font-size:14px; color:#e9ecb0; font-weight:700; margin-top:4px; }
-  /* 결과물 */
+  .hyp .hq{ font-size:16px; font-weight:800; color:#15181d; margin:10px 0 8px; line-height:1.3; }
+  .hyp .hm{ font-size:12.5px; color:#3c434c; line-height:1.5; } .hyp .hm b{ color:#15181d; }
+  .hyp .hk{ font-size:12px; font-weight:800; color:#1d6f4f; background:#e4f7ef; border-radius:6px; padding:3px 9px; margin-top:auto; align-self:flex-start; }
+  .emphcard{ background:#34371f; border:1px solid var(--y); border-radius:14px; padding:14px 18px; display:flex; align-items:center; gap:16px; } .emphcard .n{ font-size:40px; font-weight:800; color:var(--y); letter-spacing:-.02em; line-height:1; } .emphcard .l{ font-size:14px; color:#e9ecb0; font-weight:700; line-height:1.4; }
+  .hypbox{ background:#34371f; border:1px solid var(--y); border-radius:14px; padding:16px 20px; } .hypbox .l{ font-size:13px; font-weight:800; color:var(--y); letter-spacing:.04em; } .hypbox .q{ font-size:20px; font-weight:800; color:#fff; margin-top:7px; line-height:1.4; }
   .dgrid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-  .dcard{ display:block; background:var(--card2); border:1px solid var(--line); border-radius:14px; padding:18px 20px; text-decoration:none; color:inherit; }
-  .dcard .t{ font-size:17px; font-weight:800; color:var(--ink); } .dcard .d{ font-size:13px; color:var(--mute); margin-top:5px; line-height:1.5; } .dcard .go{ font-size:14px; font-weight:800; color:var(--y); margin-top:10px; }
-  .hypbox{ background:#34371f; border:1px solid var(--y); border-radius:14px; padding:18px 20px; } .hypbox .l{ font-size:13px; font-weight:800; color:var(--y); letter-spacing:.04em; } .hypbox .q{ font-size:21px; font-weight:800; color:#fff; margin-top:8px; line-height:1.4; }
+  .dcard{ display:block; background:var(--card2); border:1px solid var(--line); border-radius:14px; padding:17px 20px; text-decoration:none; color:inherit; }
+  .dcard .t{ font-size:17px; font-weight:800; color:var(--ink); } .dcard .d{ font-size:13px; color:var(--mute); margin-top:5px; line-height:1.5; } .dcard .go{ font-size:13px; font-weight:800; color:var(--y); margin-top:9px; word-break:break-all; }
+  .ax{ display:flex; gap:7px; flex-wrap:wrap; margin-top:4px; } .axc{ font-size:12.5px; font-weight:800; border-radius:7px; padding:5px 10px; background:var(--card2); border:1px solid var(--line); } .axc b{ color:var(--y); }
+  .cmp{ display:grid; grid-template-columns:1fr 1fr; gap:14px; } .cmpc{ border-radius:14px; padding:14px 16px; } .cmpc.ctl{ background:var(--card2); border:1px solid var(--line); } .cmpc.exp{ background:#34371f; border:1px solid var(--y); } .cmpc .h{ font-size:14px; font-weight:800; margin-bottom:6px; } .cmpc.ctl .h{ color:var(--mute); } .cmpc.exp .h{ color:var(--y); } .cmpc .t{ font-size:13px; color:#cfd3d8; line-height:1.5; }
   .web-only{ display:inline; } .print-only{ display:none; }
-
   @media print{
     @page{ size:338.67mm 190.5mm; margin:0; }
     html,body{ background:#212429; }
     *{ -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
-    .deck{ gap:0; padding:0; }
-    .slide{ break-after:page; box-shadow:none; }
-    .slide:last-child{ break-after:auto; }
+    .deck{ gap:0; padding:0; } .slide{ break-after:page; } .slide:last-child{ break-after:auto; }
     .web-only{ display:none !important; } .print-only{ display:inline !important; }
   }
 </style>
@@ -97,14 +83,14 @@
       <div>
         <p class="lead" style="font-size:20px;">공개 고객 리뷰와 실제 서비스 검증을 바탕으로 인증 실패 <b>이후</b>의 복구 경험을 설계했습니다. 기존 금융 보안 수준을 유지하면서, 고객이 <b>자신의 상태를 이해하고</b> 서비스 이용을 안전하게 재개하도록 지원합니다.</p>
         <div class="cols c4" style="gap:12px;margin-top:26px;">
-          <div class="card" style="padding:16px 16px;"><div class="big" style="font-size:34px;">1,457</div><div class="fine" style="margin-top:6px;">공개 리뷰 분석</div></div>
-          <div class="card" style="padding:16px 16px;"><div class="big" style="font-size:34px;">19</div><div class="fine" style="margin-top:6px;">핵심 접근·복구 VOC</div></div>
-          <div class="card" style="padding:16px 16px;"><div class="big" style="font-size:22px;">상태 기반</div><div class="fine" style="margin-top:6px;">복구 설계 (성과 아님)</div></div>
-          <div class="card" style="padding:16px 16px;"><div class="big" style="font-size:22px;">보안 유지</div><div class="fine" style="margin-top:6px;">기존 인증 기준 불변</div></div>
+          <div class="card" style="padding:17px 16px;"><div class="big" style="font-size:36px;">1,457</div><div class="fine" style="margin-top:7px;">공개 리뷰 분석</div></div>
+          <div class="card" style="padding:17px 16px;"><div class="big" style="font-size:36px;">19</div><div class="fine" style="margin-top:7px;">핵심 접근·복구 VOC</div></div>
+          <div class="card" style="padding:17px 16px;"><div class="big" style="font-size:23px;">상태 기반</div><div class="fine" style="margin-top:7px;">복구 설계 (성과 아님)</div></div>
+          <div class="card" style="padding:17px 16px;"><div class="big" style="font-size:23px;">보안 유지</div><div class="fine" style="margin-top:7px;">기존 인증 기준 불변</div></div>
         </div>
-        <div class="chips" style="margin-top:24px;"><span class="chip g">VOC 리서치·데이터 검증</span><span class="chip g">서비스 정책·UI/UX 설계</span><span class="chip g">AI 운영 PoC</span><span class="chip g">성과 측정 설계</span></div>
+        <div class="chips" style="margin-top:26px;"><span class="chip g">VOC 리서치·데이터 검증</span><span class="chip g">서비스 정책·UI/UX 설계</span><span class="chip g">AI 운영 PoC</span><span class="chip g">성과 측정 설계</span></div>
       </div>
-      <div class="shot"><img src="../assets/images/auth-recovery/screen_02_valid.png" style="height:470px;" alt="고객용 프로토타입 — 요청 유효·타행 원인 미확인 화면"><div class="cap"><b>실제 구현 프로토타입</b><span>상태 기반 복구 안내 · 10개 시나리오</span></div></div>
+      <div class="shot" style="width:382px;justify-self:center;"><img src="../assets/images/auth-recovery/screen_02_valid.png" style="height:496px;object-fit:contain;object-position:top;" alt="고객용 프로토타입 — 요청 유효·타행 원인 미확인 화면"><div class="cap"><b>실제 구현 프로토타입</b><span>상태 기반 복구 안내 · 10개 시나리오</span></div></div>
     </div>
     <div class="foot"><span>윤지욱 · 서비스 기획</span><span>카카오뱅크 지원 포트폴리오 · 01</span></div>
   </section>
@@ -112,52 +98,57 @@
   <!-- 2. 사업 배경 -->
   <section class="slide">
     <div class="shead"><div><div class="kick">사업적 배경</div><div class="stitle">새로운 결제 접점, 기존 고객의 <mark>금융 서비스 복귀 기회</mark></div></div><div class="sno">02</div></div>
-    <div class="body cols c2" style="align-items:center;">
-      <div class="card">
-        <p class="lead" style="font-size:18px;">2026.11.16 카카오뱅크 <mark>Apple Pay</mark> 출시, 같은 달 관련 온라인 포스팅이 전년 동월 대비 <b>+60.5%</b> 증가.</p>
-        <div class="barpair" style="margin-top:20px;">
-          <div class="bpr"><span class="fine">2025.11</span><div class="track" style="height:22px;background:#2f3236;border-radius:10px;overflow:hidden;"><div style="height:100%;width:62.3%;background:#4a4d54;border-radius:10px;"></div></div><span class="v" style="font-size:20px;font-weight:800;">27,396</span></div>
-          <div class="bpr"><span class="fine">2026.11</span><div class="track" style="height:22px;background:#2f3236;border-radius:10px;overflow:hidden;"><div style="height:100%;width:100%;background:var(--y);border-radius:10px;"></div></div><span class="v" style="font-size:20px;font-weight:800;color:var(--y);">43,971</span></div>
+    <div class="body cols c2a" style="align-items:center;">
+      <div class="card" style="text-align:center;padding:30px 24px;">
+        <div class="fine" style="font-size:15px;color:var(--mute);">Apple Pay 관련 온라인 포스팅 · 전년 동월 대비</div>
+        <div class="mega" style="margin:14px 0 8px;">+60.5%</div>
+        <div class="fine" style="font-size:15px;">2025.11 <b>27,396</b> → 2026.11 <b style="color:var(--y)">43,971</b> 건</div>
+        <div class="bars" style="margin-top:22px;text-align:left;">
+          <div class="bar" style="grid-template-columns:70px 1fr 92px;font-size:15px;"><span class="fine">2025.11</span><div class="track" style="height:18px;"><div class="fill" style="width:62.3%;background:#4a4d54;"></div></div><span class="v">27,396</span></div>
+          <div class="bar" style="grid-template-columns:70px 1fr 92px;font-size:15px;"><span class="fine">2026.11</span><div class="track" style="height:18px;"><div class="fill" style="width:100%;"></div></div><span class="v" style="color:var(--y)">43,971</span></div>
         </div>
-        <p class="fine" style="margin-top:14px;">단위: 온라인 포스팅 건(0 기준). 출처: 데이터앤리서치·빅데이터뉴스 2026.12.01.</p>
       </div>
-      <div class="card">
-        <div class="ct">사업적 가설 <span class="fine" style="font-weight:600;">(점선 = 미확인)</span></div>
-        <div class="hflow">
-          <div class="hstep dash"><div class="n">재방문 기회</div></div><div class="harrow">⇢</div>
-          <div class="hstep dash"><div class="n">인증 필요</div></div><div class="harrow">⇢</div>
-          <div class="hstep dash"><div class="n">복구</div></div><div class="harrow">⇢</div>
-          <div class="hstep dash"><div class="n">재이용</div></div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="card"><p class="lead">2026.11.16 카카오뱅크 <mark>Apple Pay</mark> 출시 직후 관심도가 급증했습니다. 이 관심을 실제 이용으로 연결하려면 <b>기존 고객의 안전한 복구 경험</b>이 필요합니다.</p></div>
+        <div class="card">
+          <div class="ct">사업적 가설 <span class="fine" style="font-weight:600;">(점선 = 미확인)</span></div>
+          <div class="hflow"><div class="hstep dash"><div class="n">재방문 기회</div></div><div class="harrow">⇢</div><div class="hstep dash"><div class="n">인증 필요</div></div><div class="harrow">⇢</div><div class="hstep dash"><div class="n">복구</div></div><div class="harrow">⇢</div><div class="hstep dash"><div class="n">재이용</div></div></div>
+          <p class="fine" style="margin-top:12px;">온라인 포스팅 조사이며 <b>실제 MAU·재활성화·결제 증가를 의미하지 않음.</b> Apple Pay가 인증 오류를 늘렸다는 증거 없음.</p>
         </div>
-        <p class="fine" style="margin-top:18px;">온라인 포스팅 조사이며 <b>실제 MAU·재활성화·결제 증가를 의미하지 않음.</b> Apple Pay가 인증 오류를 늘렸다는 증거 없음. 사업적 가설로 구분.</p>
       </div>
     </div>
-    <div class="foot"><span>관측 사실 + 가설 구분</span><span>02</span></div>
+    <div class="foot"><span>출처: 데이터앤리서치·빅데이터뉴스 2026.12.01 · 관측 사실 + 가설 구분</span><span>02</span></div>
   </section>
 
   <!-- 3. VOC Discovery -->
   <section class="slide">
     <div class="shead"><div><div class="kick">AI 기반 VOC 수집·분석·교차 검증 (실제 수행)</div><div class="stitle">고객의 표현을 구조화하고, <mark>AI 분석을 교차 검증</mark>했습니다</div></div><div class="sno">03</div></div>
     <div class="body">
-      <div class="hflow" style="margin-bottom:20px;">
+      <div class="hflow" style="margin-bottom:18px;">
         <div class="hstep"><div class="n">공개 리뷰 수집</div><div class="d">Google Play·App Store</div></div><div class="harrow">→</div>
         <div class="hstep"><div class="n">기간·중복 필터</div><div class="d">고유 ID 정리</div></div><div class="harrow">→</div>
         <div class="hstep"><div class="n">LLM 전수 분석</div><div class="d">사전 분석 결과</div></div><div class="harrow">→</div>
-        <div class="hstep"><div class="n">목적·수단·불편 3축 분류</div><div class="d">다중 태그</div></div><div class="harrow">→</div>
+        <div class="hstep hot"><div class="n">목적·수단·불편 3축 분류</div><div class="d">다중 태그</div></div><div class="harrow">→</div>
         <div class="hstep"><div class="n">고유 ID 집계·원문 검토</div><div class="d">담당자 교차 검증</div></div>
       </div>
-      <div class="cols c2" style="height:auto;">
-        <div class="card"><div class="ct">분류 범위 정제 <span class="fine" style="font-weight:600;">(최다 문제로 확대 해석하지 않음)</span></div>
-          <div class="hflow"><div class="hstep"><div class="n" style="font-size:22px;">72건</div><div class="d">넓은 후보</div></div><div class="harrow">→</div><div class="hstep"><div class="n" style="font-size:22px;">33건</div><div class="d">기존 고객 접근</div></div><div class="harrow">→</div><div class="hstep hot"><div class="n" style="font-size:22px;">19건</div><div class="d">핵심 복구</div></div></div>
+      <div class="cols c3" style="align-items:stretch;">
+        <div class="card"><div class="ct">① 실제 VOC 원문 → 3축 분류 → 후보</div>
+          <p class="lead" style="font-size:15px;color:#d6dadf;">“결국 영상통화 했는데도 <b>계속 패턴 인증만</b> 뜸”</p>
+          <div class="ax"><span class="axc"><b>목적</b> 로그인·접근</span><span class="axc"><b>수단</b> 패턴+영상통화</span><span class="axc"><b>불편</b> 반복 인증 요구</span></div>
+          <p class="fine" style="margin-top:12px;">→ 후보 <b>‘반복 인증 요구’</b>로 분류 · 09.01 Google Play (원문 발췌)</p>
         </div>
-        <div class="card"><div class="ct">수집 범위 · 한계 (명시)</div>
-          <div class="barpair"><div class="bpr"><span class="fine">Google Play</span><div class="track" style="height:16px;background:#2f3236;border-radius:8px;overflow:hidden;"><div style="height:100%;width:100%;background:var(--y);border-radius:8px;"></div></div><span class="v" style="font-weight:800;">960건</span></div>
-            <div class="bpr"><span class="fine">App Store</span><div class="track" style="height:16px;background:#2f3236;border-radius:8px;overflow:hidden;"><div style="height:100%;width:51.8%;background:var(--y);border-radius:8px;"></div></div><span class="v" style="font-weight:800;">497건</span></div></div>
-          <p class="fine" style="margin-top:12px;">Google Play 06.01~12.02 · App Store 09.06~12.01(공개 RSS 제한, <b>6~8월 미수집</b>). 공개 리뷰는 <b>불만 편향 표본</b> · AI 자체 정확도 수치 미산출.</p>
+        <div class="card"><div class="ct">② 분류 범위 정제</div>
+          <div class="hflow" style="flex-direction:column;align-items:stretch;gap:9px;"><div class="hstep"><div class="n" style="font-size:19px;">72건 <span class="fine" style="font-weight:600;">넓은 후보</span></div></div><div class="harrow" style="align-self:flex-start;">↓</div><div class="hstep"><div class="n" style="font-size:19px;">33건 <span class="fine" style="font-weight:600;">기존 고객 접근</span></div></div><div class="harrow" style="align-self:flex-start;">↓</div><div class="hstep hot"><div class="n" style="font-size:19px;">19건 <span class="fine" style="font-weight:600;color:#e9ecb0;">핵심 복구</span></div></div></div>
+          <p class="fine" style="margin-top:10px;">최다 문제로 확대 해석하지 않음.</p>
+        </div>
+        <div class="card"><div class="ct">③ 수집 범위 · 한계</div>
+          <div class="bars" style="gap:11px;"><div class="bar" style="grid-template-columns:86px 1fr 60px;font-size:14px;"><span class="fine">Google Play</span><div class="track" style="height:14px;"><div class="fill" style="width:100%;"></div></div><span class="v">960</span></div>
+            <div class="bar" style="grid-template-columns:86px 1fr 60px;font-size:14px;"><span class="fine">App Store</span><div class="track" style="height:14px;"><div class="fill" style="width:51.8%;"></div></div><span class="v">497</span></div></div>
+          <p class="fine" style="margin-top:11px;">GP 06.01~12.02 · AS 09.06~12.01(<b>6~8월 미수집</b>). 공개 리뷰는 <b>불만 편향 표본</b> · AI 정확도 미산출.</p>
         </div>
       </div>
     </div>
-    <div class="foot"><span>수집 기간 차이 명시 · 합산 금지</span><span>03</span></div>
+    <div class="foot"><span>수집 기간 차이 명시 · 다중 태그 합산 금지</span><span>03</span></div>
   </section>
 
   <!-- 4. 정량 분석·문제 선정 -->
@@ -166,22 +157,22 @@
     <div class="body">
       <div class="funnel" style="margin-bottom:20px;">
         <div class="fs"><div class="n">1,457</div><div class="l">전체 유효</div><div class="d">100%</div></div>
-        <div class="fs"><div class="n">1,293</div><div class="l">불편</div><div class="d">88.7%</div></div>
+        <div class="fs"><div class="n">1,293</div><div class="l">불편</div><div class="d">전체의 88.7%</div></div>
         <div class="fs"><div class="n">92</div><div class="l">인증 접근 불편</div><div class="d">불편의 7.1%</div></div>
-        <div class="fs"><div class="n">33</div><div class="l">기존 고객 접근</div><div class="d">35.9%</div></div>
-        <div class="fs hot"><div class="n">19</div><div class="l">핵심 로그인·복구</div><div class="d">불편의 1.5%</div></div>
+        <div class="fs"><div class="n">33</div><div class="l">기존 고객 접근</div><div class="d">인증 접근 92건 대비 35.9%</div></div>
+        <div class="fs hot"><div class="n">19</div><div class="l">핵심 로그인·복구</div><div class="d">전체 불편의 1.5%</div></div>
       </div>
-      <div class="cols c2" style="height:auto;">
+      <div class="cols c2" style="align-items:stretch;">
         <div class="card"><div class="ct">핵심 19건 · AI 태그 <span class="fine" style="font-weight:600;">(다중 · 합산 금지)</span></div>
           <div class="bars"><div class="bar"><span>반복 인증 요구</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">13 · 68.4%</span></div>
             <div class="bar"><span>복구 절차 중단</span><div class="track"><div class="fill" style="width:61.5%"></div></div><span class="v">8 · 42.1%</span></div>
             <div class="bar"><span>인증 시도 실패</span><div class="track"><div class="fill" style="width:46.2%"></div></div><span class="v">6 · 31.6%</span></div></div>
-          <p class="fine" style="margin-top:12px;">AI 태그 분포일 뿐 <b>실제 실패율이 아님.</b> 반복 인증에는 일반 앱 재로그인 포함.</p>
+          <p class="fine" style="margin-top:14px;">AI 태그 분포일 뿐 <b>실제 실패율이 아님.</b> 반복 인증에는 일반 앱 재로그인 포함.</p>
         </div>
-        <div class="card"><div class="ct">문제 선정 <span class="fine" style="font-weight:600;">(빈도만으로 선정하지 않음)</span></div>
-          <p class="lead" style="font-size:16px;">선정 → <b>기존 고객 인증 실패 후 복구</b></p>
+        <div class="card" style="display:flex;flex-direction:column;"><div class="ct">문제 선정 <span class="fine" style="font-weight:600;">(빈도만으로 선정하지 않음)</span></div>
+          <p class="lead" style="font-size:19px;">선정 → <mark>기존 고객 인증 실패 후 복구</mark></p>
           <p class="fine" style="margin-top:8px;">근거: 금융 접근 관문의 영향도 · 직접 검증 가능성 · 보안 유지 하 개선 가능성. (보안 차단·무자각 인증 제외 / 신분증·세션 별도)</p>
-          <div class="hypbox" style="margin-top:14px;padding:14px 16px;"><div class="l">MVP 범위</div><div class="q" style="font-size:16px;">19건 전부를 현재 MVP가 해결한다고 보지 않음 — <mark>인증 예외 대응</mark>에 집중</div></div>
+          <div class="hypbox" style="margin-top:auto;padding:14px 18px;"><div class="l">MVP 범위</div><div class="q" style="font-size:17px;">19건 전부를 현재 MVP가 해결한다고 보지 않음 — <mark>인증 예외 대응</mark>에 집중</div></div>
         </div>
       </div>
     </div>
@@ -192,37 +183,41 @@
   <section class="slide">
     <div class="shead"><div><div class="kick">실제 VOC와 직접 서비스 검증 · 개선 가설</div><div class="stitle">실제 고객 불편과 유사한 <mark>송금 인증 문제를 직접 경험</mark>했습니다</div></div><div class="sno">05</div></div>
     <div class="body">
-      <div class="cols c2" style="height:auto;">
-        <div class="card lite"><div class="ct i">공개 VOC (원문 인용)</div><p class="lead" style="font-size:17px;color:#20242a;">“소액금액 보내라고 해서 적혀있는 계좌로 보냈는데 확인도 안되고”</p><p class="fine">10.14 App Store · as_14667596415 · 증상: 송금 후 미확인</p></div>
-        <div class="card lite"><div class="ct" style="color:#8a6d00;">개인 직접 테스트 (2026.12.04)</div><p class="lead" style="font-size:17px;color:#20242a;">안내받은 인증 계좌로 860원 송금을 시도 → 타행 앱에서 <b>존재하지 않는 계좌</b> 오류 경험.</p><p class="fine">증상: 송금 전 계좌 오류 · 실제 송금 화면 캡처 없음(텍스트 기록)</p></div>
+      <div class="cols c3" style="align-items:stretch;margin-bottom:18px;">
+        <div class="card lite"><div class="ct i">공개 VOC (원문 인용)</div><p class="lead" style="font-size:16px;">“소액금액 보내라고 해서 적혀있는 계좌로 보냈는데 확인도 안되고”</p><p class="fine" style="margin-top:auto;">10.14 App Store · as_14667596415 · 증상: 송금 후 미확인</p></div>
+        <div class="card lite"><div class="ct" style="color:#8a6d00;">개인 직접 테스트 (2026.12.04)</div><p class="lead" style="font-size:16px;">안내받은 인증 계좌로 860원 송금 시도 → 타행 앱에서 <b>존재하지 않는 계좌</b> 오류 경험.</p><p class="fine" style="margin-top:auto;">증상: 송금 전 계좌 오류 · 실제 송금 화면 캡처 없음(텍스트 기록)</p></div>
+        <div class="card"><div class="ct w">실제 인증·복구 경험 관찰</div><p class="lead" style="font-size:15px;color:#d6dadf;">카카오뱅크 인증 비밀번호 분실 → <b>타행 송금 / 영상통화</b> 경로. 영상통화 후 변경은 됐으나 <b>완료 안내 없이 홈으로 이동.</b></p><p class="fine" style="margin-top:auto;">신분증은 공통 선행 조건 · 실제 화면 캡처 미확보 → 관찰 기록으로 표기(임의 생성 없음)</p></div>
       </div>
-      <div class="hypbox" style="margin-top:22px;"><div class="l">핵심 개선 가설</div><div class="q">인증 실패 <mark>이후</mark> 현재 상태와 <mark>안전한 다음 행동</mark>을 명확하게 안내하면, 복구 과정의 <mark>이탈을 줄일 수 있을 것</mark>이다.</div></div>
+      <div class="hypbox"><div class="l">핵심 개선 가설</div><div class="q">인증 실패 <mark>이후</mark> 현재 상태와 <mark>안전한 다음 행동</mark>을 명확하게 안내하면, 복구 과정의 <mark>이탈을 줄일 수 있을 것</mark>이다.</div></div>
     </div>
     <div class="foot"><span>서로 다른 증상 · 같은 인증 수단 → 안전한 다음 행동 안내 필요</span><span>05</span></div>
   </section>
 
   <!-- 6. AS-IS / TO-BE -->
   <section class="slide">
-    <div class="shead"><div><div class="kick">AS-IS / TO-BE 고객 여정</div><div class="stitle">기존 인증수단은 유지하고, <mark>실패 이후의 복구 경험</mark>에 집중했습니다</div></div><div class="sno">06</div></div>
-    <div class="body cols c2" style="align-items:stretch;">
-      <div class="card" style="border-color:#4a4d54;"><div class="ct" style="color:var(--mute);">AS-IS · 현재 (관찰)</div>
-        <div class="hflow" style="flex-direction:column;align-items:stretch;gap:10px;">
-          <div class="hstep"><div class="n">인증 실패</div></div>
-          <div class="harrow" style="align-self:flex-start;">↓</div>
-          <div class="hstep dash"><div class="n">영상통화 후 변경 완료</div><div class="d">완료 안내 없이 홈으로 이동(관찰)</div></div>
-          <div class="harrow" style="align-self:flex-start;">↓</div>
-          <div class="hstep dash"><div class="n">다음 행동 불명확</div><div class="d">상태·안내 부재 → 이탈 가능</div></div>
+    <div class="shead"><div><div class="kick">AS-IS / TO-BE 고객 여정 · 동일한 타행 송금 인증 실패 기준</div><div class="stitle">기존 인증수단은 유지하고, <mark>실패 이후의 복구 경험</mark>에 집중했습니다</div></div><div class="sno">06</div></div>
+    <div class="body">
+      <div class="cols c2" style="align-items:stretch;">
+        <div class="card" style="border-color:#4a4d54;"><div class="ct" style="color:var(--mute);">AS-IS · 현재 (관찰)</div>
+          <div class="hflow" style="flex-direction:column;align-items:stretch;gap:10px;">
+            <div class="hstep"><div class="n">타행 송금 인증 실패</div><div class="d">계좌 오류 / 송금 후 미확인</div></div>
+            <div class="harrow" style="align-self:flex-start;">↓</div>
+            <div class="hstep dash"><div class="n">상태·안내 부재</div><div class="d">현재 상태를 알 수 없음</div></div>
+            <div class="harrow" style="align-self:flex-start;">↓</div>
+            <div class="hstep dash"><div class="n">다음 행동 불명확 → 이탈 가능</div><div class="d">재송금·반복 시도 위험</div></div>
+          </div>
+        </div>
+        <div class="card" style="border-color:var(--y);"><div class="ct y">TO-BE · 개선 (제안)</div>
+          <div class="hflow" style="flex-direction:column;align-items:stretch;gap:10px;">
+            <div class="hstep"><div class="n">타행 송금 인증 실패</div><div class="d">동일 상황</div></div>
+            <div class="harrow" style="align-self:flex-start;">↓</div>
+            <div class="hstep"><div class="n">선택적 도움말 → 증상 입력 → 서버 상태 확인</div><div class="d">고객 선택 · 자동 감지 아님</div></div>
+            <div class="harrow" style="align-self:flex-start;">↓</div>
+            <div class="hstep hot"><div class="n">허용 경로 안내 → 복구 결과 확인</div><div class="d">상태별 안전한 다음 행동만</div></div>
+          </div>
         </div>
       </div>
-      <div class="card" style="border-color:var(--y);"><div class="ct y">TO-BE · 개선 (제안)</div>
-        <div class="hflow" style="flex-direction:column;align-items:stretch;gap:10px;">
-          <div class="hstep"><div class="n">인증 실패</div></div>
-          <div class="harrow" style="align-self:flex-start;">↓</div>
-          <div class="hstep"><div class="n">선택적 도움말 → 증상 입력</div><div class="d">고객 선택 · 자동 감지 아님</div></div>
-          <div class="harrow" style="align-self:flex-start;">↓</div>
-          <div class="hstep hot"><div class="n">서버 상태 확인 → 허용 경로 → 복구 결과 확인</div><div class="d">상태별 안전한 다음 행동만 안내</div></div>
-        </div>
-      </div>
+      <div class="card" style="margin-top:14px;padding:13px 18px;background:var(--card2);"><p class="fine" style="font-size:13.5px;"><b style="color:var(--warn)">보조 개선(별도)</b> · 영상통화 등 기존 복구 성공 이후 <b>완료 안내 보강</b> — 본 MVP의 핵심(실패 이후 상태 안내)과 분리하여 제안.</p></div>
     </div>
     <div class="foot"><span class="chips"><span class="chip">인증 승인 기준 유지</span><span class="chip">정상 고객 추가 절차 없음</span><span class="chip">AI 인증 승인 없음</span></span><span>06</span></div>
   </section>
@@ -231,44 +226,49 @@
   <section class="slide">
     <div class="shead"><div><div class="kick">실제 구현한 핵심 UI/UX</div><div class="stitle">송금 안내 → 증상 선택 → <mark>서버 상태별 해결 안내</mark></div></div><div class="sno">07</div></div>
     <div class="body cols c3" style="align-items:start;">
-      <div class="shot"><img src="../assets/images/auth-recovery/screen_01_payment.png" style="height:452px;" alt="송금 안내 화면 UI-09A"><div class="cap"><b>① 송금 안내 · UI-09A</b><span>가상 계좌·860원 자리표시자 · ‘송금이 안 되나요?’ 진입</span></div></div>
-      <div class="shot"><img src="../assets/images/auth-recovery/screen_05_symptom.png" style="height:452px;" alt="증상 선택 화면 UI-09B"><div class="cap"><b>② 증상 선택 · UI-09B</b><span>고객이 증상 선택 · 원인으로 확정하지 않음</span></div></div>
-      <div class="shot"><img src="../assets/images/auth-recovery/screen_02_valid.png" style="height:452px;" alt="상태별 해결 화면 UI-03A"><div class="cap"><b>③ 상태별 해결 · UI-03A</b><span>요청 유효·타행 원인 미확인 · 재조회/지원</span></div></div>
+      <div class="shot"><img src="../assets/images/auth-recovery/screen_01_payment.png" style="height:488px;object-fit:contain;object-position:top;" alt="송금 안내 화면 UI-09A"><div class="cap"><b>① 송금 안내 · UI-09A</b><span>가상 계좌·860원 자리표시자 · ‘송금이 안 되나요?’ 진입</span></div></div>
+      <div class="shot"><img src="../assets/images/auth-recovery/screen_05_symptom.png" style="height:488px;object-fit:contain;object-position:top;" alt="증상 선택 화면 UI-09B"><div class="cap"><b>② 증상 선택 · UI-09B</b><span>고객이 증상 선택 · 원인으로 확정하지 않음</span></div></div>
+      <div class="shot"><img src="../assets/images/auth-recovery/screen_02_valid.png" style="height:488px;object-fit:contain;object-position:top;" alt="상태별 해결 화면 UI-03A"><div class="cap"><b>③ 상태별 해결 · UI-03A</b><span>요청 유효·타행 원인 미확인 · 재조회/지원</span></div></div>
     </div>
-    <div class="foot"><span>고객 UI는 간결 · 내부 상태코드·정책ID는 PM Inspector에 표시</span><span>07</span></div>
+    <div class="foot"><span>고객 UI는 간결 · 내부 상태코드·정책ID는 PM Inspector에 표시 · 모든 CTA 노출</span><span>07</span></div>
   </section>
 
   <!-- 8. 상태 전이 정책 · PM Inspector -->
   <section class="slide">
     <div class="shead"><div><div class="kick">상태 전이 정책 · PM Inspector</div><div class="stitle">다음 행동은 <mark>서버 상태</mark>로 결정 — 단일 전이 + 안전 필터</div></div><div class="sno">08</div></div>
-    <div class="body cols c2a">
-      <div class="card">
+    <div class="body cols c2a" style="align-items:stretch;">
+      <div style="display:flex;flex-direction:column;gap:14px;">
         <table class="mx"><thead><tr><th>상태</th><th>허용</th><th>금지</th></tr></thead><tbody>
           <tr><td>ACTIVE</td><td class="ok">안내·재조회·지원</td><td class="no">타행 원인 확정</td></tr>
           <tr><td>PAYMENT_UNCONFIRMED</td><td class="ok">재조회·지원</td><td class="no">추가 송금 유도</td></tr>
           <tr><td>EXPIRED + NOT_SENT 확정</td><td class="ok">새 요청 확인</td><td class="no">무조건 재발급</td></tr>
           <tr><td>RETRY_LIMIT / RESTRICTED</td><td class="ok">지원·종료</td><td class="no">재시도·우회</td></tr>
-          <tr><td>본인확인 완료 ≠ 변경 완료</td><td class="ok">서버 확정 시 완료</td><td class="no">선표시</td></tr>
+          <tr><td>본인확인 완료 ≠ 변경 완료</td><td class="ok">서버 확정 시 완료</td><td class="no">완료 선표시</td></tr>
         </tbody></table>
-        <p class="fine" style="margin-top:14px;">허용 행동 = <b>서버 allowedActions ∩ 로컬 안전 규칙</b> 교집합으로만 화면에 노출. 모든 비동기 응답은 <b>requestVersion</b>으로 최신만 반영.</p>
-        <div class="chips" style="margin-top:12px;"><span class="chip g">제한 → 지원·종료만</span><span class="chip g">만료+NOT_SENT → 새 요청</span><span class="chip g">변경완료 → 서버 확정 시만</span></div>
+        <div class="card" style="padding:14px 16px;"><p class="fine" style="font-size:13.5px;">허용 행동 = <b style="color:var(--y)">서버 allowedActions ∩ 로컬 안전 규칙</b> 순수 교집합. 서버 목록에 없는 행동은 추가하지 않음. 모든 비동기 응답은 <b>requestVersion</b>으로 최신만 반영.</p></div>
       </div>
-      <div class="frame"><img src="../assets/images/auth-recovery/inspector.png" alt="PM Inspector — 시나리오·상태·허용행동·안전필터·이벤트 로그·자동 점검"></div>
+      <div class="frame"><img src="../assets/images/auth-recovery/inspector_panel.png" alt="PM Inspector — 서버 상태·허용 행동·안전 필터·이벤트 로그·자동 점검"></div>
     </div>
-    <div class="foot"><span>PM Inspector: 상태·허용행동·안전필터·이벤트·자동 점검(PASS/FAIL)</span><span>08</span></div>
+    <div class="foot"><span>PM Inspector: 서버 상태 · 허용 행동 · 이벤트 로그 · 자동 점검(PASS/FAIL)</span><span>08</span></div>
   </section>
 
   <!-- 9. AI Native -->
   <section class="slide">
     <div class="shead"><div><div class="kick">AI Native 운영</div><div class="stitle">AI는 인증을 결정하지 않고, <mark>다음 개선 문제를 발견</mark>합니다</div></div><div class="sno">09</div></div>
-    <div class="body cols c2">
-      <div class="card" style="display:flex;flex-direction:column;"><div class="ct i">VOC Discovery <span class="fine" style="font-weight:600;color:var(--info);">· 실제 수행</span></div>
-        <div class="frame" style="flex:1;"><img src="../assets/images/auth-recovery/voc_dashboard.png" alt="실제 VOC 분석 대시보드" style="height:420px;object-fit:cover;object-position:top;"></div>
-        <p class="fine" style="margin-top:10px;">공개 리뷰 1,457건 집계·근거(실측). 규칙·통계 기반 집계 + 담당자 원문 검수.</p>
+    <div class="body">
+      <div class="cols c2" style="align-items:stretch;margin-bottom:16px;">
+        <div class="card" style="display:flex;flex-direction:column;padding:16px 18px;"><div class="ct i">VOC Discovery <span class="fine" style="font-weight:600;color:var(--info);">· 실제 수행</span></div>
+          <div class="frame" style="flex:1;"><img src="../assets/images/auth-recovery/voc_dashboard.png" style="height:340px;object-fit:cover;object-position:top;" alt="실제 VOC 분석 대시보드"></div>
+          <p class="fine" style="margin-top:9px;">공개 리뷰 1,457건 집계·근거(실측). 규칙·통계 기반 + 담당자 원문 검수.</p></div>
+        <div class="card" style="display:flex;flex-direction:column;padding:16px 18px;"><div class="ct w">AI Operations <span class="fine" style="font-weight:600;color:var(--warn);">· 향후 운영 제안</span></div>
+          <div class="frame" style="flex:1;"><img src="../assets/images/auth-recovery/poc_board.png" style="height:340px;object-fit:cover;object-position:top;" alt="AI 운영 PoC — VOC 검수 + 개선 과제 보드"></div>
+          <p class="fine" style="margin-top:9px;"><b>실시간 AI 추론 미구현(사전 분석 데모)</b> · AI 인증 승인·위험 판정 없음.</p></div>
       </div>
-      <div class="card" style="display:flex;flex-direction:column;"><div class="ct" style="color:var(--warn);">AI Operations <span class="fine" style="font-weight:600;color:var(--warn);">· 향후 운영 제안</span></div>
-        <div class="frame" style="flex:1;"><img src="../assets/images/auth-recovery/poc_board.png" alt="AI 운영 PoC — VOC 검수 + 개선 과제 보드" style="height:420px;object-fit:cover;object-position:top;"></div>
-        <p class="fine" style="margin-top:10px;">3축 태그·원문↔AI추론 분리·검수 집계·개선 과제/모니터링 지정. <b>실시간 AI 추론 미구현(사전 분석 데모)</b> · AI 인증 승인·위험 판정 없음.</p>
+      <div class="hflow">
+        <div class="hstep"><div class="n">AI 3축 분류</div><div class="d">목적·수단·불편 · 원문↔추론 분리</div></div><div class="harrow">→</div>
+        <div class="hstep"><div class="n">담당자 검수</div><div class="d">승인·보류·제외 집계</div></div><div class="harrow">→</div>
+        <div class="hstep"><div class="n">개선 과제 등록</div><div class="d">승인 후보만</div></div><div class="harrow">→</div>
+        <div class="hstep hot"><div class="n">모니터링</div><div class="d">대상 지정·효과 추적</div></div>
       </div>
     </div>
     <div class="foot"><span>실측 Discovery ↔ 가상 Operations 분리 · 합산 금지</span><span>09</span></div>
@@ -278,18 +278,25 @@
   <section class="slide">
     <div class="shead"><div><div class="kick">가설 검증 및 실험 설계 · 실제 성과 아님</div><div class="stitle"><mark>H1~H4</mark>를 사용성 테스트와 비교 실험으로 검증합니다</div></div><div class="sno">10</div></div>
     <div class="body">
-      <div class="cols c4" style="height:auto;margin-bottom:16px;">
+      <div class="cols c4" style="margin-bottom:14px;">
         <div class="hyp"><span class="hid">H1 · 이해도</span><div class="hq">상태 안내가 다음 행동 이해도를 높이는가</div><p class="hm"><b>방법</b> 사용성 테스트<br><b>지표</b> 올바른 행동 선택률·수행시간·혼란</p><span class="hk">정성+행동 로그</span></div>
-        <div class="hyp"><span class="hid">H2 · 복구율</span><div class="hq">상태 기반 지원이 복구 완료율을 개선하는가</div><p class="hm"><b>방법</b> 기존 UI vs 개선 UI 비교<br><b>지표</b> 24h 복구 완료율(분모: 미진입 포함)</p><span class="hk">실험군/대조군</span></div>
-        <div class="hyp"><span class="hid">H3 · 재이용</span><div class="hq">복구 경험 개선이 재이용에 기여하는가</div><p class="hm"><b>방법</b> 복구 완료 고객 후속 추적<br><b>지표</b> 7d 금융 재이용률</p><span class="hk">후속 추적</span></div>
+        <div class="hyp"><span class="hid">H2 · 복구율</span><div class="hq">상태 기반 지원이 복구 완료율을 개선하는가</div><p class="hm"><b>방법</b> 기존 UI vs 개선 UI<br><b>지표</b> 24h 복구 완료율(분모: 미진입 포함)</p><span class="hk">실험군/대조군</span></div>
+        <div class="hyp"><span class="hid">H3 · 재이용</span><div class="hq">복구 경험 개선이 재이용에 기여하는가</div><p class="hm"><b>방법</b> 복구 완료 고객 후속 추적<br><b>지표</b> 7d 재이용률 · (보조) 전체 대상 복구·재이용 달성률</p><span class="hk">후속 추적</span></div>
         <div class="hyp"><span class="hid">H4 · AI 효율</span><div class="hq">AI가 분석·검수 효율을 개선하는가</div><p class="hm"><b>방법</b> 수동 vs AI 보조 분류<br><b>지표</b> 검수 시간·Precision·Recall</p><span class="hk">A/B 비교</span></div>
       </div>
-      <div class="emph">
-        <div class="emphcard"><div class="n">24h</div><div class="l">복구 완료율 — 최초 실패 후 24시간 내 (실험군 vs 대조군)</div></div>
-        <div class="emphcard"><div class="n">7d</div><div class="l">금융 재이용률 — 복구 후 7일 내 (보안 가드레일 함께 관측)</div></div>
+      <div class="cols c2a" style="align-items:stretch;">
+        <div class="cmp">
+          <div class="cmpc ctl"><div class="h">대조군 · 기존 UI</div><div class="t">실패 후 기존 흐름 · 상태 안내 없음</div></div>
+          <div class="cmpc exp"><div class="h">실험군 · 개선 UI</div><div class="t">상태 안내 + 안전한 다음 행동</div></div>
+          <div style="grid-column:1/3;" class="card"><p class="fine" style="font-size:12.5px;"><b style="color:var(--warn)">보안 가드레일</b> 재시도·중복 송금·고객센터 문의·부정 이용 함께 관측 · <b>양군 실패 관측 기준·보안 승인 기준 동일</b> · 가상 성과 미생성</p></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="emphcard"><div class="n">24h</div><div class="l">복구 완료율 — 최초 실패 후 24시간 내 (실험군 vs 대조군)</div></div>
+          <div class="emphcard"><div class="n">7d</div><div class="l">금융 재이용률 — 복구 후 7일 내 · 전체 실험 대상 기준 달성률과 구분</div></div>
+        </div>
       </div>
     </div>
-    <div class="foot"><span>기준선·표본·기간·목표는 실데이터 확보 후 결정 · 양군 보안 승인 기준 동일 · 가상 성과 미생성</span><span>10</span></div>
+    <div class="foot"><span>기준선·표본·기간·목표는 실데이터 확보 후 결정 · 검증 계획(실제 성과 아님)</span><span>10</span></div>
   </section>
 
   <!-- 11. 결과물 -->
@@ -303,7 +310,7 @@
         <a class="dcard web-only" href="https://jiuk-bot.github.io/kakao/assets/documents/authentication_recovery_prd.pdf"><div class="t">상세 PRD (PDF) ↓</div><div class="d">전체 기획서 · 정책·FR/NFR·QA·이벤트 사전</div><div class="go">웹에서 다운로드</div></a>
         <a class="dcard print-only" href="https://jiuk-bot.github.io/kakao/portfolio.html#auth-recovery-deliverables"><div class="t">상세 PRD</div><div class="d">웹 포트폴리오 결과물 영역에서 PDF 다운로드</div><div class="go">웹에서 PRD 확인하기 ↗</div></a>
       </div>
-      <div class="card" style="margin-top:20px;"><p class="fine" style="font-size:13.5px;line-height:1.7;">본 프로젝트는 <b>개인 기획·시뮬레이션 단계</b>이며 실제 카카오뱅크 도입·내부 승인·성과를 의미하지 않습니다. <b>실측</b>은 공개 리뷰 집계·공개 시장 조사·개인 직접 관찰에 한정하고, <b>가상</b>(내부 운영 이벤트·성과)은 별도 라벨로 구분합니다. 실제 금융 API·송금·개인정보 입력 없음 · 계좌는 가상 자리표시자 · 원문은 마스킹 발췌.</p></div>
+      <div class="card" style="margin-top:18px;"><p class="fine" style="font-size:13.5px;line-height:1.7;">본 프로젝트는 <b>개인 기획·시뮬레이션 단계</b>이며 실제 카카오뱅크 도입·내부 승인·성과를 의미하지 않습니다. <b>실측</b>은 공개 리뷰 집계·공개 시장 조사·개인 직접 관찰에 한정하고, <b>가상</b>(내부 운영 이벤트·성과)은 별도 라벨로 구분합니다. 실제 금융 API·송금·개인정보 입력 없음 · 계좌는 가상 자리표시자 · 원문은 마스킹 발췌.</p></div>
     </div>
     <div class="foot"><span>웹: 상세 PRD 다운로드 · PDF: 웹에서 PRD 확인하기 · 외부 링크 절대 HTTPS</span><span>11</span></div>
   </section>
