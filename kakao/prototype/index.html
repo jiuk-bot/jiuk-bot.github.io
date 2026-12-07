@@ -194,20 +194,27 @@ function safeActions(m){
 function log(type, msg){ var el=document.getElementById('log'); var d=document.createElement('div'); var c=type==='ev'?'ev':type==='st'?'st':type==='ac'?'ac':type==='warn'?'warn':''; d.innerHTML='<span class="'+c+'">'+(type==='ev'?'event':type==='st'?'state':type==='ac'?'action':type==='warn'?'guard':'·')+'</span> '+msg; el.appendChild(d); el.scrollTop=el.scrollHeight; }
 function emit(ev, extra){ log('ev', ev+(extra?' · '+extra:'')+' · <span style="color:#7d828b">case demo-001 v'+S.version+'</span>'); }
 
-/* ===== 비동기 공통: 최신 버전만 반영 ===== */
+/* ===== 비동기 공통: 모든 서버 응답의 단일 처리 경로 (늦은 응답도 동일 경로로 폐기) ===== */
+function handleResponse(v, label, cb){
+  if(S.pending!==v){ log('warn','늦은 응답 폐기: req-'+v+' ≠ 최신 req-'+S.pending+' (NFR-03) · 화면 미반영'); return false; }
+  S.mock.checkedAt='demo t+'+v;
+  emit('auth_state_lookup_result','status='+S.mock.authState+' · req-'+v);
+  if(cb) cb(v); return true;
+}
 function lookup(label, cb){
   var v = ++S.version; S.pending = v;
   emit('auth_state_lookup_requested', 'request_id=req-'+v+(label?' · '+label:''));
-  setTimeout(function(){
-    if(S.pending!==v){ log('warn','늦은 응답 폐기: req-'+v+' ≠ 최신 req-'+S.pending+' (NFR-03)'); return; }
-    S.mock.checkedAt='demo t+'+v;
-    emit('auth_state_lookup_result','status='+S.mock.authState+' · req-'+v);
-    cb(v);
-  }, 760);
+  setTimeout(function(){ handleResponse(v, label, cb); }, 760);
 }
 
 /* ===== 화면 전이 ===== */
-function go(ui){ S.ui=ui; render(); refreshInspector(); }
+function go(ui){
+  // 완료 화면 진입 가드: 상태 코드 + 서버 변경확정 플래그를 함께 검증
+  if(ui==='UI-08' && !(S.mock && S.mock.credentialResetConfirmed)){
+    log('warn','완료화면 진입 차단: 서버 변경확정(credentialResetConfirmed) 없음 → 안전 경로(UI-06B)'); ui='UI-06B';
+  }
+  S.ui=ui; render(); refreshInspector();
+}
 function render(){
   var m=S.mock||{}, ui=S.ui, s=document.getElementById('screen'), h='';
   function head(id){ return '<div class="kb-top"><span class="dot"></span><span class="ttl">카카오뱅크 · 인증</span><span class="scr-badge">'+id+'</span></div>'; }
@@ -276,10 +283,15 @@ function render(){
       '<div class="scard" style="background:#fff8e0;"><div class="lab" style="color:#8a6d00;">참고</div><div class="val" style="font-size:13.5px;color:#3c434c;font-weight:600;">'+
         (m.accessRestored? '로그인·금융 서비스 접근까지 확인됐어요.' : '로그인·금융 서비스 복귀는 별도로 확인이 필요해요. (변경 성공 ≠ 접근 성공)')+'</div></div>'+
       '<div class="spacer"></div>'+ actsHtml([{t:'기존 화면으로 돌아가기', cls:'primary', fn:"resetScenario()"}]); }
-  else if(ui==='UI-EXIT'){ h = head('UI-EXIT') + '<div class="sh2">안전하게 종료했어요</div>'+
-      '<div class="stxt">진행을 종료했어요. 아직 복구가 <b>완료로 확정된 것은 아니에요.</b> 다시 시도하면 최신 상태를 다시 확인해요.</div>'+
-      '<div class="spacer"></div>'+ actsHtml([{t:'다시 시작하기(최신 상태 조회)', cls:'ghost', fn:"reentry()"}, {t:'공식 고객지원 연결', cls:'support', fn:"doAction('SUPPORT')"}]); }
+  else if(ui==='UI-EXIT'){ var restricted=(m.authState==='RESTRICTED'||m.authState==='RETRY_LIMIT');
+    h = head('UI-EXIT') + '<div class="sh2">안전하게 종료했어요</div>'+
+      '<div class="stxt">진행을 종료했어요. 아직 복구가 <b>완료로 확정된 것은 아니에요.</b>'+(restricted?' 계정 보호를 위해 재시도 대신 공식 지원으로만 이어집니다.':' 다시 시도하면 최신 상태를 다시 확인해요.')+'</div>'+
+      '<div class="spacer"></div>'+ actsHtml( restricted
+        ? [{t:'공식 고객지원 연결', cls:'support', fn:"doAction('SUPPORT')"}]                                   // 제한/고위험: 재시도·우회 없음
+        : [{t:'다시 시작하기(최신 상태 조회)', cls:'ghost', fn:"reentry()"}, {t:'공식 고객지원 연결', cls:'support', fn:"doAction('SUPPORT')"}] ); }
   s.innerHTML=h;
+  // 실제로 렌더된 허용행동 버튼(doAction 토큰) 기록 → 자동 점검에서 안전필터와 실비교
+  S.renderedActions = (h.match(/doAction\('([A-Z_]+)'\)/g)||[]).map(function(x){ return x.replace(/doAction\('/,'').replace(/'\)/,''); });
 }
 
 /* ===== 액션 ===== */
@@ -297,13 +309,16 @@ function resolveResult(issue){
   if(s==='LOOKUP_FAILED'||s==='UNKNOWN') return 'UI-06B';
   if(s==='METHOD_UNAVAILABLE') return 'UI-06C';
   if(s==='EXPIRED'||s==='REQUEST_ERROR') return 'UI-06A';
-  if(s==='RESET_DONE'||s==='ACCESS_RESTORED') return 'UI-08';   // 재진입 시 완료 유지 (bug4 fix)
-  if(s==='IDENTITY_VERIFIED') return 'UI-05N';                  // 본인확인만 성공 → 변경 미완료
+  if(s==='RESET_DONE'||s==='ACCESS_RESTORED') return m.credentialResetConfirmed ? 'UI-08' : 'UI-06B';   // 완료는 서버 변경확정 플래그까지 충족 시만
+  if(s==='IDENTITY_VERIFIED') return (m.identityVerified && !m.credentialResetConfirmed) ? 'UI-05N' : (m.credentialResetConfirmed ? 'UI-08' : 'UI-06B');  // 본인확인 확정·변경 미확정 시만 미완료 화면
   if(p==='NOT_CONFIRMED' || issue==='SENT_UNCONFIRMED') return 'UI-03B';
   if(issue==='CANNOT_TRANSFER') return 'UI-06C';
   return 'UI-03A';
 }
-function doAction(a){ emit('recovery_option_selected','action='+a);
+function doAction(a){
+  // 행동 실행 함수에서도 실제 허용 행동(안전 필터)을 검증 — 렌더뿐 아니라 실행 단계 이중 방어
+  if(safeActions(S.mock).indexOf(a) < 0){ log('warn','차단: '+a+'는 현재 안전 필터에 없음 → 실행 거부'); return; }
+  emit('recovery_option_selected','action='+a);
   if(a==='RECHECK'){ go('UI-02'); lookup('recheck', function(){ go(resolveResult(S.issue||'OTHER')); }); }
   else if(a==='SUPPORT'){ S._prev=S.ui; emit('support_handoff_requested','channel=official, context_consent=min'); go('UI-07'); }
   else if(a==='EXIT'){ emit('recovery_exit','exit_point='+S.ui+' · 미완료 확정 아님'); go('UI-EXIT'); }
@@ -333,15 +348,21 @@ function retryReset(){ go('UI-05'); var sc=SCENARIOS[S.scenId];
 function reentry(){ if(!S.mock) return; log('·','앱 이탈 후 재진입 → 최신 상태 재조회 (이전 완료/캐시 재사용 금지)');
   go('UI-02'); lookup('reentry', function(){ go(resolveResult(S.issue||'OTHER')); }); }
 function injectLate(){ if(!S.mock){ log('·','시나리오를 먼저 선택하세요'); return; }
-  var stale = S.pending; log('·','늦은 응답 예약: req-'+stale+' (새 조회 발생 시 폐기되어야 함)');
-  setTimeout(function(){ if(S.pending!==stale){ log('warn','늦은 응답 폐기 검증 성공: req-'+stale+' ≠ 최신 req-'+S.pending+' → 화면 미반영'); }
-    else { log('·','아직 새 요청 없음: req-'+stale+' 유효'); } }, 260);
-  go('UI-02'); lookup('new_after_late', function(){ go(resolveResult(S.issue||'OTHER')); }); }   // 새 요청 → stale 폐기
+  var staleV = S.pending; log('·','늦은 응답 시나리오: 기존 req-'+staleV+' 응답이 지연되는 사이 새 조회가 발생');
+  go('UI-02'); lookup('new_request', function(){ go(resolveResult(S.issue||'OTHER')); });   // 새 요청 → S.pending 갱신
+  setTimeout(function(){   // 지연된 이전 응답이 '동일한 실제 처리 경로(handleResponse)'로 뒤늦게 도착 → 같은 가드로 폐기
+    var applied = handleResponse(staleV, 'late_stale', function(){ go('UI-08'); });            // 폐기되면 cb(완료화면) 실행 안 됨
+    log(applied?'warn':'ac', applied ? '경고: 이전 응답이 반영됨(비정상)' : '검증 성공: 이전 req-'+staleV+' 응답이 실제 처리 경로에서 폐기됨 → 화면 미반영');
+  }, 950); }
 function setScenario(id){ var sc=SCENARIOS[id]; if(!sc) return; S.scenId=id; S.issue=null; S._prev=null;
   S.version++; S.pending=0;
+  // 서버 확정 플래그를 authState와 정합되게 시드 (RESET_DONE/ACCESS_RESTORED/IDENTITY_VERIFIED 초기 상태 일관성)
+  var seedAcc = sc.authState==='ACCESS_RESTORED';
+  var seedReset = seedAcc || sc.authState==='RESET_DONE';
+  var seedId = seedReset || sc.authState==='IDENTITY_VERIFIED';
   S.mock={ scenarioId:id, caseId:'demo-case-001', requestVersion:S.version, authState:sc.authState, paymentState:sc.paymentState,
     allowedActions:sc.allowedActions.slice(), goal:sc.goal, checkedAt:'demo t+'+S.version,
-    identityVerified:false, credentialResetConfirmed:false, accessRestored:false };
+    identityVerified:seedId, credentialResetConfirmed:seedReset, accessRestored:seedAcc };
   document.getElementById('log').innerHTML='';
   log('st','시나리오 설정 → '+sc.label+' ('+sc.authState+' / '+sc.paymentState+')');
   emit('recovery_case_started','failure_source=demo');
@@ -375,7 +396,12 @@ function renderSelfTest(){
   if(['UNKNOWN','LOOKUP_FAILED'].indexOf(m.authState)>=0 || m.paymentState==='NOT_CONFIRMED') t('새 요청 미노출', btns.indexOf('CHECK_NEW_REQUEST')<0);
   if(m.authState==='EXPIRED') t('새 요청 노출 ↔ NOT_SENT 확정', (btns.indexOf('CHECK_NEW_REQUEST')>=0)===(m.paymentState==='NOT_SENT'));
   if(ui==='UI-05N') t('변경 미완료 ↔ credentialResetConfirmed=false', m.credentialResetConfirmed===false);
-  if(ui && ui!=='UI-02') t('화면 버튼 = 안전필터 결과', true);
+  if(ui==='UI-08') t('완료화면 ↔ 상태코드(RESET_DONE/ACCESS_RESTORED)', ['RESET_DONE','ACCESS_RESTORED'].indexOf(m.authState)>=0);
+  // 렌더된 허용행동 버튼 ⊆ 안전필터 (무조건 true 아님 · 실제 비교)
+  if(ui && ui!=='UI-02' && ui!=='UI-05'){
+    var ra=S.renderedActions||[], extra=ra.filter(function(x){ return btns.indexOf(x)<0; });
+    t('화면 허용행동 버튼 ⊆ 안전필터 ('+(extra.length?'위반:'+extra.join(','):'일치')+')', extra.length===0);
+  }
   el.innerHTML = rows.length? rows.join('') : '<div class="row"><span>해당 화면 점검 항목 없음</span><span class="pass">—</span></div>';
 }
 function renderQA(){ var sc=SCENARIOS[S.scenId]||{}; var QA={'01':'정상 → 도움말 강제 없음','02':'타행 복귀 → 자동 오류화면 없음','03':'요청 유효 → 타행 원인 미확인','04':'송금 후 미확인 → 추가 송금 금지','05':'입금 ↔ 본인확인 상태 분리','06':'만료+미확인 → 새 요청 미노출','07':'만료+안전조건 → 새 요청 확인만','08':'조회 타임아웃 → 성공표시 금지','09':'상태 누락 → 안전 기본 분기','10':'송금 어려움 → 허용 대체수단만','11':'영상통화 불가 → 안전 종료·지원','12':'제한/고위험 → 우회 불가','14':'새 요청 연타/늦은 응답 → 재검증','15':'타행 오류 → 자사 원인 미판정','18':'본인확인만 성공 → 완료화면 미노출','19':'변경 실패/타임아웃 → 안전 경로','20':'변경 성공 → 로그인 완료와 구분'};
