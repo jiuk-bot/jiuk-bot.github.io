@@ -1204,6 +1204,17 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
       .twophone figcaption b{ color:var(--ink); font-weight:700; }
       .twoarrow{ font-size:24px; font-weight:800; color:var(--signal); align-self:center; }
       @media(max-width:600px){ .twoarrow{ transform:rotate(90deg); } }
+      .c6-obs{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; } @media(max-width:720px){ .c6-obs{ grid-template-columns:1fr; } }
+      .c6-ob{ background:#20242a; border:1px solid var(--line); border-radius:14px; padding:17px 18px; } .c6-ob svg{ width:28px; height:28px; stroke:var(--signal); margin-bottom:10px; } .c6-ob .t{ font-size:14px; font-weight:800; color:var(--ink); } .c6-ob .d{ font-size:13px; color:var(--mute); margin-top:6px; line-height:1.55; } .c6-ob .d b{ color:var(--ink); }
+      .c6-hyp{ margin-top:14px; background:rgba(254,229,0,.08); border:1px solid #4a4b2e; border-left:3px solid var(--signal); border-radius:12px; padding:14px 16px; font-size:14.5px; color:var(--ink); line-height:1.6; } .c6-hyp b{ color:var(--signal); }
+      .c6-jrny{ display:grid; gap:12px; }
+      .c6-jr{ background:#20242a; border:1px solid var(--line); border-radius:14px; padding:16px 18px; } .c6-jr .jt{ font-size:13px; font-weight:800; margin-bottom:12px; } .c6-jr.asis .jt{ color:#ff9b9b; } .c6-jr.tobe .jt{ color:var(--signal); }
+      .c6-steps{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; } .c6-steps .st{ background:#2a2f36; border:1px solid var(--line); border-radius:10px; padding:10px 14px; font-size:13.5px; font-weight:700; color:var(--ink); }
+      .c6-steps .st.warn{ background:rgba(255,120,120,.12); border-color:rgba(255,120,120,.4); color:#ff9b9b; } .c6-steps .st.new{ background:rgba(254,229,0,.14); border-color:var(--signal); color:var(--signal); } .c6-steps .st .sub{ display:block; font-size:10.5px; font-weight:700; margin-top:2px; opacity:.9; } .c6-steps .ar{ color:var(--signal); font-weight:900; }
+      .c6-res{ display:grid; grid-template-columns:1fr 1fr; gap:12px; } @media(max-width:600px){ .c6-res{ grid-template-columns:1fr; } }
+      .c6-rc{ background:#20242a; border:1px solid var(--line); border-radius:14px; padding:18px; } .c6-rc .k{ font-size:12px; font-weight:800; color:var(--mute); } .c6-rc .v{ font-size:32px; font-weight:800; color:var(--signal); letter-spacing:-.02em; margin-top:6px; } .c6-rc .vs{ font-size:17px; color:var(--ink); font-weight:700; margin-top:6px; } .c6-rc .d{ font-size:12px; color:var(--mute); margin-top:5px; }
+      .c6-learn{ display:grid; grid-template-columns:1fr 1fr; gap:12px; } @media(max-width:600px){ .c6-learn{ grid-template-columns:1fr; } }
+      .c6-lc{ background:#20242a; border:1px solid var(--line); border-radius:14px; padding:18px 20px; } .c6-lc .n{ font-size:18px; font-weight:800; color:var(--signal); } .c6-lc .t{ font-size:15px; font-weight:800; color:var(--ink); margin:7px 0 8px; line-height:1.35; } .c6-lc .d{ font-size:13px; color:var(--mute); line-height:1.6; }
       @media(max-width:600px){ #c6b .imgab{ grid-template-columns:1fr; } #c6b .imgab .ar{ transform:rotate(90deg); } #c6b .imgab img{ height:300px; } }
       /* 4종 토너먼트 */
       #ccom .tngrid{ display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
@@ -1391,49 +1402,54 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
           <span class="tag role">2인 · 70%</span>
         </div>
       </div>
-      <p class="lead">예약하려면 <strong class="key-phrase">고객센터에 문의해야 예약할 수 있던 것</strong>을, 페이지에서 바로 <strong class="key-phrase">즉시결제</strong>할 수 있게 바꿨습니다.</p>
+      <p class="lead">고객이 <strong class="key-phrase">예약을 결정한 순간, 바로 결제</strong>할 수 있도록 개선했습니다.</p>
       <div class="body">
 
         <div class="sec">
-          <div class="sh"><span class="bar"></span>무엇을 했나 — 결제 경로 전후 (전환율 최적화)</div>
-          <div class="viz">
-            <div class="twophone">
-              <figure class="pcol">
-                <div class="phone-mock"><img src="/assets/cases/hobby_asis.png" alt="기존 예약 화면 — 고객센터 문의 후에야 예약 가능"></div>
-                <figcaption><span class="flab bad">기존</span><span class="fcap">예약 → <b>고객센터 문의</b> 경유<br>(즉시 결제 불가)</span></figcaption>
-              </figure>
-              <div class="twoarrow">→</div>
-              <figure class="pcol">
-                <div class="phone-mock"><img src="/assets/cases/hobby_tobe.png" alt="개선 예약 화면 — 페이지 내 즉시결제 버튼"></div>
-                <figcaption><span class="flab good">개선</span><span class="fcap">예약 → <b>페이지 내 결제</b><br>(랜딩 내 실시간 결제)</span></figcaption>
-              </figure>
-            </div>
-            <p class="note">실제 화면 · 고객센터 문의 경유 단계 제거 + 예약 페이지를 홈 메인에 노출 + 랜딩에서 <strong class="key-phrase">페이지 내 즉시결제</strong>로 전환.</p>
+          <div class="sh"><span class="bar"></span>문제 발견 — 고객 행동 데이터로 병목을 찾았습니다</div>
+          <div class="c6-obs">
+            <div class="c6-ob"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><path d="M7 14l3-3 3 2 4-6"/></svg><div class="t">GA4 분석</div><div class="d">예약 페이지 조회는 있었지만 <b>온라인 결제 0건</b>.</div></div>
+            <div class="c6-ob"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="7" height="16" rx="1.5"/><rect x="13.5" y="4" width="7" height="16" rx="1.5"/></svg><div class="t">경쟁사 분석</div><div class="d">확인한 경쟁 서비스는 <b>페이지에서 바로 예약·결제</b> 가능.</div></div>
+            <div class="c6-ob"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg><div class="t">고객 행동 관찰</div><div class="d">당일에도 <b>예약 가능 시간대가 빠르게 소진</b>.</div></div>
           </div>
+          <div class="c6-hyp"><b>개선 가설</b> — 결제 전 고객센터 문의가 필요한 구조가 고객의 예약·결제를 방해할 수 있다고 판단했습니다.</div>
+        </div>
 
-          <div class="vcap">결과 — 매출 변화 (25.02 → 25.05)</div>
-          <div class="viz">
-            <div class="ba">
-              <div class="cell"><div class="t">기존 · 고객센터 문의 경유</div><div class="v">결제 0</div></div>
-              <div class="arrow">→</div>
-              <div class="cell good"><div class="t">개선 · 페이지 내 즉시결제</div><div class="v"><strong class="key-phrase">+1,653%</strong><small>매출 · 25.02→25.05 비교</small></div></div>
+        <div class="sec">
+          <div class="sh"><span class="bar"></span>개선 전후 고객 여정</div>
+          <div class="c6-jrny">
+            <div class="c6-jr asis"><div class="jt">AS-IS · 고객센터 문의 필요</div>
+              <div class="c6-steps"><span class="st">페이지 방문</span><span class="ar">→</span><span class="st">상품 탐색</span><span class="ar">→</span><span class="st warn">고객센터 문의<span class="sub">결제 병목 가설</span></span><span class="ar">→</span><span class="st">예약·결제</span></div>
             </div>
-            <p class="vnote">조회는 쌓이는데 결제가 0이던 구조에서, 즉시결제 도입 뒤 실매출이 발생했습니다. <b>같은 기간 랜딩 노출·유입도 함께 변경</b>됐습니다(매출 변화의 비교 조건).</p>
+            <div class="c6-jr tobe"><div class="jt">TO-BE · 페이지 내 즉시결제</div>
+              <div class="c6-steps"><span class="st">페이지 방문</span><span class="ar">→</span><span class="st">상품 탐색</span><span class="ar">→</span><span class="st new">페이지 내 예약·결제<span class="sub">신규 · 즉시결제</span></span></div>
+            </div>
+          </div>
+          <div class="viz" style="margin-top:14px;">
+            <div class="twophone">
+              <figure class="pcol"><div class="phone-mock"><img src="/assets/cases/hobby_asis.png" alt="기존 예약 화면 — 고객센터 문의 후에야 예약 가능"></div><figcaption><span class="flab bad">기존</span><span class="fcap">고객센터 문의 경유<br>(즉시 결제 불가)</span></figcaption></figure>
+              <div class="twoarrow">→</div>
+              <figure class="pcol"><div class="phone-mock"><img src="/assets/cases/hobby_tobe.png" alt="개선 예약 화면 — 페이지 내 즉시결제 버튼"></div><figcaption><span class="flab good">개선</span><span class="fcap">페이지 내 즉시결제<br>(실시간 결제)</span></figcaption></figure>
+            </div>
+            <p class="note">실제 화면 · 고객센터 문의 단계 제거 + 예약 페이지를 홈 메인에 노출 + 페이지 내 즉시결제 도입.</p>
           </div>
         </div>
 
         <div class="sec">
-          <div class="sh"><span class="bar"></span>어떤 상황이었나</div>
-          <p>취미공간 예약 페이지에 조회는 있었지만 <b>온라인 결제는 0건</b>이었습니다. 확인한 경쟁 서비스는 모두 페이지에서 바로 예약·결제할 수 있었고, 오전에 비어 있던 예약 시간대도 오후에 다시 확인하니 대부분 찼습니다. 예약이 당일에도 빠르게 이루어지는 서비스인 만큼, <b>고객센터에 문의한 뒤에야 예약할 수 있는 과정이 결제 전환을 가로막는 병목</b>이라고 판단했습니다.</p>
+          <div class="sh"><span class="bar"></span>개선 결과</div>
+          <div class="c6-res">
+            <div class="c6-rc"><div class="k">온라인 결제</div><div class="vs">기존 0건 → <b style="color:var(--signal)">실결제 발생</b></div><div class="d">즉시결제 도입 후 실매출 발생</div></div>
+            <div class="c6-rc"><div class="k">기간 내 매출 변화</div><div class="v">+1,653%</div><div class="d">2025.2 대비 5월</div></div>
+          </div>
+          <p class="vnote">두 지표는 서로 다른 값입니다. 같은 기간 <b>랜딩 노출·유입 조건도 함께 변경</b>되어, 매출 증가 전체를 즉시결제 도입만의 성과로 보지 않습니다.</p>
         </div>
 
         <div class="sec">
           <div class="sh"><span class="bar"></span>무엇을 배웠나</div>
-          <p class="insight" style="margin-bottom:2px"><b>전환 동선에서 배운 것</b></p>
-          <ol class="llist">
-            <li>예약 결정이 빠른 서비스에서는 <b>고객이 이용을 결정한 순간 예약·결제를 끝낼 수 있도록 동선을 설계</b>해야 한다.</li>
-            <li>GA4로 조회→결제 이탈 지점을 확인하고 경쟁 서비스·시간대별 예약 현황을 비교해, <b>가장 먼저 줄여야 할 단계가 고객센터 문의</b>라고 판단했다.</li>
-          </ol>
+          <div class="c6-learn">
+            <div class="c6-lc"><div class="n">01</div><div class="t">고객이 결정한 순간을 놓치지 않는 서비스</div><div class="d">예약 결정이 빠른 서비스에서는 고객이 이용을 결정한 순간 바로 예약과 결제를 마칠 수 있어야 합니다.</div></div>
+            <div class="c6-lc"><div class="n">02</div><div class="t">데이터로 문제를 발견하고 고객 여정으로 해결</div><div class="d">전환 데이터를 분석해 문제가 발생하는 구간을 찾고, 실제 이용 과정과 경쟁 서비스를 비교해 개선 방향을 설정했습니다.</div></div>
+          </div>
         </div>
       </div>
     </section>
