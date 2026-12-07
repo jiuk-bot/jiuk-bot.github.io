@@ -16,14 +16,15 @@ a{color:inherit}
 
 /* 레이아웃 */
 .layout{display:flex;min-height:100vh}
-.sidebar{width:248px;flex:0 0 248px;background:var(--panel);border-right:1px solid var(--line);padding:22px 16px;position:sticky;top:0;height:100vh;overflow:auto}
+.sidebar{width:248px;flex:0 0 248px;background:var(--panel);border-right:1px solid var(--line);padding:22px 16px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column}
+.nav-bottom{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
 .back-home{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--ink-3);text-decoration:none;padding:7px 10px;border-radius:8px;margin:0 0 12px;transition:.12s}
 .back-home:hover{background:var(--line-2);color:var(--ink)}
 .brand{display:flex;align-items:center;gap:10px;padding:0 6px 4px}
 .brand .mark{width:34px;height:34px;border-radius:9px;background:var(--yellow);display:grid;place-items:center;font-weight:900;color:var(--yellow-ink);font-size:16px}
 .brand .t{font-weight:800;font-size:15px;letter-spacing:-.01em}
 .brand .s{font-size:11px;color:var(--ink-3);font-weight:600}
-.nav{margin-top:18px;display:flex;flex-direction:column;gap:2px}
+.nav{margin-top:18px;display:flex;flex-direction:column;gap:2px;flex:1}
 .nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;color:var(--ink-2);font-weight:600;font-size:13.5px;transition:.12s}
 .nav button .ic{width:18px;text-align:center;opacity:.8}
 .nav button:hover{background:var(--line-2)}
@@ -125,6 +126,13 @@ tbody tr:hover{background:#FCFCFD}
 .filters input,.filters select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:9px;font-size:12.5px;font-family:inherit;background:#fff;color:var(--ink)}
 .filters .ftag{font-size:11px;color:var(--ink-4);font-weight:700;display:block;margin-bottom:3px}
 .chk{display:flex;align-items:center;gap:6px;font-size:12.5px;padding:8px 0}
+/* 상세 검색 조건 (체크박스 인접·가로정렬·좁은화면 자연 줄바꿈) */
+.cond-area{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:2px 0 14px;padding:11px 14px;background:#FAFBFC;border:1px solid var(--line-2);border-radius:10px}
+.cond-title{font-size:11px;font-weight:800;color:var(--ink-3);letter-spacing:.03em;white-space:nowrap}
+.cond-chips{display:flex;gap:18px;flex-wrap:wrap;flex:1}
+.chk-inline{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-2);white-space:nowrap;cursor:pointer;user-select:none}
+.chk-inline input{margin:0;cursor:pointer;flex:0 0 auto}
+.chk-inline:hover{color:var(--ink)}
 
 /* 우선순위 매트릭스 가중치 */
 .weights{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:8px}
