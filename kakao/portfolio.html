@@ -631,6 +631,11 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
   .ar-hx .hm{ font-size:11.5px; color:#3c434c; line-height:1.55; } .ar-hx .hm b{ color:#15181d; }
   .ar-hx .hk{ font-size:11px; font-weight:800; color:#1d6f4f; background:#e4f7ef; border-radius:6px; padding:3px 8px; margin-top:9px; display:inline-block; }
   .ar-scope{ background:#2f3236; border:1px solid #4a4030; border-left:3px solid #fee500; border-radius:12px; padding:14px 16px; margin-top:16px; } .ar-scope b{ color:#fee500; } .ar-scope p{ font-size:13px; color:#d6dadf; line-height:1.6; }
+  .ar-proc{ display:flex; align-items:stretch; gap:10px; margin-bottom:18px; } @media(max-width:640px){ .ar-proc{ flex-wrap:wrap; } }
+  .ar-proc .ps{ flex:1; min-width:0; background:#2f3236; border:1px solid #3a3e48; border-radius:14px; padding:18px 10px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:10px; }
+  .ar-proc .ps svg{ width:30px; height:30px; stroke:#fee500; } .ar-proc .ps .pl{ font-size:14.5px; font-weight:800; color:#f1f2f4; } .ar-proc .ps .pd{ font-size:11.5px; color:#9ba0a8; margin-top:-3px; }
+  .ar-proc .pa{ align-self:center; color:#fdd835; font-weight:900; font-size:18px; flex:0 0 auto; }
+  .ar-ax{ display:flex; flex-direction:column; gap:7px; margin-top:12px; } .ar-ax span{ font-size:12.5px; color:#3c434c; background:#eef0f3; border-radius:8px; padding:7px 11px; } .ar-ax span b{ color:#15181d; margin-right:5px; }
   .ar-panel.kpi{ border-left:4px solid #fdd835; }
   /* 결과물 */
   .ar-deliver{ background:#2a2d33; border:1px solid #fee500; border-radius:18px; padding:24px 26px; margin-top:22px; scroll-margin-top:70px; }
@@ -733,39 +738,49 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
       <div class="ar-bh"><span class="ar-no">01</span><h3>Apple Pay 출시, 기존 고객의 <mark>재방문 기회</mark></h3></div>
       <div class="ar-cols2">
         <div class="ar-panel">
-          <p class="ar-txt">2026.11.16 카카오뱅크 <b>Apple Pay</b> 서비스가 시작됐고, 같은 달 관련 온라인 포스팅이 전년 동월 대비 <b>+60.5%</b> 증가했습니다. 고객의 관심을 실제 이용으로 연결하려면, 기존 고객의 안전한 복구 경험이 필요합니다.</p>
+          <div class="ar-hlab">카카오뱅크 관련 온라인 포스팅 · 전년 동월 대비</div>
+          <div style="font-size:clamp(46px,7vw,74px);font-weight:800;letter-spacing:-.03em;line-height:1;margin:8px 0 18px;color:#15181d;"><span style="background:linear-gradient(transparent 58%,#fee500 58%);padding:0 2px;">+60.5%</span></div>
           <div class="ar-barpair">
             <div class="ar-bp"><div class="t">2025.11</div><div class="track"><div class="fill" style="width:62.3%"></div></div><div class="v">27,396</div></div>
             <div class="ar-bp"><div class="t">2026.11</div><div class="track"><div class="fill y" style="width:100%"></div></div><div class="v">43,971</div></div>
           </div>
-          <p class="ar-fine">단위: 온라인 포스팅 건(0 기준). 출처: 데이터앤리서치 조사·빅데이터뉴스 2026.12.01.</p>
+          <p class="ar-fine">단위: 온라인 포스팅 건(0 기준) · 출처: 데이터앤리서치·빅데이터뉴스 2026.12.01</p>
         </div>
         <div class="ar-panel ar-hyp">
           <div class="ar-hlab">사업적 가설 (점선 = 미확인)</div>
-          <div class="ar-flow dashed">
-            <span>재방문 기회</span><i>⇢</i><span>인증 필요</span><i>⇢</i><span>복구</span><i>⇢</i><span>재이용</span>
+          <div class="ar-flow dashed" style="flex-direction:column;align-items:stretch;gap:9px;">
+            <span>Apple Pay 출시</span><i>↓</i><span>기존 고객 재방문 가능성</span><i>↓</i><span>안전한 인증 복구 지원</span>
           </div>
-          <p class="ar-fine">온라인 포스팅 조사이며 실제 MAU·재활성화·결제 증가를 의미하지 않음. Apple Pay가 인증 오류를 늘렸다는 증거 없음. <b>사업적 가설로 구분.</b></p>
+          <p class="ar-fine">실제 고객 재방문 증가 여부는 검증이 필요합니다.</p>
         </div>
       </div>
+      <div class="ar-scope" style="margin-top:16px;"><p><b>기획 목적</b> — 인증 문제로 서비스 이용을 포기하는 고객을 줄이고, <b style="color:#fee500">금융 서비스 재이용</b>을 지원합니다.</p></div>
     </article>
 
     <!-- C. 문제 발굴 방법 -->
     <article class="ar-block reveal">
       <div class="ar-bh"><span class="ar-no">02</span><h3><mark>AI를 활용해</mark> 고객 불편을 분류했습니다</h3></div>
-      <div class="ar-flow steps">
-        <span>공개 리뷰 수집</span><i>→</i><span>기간/중복 필터</span><i>→</i><span>LLM 전수 분석</span><i>→</i><span>목적·수단·불편 3축 분류</span><i>→</i><span>고유 ID 집계·원문 검토</span>
+      <div class="ar-proc">
+        <div class="ps"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><div class="pl">리뷰 수집</div><div class="pd">공개 앱 리뷰</div></div>
+        <i class="pa">→</i>
+        <div class="ps"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg><div class="pl">데이터 정제</div><div class="pd">기간·중복 정리</div></div>
+        <i class="pa">→</i>
+        <div class="ps"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5 10.1 11.9 4.5 10l5.6-1.4L12 3z"/></svg><div class="pl">AI 분류</div><div class="pd">목적·수단·불편</div></div>
+        <i class="pa">→</i>
+        <div class="ps"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><div class="pl">원문 검토</div><div class="pd">담당자 확인</div></div>
       </div>
       <div class="ar-cols2">
-        <div class="ar-panel"><div class="ar-h4">분류 범위 정제</div>
-          <div class="ar-flow narrow"><span>72건<small>넓은 후보</small></span><i>→</i><span class="mid">33건<small>기존 고객 접근</small></span><i>→</i><span class="hot">19건<small>핵심 복구</small></span></div>
-          <p class="ar-fine">전체 최다 문제로 확대 해석하지 않음. ‘분류 범위 조정’으로 표기.</p>
+        <div class="ar-panel"><div class="ar-h4">리뷰 한 건을 이렇게 분류했습니다</div>
+          <p class="ar-q" style="font-size:14px;">“결국 영상통화 했는데도 계속 패턴 인증만 뜸”</p>
+          <div class="ar-ax"><span><b>이용 목적</b> 로그인·서비스 접근</span><span><b>인증 방법</b> 패턴·영상통화</span><span><b>불편 유형</b> 반복 인증 요구</span></div>
         </div>
-        <div class="ar-panel"><div class="ar-h4">검증·한계 (명시)</div>
-          <ul class="ar-list"><li>App Store 6~8월 미수집(공개 RSS 제한)</li><li>공개 리뷰는 <b>불만 편향 표본</b></li><li>AI 자체 정확도 수치 미산출 · 키워드-AI 일치도 ≠ 성능</li></ul>
-          <a class="ar-ilink" href="voc/" target="_blank" rel="noopener">실제 분석 대시보드 열기 →</a>
+        <div class="ar-panel"><div class="ar-h4">분석 범위를 핵심으로 좁혔습니다</div>
+          <div class="ar-flow narrow"><span>72건<small>넓은 후보</small></span><i>→</i><span class="mid">33건<small>기존 고객 접근</small></span><i>→</i><span class="hot">19건<small>핵심 복구</small></span></div>
+          <p class="ar-fine">각 수치 의미는 기존 분석 기준 유지 · 전체 최다 문제로 확대 해석하지 않음.</p>
         </div>
       </div>
+      <p class="ar-fine" style="margin-top:12px;">App Store 6~8월은 수집에서 빠졌고, 공개 리뷰라 불만에 치우친 표본입니다. AI 분류는 참고용이며 정확도 수치는 따로 내지 않았습니다.</p>
+      <a class="ar-ilink" href="voc/" target="_blank" rel="noopener">실제 분석 대시보드 열기 →</a>
     </article>
 
     <!-- D. 정량 결과 -->
