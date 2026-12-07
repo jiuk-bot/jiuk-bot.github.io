@@ -68,6 +68,10 @@ a{color:inherit}
 .seg{display:inline-flex;background:var(--line-2);border-radius:9px;padding:3px;gap:2px}
 .seg button{all:unset;cursor:pointer;font-size:12px;font-weight:700;color:var(--ink-3);padding:5px 12px;border-radius:7px}
 .seg button.active{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.seg.sm button{font-size:11px;padding:4px 9px}
+/* 추이 조회 기간 선택 */
+.tr-period{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 6px;padding:8px 10px;background:#FAFBFC;border:1px solid var(--line-2);border-radius:9px}
+.tr-period input[type=date]{padding:5px 8px;border:1px solid var(--line);border-radius:7px;font-size:12px;font-family:inherit;color:var(--ink);background:#fff}
 .row-between{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 
 /* 테이블 */
@@ -152,6 +156,25 @@ tbody tr:hover{background:#FCFCFD}
 .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
 .btn.yellow{background:var(--yellow);color:var(--yellow-ink)}
 
+/* 심각도 범례 (매트릭스) */
+.sev-legend{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.sev-dot{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--ink-2);font-weight:600}
+.sev-dot i{width:10px;height:10px;border-radius:50%;display:inline-block}
+
+/* 개선 주제 선정 근거 */
+.crit-card{background:#FAFBFC;border:1px solid var(--line-2);border-radius:10px;padding:11px 13px;display:flex;flex-direction:column;gap:3px}
+.crit-card b{font-size:13px;color:var(--ink)}
+.crit-card span{font-size:11.5px;color:var(--ink-3);line-height:1.5}
+.sel-table td,.sel-table th{text-align:center}
+.sel-table td:first-child,.sel-table th:first-child,.sel-table td:last-child,.sel-table th:last-child{text-align:left}
+.rate{font-weight:800;font-size:12.5px}
+.rate.hi{color:#1E7A42}.rate.mid{color:#B8860B}.rate.lo{color:#9AA0A6}
+.pick{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.pick.sel{background:#E8F7EE;color:#1E7A42}
+.pick.hold{background:#FFF6E0;color:#B8860B}
+.pick.excl{background:#F0F1F3;color:#6B7075}
+.sel-conclusion{margin-top:14px;padding:13px 15px;background:#FFFDF0;border:1px solid #F2E6A0;border-radius:10px;font-size:13px;color:#5B4A00;line-height:1.6}
+
 /* Empty state */
 .empty{text-align:center;color:var(--ink-4);padding:46px 20px;font-size:13px}
 .empty .big{font-size:30px;margin-bottom:8px;opacity:.5}
@@ -159,7 +182,7 @@ tbody tr:hover{background:#FCFCFD}
 /* 최신화 버튼 */
 .refresh-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;background:var(--yellow);color:var(--yellow-ink);font-weight:800;font-size:12.5px;padding:8px 14px;border-radius:10px;white-space:nowrap;transition:.14s;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .refresh-btn:hover{filter:brightness(.97)}
-.refresh-btn .ic{display:inline-block}
+.refresh-btn .ic{display:inline-flex;align-items:center;line-height:0}
 .refresh-btn.busy{opacity:.7;pointer-events:none}
 .refresh-btn.busy .ic{animation:spin .8s linear infinite}
 .refresh-btn.snapshot{background:#EEF0F2;color:var(--ink-3)}

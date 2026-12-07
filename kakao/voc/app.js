@@ -225,6 +225,13 @@ function renderOverview(){
   <div class="grid g2">
     <div class="card"><div class="row-between"><div><h3>리뷰 발생 추이</h3><div class="cap" id="trCap"></div></div>
       <div class="seg" id="trSeg"><button data-g="day" class="active">일별</button><button data-g="week">주별</button><button data-g="month">월별</button></div></div>
+      <div class="tr-period">
+        <span class="mini" style="font-weight:700">조회 기간</span>
+        <input type="date" id="trFrom" value="${DATA.meta.base_period[0]}" min="${DATA.meta.base_period[0]}" max="${DATA.meta.base_period[1]}">
+        <span class="mini">~</span>
+        <input type="date" id="trTo" value="${DATA.meta.base_period[1]}" min="${DATA.meta.base_period[0]}" max="${DATA.meta.base_period[1]}">
+        <div class="seg sm" id="trPreset"><button data-p="all" class="active">전체</button><button data-p="90">최근 90일</button><button data-p="30">최근 30일</button></div>
+      </div>
       <div class="chart" id="chTrend"></div></div>
     <div class="card"><h3>서비스 영역별 리뷰 분포</h3><div class="cap">키워드 1차 분류 · 전체 유효 ${num(o.total_valid)}건 · 다중태그 중 대표영역 기준</div><div class="chart" id="chCat"></div></div>
   </div>
@@ -241,6 +248,16 @@ function renderOverview(){
   </div>`;
   drawTrend('day');
   $$('#trSeg button').forEach(b=>b.onclick=()=>{$$('#trSeg button').forEach(x=>x.classList.remove('active'));b.classList.add('active');drawTrend(b.dataset.g);});
+  // 조회 기간 선택 (표시 구간 필터 — 수집 데이터·집계 로직 불변)
+  const redrawPeriod=()=>drawTrend(TR_G);
+  $('#trFrom').onchange=()=>{$$('#trPreset button').forEach(x=>x.classList.remove('active'));redrawPeriod();};
+  $('#trTo').onchange=()=>{$$('#trPreset button').forEach(x=>x.classList.remove('active'));redrawPeriod();};
+  $$('#trPreset button').forEach(b=>b.onclick=()=>{
+    $$('#trPreset button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+    const p=b.dataset.p, end=DATA.meta.base_period[1];
+    if(p==='all'){$('#trFrom').value=DATA.meta.base_period[0];$('#trTo').value=end;}
+    else{const d=new Date(end);d.setDate(d.getDate()-(+p-1));$('#trFrom').value=d.toISOString().slice(0,10);$('#trTo').value=end;}
+    redrawPeriod();});
   // 카테고리
   const cat=o.category_distribution;
   mkChart('chCat',{grid:{...baseGrid,left:92},xAxis:{type:'value',...AX},yAxis:{type:'category',inverse:true,data:cat.map(d=>d.category),...AX},
@@ -248,8 +265,8 @@ function renderOverview(){
   // 별점 stacked by platform
   const plats=[...new Set(o.rating_distribution.map(d=>d.platform))];
   const ratings=[1,2,3,4,5];
-  mkChart('chRating',{grid:baseGrid,legend:{bottom:0,textStyle:{fontSize:10}},tooltip:{trigger:'axis'},
-    xAxis:{type:'category',data:ratings.map(r=>r+'★'),...AX},yAxis:{type:'value',...AX},
+  mkChart('chRating',{grid:{left:40,right:14,top:16,bottom:54},legend:{bottom:0,textStyle:{fontSize:10},itemHeight:8,itemWidth:12},tooltip:{trigger:'axis'},
+    xAxis:{type:'category',data:ratings.map(r=>r+'점'),...AX,axisLabel:{...AX.axisLabel,margin:10}},yAxis:{type:'value',...AX},
     series:plats.map((p,i)=>({name:p,type:'bar',stack:'r',data:ratings.map(r=>{const f=o.rating_distribution.find(d=>d.rating===r&&d.platform===p);return f?f.count:0}),itemStyle:{color:i?'#111':'#FEE500'}}))});
   // 플랫폼
   const bp=Object.entries(o.by_platform);
@@ -272,19 +289,43 @@ function renderOverview(){
     <div class="kv"><span class="k">${k}</span>리뷰 ${num(v.reviews)} · 인증 ${v.auth_yes}건(${v.auth_ratio}%) · 평균 ★${v.avg_rating}</div>`).join('')+
     `<div class="mini" style="margin-top:6px">※ 동일 구간 비교. 전 구간은 App Store 500건 상한으로 6~8월 미수집 → 단순 건수 비교 주의.</div>`;
 }
+let TR_G='day';
 function drawTrend(g){
-  const dt=DATA.overview.daily_trend;
-  let labels=[],tot=[],auth=[];
-  if(g==='day'){labels=dt.map(d=>d.date);tot=dt.map(d=>d.total);auth=dt.map(d=>d.auth);}
-  else{const key=g==='week'?(d=>isoWeek(d.date)):(d=>d.date.slice(0,7));const m={};dt.forEach(d=>{const k=key(d);(m[k]=m[k]||{t:0,a:0});m[k].t+=d.total;m[k].a+=d.auth;});labels=Object.keys(m).sort();tot=labels.map(k=>m[k].t);auth=labels.map(k=>m[k].a);}
-  $('#trCap').textContent=`전체 리뷰 vs 인증 VOC(전수 LLM) · ${g==='day'?'일별':g==='week'?'주별':'월별'} · ${labels[0]||''}~${labels[labels.length-1]||''}`;
+  TR_G=g;
+  let dt=DATA.overview.daily_trend;
+  const tf=$('#trFrom'), tt=$('#trTo');
+  const from=tf&&tf.value, to=tt&&tt.value;
+  if(from) dt=dt.filter(d=>d.date>=from);
+  if(to) dt=dt.filter(d=>d.date<=to);
+  let labels=[],tot=[],auth=[],capRange='';
+  if(g==='day'){
+    labels=dt.map(d=>d.date.slice(5)); tot=dt.map(d=>d.total); auth=dt.map(d=>d.auth);
+    capRange=`${(dt[0]||{}).date||''} ~ ${(dt[dt.length-1]||{}).date||''}`;
+  }else{
+    const m={};
+    dt.forEach(d=>{const k=g==='week'?isoWeek(d.date):d.date.slice(0,7);
+      (m[k]=m[k]||{t:0,a:0,first:d.date}); m[k].t+=d.total; m[k].a+=d.auth; if(d.date<m[k].first)m[k].first=d.date;});
+    const keys=Object.keys(m).sort();
+    labels=keys.map(k=>g==='week'?monthWeekLabel(m[k].first):monthLabel(k));
+    tot=keys.map(k=>m[k].t); auth=keys.map(k=>m[k].a);
+    capRange=`${labels[0]||''} ~ ${labels[labels.length-1]||''}`;
+  }
+  $('#trCap').textContent=`전체 리뷰 vs 인증 VOC(전수 분석) · ${g==='day'?'일별':g==='week'?'주별':'월별'} · ${capRange}`;
   const ch=getChart('chTrend'); if(!ch)return;
-  ch.setOption({grid:{left:46,right:18,top:22,bottom:70},legend:{bottom:4,textStyle:{fontSize:11},itemHeight:8,itemWidth:14},tooltip:{trigger:'axis'},
-    xAxis:{type:'category',data:labels,...AX,axisLabel:{...AX.axisLabel,hideOverlap:true,margin:14,rotate:labels.length>16?30:0}},yAxis:{type:'value',...AX},
+  const rot=g==='day'?45:(g==='week'?40:0);
+  const botGap=g==='month'?56:92;   // 라벨↔범례 겹침 방지 여백
+  ch.setOption({grid:{left:46,right:20,top:22,bottom:botGap},
+    legend:{bottom:0,textStyle:{fontSize:11},itemHeight:8,itemWidth:14},tooltip:{trigger:'axis'},
+    xAxis:{type:'category',data:labels,...AX,axisLabel:{...AX.axisLabel,hideOverlap:true,margin:10,rotate:rot,interval:g==='day'?'auto':0}},
+    yAxis:{type:'value',...AX},
     series:[{name:'전체 리뷰',type:'line',smooth:true,data:tot,showSymbol:false,lineStyle:{color:'#C9CDD2'},areaStyle:{color:'rgba(201,205,210,.18)'}},
       {name:'인증 VOC(전수)',type:'line',smooth:true,data:auth,showSymbol:false,lineStyle:{color:'#E6A700',width:2.5},areaStyle:{color:'rgba(254,229,0,.22)'}}]},true);
 }
 function isoWeek(ds){const d=new Date(ds);const o=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const dn=o.getUTCDay()||7;o.setUTCDate(o.getUTCDate()+4-dn);const ys=new Date(Date.UTC(o.getUTCFullYear(),0,1));const wn=Math.ceil(((o-ys)/86400000+1)/7);return o.getUTCFullYear()+'-W'+String(wn).padStart(2,'0');}
+// "2026-11-24" → "11월 4주차" (월 내 주차)
+function monthWeekLabel(ds){const d=new Date(ds);const m=d.getMonth()+1;const w=Math.ceil(d.getDate()/7);return `${m}월 ${w}주차`;}
+// "2026-06" → "6월"
+function monthLabel(ym){return `${+ym.slice(5,7)}월`;}
 
 /* ================= AUTH VOC ================= */
 function renderAuth(){
@@ -426,51 +467,66 @@ function reviewQuote(r,isRep){
 }
 
 /* ================= PRIORITY MATRIX ================= */
+const MAT_KEYS=[['A_frequency','발생 빈도'],['B_impact','고객 영향도'],['C_recency','최근 발생 및 지속성'],['E_evidence','근거 신뢰도']];
+const MAT_DEFW={A_frequency:30,B_impact:35,C_recency:20,E_evidence:15};
 function renderMatrix(){
-  const W={A_frequency:0.30,B_impact:0.35,C_recency:0.20,E_evidence:0.15};
   const c=$('#content');
   c.innerHTML=disclaimer()+`
-  <div class="card"><div class="row-between"><div><h3>개선 우선순위 매트릭스</h3>
-    <div class="cap">X=VOC 발생 건수 · Y=고객 영향도(B) · 버블=최근30일 건수 · 색=심각도. 가중치 조정 시 순위 재계산.</div></div></div>
+  <div class="card"><div class="row-between" style="align-items:flex-start"><div><h3>개선 우선순위 매트릭스</h3>
+    <div class="cap">가로축 = 발생 건수 · 세로축 = 고객 영향도 · 원 크기 = 최근 30일 발생 · 원 색 = 심각도. 아래 가중치를 바꾸면 순위표가 함께 바뀝니다.</div></div>
+    <div class="sev-legend" id="sevLegend"></div></div>
     <div class="weights" id="weights"></div>
-    <div class="chart lg" id="chMatrix"></div></div>
-  <div class="card" style="margin-top:16px"><h3>우선순위 순위표</h3>
-    <div class="cap">기획 개선 가능성(D)·규제 검토는 내부 정책 미확인으로 자동 점수화하지 않음(가설). RICE 등 정밀 점수 아님.</div>
+    <div style="display:flex;justify-content:flex-end;margin:-2px 0 10px"><button class="btn ghost" id="wReset">기본 가중치로 초기화</button></div>
+    <div class="chart lg" id="chMatrix"></div>
+    <div class="mini" style="margin-top:8px">※ 정량 우선순위는 참고 지표입니다. <b>최종 기획 주제 선정은 별개</b>로, 원본 리뷰·근거·내부 정책을 함께 검토해 결정합니다.</div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>개선 우선순위 순위표</h3>
+    <div class="cap">가중치 변경 시 자동 갱신 · 행 클릭 시 상세. 기획 개선 가능성·규제 검토는 내부 정책 미확인으로 자동 점수화하지 않음.</div>
     <div class="tbl-wrap"><table id="matTbl"></table></div></div>
-  <div class="card" style="margin-top:16px"><h3>우선순위 산정 공식 (공개)</h3>
-    <div class="cap">각 그룹의 세부 점수·정규화·가중치 공식 전체 공개</div>
-    <div id="methodology"></div></div>`;
+  <div class="card" style="margin-top:16px"><h3>평가 기준 · 가중치 안내</h3>
+    <div id="critGuide"></div>
+    <details style="margin-top:10px"><summary class="mini" style="cursor:pointer;font-weight:700">세부 산정 공식 보기</summary><div id="methodology" style="margin-top:8px"></div></details>
+  </div>`;
+  $('#sevLegend').innerHTML=`<span class="sev-dot" style="font-weight:700;color:var(--ink-3)">심각도</span>`+SEV_ORDER.map(s=>`<span class="sev-dot"><i style="background:${SEV_COLOR[s]}"></i>${sevName(s)}</span>`).join('');
+  const CRIT=[['발생 빈도','같은 불편이 얼마나 자주·여러 날에 걸쳐 나왔는지','30%'],
+    ['고객 영향도','자금·거래가 막히는 등 실제 피해가 큰지(심각도 가중)','35%'],
+    ['최근 발생 및 지속성','최근에도 계속 나오고 오래 지속되는 문제인지','20%'],
+    ['근거 신뢰도','서로 다른 리뷰·오류코드·개발자 답변 등 근거가 탄탄한지','15%']];
+  $('#critGuide').innerHTML=CRIT.map(([k,d,w])=>`<div class="kv"><span class="k">${k} <b>(${w})</b></span>${d}</div>`).join('')+
+    `<div class="mini" style="margin-top:8px">기본 가중치는 <b>실제 피해(영향도)</b>와 <b>반복성(빈도)</b>을 가장 높게 둔 설정입니다. 보는 관점에 따라 슬라이더로 조정해 보세요.</div>`;
   const M=(DATA.clusters&&DATA.clusters.methodology)||{};
-  const ML={normalization:'정규화 방식',A_frequency:'A. 빈도',B_impact:'B. 고객 영향도',C_recency:'C. 최근성·지속성',E_evidence:'E. 근거 신뢰도',priority_score:'종합 점수',D_feasibility:'D. 기획 개선 가능성',caveat:'유의'};
+  const ML={normalization:'정규화 방식',A_frequency:'발생 빈도',B_impact:'고객 영향도',C_recency:'최근 발생·지속성',E_evidence:'근거 신뢰도',priority_score:'종합 점수',D_feasibility:'기획 개선 가능성',caveat:'유의'};
   $('#methodology').innerHTML=Object.entries(M).map(([k,v])=>`<div class="kv"><span class="k">${esc(ML[k]||k)}</span><code style="white-space:normal">${esc(v)}</code></div>`).join('');
-  const keys=[['A_frequency','A 빈도'],['B_impact','B 영향도'],['C_recency','C 최근·지속'],['E_evidence','E 근거신뢰']];
-  $('#weights').innerHTML=keys.map(([k,l])=>`<div class="w"><label>${l} <span class="wv" id="wv_${k}">${Math.round(W[k]*100)}%</span></label>
-    <input type="range" min="0" max="100" value="${Math.round(W[k]*100)}" data-k="${k}"></div>`).join('');
+  $('#weights').innerHTML=MAT_KEYS.map(([k,l])=>`<div class="w"><label>${l} <span class="wv" id="wv_${k}">${MAT_DEFW[k]}%</span></label>
+    <input type="range" min="0" max="100" value="${MAT_DEFW[k]}" data-k="${k}"></div>`).join('');
   const recompute=()=>{
     const raw={};$$('#weights input').forEach(i=>raw[i.dataset.k]=+i.value);
     const sum=Object.values(raw).reduce((a,b)=>a+b,0)||1;
     const w={};Object.keys(raw).forEach(k=>{w[k]=raw[k]/sum;$('#wv_'+k).textContent=Math.round(raw[k]/sum*100)+'%';});
-    const rows=DATA.clusters.clusters.map(p=>({p,score:keys.reduce((a,[k])=>a+p.scores[k]*w[k],0)})).sort((a,b)=>b.score-a.score);
+    const rows=DATA.clusters.clusters.map(p=>({p,score:MAT_KEYS.reduce((a,[k])=>a+p.scores[k]*w[k],0)})).sort((a,b)=>b.score-a.score);
     drawMatrix(rows);
-    $('#matTbl').innerHTML=`<thead><tr><th>#</th><th>문제 그룹</th><th>건수</th><th>30일</th><th>A</th><th>B</th><th>C</th><th>E</th><th>종합</th></tr></thead><tbody>${
-      rows.map((r,i)=>`<tr style="cursor:pointer" data-cid="${r.p.cluster_id}"><td><b>${i+1}</b></td><td>${esc(r.p.name)} <span class="mini">${r.p.cluster_id}</span></td>
+    $('#matTbl').innerHTML=`<thead><tr><th>#</th><th>고객 불편 유형</th><th>건수</th><th>30일</th><th>빈도</th><th>영향</th><th>최근</th><th>근거</th><th>종합</th></tr></thead><tbody>${
+      rows.map((r,i)=>`<tr style="cursor:pointer" data-cid="${r.p.cluster_id}"><td><b>${i+1}</b></td><td><b>${esc(r.p.name)}</b></td>
       <td>${r.p.review_count}</td><td>${r.p.cnt_30d}</td><td>${r.p.scores.A_frequency}</td><td>${r.p.scores.B_impact}</td>
       <td>${r.p.scores.C_recency}</td><td>${r.p.scores.E_evidence}</td><td><b>${r.score.toFixed(1)}</b></td></tr>`).join('')}</tbody>`;
     $$('#matTbl tbody tr').forEach(tr=>tr.onclick=()=>openCluster(DATA.clusters.clusters.findIndex(x=>x.cluster_id===tr.dataset.cid)));
   };
   $$('#weights input').forEach(i=>i.oninput=recompute);
+  $('#wReset').onclick=()=>{$$('#weights input').forEach(i=>i.value=MAT_DEFW[i.dataset.k]);recompute();};
   recompute();
 }
 function drawMatrix(rows){
   const c=getChart('chMatrix'); if(!c)return;
   const maxN=Math.max(...rows.map(r=>r.p.cnt_30d),1);
-  c.setOption({grid:{left:56,right:30,top:30,bottom:50},
-    tooltip:{formatter:o=>{const p=o.data.p;return `<b>${p.name}</b> (${p.cluster_id})<br>건수 ${p.review_count} · 영향도 ${p.scores.B_impact}<br>최근30일 ${p.cnt_30d} · 종합 ${o.data.value[2].toFixed?o.data.value[2].toFixed(1):o.data.score}`;}},
-    xAxis:{name:'VOC 발생 건수',nameLocation:'middle',nameGap:30,type:'value',...AX},
-    yAxis:{name:'고객 영향도(B)',nameLocation:'middle',nameGap:38,type:'value',min:0,max:100,...AX},
-    series:[{type:'scatter',symbolSize:d=>14+((d[3]||0)/maxN)*44,
-      data:rows.map(r=>{const sv=SEV_ORDER.find(s=>r.p.severity_dist[s])||'Unknown';return {value:[r.p.review_count,r.p.scores.B_impact,r.score,r.p.cnt_30d],p:r.p,score:r.score,itemStyle:{color:SEV_COLOR[sv],opacity:.82,borderColor:'#fff',borderWidth:1.5}};}),
-      label:{show:true,formatter:o=>o.data.p.cluster_id,position:'top',fontSize:10,color:'#44474B',fontWeight:700}}]},true);
+  const short=n=>n&&n.length>12?n.slice(0,12)+'…':n;
+  c.setOption({grid:{left:66,right:124,top:18,bottom:54},
+    tooltip:{formatter:o=>{const p=o.data.p;return `<b>${p.name}</b><br>발생 건수 ${p.review_count}건 · 고객 영향도 ${p.scores.B_impact}<br>최근 30일 ${p.cnt_30d}건 · 우선순위 ${(o.data.value[2]||0).toFixed(1)}`;}},
+    xAxis:{name:'발생 건수 →',nameLocation:'middle',nameGap:32,nameTextStyle:{color:'#1A1C1E',fontSize:12.5,fontWeight:700},type:'value',...AX,axisLabel:{...AX.axisLabel,color:'#44474B'}},
+    yAxis:{name:'고객 영향도 →',nameLocation:'middle',nameGap:40,nameTextStyle:{color:'#1A1C1E',fontSize:12.5,fontWeight:700},type:'value',min:0,max:100,...AX,axisLabel:{...AX.axisLabel,color:'#44474B'}},
+    series:[{type:'scatter',symbolSize:d=>15+((d[3]||0)/maxN)*42,
+      data:rows.map(r=>{const sv=SEV_ORDER.find(s=>r.p.severity_dist[s])||'Unknown';return {value:[r.p.review_count,r.p.scores.B_impact,r.score,r.p.cnt_30d],p:r.p,itemStyle:{color:SEV_COLOR[sv],opacity:.85,borderColor:'#fff',borderWidth:1.5}};}),
+      label:{show:true,formatter:o=>short(o.data.p.name),position:'right',fontSize:11,color:'#1A1C1E',fontWeight:600,distance:6},
+      labelLayout:{hideOverlap:true,moveOverlap:'shiftY'},emphasis:{focus:'self',label:{fontWeight:800}}}]},true);
   c.off('click');
   c.on('click',o=>{if(o.data&&o.data.p)openCluster(DATA.clusters.clusters.findIndex(x=>x.cluster_id===o.data.p.cluster_id));});
 }
@@ -620,6 +676,16 @@ function renderFinal(){
     <div class="kv"><span class="k">기준 통일</span>인증 auth=yes는 기간필터 후 <b>103</b>(과거 106은 1,490 기준·폐기). 최종 단일 기준 = <b>인증 접근 불편 ${F.auth_access_discomfort}건</b>(is_account_access∩불편). problem_clusters_v1.csv는 v1.0(혼용 금지).</div>
     <div class="kv"><span class="k">별도 제공</span>목적 미상 인증 실패·보안검사 차단·신규 가입 → auth_access_other.csv · 수동검수 ${num(F.manual_review_count)}건 → manual_review_list.csv</div>
   </div>
+  <div class="card" style="margin-top:16px"><h3>개선 주제 선정 근거</h3>
+    <div class="cap">정량 점수가 아니라, 아래 3가지 기준으로 <b>기획자가 실제 데이터를 보고 판단</b>해 선정했습니다.</div>
+    <div class="grid g3" style="gap:10px;margin:12px 0 14px">
+      <div class="crit-card"><b>고객 영향</b><span>금융 서비스 이용(로그인·이체·자금 접근)에 미치는 영향</span></div>
+      <div class="crit-card"><b>검증 가능성</b><span>실제 고객 VOC와 직접 테스트로 문제를 확인·재현할 수 있는지</span></div>
+      <div class="crit-card"><b>개선 가능성</b><span>기존 금융 보안 정책을 유지하면서 기획으로 개선할 수 있는지</span></div>
+    </div>
+    <div class="tbl-wrap"><table class="sel-table" id="selTable"></table></div>
+    <div class="sel-conclusion" id="selConcl"></div>
+  </div>
   <div class="card" style="margin-top:16px"><h3>불편 성격 분류 규칙(공개)</h3><div id="natRules"></div></div>
   <div class="card" style="margin-top:16px"><h3>최종 산출물 다운로드</h3>
     <div class="dl-grid">
@@ -644,6 +710,33 @@ function renderFinal(){
   mkChart('chBucket',{grid:{...baseGrid,left:120},tooltip:{trigger:'axis'},xAxis:{type:'value',...AX},yAxis:{type:'category',inverse:true,data:bk.map(x=>bkLabel(x[0])),...AX,axisLabel:{...AX.axisLabel,width:110,overflow:'truncate'}},
     series:[{type:'bar',data:bk.map(x=>x[1]),itemStyle:{color:(p)=>bk[p.dataIndex][0]==='기존 계정 복구'?'#E6A700':'#C9CDD2',borderRadius:[0,4,4,0]},label:{show:true,position:'right',fontSize:11,color:'#6B7075'}}]});
   $('#natRules').innerHTML=Object.entries(F.nature_rules).map(([k,v])=>`<div class="kv"><span class="k">${esc(k)}</span>${esc(v)}</div>`).join('');
+  renderSelection();
+}
+const RATE={hi:['높음','hi'],mid:['중간','mid'],lo:['낮음','lo']};
+function rateCell(r){const[t,cls]=RATE[r];return `<td><span class="rate ${cls}">${t}</span></td>`;}
+function renderSelection(){
+  const PICK={sel:['✅ 선정','sel'],hold:['⏸ 보류','hold'],excl:['✕ 제외','excl']};
+  // 정량 점수 아님 — 실제 데이터 기반 기획자 판단(고객영향/검증가능성/개선가능성)
+  const CAND=[
+    {name:'인증 실패 후 복구 경험<br><span class="mini">반복 인증·복구 절차 중단·인증 시도 실패</span>',i:'hi',v:'hi',f:'hi',p:'sel',
+     why:'자금·거래 접근을 막고 복구 실패가 다수 관측됨. 보안 정책을 유지한 채 상태 기반 복구·명확한 안내로 개선 가능하고, 복구 플로우를 직접 테스트로 재현할 수 있음.'},
+    {name:'고객확인(KYC) 재확인 차단',i:'hi',v:'mid',f:'lo',p:'hold',
+     why:'영향은 크지만 규제·외부 확인 절차 의존이 커 기획 단독으로 개선하기 어려움.'},
+    {name:'인증서·모바일 신분증 갱신 오류',i:'mid',v:'mid',f:'lo',p:'hold',
+     why:'외부 인증기관·단말 환경 의존으로 재현·개선 범위가 제한됨.'},
+    {name:'정상 앱 보안검사 오탐 차단',i:'mid',v:'lo',f:'lo',p:'excl',
+     why:'보안 탐지 정책 변경 리스크가 크고, 오탐 판단에 내부 로그가 필요해 기획 범위 밖.'},
+    {name:'신규 가입·계좌개설 실패',i:'mid',v:'mid',f:'mid',p:'excl',
+     why:"'기존 고객 복구'와 성격이 다른 신규 가입 플로우 문제라 이번 주제에서 제외."},
+    {name:'앱 UI/UX 개편 불만',i:'lo',v:'hi',f:'mid',p:'excl',
+     why:'건수는 가장 많지만 인증 주제가 아니고 디자인 의사결정 영역이라 제외.'},
+  ];
+  $('#selTable').innerHTML=`<thead><tr><th>개선 후보</th><th>고객 영향</th><th>검증 가능성</th><th>개선 가능성</th><th>판단</th><th>사유</th></tr></thead>
+    <tbody>${CAND.map(c=>{const[pt,pc]=PICK[c.p];return `<tr${c.p==='sel'?' style="background:#FCFDF5"':''}>
+      <td><b>${c.name}</b></td>${rateCell(c.i)}${rateCell(c.v)}${rateCell(c.f)}
+      <td><span class="pick ${pc}">${pt}</span></td><td style="font-size:12px;color:var(--ink-2)">${c.why}</td></tr>`;}).join('')}</tbody>`;
+  $('#selConcl').innerHTML=`<b>최종 선정: 인증 실패 후 복구 경험(안전한 계정 복구)</b> — 세 기준(고객 영향·검증 가능성·개선 가능성)을 모두 충족하는 유일한 주제입니다. `+
+    `건수만 보면 UI 불만이 가장 많지만, <b>실제 자금·거래 접근을 막는 문제</b>이면서 <b>기존 보안 정책을 유지한 채 UX·안내·복구 상태 설계로 개선 가능</b>하다는 점이 선정 이유입니다. ※ 우선순위 점수가 아니라 실제 VOC와 기획자의 판단으로 선정했습니다.`;
 }
 function GOALS_TOP(dist){return Object.entries(dist).filter(([,n])=>n>0).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([k,n])=>`${k} ${n}`).join(', ')||'—';}
 function openRecovSample(sub){
