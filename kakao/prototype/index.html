@@ -141,7 +141,7 @@
 /* ===== 가상 서버 응답 (실제 API 아님) · 서버 확정 플래그 기반 ===== */
 var SCENARIOS = {
   'normal': { label:'정상', desc:'도움말 없이 기존 인증·변경·접근 성공', authState:'ACTIVE', paymentState:'CONFIRMED',
-    allowedActions:['CONFIRM_PAYMENT','CONTINUE_AUTH'], goal:'RESET_AUTH_PASSWORD',
+    allowedActions:['CONFIRM_PAYMENT','CONTINUE_AUTH','SUPPORT','EXIT'], goal:'RESET_AUTH_PASSWORD',
     srvVerify:true, srvReset:true, srvRestore:true, flow:'payment', qa:['01'] },
   'invalid-account': { label:'계좌번호 오류', desc:'요청 유효·타행 원인 미확인', authState:'ACTIVE', paymentState:'NOT_SENT',
     allowedActions:['VIEW_INSTRUCTIONS','RECHECK','SUPPORT','EXIT'], goal:'RESET_AUTH_PASSWORD', qa:['02','03','15'] },
@@ -154,7 +154,7 @@ var SCENARIOS = {
   'lookup-failed': { label:'조회 실패', desc:'확인 불가', authState:'LOOKUP_FAILED', paymentState:'UNKNOWN',
     allowedActions:['RECHECK','SUPPORT','EXIT'], goal:'RESET_AUTH_PASSWORD', qa:['08','09'] },
   'method-unavailable': { label:'대체수단', desc:'영상통화/지원', authState:'METHOD_UNAVAILABLE', paymentState:'UNKNOWN',
-    allowedActions:['CONTACT_VIDEO','SUPPORT','EXIT'], goal:'RESET_AUTH_PASSWORD', qa:['10','11'] },
+    allowedActions:['CONTACT_VIDEO','RECHECK','SUPPORT','EXIT'], goal:'RESET_AUTH_PASSWORD', qa:['10','11'] },
   'restricted': { label:'제한/고위험', desc:'재시도·우회 금지(지원·종료만)', authState:'RESTRICTED', paymentState:'UNKNOWN',
     allowedActions:['RETRY','CHECK_NEW_REQUEST','RECHECK','SUPPORT','EXIT'], goal:'RESET_AUTH_PASSWORD', srvVerify:false, qa:['12'] },
   'identity-verified': { label:'본인확인 성공·변경 미완료', desc:'완료 문구 없음', authState:'IDENTITY_VERIFIED', paymentState:'CONFIRMED',
@@ -172,20 +172,17 @@ var S = { scenId:null, mock:null, issue:null, ui:null, version:0, pending:0, _pr
 
 /* ===== 안전 필터: allowedActions ∩ 안전규칙 → 이 결과로만 버튼 생성 ===== */
 function safeActions(m){
+  // 순수 교집합: 서버 allowedActions를 '필터만' 한다. 목록에 없는 행동은 임의 추가하지 않음
+  // (공통 안전행동 RECHECK/SUPPORT/EXIT는 각 시나리오의 가상 서버 allowedActions에 명시되어 있음)
   if(!m) return [];
-  var a = (m.allowedActions && m.allowedActions.length) ? m.allowedActions.slice() : ['RECHECK','SUPPORT','EXIT'];
+  var a = (m.allowedActions || []).slice();
   var s = m.authState, p = m.paymentState;
-  if(s==='RESTRICTED' || s==='RETRY_LIMIT') return ['SUPPORT','EXIT'];               // 제한/고위험: 지원·종료만
+  if(s==='RESTRICTED' || s==='RETRY_LIMIT') return a.filter(function(x){ return ['SUPPORT','EXIT'].indexOf(x)>=0; });  // 제한/고위험: 서버목록 ∩ {지원,종료}
   a = a.filter(function(x){ return x!=='RETRY'; });                                  // 재시도 우회 비노출
   if(s==='UNKNOWN' || s==='LOOKUP_FAILED') a = a.filter(function(x){ return ['CHECK_NEW_REQUEST','RESEND'].indexOf(x)<0; });
-  if(s==='EXPIRED' || s==='REQUEST_ERROR'){
-    var ok = (p==='NOT_SENT' && (m.allowedActions||[]).indexOf('CHECK_NEW_REQUEST')>=0);  // 만료+NOT_SENT 확정+정책허용
-    if(!ok) a = a.filter(function(x){ return x!=='CHECK_NEW_REQUEST'; });
-  } else { a = a.filter(function(x){ return x!=='CHECK_NEW_REQUEST'; }); }           // 만료/오류 외에는 새 요청 없음
+  if(s==='EXPIRED' || s==='REQUEST_ERROR'){ if(p!=='NOT_SENT') a = a.filter(function(x){ return x!=='CHECK_NEW_REQUEST'; }); }  // 만료는 NOT_SENT 확정 시만 새 요청
+  else { a = a.filter(function(x){ return x!=='CHECK_NEW_REQUEST'; }); }             // 만료/오류 외에는 새 요청 없음
   if(p==='NOT_CONFIRMED' || p==='UNKNOWN') a = a.filter(function(x){ return x!=='RESEND'; });
-  if(a.indexOf('RECHECK')<0) a.push('RECHECK');                                      // 결과화면 공통 안전경로
-  if(a.indexOf('SUPPORT')<0) a.push('SUPPORT');
-  if(a.indexOf('EXIT')<0) a.push('EXIT');
   var show = ['CHECK_NEW_REQUEST','CONTACT_VIDEO','RECHECK','SUPPORT','EXIT'];        // 화면 노출 행동만 (내부 토큰 제외)
   return a.filter(function(x){ return show.indexOf(x)>=0; });
 }
@@ -283,10 +280,14 @@ function render(){
       '<div class="scard" style="background:#fff8e0;"><div class="lab" style="color:#8a6d00;">참고</div><div class="val" style="font-size:13.5px;color:#3c434c;font-weight:600;">'+
         (m.accessRestored? '로그인·금융 서비스 접근까지 확인됐어요.' : '로그인·금융 서비스 복귀는 별도로 확인이 필요해요. (변경 성공 ≠ 접근 성공)')+'</div></div>'+
       '<div class="spacer"></div>'+ actsHtml([{t:'기존 서비스 화면으로 돌아가기', cls:'primary', fn:"goHome()"}]); }
-  else if(ui==='UI-HOME'){ h = head('UI-HOME') + chip('ok','복구 완료 · 서비스 복귀') +
-      '<div class="sh2">기존 서비스 화면으로 돌아왔어요</div>'+
-      '<div class="stxt">원래 이용하려던 화면으로 복귀했어요. <b>인증 단계는 다시 표시되지 않습니다.</b></div>'+
-      '<div class="spacer"></div>'+ '<p class="ph-hint" style="text-align:center;">다시 체험하려면 오른쪽 Inspector의 ‘시나리오 초기화’를 사용하세요.</p>'; }
+  else if(ui==='UI-HOME'){ var restored=!!m.accessRestored;
+      h = head('UI-HOME') + chip(restored?'ok':'warn', restored?'복구 완료 · 서비스 복귀':'변경 완료 · 접근 미확인') +
+      '<div class="sh2">'+(restored?'기존 서비스 화면으로 돌아왔어요':'비밀번호 변경은 완료됐어요')+'</div>'+
+      '<div class="stxt">'+(restored
+         ? '로그인·금융 서비스 접근까지 확인되어 원래 이용하려던 화면으로 복귀했어요. <b>인증 단계는 다시 표시되지 않습니다.</b>'
+         : '다만 <b>로그인·금융 서비스 접근은 아직 확인되지 않았어요.</b> 서비스 복귀가 완료로 확정된 것은 아니며, 접근이 안 되면 공식 지원을 받아주세요.')+'</div>'+
+      '<div class="spacer"></div>'+ (restored? '' : actsHtml([{t:'공식 고객지원 연결', cls:'support', fn:"doAction('SUPPORT')"}]))+
+      '<p class="ph-hint" style="text-align:center;">다시 체험하려면 오른쪽 Inspector의 ‘시나리오 초기화’를 사용하세요.</p>'; }
   else if(ui==='UI-EXIT'){ var restricted=(m.authState==='RESTRICTED'||m.authState==='RETRY_LIMIT');
     h = head('UI-EXIT') + '<div class="sh2">안전하게 종료했어요</div>'+
       '<div class="stxt">진행을 종료했어요. 아직 복구가 <b>완료로 확정된 것은 아니에요.</b>'+(restricted?' 계정 보호를 위해 재시도 대신 공식 지원으로만 이어집니다.':' 다시 시도하면 최신 상태를 다시 확인해요.')+'</div>'+
@@ -378,9 +379,9 @@ function setScenario(id){ var sc=SCENARIOS[id]; if(!sc) return; S.scenId=id; S.i
   log('st','시나리오 설정 → '+sc.label+' ('+sc.authState+' / '+sc.paymentState+')');
   emit('recovery_case_started','failure_source=demo');
   // 초기 진입 라우팅: 제한/고위험·만료·조회실패·대체수단·송금 불명확(PENDING)은 송금 유도 화면(UI-09A) 금지 → 상태 조회로 진입
-  var statusEntry = ['RESTRICTED','RETRY_LIMIT','LOOKUP_FAILED','EXPIRED','METHOD_UNAVAILABLE','PENDING'].indexOf(sc.authState)>=0;
-  if(sc.flow==='auth' || sc.flow==='done') go('UI-04');          // 본인확인→변경 흐름 (완료는 서버확정 시에만)
-  else if(statusEntry){ go('UI-02'); lookup('initial_state_check', function(){ go(resolveResult(S.issue||'OTHER')); }); }
+  var statusEntry = ['RESTRICTED','RETRY_LIMIT','LOOKUP_FAILED','EXPIRED','METHOD_UNAVAILABLE','PENDING','RESET_DONE','ACCESS_RESTORED'].indexOf(sc.authState)>=0;
+  if(sc.flow==='auth') go('UI-04');                               // 본인확인 진행(변경 미확정) 데모만 본인확인 단계
+  else if(sc.flow==='done' || statusEntry){ go('UI-02'); lookup('initial_state_check', function(){ go(resolveResult(S.issue||'OTHER')); }); }  // 이미 확정된 상태는 재조회 → 결과(본인확인 재수행 안 함)
   else go('UI-09A');                                              // 정상·계좌오류(ACTIVE)만 송금 안내 진입
   renderScenList();
 }
