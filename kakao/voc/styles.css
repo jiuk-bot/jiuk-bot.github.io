@@ -72,6 +72,8 @@ a{color:inherit}
 /* 추이 조회 기간 선택 */
 .tr-period{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 6px;padding:8px 10px;background:#FAFBFC;border:1px solid var(--line-2);border-radius:9px}
 .tr-period input[type=date]{padding:5px 8px;border:1px solid var(--line);border-radius:7px;font-size:12px;font-family:inherit;color:var(--ink);background:#fff}
+.exp-period{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 11px;background:#FFFDF0;border:1px solid #F2E6A0;border-radius:9px}
+.exp-period input[type=date]{padding:5px 8px;border:1px solid var(--line);border-radius:7px;font-size:12px;font-family:inherit;color:var(--ink);background:#fff}
 .row-between{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 
 /* 테이블 */

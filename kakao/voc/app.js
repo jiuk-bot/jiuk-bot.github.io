@@ -539,17 +539,27 @@ function renderExplorer(){
   const subs=[...new Set(rows.map(r=>r.auth_subtype))].filter(Boolean).sort();
   const vers=[...new Set(rows.map(r=>r.app_version))].filter(Boolean).sort().reverse();
   const c=$('#content');
+  const base=DATA.meta.base_period;
   c.innerHTML=disclaimer()+`
-  <div class="card"><div class="filters">
-    <div><span class="ftag">검색어</span><input id="f_q" placeholder="리뷰 본문·요약 검색"></div>
+  <div class="card">
+    <div class="row-between" style="margin-bottom:12px;align-items:flex-start;gap:14px">
+      <div><h3 style="margin:0 0 2px">상세 조건으로 리뷰 검색</h3><div class="cap">조건을 고른 뒤 <b>검색하기</b>를 누르면 결과가 갱신됩니다</div></div>
+      <div class="exp-period">
+        <span class="mini" style="font-weight:700">수집기간</span>
+        <input type="date" id="f_from" value="${base[0]}" min="${base[0]}" max="${base[1]}">
+        <span class="mini">~</span>
+        <input type="date" id="f_to" value="${base[1]}" min="${base[0]}" max="${base[1]}">
+        <div class="seg sm" id="expPreset"><button data-p="all" class="active">전체</button><button data-p="90">최근 90일</button><button data-p="30">최근 30일</button></div>
+      </div>
+    </div>
+    <div class="filters">
+    <div><span class="ftag">검색어</span><input id="f_q" placeholder="리뷰 본문·요약 검색 (엔터)"></div>
     <div><span class="ftag">플랫폼</span><select id="f_plat"><option value="">전체</option><option>Google Play</option><option>App Store</option></select></div>
     <div><span class="ftag">별점</span><select id="f_rating"><option value="">전체</option>${[1,2,3,4,5].map(r=>`<option value="${r}">${r}점</option>`).join('')}</select></div>
     <div><span class="ftag">서비스 영역</span><select id="f_cat"><option value="">전체</option>${cats.map(x=>`<option>${esc(x)}</option>`).join('')}</select></div>
     <div><span class="ftag">인증 세부 유형</span><select id="f_sub"><option value="">전체</option>${subs.map(x=>`<option>${esc(x)}</option>`).join('')}</select></div>
     <div><span class="ftag">심각도</span><select id="f_sev"><option value="">전체</option>${SEV_ORDER.map(x=>`<option value="${x}">${sevName(x)}</option>`).join('')}</select></div>
     <div><span class="ftag">앱 버전</span><select id="f_ver"><option value="">전체</option>${vers.map(x=>`<option>${esc(x)}</option>`).join('')}</select></div>
-    <div><span class="ftag">기간 시작</span><input type="date" id="f_from" value="${DATA.meta.base_period[0]}"></div>
-    <div><span class="ftag">기간 끝</span><input type="date" id="f_to" value="${DATA.meta.base_period[1]}"></div>
     <div><span class="ftag">분석 방법</span><select id="f_method"><option value="">전체</option><option value="llm">AI 분석</option><option value="keyword">키워드</option></select></div>
   </div>
   <div class="cond-area">
@@ -562,13 +572,24 @@ function renderExplorer(){
     </div>
   </div>
   <div class="row-between"><div class="mini" id="expCount"></div>
-    <div style="display:flex;gap:8px"><button class="btn ghost" id="expReset">초기화</button><button class="btn ghost" id="expCsv">검색 결과 내려받기(CSV)</button></div></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn ghost" id="expReset">초기화</button>
+      <button class="btn ghost" id="expCsv">검색 결과 내려받기(CSV)</button>
+      <button class="btn" id="expSearch">검색하기</button>
+    </div></div>
   <div class="tbl-wrap"><table id="expTbl"></table></div></div>`;
-  const ids=['f_q','f_plat','f_rating','f_cat','f_sub','f_sev','f_ver','f_from','f_to','f_method','f_auth','f_block','f_mrq','f_reply'];
-  ids.forEach(id=>{const e=$('#'+id);e.oninput=applyExp;e.onchange=applyExp;});
+  // 검색은 '검색하기' 클릭 시에만 적용 (라이브 필터 제거)
+  $('#expSearch').onclick=applyExp;
+  $('#f_q').onkeydown=e=>{if(e.key==='Enter')applyExp();};
   $('#expReset').onclick=()=>{['f_q','f_plat','f_rating','f_cat','f_sub','f_sev','f_ver','f_method'].forEach(id=>$('#'+id).value='');
-    $('#f_from').value=DATA.meta.base_period[0];$('#f_to').value=DATA.meta.base_period[1];
+    $('#f_from').value=base[0];$('#f_to').value=base[1];$$('#expPreset button').forEach(x=>x.classList.remove('active'));$('#expPreset button[data-p="all"]').classList.add('active');
     ['f_auth','f_block','f_mrq','f_reply'].forEach(id=>$('#'+id).checked=false);applyExp();};
+  $$('#expPreset button').forEach(b=>b.onclick=()=>{
+    $$('#expPreset button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+    const p=b.dataset.p,end=base[1];
+    if(p==='all'){$('#f_from').value=base[0];$('#f_to').value=end;}
+    else{const d=new Date(end);d.setDate(d.getDate()-(+p-1));$('#f_from').value=d.toISOString().slice(0,10);$('#f_to').value=end;}
+    applyExp();});
   applyExp();
 }
 function expFiltered(){
@@ -599,13 +620,14 @@ function applyExp(){
   $('#expCount').innerHTML=`검색 결과 <b>${num(rows.length)}</b>건 / 전체 ${num(DATA.explorer.length)}건 · AI 분석 ${num(rows.filter(r=>r.method==='llm').length)}건`;
   const head=[['date','작성일'],['platform','플랫폼'],['rating','별점'],['category','서비스 영역'],['auth_subtype','인증 유형'],['severity','심각도'],['method','분석 방법'],['content','리뷰 요약']];
   $('#expTbl').innerHTML=`<thead><tr>${head.map(([k,l])=>`<th data-k="${k}">${l}${EXP_STATE.sortKey===k?(sortDir>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead>
-    <tbody>${rows.slice(0,400).map((r,i)=>{const ov=OVERRIDES[r.review_id];const cat=ov?.category||r.category;const sev=ov?.severity||r.severity;
+    <tbody>${rows.slice(0,2000).map((r,i)=>{const ov=OVERRIDES[r.review_id];const cat=ov?.category||r.category;const sev=ov?.severity||r.severity;
       return `<tr style="cursor:pointer" data-id="${r.review_id}">
       <td class="mini">${r.date||'—'}</td><td><span class="badge tag">${r.platform}</span></td><td>★${r.rating||'—'}</td>
       <td>${esc(cat)}${ov?' <span class="mini">(수정)</span>':''}</td><td>${r.auth_subtype?`<span class="badge tag auth">${esc(r.auth_subtype)}</span>`:'—'}</td>
       <td>${sevBadge(sev)||'—'}</td><td><span class="badge tag ${r.method}">${r.method==='llm'?'AI':'키워드'}</span></td>
       <td>${esc((r.content||'').slice(0,70))}${(r.content||'').length>70?'…':''}</td></tr>`;}).join('')}</tbody>`;
-  if(rows.length>400)$('#expCount').innerHTML+=` <span class="mini">(상위 400행 표시)</span>`;
+  $('#expCount').innerHTML+=` <span class="mini">(전체 표시, 스크롤)</span>`;
+  if(rows.length>2000)$('#expCount').innerHTML+=` <span class="mini">(상위 2000행)</span>`;
   $$('#expTbl thead th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;EXP_STATE.sortDir=(EXP_STATE.sortKey===k?-EXP_STATE.sortDir:-1);EXP_STATE.sortKey=k;applyExp();});
   $$('#expTbl tbody tr').forEach(tr=>tr.onclick=()=>openReview(tr.dataset.id));
   $('#expCsv').onclick=()=>downloadCsv(rows);
