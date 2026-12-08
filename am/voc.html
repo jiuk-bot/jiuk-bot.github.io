@@ -55,7 +55,8 @@ a{color:inherit}
 .refresh-btn .ic{display:grid;place-items:center}
 .refresh-btn.busy .ic svg{animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.date-inp{font-family:inherit;font-size:13px;font-weight:600;padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.date-inp{font-family:inherit;font-size:12.5px;font-weight:600;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.date-sep{color:var(--ink-3);font-weight:800}
 .datebar{display:flex;align-items:center;gap:10px;background:var(--accent-soft);border:1px solid #F7C6D4;color:#9B2246;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:600;margin-bottom:16px}
 .datebar button{all:unset;cursor:pointer;margin-left:auto;font-size:12px;font-weight:800;color:var(--accent);background:#fff;border:1px solid #F7C6D4;border-radius:99px;padding:5px 12px}
 .content{padding:24px 30px 70px;max-width:1360px;width:100%}
@@ -191,8 +192,10 @@ ul.clean li{margin:4px 0;font-size:13px;color:var(--ink-2)}
     <div class="topbar">
       <div><h1 id="pageTitle">수집 현황 개요</h1><div class="sub" id="pageSub"></div></div>
       <div class="right">
-        <input type="date" id="dateSel" class="date-inp" title="조회할 리뷰 일자 선택 (비우면 전체)">
-        <button id="refreshBtn" class="refresh-btn" title="선택 일자 리뷰 조회 / 스냅샷 새로고침">
+        <input type="date" id="dateFrom" class="date-inp" title="시작일 (비우면 처음부터)">
+        <span class="date-sep">~</span>
+        <input type="date" id="dateTo" class="date-inp" title="종료일 (비우면 끝까지)">
+        <button id="refreshBtn" class="refresh-btn" title="선택 기간 리뷰 조회 / 스냅샷 새로고침">
           <span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></span><span class="tx">리뷰 조회</span></button>
         <div class="meta" id="topMeta"></div>
       </div>
@@ -262,15 +265,21 @@ function analyze(reviews){
 /* ---- 상태 ---- */
 let REV=[];            // 여기어때 분석된 리뷰
 let COMP=null;         // 경쟁사 분석 결과 캐시
-let DATEF='';          // 선택 일자 필터 (''=전체)
-function curRev(){ return DATEF ? REV.filter(r=>r.date===DATEF) : REV; }
+let DATEF={from:'',to:''};   // 선택 기간 필터 (둘 다 ''=전체)
+function curRev(){
+  const {from,to}=DATEF;
+  if(!from&&!to) return REV;
+  return REV.filter(r=>r.date&&(!from||r.date>=from)&&(!to||r.date<=to));
+}
 function dateRange(){ const ds=REV.map(r=>r.date).filter(Boolean).sort(); return ds.length?[ds[0],ds[ds.length-1]]:['','']; }
 function dateBanner(){
-  if(!DATEF) return '';
-  const n=REV.filter(r=>r.date===DATEF).length, [a,b]=dateRange();
-  return `<div class="datebar">📅 선택 일자 <b>${DATEF}</b> · <b>${n}건</b>${n?'':` — 해당 일자 리뷰 없음 (수집 범위 ${a} ~ ${b})`}<button onclick="clearDate()">전체 보기 ✕</button></div>`;
+  const {from,to}=DATEF;
+  if(!from&&!to) return '';
+  const n=curRev().length, [a,b]=dateRange();
+  const label = (from&&to)?`${from} ~ ${to}` : from?`${from} 이후` : `${to} 이전`;
+  return `<div class="datebar">📅 선택 기간 <b>${label}</b> · <b>${n}건</b>${n?'':` — 해당 기간 리뷰 없음 (수집 범위 ${a} ~ ${b})`}<button onclick="clearDate()">전체 보기 ✕</button></div>`;
 }
-window.clearDate=function(){ DATEF=''; const d=document.getElementById('dateSel'); if(d)d.value=''; const cur=(document.querySelector('#nav button.active')||{dataset:{s:'overview'}}).dataset.s; render(cur); };
+window.clearDate=function(){ DATEF={from:'',to:''}; const f=document.getElementById('dateFrom'),t=document.getElementById('dateTo'); if(f)f.value=''; if(t)t.value=''; const cur=(document.querySelector('#nav button.active')||{dataset:{s:'overview'}}).dataset.s; render(cur); };
 const charts=[];
 function clearCharts(){charts.forEach(c=>{try{c.dispose()}catch(e){}});charts.length=0;}
 function mkChart(el,opt){if(!el)return;const c=echarts.init(el);c.setOption(opt);charts.push(c);return c;}
@@ -449,7 +458,7 @@ function drawExp(){
   const base=curRev();
   const rows=base.filter(r=>(!expF.rate||r.rating===+expF.rate)&&(!expF.cat||r.cat===expF.cat)&&(!expF.sent||r.sent===expF.sent)&&(!expF.q||(r.title+r.content).includes(expF.q)))
     .sort((a,b)=>(b.date||'').localeCompare(a.date||''));
-  document.getElementById('expCount').textContent=`${rows.length}건 / ${DATEF?DATEF+' ':''}${base.length}건`;
+  document.getElementById('expCount').textContent=`${rows.length}건 / ${(DATEF.from||DATEF.to)?'기간 ':''}${base.length}건`;
   document.getElementById('expBody').innerHTML=rows.slice(0,400).map(r=>`<tr>
     <td style="white-space:nowrap;color:var(--ink-3)">${r.date||'-'}</td>
     <td><span class="stars">${stars(r.rating)}</span></td>
@@ -637,14 +646,15 @@ function renderMethod(){
 function toast(msg){const t=document.getElementById('toast');document.getElementById('toastTx').textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2800);}
 function updateMeta(){const st=stats(REV);document.getElementById('topMeta').innerHTML=`<div>리뷰 <b>${st.n}</b>건</div><div>평균 <b>${st.avg.toFixed(2)}</b>★</div><div>수집 <b>${SNAP?SNAP.collected_at:'-'}</b></div>`;}
 function setupDateInput(){
-  const d=document.getElementById('dateSel'); if(!d)return;
-  const [a,b]=dateRange(); if(a){d.min=a;d.max=b;} d.value=DATEF||'';
+  const f=document.getElementById('dateFrom'),t=document.getElementById('dateTo'); if(!f||!t)return;
+  const [a,b]=dateRange(); if(a){f.min=a;f.max=b;t.min=a;t.max=b;} f.value=DATEF.from||''; t.value=DATEF.to||'';
 }
 async function loadMain(){
   const btn=document.getElementById('refreshBtn');
   btn.classList.add('busy');btn.querySelector('.tx').textContent='불러오는 중…';
   try{
-    const sel=document.getElementById('dateSel'); if(sel) DATEF=sel.value||'';
+    const f=document.getElementById('dateFrom'),t=document.getElementById('dateTo');
+    DATEF={from:f?f.value:'', to:t?t.value:''};
     await loadSnapshot(true);
     const me=SNAP.apps.find(a=>a.us)||SNAP.apps[0];
     REV=analyze(me.reviews.map(mapRev));
@@ -653,7 +663,7 @@ async function loadMain(){
     setupDateInput(); updateMeta();
     const cur=(document.querySelector('#nav button.active')||{dataset:{s:'overview'}}).dataset.s;
     render(cur);
-    if(DATEF){ const n=REV.filter(r=>r.date===DATEF).length; toast(`${DATEF} 리뷰 ${n}건 조회`); }
+    if(DATEF.from||DATEF.to){ const n=curRev().length; const lb=(DATEF.from&&DATEF.to)?`${DATEF.from}~${DATEF.to}`:(DATEF.from||DATEF.to); toast(`${lb} 리뷰 ${n}건 조회`); }
     else toast(`리뷰 ${REV.length}건 불러오기 완료`);
   }catch(e){
     C.innerHTML=`<div class="errbox">리뷰 데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.<br><small>${esc(e.message||e)}</small></div>`;

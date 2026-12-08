@@ -86,7 +86,7 @@ section{padding:46px 0}
 .pcard .d{font-size:12.5px;color:var(--ink-3);font-weight:500;line-height:1.5}
 
 /* 콘텐츠 카드 (심플·아이콘) */
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:18px}
 .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 21px;box-shadow:var(--shadow);transition:.18s;display:flex;flex-direction:column}
 .card:hover{transform:translateY(-5px);box-shadow:0 28px 56px -28px rgba(245,11,82,.26);border-color:#F7C6D4}
 .card .ic{width:46px;height:46px;border-radius:13px;background:var(--pink-soft);color:var(--pink);display:grid;place-items:center;font-size:21px;font-weight:800}
@@ -129,7 +129,7 @@ section{padding:46px 0}
   .nav-links.open a{padding:12px}
   .nav-toggle{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:18px;cursor:pointer}
   .promo{grid-template-columns:1fr}
-  .cards{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr;grid-auto-rows:auto}
   .hero .chips{grid-template-columns:repeat(2,1fr)}
   section{padding:34px 0}
 }
