@@ -63,7 +63,7 @@ body::after{
 /* ============ top status bar ============ */
 .statusbar{
   position:sticky; top:0; z-index:60;
-  background:rgba(26,23,20,.72);
+  background:#FFFFFF;
   -webkit-backdrop-filter:blur(18px) saturate(1.2); backdrop-filter:blur(18px) saturate(1.2);
   border-bottom:1px solid var(--line-soft);
 }
@@ -390,7 +390,7 @@ body::after{
 }
 
 /* ============ NEON PREMIUM OVERLAY ============ */
-.statusbar{ background:rgba(10,10,18,.74); border-bottom:1px solid rgba(245,11,82,.16); }
+.statusbar{ background:#FFFFFF; border-bottom:1px solid rgba(245,11,82,.16); }
 .logo b{ color:#F50B52; }
 .pulse{ background:#F50B52; box-shadow:0 0 10px rgba(245,11,82,.9); }
 .statusbar nav a.on{ background:rgba(245,11,82,.15); color:#fff; }
@@ -407,18 +407,19 @@ body::after{
 
 /* glass + neon panels */
 .readout,.case,.viz,.mstrip{ position:relative; -webkit-backdrop-filter:blur(8px) saturate(1.1); backdrop-filter:blur(8px) saturate(1.1); }
-.case{ background:rgba(16,16,26,.56); border:1px solid rgba(245,11,82,.16);
+.case{ background:#fff; border:1px solid rgba(245,11,82,.16);
+  box-shadow:0 2px 10px rgba(20,24,40,.05), 0 30px 66px -36px rgba(245,11,82,.38);
   transition:transform .45s cubic-bezier(.22,.61,.36,1), box-shadow .45s ease, border-color .45s ease; }
-.case:hover{ transform:translateY(-5px); border-color:rgba(160,110,255,.55);
-  box-shadow:0 44px 100px -44px rgba(245,11,82,.5), var(--shadow); }
-.case-top{ background:linear-gradient(180deg,rgba(245,11,82,.09),rgba(245,11,82,0)); border-bottom:1px solid rgba(245,11,82,.14); }
-.rd,.m{ background:rgba(18,18,30,.62); transition:box-shadow .35s ease; }
+.case:hover{ transform:translateY(-5px); border-color:rgba(245,11,82,.5);
+  box-shadow:0 44px 100px -44px rgba(245,11,82,.5), 0 2px 12px rgba(20,24,40,.06); }
+.case-top{ background:linear-gradient(180deg,rgba(245,11,82,.06),rgba(245,11,82,0)); border-bottom:1px solid rgba(245,11,82,.14); }
+.rd,.m{ background:#fff; transition:box-shadow .35s ease; }
 .rd::before{ content:""; position:absolute; left:0; top:0; width:100%; height:2px; background:var(--neon); opacity:.6; }
 .rd:hover,.m:hover{ box-shadow:inset 0 0 0 1px rgba(245,11,82,.32), 0 0 40px -10px rgba(245,11,82,.45); }
 .rd .val .u,.m .val .u{ background:var(--neon); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
 
 /* neon fills */
-.meter .track{ background:rgba(8,8,16,.85); border-color:rgba(245,11,82,.22); }
+.meter .track{ background:#FFFFFF; border-color:rgba(245,11,82,.22); }
 .meter .fill{ background:linear-gradient(90deg,#FF4D83,#F50B52,#FF6B8A); color:#fff; box-shadow:0 0 24px rgba(245,11,82,.55); }
 .vbar.hi .col{ background:linear-gradient(180deg,#F50B52,#FF4D83)!important; box-shadow:0 0 28px rgba(245,11,82,.5); }
 .vbar.hi .pv{ color:#CBA7FF; }
@@ -573,7 +574,7 @@ body::after{
 </head>
 <body>
 
-<nav class="ubar"><div class="ubar-in"><a class="ulogo" href="index.html"><span class="d"></span>JIUK·YOON</a><div class="ulinks" id="ulinks"><a href="resume.html">이력서</a><a href="portfolio.html" class="on">포트폴리오</a><a href="dashboard.html">제휴점 대시보드</a><a href="voc.html">VOC·경쟁사</a><a href="https://marketing-dashboard-demo-br6gpdt4i2yrshdygxanp8.streamlit.app/" target="_blank" rel="noopener">성과 대시보드</a></div><button class="ubar-tog" id="ubartog" aria-label="메뉴">☰</button></div></nav><script>(function(){var t=document.getElementById("ubartog");if(t)t.onclick=function(){document.getElementById("ulinks").classList.toggle("open");};})();</script>
+<nav class="ubar"><div class="ubar-in"><a class="ulogo" href="index.html"><span class="d"></span>JIUK·YOON</a><div class="ulinks" id="ulinks"><a href="resume.html">이력서</a><a href="portfolio.html" class="on">포트폴리오</a><a href="voc.html">VOC·경쟁사</a><a href="https://marketing-dashboard-demo-br6gpdt4i2yrshdygxanp8.streamlit.app/" target="_blank" rel="noopener">성과 대시보드</a></div><button class="ubar-tog" id="ubartog" aria-label="메뉴">☰</button></div></nav><script>(function(){var t=document.getElementById("ubartog");if(t)t.onclick=function(){document.getElementById("ulinks").classList.toggle("open");};})();</script>
 
 <div class="shell">
 
@@ -625,7 +626,7 @@ body::after{
     <aside class="railwrap">
       <div class="rail-h">CASE INDEX</div>
       <nav class="rail">
-        <a href="#c5"><span class="rn">01</span><span>B2B 가맹 세일즈</span></a><a href="#c6"><span class="rn">02</span><span>어스텀 창업·대표</span></a><a href="#c3"><span class="rn">03</span><span>KB 스타틴즈 5채널</span></a><a href="#c4"><span class="rn">04</span><span>KB 패밀리뱅킹</span></a><a href="#c1"><span class="rn">05</span><span>치과 임플란트 다매체</span></a><a href="#c2"><span class="rn">06</span><span>AI 성과 대시보드</span></a>
+        <a href="#c5"><span class="rn">01</span><span>B2B 가맹 세일즈</span></a><a href="#c6"><span class="rn">02</span><span>어스텀 창업·대표</span></a><a href="#c3"><span class="rn">03</span><span>KB 스타틴즈 5채널</span></a><a href="#c1"><span class="rn">04</span><span>치과 임플란트 다매체</span></a><a href="#c2"><span class="rn">05</span><span>AI 성과 대시보드</span></a>
       </nav>
     </aside>
 
@@ -1064,72 +1065,9 @@ body::after{
       </div>
     </section>
 
-<section class="case reveal" id="c4">
-      <div class="case-top">
-        <div class="ch"><span class="idx num">CASE 04</span><span class="org">블루오렌지 · 2025.09~2025.12</span></div>
-        <h2>KB국민은행 '패밀리뱅킹' 브랜드 캠페인</h2>
-        <div class="tags">
-          <span class="tag">유튜브·간편결제앱·인스타·KB DMP</span>
-          <span class="tag role">1인 · 100%</span>
-        </div>
-      </div>
-      <p class="lead">새 고객을 찾기보다, <b>이미 조건에 맞는 고객을 DMP로 활성화</b>해 앱실행 단가를 <b>29% 개선</b>했습니다.</p>
-      <div class="body">
-
-        <div class="mstrip c2">
-          <div class="m"><div class="cap">앱실행 단가</div><div class="val num">−29<span class="u">%</span></div><div class="sub">DMP 세그먼트 집중 효과</div></div>
-          <div class="m"><div class="cap">채널 재배분</div><div class="val">효율 안정화</div><div class="sub neu">일자별 성과 추이 기반</div></div>
-        </div>
-
-        <div class="sec">
-          <div class="sh"><span class="bar"></span>어떤 서비스인가</div>
-          <p>KB국민은행의 가족 단위 금융 서비스(자녀 적금·펀드, 모임통장 등) 앱 실행 유도 (<b>집행 약 3억</b>).</p>
-        </div>
-
-        <div class="sec">
-          <div class="sh"><span class="bar"></span>무엇이 문제였나</div>
-          <p><b>신규 고객 획득 위주 운영</b>의 낮은 효율을 개선해야 했다.</p>
-          <div class="vcap">DMP 타겟팅 — 신규 탐색 대신 '조건 충족 고객'을 활성화</div>
-          <div class="viz">
-            <div class="dmp">
-              <div class="cell bad" style="text-align:center"><div class="t">신규 고객 탐색</div><div class="v">넓은 모수 · 낮은 효율<small>조건 미상 → 비용 분산</small></div></div>
-              <div class="arrow">→</div>
-              <div class="funnelcol">
-                <div class="seg">KB 1st-party DMP 전체</div>
-                <div class="seg">마이데이터 · 모임통장 · 공과금</div>
-                <div class="seg pick">자녀 적금/펀드 보유 고객 ✓</div>
-              </div>
-            </div>
-            <p class="vnote">전체 DMP를 조건별로 초세분화한 뒤, 효율이 가장 높은 <b>'자녀 보유 고객' 세그먼트로 예산·소재를 집중</b>했습니다.</p>
-          </div>
-        </div>
-
-        <div class="sec">
-          <div class="sh"><span class="bar"></span>어떻게 접근했나</div>
-          <p class="quote">"새 고객을 찾기보다, <b>이미 조건에 맞는 고객(자녀 보유 고객)을 활성화</b>하는 게 더 효율적일 것이다"를 <b>DMP 데이터로 검증</b>.</p>
-        </div>
-
-        <div class="sec">
-          <div class="sh"><span class="bar"></span>무엇을 했나 — 실행 과정</div>
-          <ol class="steps">
-            <li>KB 1st-party DMP를 마이데이터 연동·모임통장 가입·자녀 적금/펀드·공과금 결제이력·노후/연금 가입자 등으로 <b>초세분화</b></li>
-            <li>세그먼트별 <b>앱실행 단가·전환 효율을 비교</b></li>
-            <li>효율 높은 <b>세그먼트(자녀 보유 고객)로 예산·소재 비중 집중</b></li>
-            <li>채널별 실행당 비용 격차를 근거로 <b>비효율 채널 예산을 고효율 채널(간편결제앱)로 이관</b></li>
-            <li>'자녀 보유 고객 활성화'가 효율적이라는 점을 DMP 데이터로 규명해 <b>광고주에게 주도적으로 제안·설득</b></li>
-          </ol>
-        </div>
-
-        <div class="sec">
-          <div class="sh"><span class="bar"></span>무엇을 배웠나</div>
-          <p class="insight"><b>'신규 획득'만이 답이 아니다</b>. <b>데이터로 광고주를 설득</b>하면 더 효율적인 길이 열린다.</p>
-        </div>
-      </div>
-    </section>
-
 <section class="case reveal" id="c1">
       <div class="case-top">
-        <div class="ch"><span class="idx num">CASE 05</span><span class="org">글로벌랩스 · 2026.01~2026.09</span></div>
+        <div class="ch"><span class="idx num">CASE 04</span><span class="org">글로벌랩스 · 2026.01~2026.09</span></div>
         <h2>치과 임플란트 광고주 성과 컨설팅 및 사업 성장 전략</h2>
         <div class="tags">
           <span class="tag">구글·메타·틱톡·GA4</span>
@@ -1263,7 +1201,7 @@ body::after{
 
 <section class="case reveal" id="c2">
       <div class="case-top">
-        <div class="ch"><span class="idx num">CASE 06</span><span class="org">글로벌랩스 · 2026.01~2026.09</span></div>
+        <div class="ch"><span class="idx num">CASE 05</span><span class="org">글로벌랩스 · 2026.01~2026.09</span></div>
         <h2>AI 마케팅 성과 대시보드 직접 구축 (바이브코딩)</h2>
         <div class="tags">
           <span class="tag">구글·메타·틱톡 API</span>
