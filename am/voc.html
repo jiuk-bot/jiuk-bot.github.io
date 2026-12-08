@@ -55,6 +55,9 @@ a{color:inherit}
 .refresh-btn .ic{display:grid;place-items:center}
 .refresh-btn.busy .ic svg{animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+.date-inp{font-family:inherit;font-size:13px;font-weight:600;padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.datebar{display:flex;align-items:center;gap:10px;background:var(--accent-soft);border:1px solid #F7C6D4;color:#9B2246;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:600;margin-bottom:16px}
+.datebar button{all:unset;cursor:pointer;margin-left:auto;font-size:12px;font-weight:800;color:var(--accent);background:#fff;border:1px solid #F7C6D4;border-radius:99px;padding:5px 12px}
 .content{padding:24px 30px 70px;max-width:1360px;width:100%}
 
 .disclaimer{background:#EEF4FF;border:1px solid #C9DAF8;color:#2B4B8F;border-radius:10px;padding:9px 13px;font-size:12px;margin-bottom:18px;display:flex;gap:8px;align-items:flex-start;line-height:1.5}
@@ -181,15 +184,16 @@ ul.clean li{margin:4px 0;font-size:13px;color:var(--ink-2)}
         <button data-s="method"><span class="ic">⚙</span>수집·분석 기준</button>
       </div>
     </div>
-    <div class="side-note">여기어때 iOS 앱의 <b>App Store 공개 리뷰를 실시간 수집</b>해 규칙 기반으로 분류·분석합니다. 경쟁사 탭에서는 야놀자·아고다·에어비앤비·트립닷컴 리뷰를 함께 비교합니다. <b>실데이터</b>.</div>
+    <div class="side-note">여기어때 iOS 앱의 <b>App Store 공개 리뷰를 수집</b>해 규칙 기반으로 분류·분석합니다. 상단 <b>일자 선택 → 리뷰 조회</b>로 특정 날짜 리뷰만 볼 수 있습니다. 경쟁사 탭은 야놀자 등과 비교합니다. <b>실데이터</b>.</div>
   </aside>
 
   <div class="main">
     <div class="topbar">
       <div><h1 id="pageTitle">수집 현황 개요</h1><div class="sub" id="pageSub"></div></div>
       <div class="right">
-        <button id="refreshBtn" class="refresh-btn" title="App Store 최신 리뷰를 다시 수집">
-          <span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></span><span class="tx">최신 리뷰 수집</span></button>
+        <input type="date" id="dateSel" class="date-inp" title="조회할 리뷰 일자 선택 (비우면 전체)">
+        <button id="refreshBtn" class="refresh-btn" title="선택 일자 리뷰 조회 / 스냅샷 새로고침">
+          <span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></span><span class="tx">리뷰 조회</span></button>
         <div class="meta" id="topMeta"></div>
       </div>
     </div>
@@ -215,34 +219,18 @@ const APPS=[
   {name:'트립닷컴', id:681752345},
 ];
 const MAIN=APPS[0];
-const RSS=(id,p)=>`https://itunes.apple.com/kr/rss/customerreviews/page=${p}/id=${id}/sortby=mostrecent/json`;
+const DATA_URL='voc_data.json';   // 서버사이드로 수집한 실제 리뷰 스냅샷
+let SNAP=null;
 
 function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
-async function fetchApp(id,pages){
-  const reqs=[];
-  for(let p=1;p<=pages;p++) reqs.push(
-    fetch(RSS(id,p)).then(r=>r.ok?r.json():null).catch(()=>null)
-  );
-  const results=await Promise.all(reqs);
-  const out=[];
-  results.forEach(d=>{
-    if(!d||!d.feed||!d.feed.entry) return;
-    const arr=Array.isArray(d.feed.entry)?d.feed.entry:[d.feed.entry];
-    arr.forEach(e=>{
-      if(!e.author||!e['im:rating']) return;
-      out.push({
-        rating:+e['im:rating'].label,
-        title:e.title?e.title.label:'',
-        content:e.content?e.content.label:'',
-        version:e['im:version']?e['im:version'].label:'',
-        date:e.updated?e.updated.label.slice(0,10):'',
-        votes:e['im:voteCount']?+e['im:voteCount'].label:0,
-        id:e.id?e.id.label:Math.random()+'',
-      });
-    });
-  });
-  // 중복 제거
-  const seen=new Set(); return out.filter(r=>{if(seen.has(r.id))return false;seen.add(r.id);return true;});
+// 스냅샷의 축약 키(r,t,c,v,d,vo)를 분석용 객체로 변환
+function mapRev(r,i){return {rating:r.r,title:r.t||'',content:r.c||'',version:r.v||'',date:r.d||'',votes:r.vo||0,id:(r.t||'')+(r.d||'')+'_'+i};}
+async function loadSnapshot(force){
+  if(SNAP&&!force) return SNAP;
+  const res=await fetch(DATA_URL+'?_='+Date.now());
+  if(!res.ok) throw new Error('데이터 파일을 불러오지 못했습니다.');
+  SNAP=await res.json();
+  return SNAP;
 }
 
 /* ---- 분류 규칙 ---- */
@@ -274,6 +262,15 @@ function analyze(reviews){
 /* ---- 상태 ---- */
 let REV=[];            // 여기어때 분석된 리뷰
 let COMP=null;         // 경쟁사 분석 결과 캐시
+let DATEF='';          // 선택 일자 필터 (''=전체)
+function curRev(){ return DATEF ? REV.filter(r=>r.date===DATEF) : REV; }
+function dateRange(){ const ds=REV.map(r=>r.date).filter(Boolean).sort(); return ds.length?[ds[0],ds[ds.length-1]]:['','']; }
+function dateBanner(){
+  if(!DATEF) return '';
+  const n=REV.filter(r=>r.date===DATEF).length, [a,b]=dateRange();
+  return `<div class="datebar">📅 선택 일자 <b>${DATEF}</b> · <b>${n}건</b>${n?'':` — 해당 일자 리뷰 없음 (수집 범위 ${a} ~ ${b})`}<button onclick="clearDate()">전체 보기 ✕</button></div>`;
+}
+window.clearDate=function(){ DATEF=''; const d=document.getElementById('dateSel'); if(d)d.value=''; const cur=(document.querySelector('#nav button.active')||{dataset:{s:'overview'}}).dataset.s; render(cur); };
 const charts=[];
 function clearCharts(){charts.forEach(c=>{try{c.dispose()}catch(e){}});charts.length=0;}
 function mkChart(el,opt){if(!el)return;const c=echarts.init(el);c.setOption(opt);charts.push(c);return c;}
@@ -297,7 +294,7 @@ function render(s){ clearCharts(); setActive(s);
   ({overview:renderOverview,discovery:renderDiscovery,explorer:renderExplorer,competitor:renderCompetitor,advertiser:renderAdvertiser,method:renderMethod}[s])();
   window.scrollTo(0,0);
 }
-const disc='<div class="disclaimer">ℹ️ <div><b>실데이터</b> — Apple App Store 공개 리뷰 RSS에서 실시간 수집한 iOS 리뷰입니다(최근 리뷰 표본, 앱당 최대 500건). 분류는 <b>규칙(키워드) 기반</b>이며, 리뷰는 불만 작성 비중이 높은 편향이 있을 수 있습니다.</div></div>';
+let disc='<div class="disclaimer">ℹ️ <div><b>실데이터</b> — Apple App Store 공개 리뷰를 수집한 스냅샷입니다. 분류는 <b>규칙(키워드) 기반</b>이며, 리뷰는 불만 작성 비중이 높은 편향이 있을 수 있습니다.</div></div>';
 
 /* ---- 공통 집계 ---- */
 function stats(reviews){
@@ -328,12 +325,13 @@ function clusters(reviews){
 
 /* ---- 개요 ---- */
 function renderOverview(){
-  const st=stats(REV);
-  const cls=clusters(REV);
+  const R=curRev();
+  const st=stats(R);
+  const cls=clusters(R);
   const negShare=st.n?Math.round((st.bySent.불만/st.n)*100):0;
-  const latest=REV.map(r=>r.date).filter(Boolean).sort().slice(-1)[0]||'-';
-  const versions=[...new Set(REV.map(r=>r.version).filter(Boolean))].length;
-  C.innerHTML=disc+`
+  const latest=R.map(r=>r.date).filter(Boolean).sort().slice(-1)[0]||'-';
+  const versions=[...new Set(R.map(r=>r.version).filter(Boolean))].length;
+  C.innerHTML=disc+dateBanner()+`
   <div class="kpis">
     <div class="kpi accent"><div class="l">수집 리뷰</div><div class="v">${st.n}<small>건</small></div><div class="d">iOS · 최근 표본</div></div>
     <div class="kpi"><div class="l">평균 별점</div><div class="v">${st.avg.toFixed(2)}<small>/5</small></div><div class="d">수집 표본 기준</div></div>
@@ -352,7 +350,7 @@ function renderOverview(){
   </div>`;
 
   // 추이: 날짜 버킷
-  const byDate={}; REV.forEach(r=>{if(!r.date)return;byDate[r.date]=byDate[r.date]||{t:0,n:0};byDate[r.date].t++;if(r.sent==='불만')byDate[r.date].n++;});
+  const byDate={}; R.forEach(r=>{if(!r.date)return;byDate[r.date]=byDate[r.date]||{t:0,n:0};byDate[r.date].t++;if(r.sent==='불만')byDate[r.date].n++;});
   const dates=Object.keys(byDate).sort();
   mkChart(document.getElementById('cTrend'),{
     tooltip:{trigger:'axis'},legend:{data:['전체','불만'],right:0,top:0,icon:'roundRect'},
@@ -364,7 +362,7 @@ function renderOverview(){
       {name:'불만',type:'line',smooth:true,symbol:'none',data:dates.map(d=>byDate[d].n),lineStyle:{width:2,color:'#E67E22'},itemStyle:{color:'#E67E22'}},
     ]});
   // 별점
-  const rc=[1,2,3,4,5].map(s=>REV.filter(r=>r.rating===s).length);
+  const rc=[1,2,3,4,5].map(s=>R.filter(r=>r.rating===s).length);
   mkChart(document.getElementById('cRate'),{
     tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},grid:{left:36,right:16,top:12,bottom:24},
     xAxis:{type:'category',data:['1★','2★','3★','4★','5★'],axisLabel:{color:'#44474B',fontWeight:600}},
@@ -398,10 +396,10 @@ const CAT_DEF={
 };
 let CL=[];
 function renderDiscovery(){
-  CL=clusters(REV);
-  if(!CL.length){C.innerHTML=disc+'<div class="card">불만(1~2점) 리뷰가 수집 표본에 없습니다.</div>';return;}
+  CL=clusters(curRev());
+  if(!CL.length){C.innerHTML=disc+dateBanner()+'<div class="card">불만(1~2점) 리뷰가 없습니다.</div>';return;}
   const max=CL[0].score||1;
-  C.innerHTML=disc+`<div class="card" style="margin-bottom:18px"><h3>우선순위 산정식</h3><div class="cap">점수 = 빈도(A)·0.45 + 심각도(B)·0.40 + 최근성(C·최근30일)·0.15 — 각 0~1 정규화 후 가중합. 모두 실제 리뷰에서 계산.</div></div>
+  C.innerHTML=disc+dateBanner()+`<div class="card" style="margin-bottom:18px"><h3>우선순위 산정식</h3><div class="cap">점수 = 빈도(A)·0.45 + 심각도(B)·0.40 + 최근성(C·최근30일)·0.15 — 각 0~1 정규화 후 가중합. 모두 실제 리뷰에서 계산.</div></div>
   <div class="pcards">`+CL.map((g,i)=>`
     <div class="pcard" data-i="${i}">
       <div class="rank">#${i+1}</div>
@@ -434,7 +432,7 @@ function closeDrawer(){document.getElementById('drawer').classList.remove('open'
 /* ---- 탐색기 ---- */
 let expF={rate:'',cat:'',sent:'',q:''};
 function renderExplorer(){
-  C.innerHTML=disc+`
+  C.innerHTML=disc+dateBanner()+`
     <div class="filters">
       <span class="lbl">별점</span><select id="fRate"><option value="">전체</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
       <span class="lbl">카테고리</span><select id="fCat"><option value="">전체</option>${ALLCATS.map(c=>`<option>${c}</option>`).join('')}</select>
@@ -448,9 +446,10 @@ function renderExplorer(){
   drawExp();
 }
 function drawExp(){
-  const rows=REV.filter(r=>(!expF.rate||r.rating===+expF.rate)&&(!expF.cat||r.cat===expF.cat)&&(!expF.sent||r.sent===expF.sent)&&(!expF.q||(r.title+r.content).includes(expF.q)))
+  const base=curRev();
+  const rows=base.filter(r=>(!expF.rate||r.rating===+expF.rate)&&(!expF.cat||r.cat===expF.cat)&&(!expF.sent||r.sent===expF.sent)&&(!expF.q||(r.title+r.content).includes(expF.q)))
     .sort((a,b)=>(b.date||'').localeCompare(a.date||''));
-  document.getElementById('expCount').textContent=`${rows.length}건 / 전체 ${REV.length}건`;
+  document.getElementById('expCount').textContent=`${rows.length}건 / ${DATEF?DATEF+' ':''}${base.length}건`;
   document.getElementById('expBody').innerHTML=rows.slice(0,400).map(r=>`<tr>
     <td style="white-space:nowrap;color:var(--ink-3)">${r.date||'-'}</td>
     <td><span class="stars">${stars(r.rating)}</span></td>
@@ -464,11 +463,12 @@ function drawExp(){
 /* ---- 경쟁사 ---- */
 async function ensureComp(){
   if(COMP) return COMP;
-  COMP=await Promise.all(APPS.map(async a=>{
-    const raw = a.us ? REV : analyze(await fetchApp(a.id,4));
+  await loadSnapshot();
+  COMP=SNAP.apps.map(a=>{
+    const raw = a.us ? REV : analyze(a.reviews.map(mapRev));
     const st=stats(raw); const cl=clusters(raw);
     return {name:a.name,us:!!a.us,st,top:cl[0]?cl[0].cat:'-',negShare:st.n?Math.round(st.bySent.불만/st.n*100):0};
-  }));
+  }).filter(c=>c.st.n>0);   // 수집된 앱만 비교(빈 앱 제외)
   return COMP;
 }
 async function renderCompetitor(){
@@ -603,22 +603,22 @@ function drawPvoc(){
 /* ---- 방법론 ---- */
 function renderMethod(){
   const steps=[
-    ['App Store 수집','Apple 고객 리뷰 RSS(JSON)에서 여기어때·경쟁사 최근 리뷰를 페이지별로 실시간 수집'],
+    ['App Store 수집','Apple 고객 리뷰 RSS(JSON)에서 여기어때·경쟁사 리뷰를 페이지별로 수집해 스냅샷 생성'],
     ['정제·중복 제거','리뷰 ID 기준 중복 제거, 별점·버전·날짜·내용 정규화'],
     ['규칙 기반 분류','키워드 규칙으로 카테고리·감정(별점)·심각도(S1~S4) 자동 태깅'],
     ['불만 클러스터','불만(1~2점) 리뷰를 카테고리로 묶어 빈도·심각도·최근성 산출'],
     ['우선순위·대표리뷰','가중합으로 우선순위화 → 실제 대표 리뷰와 함께 대시보드화'],
   ];
   C.innerHTML=disc+`
-    <div class="card" style="margin-bottom:18px"><h3>수집 → 인사이트 파이프라인</h3><div class="cap">정적 사이트에서도 바로 쓰도록 브라우저에서 실시간 수집·분석</div>
+    <div class="card" style="margin-bottom:18px"><h3>수집 → 인사이트 파이프라인</h3><div class="cap">서버에서 Apple RSS를 수집해 스냅샷으로 저장 → 브라우저가 로드·분석 (Apple이 브라우저 직접 호출을 CORS로 차단하므로 스냅샷 방식)</div>
       <div class="steps mt16">${steps.map((s,i)=>`<div class="step"><div class="n">${i+1}</div><div class="st">${s[0]}</div><div class="sx">${s[1]}</div></div>`).join('')}</div>
     </div>
     <div class="grid g2">
       <div class="card"><h3>데이터 소스</h3>
         <ul class="clean">
-          <li>Apple App Store 고객 리뷰 RSS (공개·CORS 허용)</li>
-          <li>여기어때 외 야놀자·아고다·에어비앤비·트립닷컴 동시 비교</li>
-          <li>앱당 최대 10페이지(~500건)의 <b>최근</b> 리뷰 표본</li>
+          <li>Apple App Store 고객 리뷰 RSS (공개 데이터)</li>
+          <li>여기어때 외 야놀자·아고다·에어비앤비·트립닷컴 비교(수집된 앱만 표시)</li>
+          <li>앱당 최근 리뷰 표본을 수집해 <b>스냅샷(voc_data.json)</b>으로 커밋</li>
           <li>각 리뷰: 별점·제목·본문·버전·작성일·추천수</li>
         </ul>
       </div>
@@ -635,23 +635,30 @@ function renderMethod(){
 
 /* ---- 수집 & init ---- */
 function toast(msg){const t=document.getElementById('toast');document.getElementById('toastTx').textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2800);}
-function updateMeta(){const st=stats(REV);document.getElementById('topMeta').innerHTML=`<div>수집 <b>${st.n}</b>건</div><div>평균 <b>${st.avg.toFixed(2)}</b>★</div><div>갱신 <b>방금</b></div>`;}
+function updateMeta(){const st=stats(REV);document.getElementById('topMeta').innerHTML=`<div>리뷰 <b>${st.n}</b>건</div><div>평균 <b>${st.avg.toFixed(2)}</b>★</div><div>수집 <b>${SNAP?SNAP.collected_at:'-'}</b></div>`;}
+function setupDateInput(){
+  const d=document.getElementById('dateSel'); if(!d)return;
+  const [a,b]=dateRange(); if(a){d.min=a;d.max=b;} d.value=DATEF||'';
+}
 async function loadMain(){
   const btn=document.getElementById('refreshBtn');
-  btn.classList.add('busy');btn.querySelector('.tx').textContent='수집 중…';
+  btn.classList.add('busy');btn.querySelector('.tx').textContent='불러오는 중…';
   try{
-    const raw=await fetchApp(MAIN.id,10);
-    if(!raw.length) throw new Error('리뷰를 가져오지 못했습니다.');
-    REV=analyze(raw);
-    COMP=null; // 경쟁사 캐시 무효화
-    updateMeta();
+    const sel=document.getElementById('dateSel'); if(sel) DATEF=sel.value||'';
+    await loadSnapshot(true);
+    const me=SNAP.apps.find(a=>a.us)||SNAP.apps[0];
+    REV=analyze(me.reviews.map(mapRev));
+    COMP=null;
+    disc=`<div class="disclaimer">ℹ️ <div><b>실데이터</b> — Apple App Store 공개 리뷰 스냅샷 (<b>${SNAP.collected_at}</b> 수집, 여기어때 ${REV.length}건). 브라우저에서 Apple을 직접 호출하면 CORS로 차단되어, 서버에서 수집한 실제 iOS 리뷰를 사이트에 담았습니다. 분류는 <b>규칙(키워드) 기반</b>.</div></div>`;
+    setupDateInput(); updateMeta();
     const cur=(document.querySelector('#nav button.active')||{dataset:{s:'overview'}}).dataset.s;
     render(cur);
-    toast(`여기어때 리뷰 ${REV.length}건 수집·분석 완료`);
+    if(DATEF){ const n=REV.filter(r=>r.date===DATEF).length; toast(`${DATEF} 리뷰 ${n}건 조회`); }
+    else toast(`리뷰 ${REV.length}건 불러오기 완료`);
   }catch(e){
-    C.innerHTML=`<div class="errbox">리뷰 수집에 실패했습니다. 네트워크 상태를 확인하거나 잠시 후 다시 시도해 주세요.<br><small>${esc(e.message||e)}</small></div>`;
+    C.innerHTML=`<div class="errbox">리뷰 데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.<br><small>${esc(e.message||e)}</small></div>`;
   }finally{
-    btn.classList.remove('busy');btn.querySelector('.tx').textContent='최신 리뷰 수집';
+    btn.classList.remove('busy');btn.querySelector('.tx').textContent='리뷰 조회';
   }
 }
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>render(b.dataset.s));
