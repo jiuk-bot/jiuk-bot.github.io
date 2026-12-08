@@ -16,12 +16,12 @@
   --ink:#EDEBFA;
   --mute:#9E99BC;
   --dim:#615D83;
-  --signal:#B794F6;
-  --signal-d:#7C5CFF;
+  --signal:#FF8FB4;
+  --signal-d:#FF4D83;
   --amber:#5CC8FF;
   --cyan:#6EE7FF;
   --red:#FF6B9D;
-  --neon:linear-gradient(135deg,#7C5CFF 0%,#C06BFF 52%,#FF5CE1 100%);
+  --neon:linear-gradient(135deg,#FF4D83 0%,#F50B52 52%,#FF6B8A 100%);
   --shadow:0 28px 70px -34px rgba(0,0,0,.85);
 }
 
@@ -45,7 +45,7 @@ body::before{
   content:"";
   position:fixed; inset:-12%; z-index:0; pointer-events:none;
   background:
-    radial-gradient(38% 50% at 12% 6%, rgba(124,92,255,.26), transparent 62%),
+    radial-gradient(38% 50% at 12% 6%, rgba(245,11,82,.26), transparent 62%),
     radial-gradient(34% 46% at 92% 20%, rgba(255,92,225,.18), transparent 62%),
     radial-gradient(46% 54% at 72% 104%, rgba(92,200,255,.16), transparent 64%);
   filter:blur(26px);
@@ -390,56 +390,56 @@ body::after{
 }
 
 /* ============ NEON PREMIUM OVERLAY ============ */
-.statusbar{ background:rgba(10,10,18,.74); border-bottom:1px solid rgba(124,92,255,.16); }
-.logo b{ color:#C06BFF; }
-.pulse{ background:#C06BFF; box-shadow:0 0 10px rgba(192,107,255,.9); }
-.statusbar nav a.on{ background:rgba(124,92,255,.15); color:#fff; }
+.statusbar{ background:rgba(10,10,18,.74); border-bottom:1px solid rgba(245,11,82,.16); }
+.logo b{ color:#F50B52; }
+.pulse{ background:#F50B52; box-shadow:0 0 10px rgba(245,11,82,.9); }
+.statusbar nav a.on{ background:rgba(245,11,82,.15); color:#fff; }
 
 .hero h1{ font-weight:800; letter-spacing:-.045em; }
 .hero h1 .glow{
-  background:linear-gradient(120deg,#9D7BFF,#C06BFF,#FF6BD6,#9D7BFF);
+  background:linear-gradient(120deg,#FF7AA8,#F50B52,#FF6B8A,#FF7AA8);
   -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent;
-  filter:drop-shadow(0 0 26px rgba(170,110,255,.5));
+  filter:drop-shadow(0 0 26px rgba(245,11,82,.5));
   background-size:220% auto; animation:nshimmer 7s linear infinite;
 }
 @keyframes nshimmer{ to{ background-position:220% center; } }
-.kicker .tick{ background:linear-gradient(90deg,#7C5CFF,#FF5CE1); height:2px; opacity:.95; box-shadow:0 0 8px rgba(124,92,255,.6); }
+.kicker .tick{ background:linear-gradient(90deg,#FF4D83,#FF6B8A); height:2px; opacity:.95; box-shadow:0 0 8px rgba(245,11,82,.6); }
 
 /* glass + neon panels */
 .readout,.case,.viz,.mstrip{ position:relative; -webkit-backdrop-filter:blur(8px) saturate(1.1); backdrop-filter:blur(8px) saturate(1.1); }
-.case{ background:rgba(16,16,26,.56); border:1px solid rgba(124,92,255,.16);
+.case{ background:rgba(16,16,26,.56); border:1px solid rgba(245,11,82,.16);
   transition:transform .45s cubic-bezier(.22,.61,.36,1), box-shadow .45s ease, border-color .45s ease; }
 .case:hover{ transform:translateY(-5px); border-color:rgba(160,110,255,.55);
-  box-shadow:0 44px 100px -44px rgba(124,92,255,.5), var(--shadow); }
-.case-top{ background:linear-gradient(180deg,rgba(124,92,255,.09),rgba(124,92,255,0)); border-bottom:1px solid rgba(124,92,255,.14); }
+  box-shadow:0 44px 100px -44px rgba(245,11,82,.5), var(--shadow); }
+.case-top{ background:linear-gradient(180deg,rgba(245,11,82,.09),rgba(245,11,82,0)); border-bottom:1px solid rgba(245,11,82,.14); }
 .rd,.m{ background:rgba(18,18,30,.62); transition:box-shadow .35s ease; }
 .rd::before{ content:""; position:absolute; left:0; top:0; width:100%; height:2px; background:var(--neon); opacity:.6; }
-.rd:hover,.m:hover{ box-shadow:inset 0 0 0 1px rgba(124,92,255,.32), 0 0 40px -10px rgba(124,92,255,.45); }
+.rd:hover,.m:hover{ box-shadow:inset 0 0 0 1px rgba(245,11,82,.32), 0 0 40px -10px rgba(245,11,82,.45); }
 .rd .val .u,.m .val .u{ background:var(--neon); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
 
 /* neon fills */
-.meter .track{ background:rgba(8,8,16,.85); border-color:rgba(124,92,255,.22); }
-.meter .fill{ background:linear-gradient(90deg,#7C5CFF,#C06BFF,#FF5CE1); color:#fff; box-shadow:0 0 24px rgba(160,100,255,.55); }
-.vbar.hi .col{ background:linear-gradient(180deg,#C06BFF,#7C5CFF)!important; box-shadow:0 0 28px rgba(140,90,255,.5); }
+.meter .track{ background:rgba(8,8,16,.85); border-color:rgba(245,11,82,.22); }
+.meter .fill{ background:linear-gradient(90deg,#FF4D83,#F50B52,#FF6B8A); color:#fff; box-shadow:0 0 24px rgba(245,11,82,.55); }
+.vbar.hi .col{ background:linear-gradient(180deg,#F50B52,#FF4D83)!important; box-shadow:0 0 28px rgba(245,11,82,.5); }
 .vbar.hi .pv{ color:#CBA7FF; }
-.sfun .rung{ box-shadow:0 0 22px -4px rgba(124,92,255,.42); }
+.sfun .rung{ box-shadow:0 0 22px -4px rgba(245,11,82,.42); }
 
 /* accents */
-.sh .bar{ background:linear-gradient(90deg,#7C5CFF,#FF5CE1); height:2px; box-shadow:0 0 8px rgba(124,92,255,.6); }
-.quote{ border-left-color:#C06BFF; }
-.rail a:hover,.rail a.active{ border-left-color:#C06BFF; }
-.cta-live{ border-color:rgba(124,92,255,.5); color:#C9A6FF; }
-.cta-live:hover{ background:var(--neon); color:#fff; border-color:transparent; box-shadow:0 0 34px rgba(124,92,255,.55); }
+.sh .bar{ background:linear-gradient(90deg,#FF4D83,#FF6B8A); height:2px; box-shadow:0 0 8px rgba(245,11,82,.6); }
+.quote{ border-left-color:#F50B52; }
+.rail a:hover,.rail a.active{ border-left-color:#F50B52; }
+.cta-live{ border-color:rgba(245,11,82,.5); color:#C9A6FF; }
+.cta-live:hover{ background:var(--neon); color:#fff; border-color:transparent; box-shadow:0 0 34px rgba(245,11,82,.55); }
 .closing h3 b, .hero .lead b{ color:#C9A6FF; }
-::selection{ background:rgba(192,107,255,.4); color:#fff; }
+::selection{ background:rgba(245,11,82,.4); color:#fff; }
 </style>
 </head>
 <body>
 
-<nav style="position:sticky;top:0;z-index:50;background:rgba(10,10,18,.74);-webkit-backdrop-filter:saturate(1.2) blur(14px);backdrop-filter:saturate(1.2) blur(14px);border-bottom:1px solid rgba(124,92,255,.16)">
+<nav style="position:sticky;top:0;z-index:50;background:rgba(10,10,18,.74);-webkit-backdrop-filter:saturate(1.2) blur(14px);backdrop-filter:saturate(1.2) blur(14px);border-bottom:1px solid rgba(245,11,82,.16)">
   <div style="max-width:1040px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:'Pretendard',-apple-system,system-ui,sans-serif">
-    <a href="index.html" style="font-weight:800;font-size:17px;color:#EDEBFA;text-decoration:none;letter-spacing:-.02em;white-space:nowrap">JIUK<span style="color:#C06BFF">.</span>YOON</a>
-    <div style="display:flex;gap:2px;align-items:center;font-size:14.5px;flex-wrap:wrap;justify-content:flex-end"><a href="index.html" style="color:#9E99BC;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">Home</a><a href="portfolio.html" style="color:#fff;text-decoration:none;font-weight:800;padding:8px 12px;border-radius:10px;background:rgba(124,92,255,.18)">Portfolio</a><a href="resume.html" style="color:#9E99BC;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">이력서</a><a href="dashboard.html" style="color:#9E99BC;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">제휴점 대시보드</a><a href="mailto:jiuk2038@gmail.com" style="background:#3182F6;color:#fff;text-decoration:none;font-weight:700;padding:8px 15px;border-radius:999px;margin-left:4px;white-space:nowrap">✉️ 지원 문의</a></div>
+    <a href="index.html" style="font-weight:800;font-size:17px;color:#EDEBFA;text-decoration:none;letter-spacing:-.02em;white-space:nowrap">JIUK<span style="color:#F50B52">.</span>YOON</a>
+    <div style="display:flex;gap:2px;align-items:center;font-size:14.5px;flex-wrap:wrap;justify-content:flex-end"><a href="index.html" style="color:#9E99BC;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">Home</a><a href="portfolio.html" style="color:#fff;text-decoration:none;font-weight:800;padding:8px 12px;border-radius:10px;background:rgba(245,11,82,.18)">Portfolio</a><a href="resume.html" style="color:#9E99BC;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">이력서</a><a href="dashboard.html" style="color:#9E99BC;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">제휴점 대시보드</a><a href="mailto:jiuk2038@gmail.com" style="background:#F50B52;color:#fff;text-decoration:none;font-weight:700;padding:8px 15px;border-radius:999px;margin-left:4px;white-space:nowrap">✉️ 지원 문의</a></div>
   </div>
 </nav>
 
