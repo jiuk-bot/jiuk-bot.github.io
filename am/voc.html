@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>제휴점 현장 VOC · 시장·경쟁사 분석 대시보드 (데모) · 윤지욱</title>
-<meta name="description" content="영업 현장·CS·설문·리뷰에서 제휴점 VOC를 자동 수집하고, 문제그룹 우선순위화 + 시장·경쟁사 분석까지 한 화면에서 보는 Sales & Operations Manager용 대시보드 데모 (가상 데이터).">
+<title>여기어때 앱 리뷰 VOC · 경쟁사 분석 (실시간 수집) · 윤지욱</title>
+<meta name="description" content="여기어때 및 경쟁 숙박·여행 앱의 App Store 리뷰를 실시간으로 수집해 카테고리·감정·심각도로 자동 분류하고, 주요 불만(VOC)과 경쟁사 리뷰를 비교 분석하는 대시보드. 실데이터.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
@@ -13,7 +13,7 @@
   --accent:#F4295B; --accent-2:#FF6B8A; --accent-ink:#fff; --accent-soft:#FFF0F4;
   --ink:#17191C; --ink-2:#44474B; --ink-3:#6B7075; --ink-4:#9AA0A6;
   --line:#E6E8EB; --line-2:#EEF0F2; --bg:#F7F8FA; --panel:#FFFFFF;
-  --s1:#C0392B; --s2:#E67E22; --s3:#E0A800; --s4:#5B9BD5; --unknown:#9AA0A6;
+  --s1:#C0392B; --s2:#E67E22; --s3:#E0A800; --s4:#5B9BD5;
   --ok:#1E7A42; --okbg:#E8F7EE;
   --radius:14px; --shadow:0 1px 2px rgba(16,24,40,.04),0 4px 16px -8px rgba(16,24,40,.10);
   --font:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo",sans-serif;
@@ -57,7 +57,7 @@ a{color:inherit}
 @keyframes spin{to{transform:rotate(360deg)}}
 .content{padding:24px 30px 70px;max-width:1360px;width:100%}
 
-.disclaimer{background:var(--accent-soft);border:1px solid #F7C6D4;color:#9B2246;border-radius:10px;padding:9px 13px;font-size:12px;margin-bottom:18px;display:flex;gap:8px;align-items:center}
+.disclaimer{background:#EEF4FF;border:1px solid #C9DAF8;color:#2B4B8F;border-radius:10px;padding:9px 13px;font-size:12px;margin-bottom:18px;display:flex;gap:8px;align-items:flex-start;line-height:1.5}
 
 .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:22px}
 .kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:15px 16px;box-shadow:var(--shadow)}
@@ -69,17 +69,12 @@ a{color:inherit}
 
 .grid{display:grid;gap:16px}
 .g2{grid-template-columns:1fr 1fr}
-.g3{grid-template-columns:repeat(3,1fr)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
 .card h3{margin:0 0 3px;font-size:14.5px;font-weight:800}
 .card .cap{font-size:11px;color:var(--ink-4);margin-bottom:12px}
 .chart{width:100%;height:290px}
-.chart.sm{height:240px}
 .mt16{margin-top:16px}
 
-.seg{display:inline-flex;background:var(--line-2);border-radius:9px;padding:3px;gap:2px}
-.seg button{all:unset;cursor:pointer;font-size:12px;font-weight:700;color:var(--ink-3);padding:5px 12px;border-radius:7px}
-.seg button.active{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .row-between{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
 
 table{width:100%;border-collapse:collapse;font-size:13px}
@@ -88,17 +83,18 @@ th{font-size:11px;letter-spacing:.03em;color:var(--ink-3);font-weight:700;text-t
 tbody tr:hover{background:#FCFCFD}
 .tbl-wrap{max-height:640px;overflow:auto;border:1px solid var(--line);border-radius:12px}
 td .q{color:var(--ink);font-weight:600}
-td .rq{color:var(--accent);font-size:12px;margin-top:3px}
+td .qc{color:var(--ink-2);font-size:12.5px;margin-top:3px;line-height:1.5}
 
 .badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
 .sev{color:#fff}
 .sev.S1{background:var(--s1)} .sev.S2{background:var(--s2)} .sev.S3{background:var(--s3);color:#4a3b00}
 .sev.S4{background:var(--s4)}
 .tag{background:var(--line-2);color:var(--ink-2)}
-.tag.ch{background:#EEF2FF;color:#3B4BA0}
+.tag.cat{background:#EEF2FF;color:#3B4BA0}
 .tag.pos{background:var(--okbg);color:var(--ok)}
 .tag.neg{background:#FDECEA;color:#B23A2E}
-.tag.req{background:var(--accent-soft);color:#9B2246}
+.tag.neu{background:#F1F3F6;color:#6B7075}
+.stars{color:#E0A800;font-size:12px;letter-spacing:1px}
 
 .filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
 .filters select,.filters input{font-family:inherit;font-size:12.5px;font-weight:600;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
@@ -111,8 +107,7 @@ td .rq{color:var(--accent);font-size:12px;margin-top:3px}
 .pcard:hover{border-color:var(--accent-2);transform:translateY(-2px);box-shadow:0 8px 24px -12px rgba(16,24,40,.22)}
 .pcard .rank{position:absolute;top:0;right:0;background:#141518;color:#fff;font-size:11px;font-weight:800;padding:4px 11px;border-bottom-left-radius:10px}
 .pcard h4{margin:0 0 2px;font-size:16px;font-weight:800;letter-spacing:-.01em;padding-right:52px}
-.pcard .cid{font-size:11px;color:var(--ink-4);font-weight:700}
-.pcard .def{font-size:12.5px;color:var(--ink-2);margin:8px 0 12px;line-height:1.5;min-height:38px}
+.pcard .def{font-size:12.5px;color:var(--ink-2);margin:8px 0 12px;line-height:1.5;min-height:34px}
 .pcard .stats{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink-3);border-top:1px solid var(--line-2);padding-top:11px}
 .pcard .stats b{color:var(--ink);font-weight:800;font-size:14px}
 .pscore{display:flex;align-items:center;gap:7px;margin-top:11px}
@@ -123,15 +118,6 @@ td .rq{color:var(--accent);font-size:12px;margin-top:3px}
 .cmp-table td .co{font-weight:800}
 .cmp-table .us{background:var(--accent-soft)}
 .cmp-table .us td:first-child{color:#9B2246;font-weight:900}
-.timeline{position:relative;padding-left:20px}
-.timeline::before{content:"";position:absolute;left:5px;top:4px;bottom:4px;width:2px;background:var(--line)}
-.tl-item{position:relative;padding:0 0 16px 14px}
-.tl-item::before{content:"";position:absolute;left:-18px;top:5px;width:10px;height:10px;border-radius:99px;background:var(--accent);border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
-.tl-item .d{font-size:11px;color:var(--ink-4);font-weight:700}
-.tl-item .t{font-weight:800;font-size:13.5px;margin:1px 0 2px}
-.tl-item .x{font-size:12.5px;color:var(--ink-2)}
-.gapcard{border-left:3px solid var(--accent)}
-.gapcard .op{margin-top:8px;padding:9px 12px;background:var(--accent-soft);border-radius:9px;font-size:12.5px;color:#9B2246;font-weight:600}
 
 .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
 .step{position:relative;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-right:8px}
@@ -154,9 +140,12 @@ ul.clean li{margin:4px 0;font-size:13px;color:var(--ink-2)}
 .dsec{margin-bottom:20px}
 .dsec h4{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-3);margin:0 0 8px}
 .voc-q{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:12px 14px;margin-bottom:10px}
-.voc-q .meta{font-size:11px;color:var(--ink-4);font-weight:700;margin-bottom:5px;display:flex;gap:8px;flex-wrap:wrap}
+.voc-q .meta{font-size:11px;color:var(--ink-4);font-weight:700;margin-bottom:5px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .voc-q .qt{font-size:13.5px;color:var(--ink);line-height:1.5}
-.voc-q .rq2{font-size:12px;color:var(--accent);margin-top:6px;font-weight:600}
+
+.loading{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 20px;color:var(--ink-3);gap:14px}
+.spinner{width:34px;height:34px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:99px;animation:spin .8s linear infinite}
+.errbox{background:#FDECEA;border:1px solid #F5C6C0;color:#B23A2E;border-radius:12px;padding:16px 18px;font-size:13px;line-height:1.6}
 
 .toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:#141518;color:#fff;font-size:13px;font-weight:700;padding:12px 20px;border-radius:999px;box-shadow:0 10px 30px -8px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.25s;z-index:80;display:flex;align-items:center;gap:9px}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -165,7 +154,7 @@ ul.clean li{margin:4px 0;font-size:13px;color:var(--ink-2)}
 @media(max-width:920px){
   .sidebar{display:none}
   .kpis{grid-template-columns:repeat(2,1fr)}
-  .g2,.g3,.pcards{grid-template-columns:1fr}
+  .g2,.pcards{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr;gap:8px}
   .step{margin-right:0}
 }
@@ -177,32 +166,32 @@ ul.clean li{margin:4px 0;font-size:13px;color:var(--ink-2)}
     <a class="back-home" href="index.html">← 지원 포트폴리오 홈</a>
     <div class="brand">
       <div class="mark">여</div>
-      <div><div class="t">현장 VOC · 시장분석</div><div class="s">여기어때 · 제휴점 New Business</div></div>
+      <div><div class="t">앱 리뷰 VOC · 경쟁사</div><div class="s">App Store 실시간 수집</div></div>
     </div>
     <div class="nav" id="nav">
-      <div class="grp">현장 데이터</div>
+      <div class="grp">사용자 VOC</div>
       <button data-s="overview" class="active"><span class="ic">▣</span>수집 현황 개요</button>
-      <button data-s="discovery"><span class="ic">◆</span>현장 VOC 문제그룹</button>
-      <button data-s="explorer"><span class="ic">▤</span>VOC 상세 조회</button>
+      <button data-s="discovery"><span class="ic">◆</span>주요 불만(VOC) 클러스터</button>
+      <button data-s="explorer"><span class="ic">▤</span>리뷰 상세 조회</button>
       <div class="grp">시장 인텔리전스</div>
-      <button data-s="competitor"><span class="ic">⚔</span>시장·경쟁사 분석</button>
+      <button data-s="competitor"><span class="ic">⚔</span>시장·경쟁사 리뷰 비교</button>
       <div class="nav-bottom">
         <button data-s="method"><span class="ic">⚙</span>수집·분석 기준</button>
       </div>
     </div>
-    <div class="side-note">영업 미팅·CS·파트너 설문·공개 리뷰에서 VOC를 자동 수집→정제→분류→우선순위화하는 흐름을 보여주는 <b>포트폴리오 데모</b>입니다. 모든 수치·업체는 <b>가상 데이터</b>입니다.</div>
+    <div class="side-note">여기어때 iOS 앱의 <b>App Store 공개 리뷰를 실시간 수집</b>해 규칙 기반으로 분류·분석합니다. 경쟁사 탭에서는 야놀자·아고다·에어비앤비·트립닷컴 리뷰를 함께 비교합니다. <b>실데이터</b>.</div>
   </aside>
 
   <div class="main">
     <div class="topbar">
       <div><h1 id="pageTitle">수집 현황 개요</h1><div class="sub" id="pageSub"></div></div>
       <div class="right">
-        <button id="refreshBtn" class="refresh-btn" title="새 VOC를 수집해 갱신 (데모)">
-          <span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></span><span class="tx">최신 VOC 수집</span></button>
+        <button id="refreshBtn" class="refresh-btn" title="App Store 최신 리뷰를 다시 수집">
+          <span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></span><span class="tx">최신 리뷰 수집</span></button>
         <div class="meta" id="topMeta"></div>
       </div>
     </div>
-    <div class="content" id="content"></div>
+    <div class="content" id="content"><div class="loading"><div class="spinner"></div><div>App Store에서 여기어때 리뷰를 수집하는 중…</div></div></div>
   </div>
 </div>
 
@@ -212,407 +201,361 @@ ul.clean li{margin:4px 0;font-size:13px;color:var(--ink-2)}
 
 <script>
 /* ============================================================
-   여기어때 제휴점 현장 VOC · 시장·경쟁사 분석 대시보드 (데모)
-   모든 데이터는 포트폴리오용 가상 데이터입니다.
+   여기어때 앱 리뷰 VOC · 경쟁사 분석 — 실데이터
+   소스: Apple App Store 고객 리뷰 RSS (공개, CORS 허용)
+   분류: 규칙(키워드) 기반 — 공개 정적 사이트라 LLM 키 미포함
    ============================================================ */
-
-const CH = ['영업 미팅','제휴점 CS','파트너 설문','공개 리뷰'];          // 수집 채널
-const PT = ['호텔·리조트','펜션·풀빌라','모텔·중소호텔','게스트하우스','레저·액티비티','다이닝'];
-const CAT = ['광고 성과','정산·수수료','입점·온보딩','리뷰·평점','노출·랭킹','경쟁사 비교','데이터·리포트','CS 응대','지역 수요'];
-
-/* ---- 문제그룹 (우선순위 스코어 = 빈도 A·임팩트 B·최근성 C 가중합) ---- */
-const GROUPS = [
- {id:'PG-01',name:'광고비 대비 예약 효과 체감 부족',cat:'광고 성과',sev:'S2',
-  def:'광고를 집행해도 예약 전환·매출 기여가 눈에 안 보인다는 불만. 성과 데이터가 제휴점에 전달되지 않는 점과 결합.',
-  count:58,d30:21,A:.95,B:.82,C:.78,
-  facts:['"광고 켜도 예약이 얼마나 늘었는지 모르겠다" 문구가 가장 빈번','성과 리포트를 요청하는 VOC가 동반 상승'],
-  causes:['전환 기여 측정/리포트 부재(추정)','상단 노출≠예약이라는 기대 격차(추정)'],
-  actions:['제휴점용 성과 대시보드 제공(노출→예약 퍼널)','영업 QBR 때 ROI 근거 자료 표준화','광고상품별 예상 예약 시뮬레이터 제공'],
-  rep:[['B2','제휴점 CS','광고비는 나가는데 예약이 늘었는지 체감이 안 돼요. 리포트 좀 받을 수 있나요?','성과 리포트 제공'],
-       ['B2','영업 미팅','상단에 걸리는 건 좋은데 실제 예약으로 이어지는지 숫자로 보여주세요.','전환 데이터 투명화'],
-       ['B3','파트너 설문','경쟁사는 월 성과표를 주는데 여기어때는 왜 없나요.','정기 리포트 도입']]},
- {id:'PG-02',name:'정산 주기·수수료 불만',cat:'정산·수수료',sev:'S1',
-  def:'정산이 느리고 수수료가 경쟁사 대비 높다는 인식. 이탈 의사와 가장 강하게 결합되는 그룹.',
-  count:46,d30:19,A:.86,B:.95,C:.72,
-  facts:['"수수료" 언급 VOC의 40%가 경쟁사와 직접 비교','정산 지연 문의가 월말에 집중'],
-  causes:['정산 주기 체감 길다(추정)','수수료 구조 설명 부족으로 체감 과대(추정)'],
-  actions:['정산 주기 단축 옵션(빠른정산) 안내','수수료 대비 제공가치 1p 세일즈 자료','이탈 징후 제휴점 리텐션 콜 우선 배정'],
-  rep:[['S1','제휴점 CS','정산이 너무 늦어요. 야놀자는 더 빨리 주던데요.','정산 주기 단축'],
-       ['S2','영업 미팅','수수료가 부담돼서 재계약 고민 중입니다.','수수료 구조 재협의'],
-       ['S1','공개 리뷰','사장님 입장에서 수수료 떼고 나면 남는 게 없네요.','수수료 투명화']]},
- {id:'PG-03',name:'신규 입점·온보딩 절차 복잡',cat:'입점·온보딩',sev:'S2',
-  def:'신규 제휴점 입점 시 서류·사진·객실 등록 과정이 복잡하고 오래 걸림. New Business 전환율에 직접 영향.',
-  count:39,d30:16,A:.80,B:.74,C:.80,
-  facts:['입점 문의 후 첫 노출까지 소요일에 대한 불만','사진/객실정보 등록 반려 재요청이 반복'],
-  causes:['등록 항목 과다·가이드 부족(추정)','심사 커뮤니케이션 지연(추정)'],
-  actions:['온보딩 체크리스트·샘플 제공','입점 전담 온보딩 매니저 배정','셀프 등록 UX 간소화 피드백 전달'],
-  rep:[['S2','영업 미팅','입점하려는데 등록할 게 너무 많아서 중간에 포기할 뻔했어요.','온보딩 간소화'],
-       ['S3','제휴점 CS','사진 올렸는데 자꾸 반려돼서 언제 노출되는지 모르겠어요.','심사 기준 명확화'],
-       ['S2','파트너 설문','처음 입점할 때 도와주는 담당자가 있었으면.','전담 온보딩']]},
- {id:'PG-04',name:'성수기 노출 경쟁·비용 급등',cat:'노출·랭킹',sev:'S2',
-  def:'성수기 상단 노출 광고 단가가 급등해 중소 제휴점이 밀려난다는 불만.',
-  count:33,d30:14,A:.74,B:.70,C:.76,
-  facts:['성수기 직전 "노출이 안 된다" VOC 급증','소형 제휴점의 광고 이탈과 동반'],
-  causes:['경매형 노출의 성수기 단가 급등(추정)','예산 가이드 부재(추정)'],
-  actions:['성수기 예산/입찰 가이드 선제 발송','중소 제휴점용 보장형 노출 상품 검토 제안','비수기 리텐션 패키지 설계'],
-  rep:[['S2','영업 미팅','성수기엔 큰 업체만 위에 뜨고 저흰 안 보여요.','중소 노출 보장'],
-       ['S3','제휴점 CS','갑자기 광고비가 두 배가 됐는데 설명이 없네요.','단가 안내 강화']]},
- {id:'PG-05',name:'악성 리뷰·평점 관리 요구',cat:'리뷰·평점',sev:'S3',
-  def:'허위/악성 리뷰 대응과 평점 노출 로직에 대한 불만 및 관리 도구 요구.',
-  count:28,d30:9,A:.68,B:.62,C:.58,
-  facts:['"리뷰 삭제/대응" 요청이 반복','평점 산정 방식 문의 동반'],
-  causes:['악성 리뷰 신고 처리 체감 느림(추정)','평점 로직 불투명(추정)'],
-  actions:['리뷰 신고 처리 SLA 안내','제휴점 리뷰 응답 기능 가이드','평점 산정 기준 FAQ 제공'],
-  rep:[['S3','제휴점 CS','경쟁 업소가 악의적으로 별점 테러를 하는데 대응이 안 돼요.','악성 리뷰 처리'],
-       ['S4','파트너 설문','리뷰에 사장님이 답글 달 수 있으면 좋겠어요.','답글 기능']]},
- {id:'PG-06',name:'경쟁사 이탈 압박(야놀자·네이버)',cat:'경쟁사 비교',sev:'S1',
-  def:'경쟁사가 더 낮은 수수료·더 나은 조건을 제시해 재계약을 망설이는 제휴점 그룹. 리텐션 최우선.',
-  count:24,d30:12,A:.64,B:.90,C:.82,
-  facts:['재계약 시점 제휴점에서 집중 발생','PG-02(수수료)와 강하게 연결'],
-  causes:['경쟁사 프로모션 공세(모니터링 필요)','차별적 가치 전달 부족(추정)'],
-  actions:['재계약 90일 전 리텐션 플레이북 가동','경쟁사 대비 가치 비교표 영업 배포','핵심 제휴점 전담 AM 지정'],
-  rep:[['S1','영업 미팅','야놀자에서 첫 3개월 수수료 할인 제안이 왔어요.','경쟁 대응 조건'],
-       ['S2','제휴점 CS','네이버 예약도 같이 쓰는데 거긴 노출이 더 되는 느낌이에요.','노출 경쟁력']]},
- {id:'PG-07',name:'제휴점 성과 데이터·리포트 부족',cat:'데이터·리포트',sev:'S3',
-  def:'제휴점이 자기 노출·예약·리뷰 성과를 직접 볼 수 있는 데이터 제공이 부족하다는 요구.',
-  count:22,d30:8,A:.60,B:.58,C:.60,
-  facts:['PG-01과 동반 상승','"대시보드/통계" 키워드 증가'],
-  causes:['셀프서브 리포트 미제공(추정)'],
-  actions:['제휴점 셀프 대시보드 제공','주간 성과 요약 자동 발송','영업용 성과 브리핑 템플릿화'],
-  rep:[['S3','파트너 설문','내 숙소가 얼마나 노출되는지 숫자로 보고 싶어요.','셀프 리포트'],
-       ['S4','제휴점 CS','월별 예약 추이를 좀 받을 수 있을까요?','정기 통계']]},
- {id:'PG-08',name:'CS 응대 지연',cat:'CS 응대',sev:'S2',
-  def:'제휴점 문의에 대한 응대·해결이 느리다는 불만. 전 카테고리 불만을 증폭시키는 요인.',
-  count:19,d30:7,A:.56,B:.66,C:.55,
-  facts:['정산·입점 문의에서 "답이 없다" 동반','응대 지연이 이탈 의사로 연결'],
-  causes:['제휴점 전용 응대 채널 혼선(추정)'],
-  actions:['제휴점 전용 CS 라인 분리','우선순위 티켓팅(S1 제휴점)','영업-CS 핸드오프 기준 정립'],
-  rep:[['S2','제휴점 CS','문의 넣은 지 3일째인데 답이 없어요.','응대 속도'],
-       ['S3','영업 미팅','담당자가 자꾸 바뀌어서 설명을 처음부터 다시 해요.','담당 일원화']]},
- {id:'PG-09',name:'비수도권·소도시 수요 부족',cat:'지역 수요',sev:'S3',
-  def:'지방 소도시 제휴점의 노출·예약이 적어 광고 효율이 낮다는 불만.',
-  count:15,d30:5,A:.48,B:.52,C:.46,
-  facts:['비수도권 제휴점에서 집중','"예약이 안 들어온다" 반복'],
-  causes:['지역 수요 자체의 계절·규모 한계(추정)'],
-  actions:['지역 특화 기획전·로컬 캠페인 제안','수요 데이터 기반 현실적 기대치 설정','비수기 지역 프로모션 설계'],
-  rep:[['S3','영업 미팅','지방이라 그런지 광고해도 예약이 거의 없어요.','지역 수요 개선'],
-       ['S4','파트너 설문','우리 지역 손님을 더 끌어올 방법이 있을까요?','로컬 마케팅']]},
+const APPS=[
+  {name:'여기어때', id:884043462, us:true},
+  {name:'야놀자(NOL)', id:436731843},
+  {name:'아고다', id:440676901},
+  {name:'에어비앤비', id:401626263},
+  {name:'트립닷컴', id:681752345},
 ];
+const MAIN=APPS[0];
+const RSS=(id,p)=>`https://itunes.apple.com/kr/rss/customerreviews/page=${p}/id=${id}/sortby=mostrecent/json`;
 
-/* ---- 경쟁사 (가정 데이터) ---- */
-const COMPETITORS = [
- {name:'여기어때 (자사)',us:true, pos:'숙박+레저 통합', fee:'중', settle:'표준', product:'플러스광고·특가·추천', strength:'숙박+액티비티 교차판매', weak:'제휴점 성과 투명성'},
- {name:'야놀자', pos:'숙박 1위 규모', fee:'중~높', settle:'보통', product:'상단노출·쿠폰', strength:'브랜드 인지·트래픽', weak:'수수료 민감 제휴점 이탈 여지'},
- {name:'네이버 예약', pos:'검색 연동', fee:'낮', settle:'빠름', product:'플레이스 광고', strength:'검색 유입·낮은 수수료', weak:'전용 숙박 큐레이션 약함'},
- {name:'에어비앤비', pos:'독채·스테이', fee:'중', settle:'보통', product:'노출 우선순위', strength:'독채/풀빌라 강세', weak:'국내 모텔·중소호텔 약함'},
- {name:'캐치테이블', pos:'다이닝 예약', fee:'중', settle:'보통', product:'상단노출·웨이팅', strength:'다이닝 제휴 밀도', weak:'숙박·레저 커버 없음'},
-];
-const MOVES = [
- {date:'T-6일', who:'야놀자', title:'신규 제휴점 첫 3개월 수수료 할인 프로모션', x:'중소 숙박 대상 공세. 재계약 임박 제휴점에서 비교 VOC 증가(PG-06).', impact:'high'},
- {date:'T-12일', who:'네이버 예약', title:'플레이스 예약 광고 노출 영역 확대', x:'검색 유입 기반 저수수료 포지셔닝 강화. 노출 비교 문의 유발.', impact:'mid'},
- {date:'T-20일', who:'에어비앤비', title:'국내 독채·풀빌라 카테고리 마케팅 강화', x:'스테이폴리오형 프리미엄 독채 제휴점과 경쟁 접점.', impact:'mid'},
- {date:'T-27일', who:'캐치테이블', title:'다이닝 제휴점 대상 리뷰 관리 도구 출시', x:'리뷰 관리 요구(PG-05)에 대한 경쟁사 선제 대응 사례.', impact:'low'},
-];
-const GAPS = [
- {title:'성과 투명성 = 리텐션 레버', ins:'PG-01·PG-07(성과 데이터 부족)이 상위권. 경쟁사도 아직 제휴점 성과 리포트가 표준화되어 있지 않음.', op:'기회 — "제휴점 성과 대시보드"를 온보딩·재계약의 차별화 포인트로 선점'},
- {title:'수수료 방어는 가치 전달로', ins:'PG-02·PG-06의 이탈 압박은 수수료 숫자보다 "받는 가치가 안 보임"이 핵심.', op:'기회 — 수수료 대비 예약 기여를 수치로 보여주는 세일즈 자료 표준화'},
- {title:'온보딩 속도 = New Business 전환율', ins:'PG-03 입점 복잡도가 신규 전환을 막음. 전담 온보딩이 있는 경쟁사 대비 열위.', op:'기회 — 전담 온보딩 매니저 + 체크리스트로 입점 리드타임 단축'},
-];
-
-/* ---- 탐색기 원천 VOC (대표 + 자동 생성 혼합) ---- */
-const REGIONS=['서울','경기','부산','제주','강원','경북','전남','충남','인천'];
-function buildExplorer(){
-  const rows=[];
-  // 문제그룹 대표 VOC를 탐색기에도 반영
-  GROUPS.forEach(g=>g.rep.forEach((r,i)=>{
-    rows.push({sev:r[0],ch:r[1],cat:g.cat,q:r[2],rq:r[3],pt:PT[(i)%PT.length],region:REGIONS[(g.count+i)%REGIONS.length],dayAgo:(i*7+3)%85});
-  }));
-  // 시드 기반 추가 VOC (재현 가능)
-  const seeds=[
-   ['S3','공개 리뷰','리뷰·평점','객실 사진이랑 실제가 달라서 손님 컴플레인이 왔어요.','사진 검수'],
-   ['S2','제휴점 CS','광고 세팅을 어떻게 하는지 설명이 어려워요.','상품 교육'],
-   ['S4','파트너 설문','앱 관리자 화면이 좀 더 쉬웠으면 해요.','관리자 UX'],
-   ['S2','영업 미팅','특가 넣으라고 해서 넣었는데 마진이 안 남아요.','특가 설계 지원'],
-   ['S3','제휴점 CS','예약 취소 수수료 정책이 손님이랑 분쟁이 돼요.','취소 정책'],
-   ['S2','공개 리뷰','성수기엔 전화 연결이 안 돼요.','성수기 CS'],
-   ['S3','파트너 설문','주변 경쟁 숙소 가격을 참고할 수 있으면 좋겠어요.','시세 인사이트'],
-   ['S4','영업 미팅','쿠폰 정산이 어떻게 되는지 헷갈려요.','쿠폰 정산 안내'],
-   ['S2','제휴점 CS','신규 오픈인데 노출이 전혀 안 돼요.','신규 노출 부스트'],
-   ['S3','공개 리뷰','레저 상품도 같이 팔고 싶은데 등록이 복잡해요.','레저 등록 간소화'],
-   ['S2','영업 미팅','경쟁사는 전담 매니저가 붙던데요.','전담 AM'],
-   ['S3','파트너 설문','월말 정산 내역이 한눈에 안 보여요.','정산 리포트'],
-   ['S4','제휴점 CS','사진 등록 용량 제한이 불편해요.','등록 편의'],
-   ['S2','공개 리뷰','광고 끄니까 예약이 뚝 끊겨요. 의존이 커요.','오가닉 노출'],
-   ['S3','영업 미팅','지방이라 평일 예약이 거의 없어요.','평일 수요'],
-   ['S2','제휴점 CS','정산일이 주말이면 하루 더 밀려요.','정산 일정'],
-   ['S3','파트너 설문','리뷰 답글을 사장님이 직접 달고 싶어요.','답글 기능'],
-   ['S4','영업 미팅','광고 리포트를 PDF로 받을 수 있나요?','리포트 양식'],
-   ['S2','공개 리뷰','성수기 단가가 너무 올라서 포기했어요.','단가 가이드'],
-   ['S3','제휴점 CS','객실 타입별로 노출을 조정하고 싶어요.','노출 제어'],
-  ];
-  seeds.forEach((s,i)=>rows.push({sev:s[0],ch:s[1],cat:s[2],q:s[3],rq:s[4],pt:PT[i%PT.length],region:REGIONS[i%REGIONS.length],dayAgo:(i*4+2)%88}));
-  return rows;
+function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+async function fetchApp(id,pages){
+  const reqs=[];
+  for(let p=1;p<=pages;p++) reqs.push(
+    fetch(RSS(id,p)).then(r=>r.ok?r.json():null).catch(()=>null)
+  );
+  const results=await Promise.all(reqs);
+  const out=[];
+  results.forEach(d=>{
+    if(!d||!d.feed||!d.feed.entry) return;
+    const arr=Array.isArray(d.feed.entry)?d.feed.entry:[d.feed.entry];
+    arr.forEach(e=>{
+      if(!e.author||!e['im:rating']) return;
+      out.push({
+        rating:+e['im:rating'].label,
+        title:e.title?e.title.label:'',
+        content:e.content?e.content.label:'',
+        version:e['im:version']?e['im:version'].label:'',
+        date:e.updated?e.updated.label.slice(0,10):'',
+        votes:e['im:voteCount']?+e['im:voteCount'].label:0,
+        id:e.id?e.id.label:Math.random()+'',
+      });
+    });
+  });
+  // 중복 제거
+  const seen=new Set(); return out.filter(r=>{if(seen.has(r.id))return false;seen.add(r.id);return true;});
 }
-let EXPLORER = buildExplorer();
 
-/* ---- 집계 ---- */
+/* ---- 분류 규칙 ---- */
+const CATS=[
+  {k:'앱 오류·성능', kw:['오류','버그','튕','먹통','느리','멈춤','멈춰','로딩','로그인','접속','강제종료','실행','깔끔','업데이트후','안됨','안돼','안 됨','먹통']},
+  {k:'취소·환불', kw:['취소','환불','위약','노쇼','반환','취소수수료','환불이','환불을']},
+  {k:'예약·결제', kw:['예약','결제','카드','입금','결제가','주문','예약이','예약을','중복결제']},
+  {k:'쿠폰·가격', kw:['쿠폰','할인','가격','비싸','최저가','적립','포인트','요금','바가지','가성비','더 싸']},
+  {k:'숙소정보·시설', kw:['사진','실제','허위','과장','청결','시설','벌레','냄새','더럽','다르','달라','정보가']},
+  {k:'광고·알림', kw:['광고','푸시','알림','스팸','도배','푸쉬']},
+  {k:'고객센터·CS', kw:['상담','고객센터','문의','연결','응대','전화','답변','고객센타']},
+  {k:'UI·사용성', kw:['불편','화면','사용','찾기','검색','복잡','어렵','버튼','글씨']},
+];
+function classify(t){ for(const c of CATS){ if(c.kw.some(w=>t.includes(w))) return c.k; } return '기타'; }
+const CRIT=['환불','결제','취소','오류','먹통','사기','해킹','도용','중복결제','강제종료'];
+function severity(r,t){ if(r<=1 && CRIT.some(w=>t.includes(w))) return 'S1'; if(r<=2) return 'S2'; if(r===3) return 'S3'; return 'S4'; }
+function sentiment(r){ return r>=4?'긍정':r===3?'중립':'불만'; }
 const SEV_W={S1:3,S2:2,S3:1,S4:.5};
-function iso(dayAgo){const d=new Date();d.setDate(d.getDate()-dayAgo);return d.toISOString().slice(0,10);}
-function fmtDate(dayAgo){const d=new Date();d.setDate(d.getDate()-dayAgo);return `${d.getMonth()+1}/${d.getDate()}`;}
-function score(g){return Math.round((g.A*0.45+g.B*0.40+g.C*0.15)*100);}
 const SEV_LABEL={S1:'매우 심각',S2:'심각',S3:'보통',S4:'경미'};
+const ALLCATS=CATS.map(c=>c.k).concat('기타');
 
-let STATE={total_raw:1840, extra:0};
-function overviewStats(){
-  const valid = EXPLORER.length;
-  const byCat={}; CAT.forEach(c=>byCat[c]=0);
-  const byCh={}; CH.forEach(c=>byCh[c]=0);
-  const bySev={S1:0,S2:0,S3:0,S4:0};
-  EXPLORER.forEach(r=>{byCat[r.cat]=(byCat[r.cat]||0)+1;byCh[r.ch]=(byCh[r.ch]||0)+1;bySev[r.sev]++;});
-  return {valid,byCat,byCh,bySev};
+function analyze(reviews){
+  return reviews.map(r=>{
+    const t=(r.title+' '+r.content);
+    return {...r, cat:classify(t), sev:severity(r.rating,t), sent:sentiment(r.rating)};
+  });
 }
 
-/* ============================ 렌더 ============================ */
-const C=document.getElementById('content');
+/* ---- 상태 ---- */
+let REV=[];            // 여기어때 분석된 리뷰
+let COMP=null;         // 경쟁사 분석 결과 캐시
 const charts=[];
 function clearCharts(){charts.forEach(c=>{try{c.dispose()}catch(e){}});charts.length=0;}
-function mkChart(el,opt){const c=echarts.init(el);c.setOption(opt);charts.push(c);return c;}
-const palette=['#F4295B','#FF6B8A','#E67E22','#E0A800','#5B9BD5','#8E7CC3','#1E7A42','#9AA0A6','#44474B'];
+function mkChart(el,opt){if(!el)return;const c=echarts.init(el);c.setOption(opt);charts.push(c);return c;}
+const palette=['#F4295B','#FF6B8A','#E67E22','#E0A800','#5B9BD5','#8E7CC3','#1E7A42','#9AA0A6','#44474B','#C0392B'];
+const C=document.getElementById('content');
 
 const TITLES={
- overview:['수집 현황 개요','영업·CS·설문·리뷰 4개 채널에서 자동 수집한 제휴점 VOC 현황'],
- discovery:['현장 VOC 문제그룹','빈도·임팩트·최근성으로 우선순위화한 제휴점 핵심 문제'],
- explorer:['VOC 상세 조회','개별 VOC를 채널·유형·카테고리·심각도로 필터링'],
- competitor:['시장·경쟁사 분석','경쟁 포지셔닝·동향 모니터링과 VOC 결합 기회 발굴'],
- method:['수집·분석 기준','VOC 자동 수집 → 정제 → 분류·클러스터 → 우선순위 파이프라인'],
+ overview:['수집 현황 개요','여기어때 App Store 리뷰 실시간 수집 · 별점·카테고리·추이'],
+ discovery:['주요 불만(VOC) 클러스터','불만 리뷰를 카테고리로 묶어 빈도·심각도·최근성으로 우선순위화'],
+ explorer:['리뷰 상세 조회','수집한 개별 리뷰를 별점·카테고리·감정으로 필터'],
+ competitor:['시장·경쟁사 리뷰 비교','여기어때 vs 야놀자·아고다·에어비앤비·트립닷컴 리뷰 비교'],
+ method:['수집·분석 기준','App Store RSS 수집 → 규칙 분류 → 클러스터 → 우선순위'],
 };
-
 function setActive(s){
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.s===s));
   document.getElementById('pageTitle').textContent=TITLES[s][0];
   document.getElementById('pageSub').textContent=TITLES[s][1];
 }
-
-function render(s){
-  clearCharts(); setActive(s);
+function render(s){ clearCharts(); setActive(s);
   ({overview:renderOverview,discovery:renderDiscovery,explorer:renderExplorer,competitor:renderCompetitor,method:renderMethod}[s])();
   window.scrollTo(0,0);
 }
+const disc='<div class="disclaimer">ℹ️ <div><b>실데이터</b> — Apple App Store 공개 리뷰 RSS에서 실시간 수집한 iOS 리뷰입니다(최근 리뷰 표본, 앱당 최대 500건). 분류는 <b>규칙(키워드) 기반</b>이며, 리뷰는 불만 작성 비중이 높은 편향이 있을 수 있습니다.</div></div>';
 
-const disc='<div class="disclaimer">⚠️ 포트폴리오 데모입니다. 영업 현장·CS·설문·공개 리뷰를 자동 수집하는 흐름을 재현했으며 모든 수치·제휴점·경쟁사 데이터는 <b>가상 데이터</b>입니다.</div>';
+/* ---- 공통 집계 ---- */
+function stats(reviews){
+  const byCat={},bySev={S1:0,S2:0,S3:0,S4:0},bySent={불만:0,중립:0,긍정:0};
+  ALLCATS.forEach(c=>byCat[c]=0);
+  let rsum=0;
+  reviews.forEach(r=>{byCat[r.cat]++;bySev[r.sev]++;bySent[r.sent]++;rsum+=r.rating;});
+  return {n:reviews.length,avg:reviews.length?rsum/reviews.length:0,byCat,bySev,bySent};
+}
+function daysAgo(dstr){ if(!dstr)return 999; return Math.floor((Date.now()-new Date(dstr).getTime())/864e5); }
+function clusters(reviews){
+  const neg=reviews.filter(r=>r.sent!=='긍정');
+  const by={}; ALLCATS.forEach(c=>by[c]={cat:c,items:[],sevw:0,recent:0});
+  neg.forEach(r=>{const g=by[r.cat];g.items.push(r);g.sevw+=SEV_W[r.sev];if(daysAgo(r.date)<=30)g.recent++;});
+  const arr=Object.values(by).filter(g=>g.items.length>0 && g.cat!=='기타');
+  const maxFreq=Math.max(...arr.map(g=>g.items.length),1);
+  arr.forEach(g=>{
+    g.freq=g.items.length;
+    g.A=g.freq/maxFreq;
+    g.B=(g.sevw/g.freq)/3;
+    g.C=g.recent/g.freq;
+    g.score=Math.round((g.A*0.45+g.B*0.40+g.C*0.15)*100);
+    g.items.sort((a,b)=> (daysAgo(a.date)-daysAgo(b.date)) || (b.votes-a.votes));
+  });
+  arr.sort((a,b)=>b.score-a.score);
+  return arr;
+}
 
+/* ---- 개요 ---- */
 function renderOverview(){
-  const st=overviewStats();
-  const totalGroupsSev = GROUPS.filter(g=>g.sev==='S1').length;
-  C.innerHTML = disc + `
+  const st=stats(REV);
+  const cls=clusters(REV);
+  const negShare=st.n?Math.round((st.bySent.불만/st.n)*100):0;
+  const latest=REV.map(r=>r.date).filter(Boolean).sort().slice(-1)[0]||'-';
+  const versions=[...new Set(REV.map(r=>r.version).filter(Boolean))].length;
+  C.innerHTML=disc+`
   <div class="kpis">
-    <div class="kpi accent"><div class="l">수집 VOC (원천)</div><div class="v" id="kRaw">${STATE.total_raw.toLocaleString()}</div><div class="d">4개 채널 누적</div></div>
-    <div class="kpi"><div class="l">유효 VOC</div><div class="v" id="kValid">${st.valid}</div><div class="d">스팸·중복 제거 후 분석</div></div>
-    <div class="kpi"><div class="l">문제그룹</div><div class="v">${GROUPS.length}<small>개</small></div><div class="d">클러스터링 결과</div></div>
-    <div class="kpi"><div class="l">최우선(S1)</div><div class="v" style="color:var(--s1)">${totalGroupsSev}<small>개</small></div><div class="d">즉시 대응 권고</div></div>
-    <div class="kpi"><div class="l">경쟁사 모니터링</div><div class="v">${COMPETITORS.length-1}<small>곳</small></div><div class="d">동향 ${MOVES.length}건 추적</div></div>
-    <div class="kpi"><div class="l">최근 30일 VOC</div><div class="v">${GROUPS.reduce((s,g)=>s+g.d30,0)}</div><div class="d">증가 추세</div></div>
+    <div class="kpi accent"><div class="l">수집 리뷰</div><div class="v">${st.n}<small>건</small></div><div class="d">iOS · 최근 표본</div></div>
+    <div class="kpi"><div class="l">평균 별점</div><div class="v">${st.avg.toFixed(2)}<small>/5</small></div><div class="d">수집 표본 기준</div></div>
+    <div class="kpi"><div class="l">불만(1~2점)</div><div class="v" style="color:var(--s1)">${negShare}<small>%</small></div><div class="d">${st.bySent.불만}건</div></div>
+    <div class="kpi"><div class="l">불만 클러스터</div><div class="v">${cls.length}<small>개</small></div><div class="d">카테고리 묶음</div></div>
+    <div class="kpi"><div class="l">최신 리뷰</div><div class="v" style="font-size:18px">${latest}</div><div class="d">가장 최근 수집일</div></div>
+    <div class="kpi"><div class="l">관측 버전</div><div class="v">${versions}<small>개</small></div><div class="d">앱 버전 분포</div></div>
   </div>
   <div class="grid g2">
-    <div class="card"><div class="row-between"><div><h3>일자별 VOC 수집 추이</h3><div class="cap">최근 60일 · 전체 vs 불만성 VOC</div></div></div><div class="chart" id="cTrend"></div></div>
-    <div class="card"><h3>수집 채널 분포</h3><div class="cap">어디서 VOC가 들어오는가</div><div class="chart" id="cCh"></div></div>
+    <div class="card"><h3>일자별 리뷰 추이</h3><div class="cap">수집 표본 기간 · 전체 vs 불만(1~2점)</div><div class="chart" id="cTrend"></div></div>
+    <div class="card"><h3>별점 분포</h3><div class="cap">1~5점 리뷰 수</div><div class="chart" id="cRate"></div></div>
   </div>
   <div class="grid g2 mt16">
-    <div class="card"><h3>카테고리 분포</h3><div class="cap">VOC 주제별 건수</div><div class="chart" id="cCat"></div></div>
-    <div class="card"><h3>심각도 분포</h3><div class="cap">S1(매우 심각) ~ S4(경미)</div><div class="chart" id="cSev"></div></div>
+    <div class="card"><h3>카테고리 분포</h3><div class="cap">규칙 기반 자동 분류</div><div class="chart" id="cCat"></div></div>
+    <div class="card"><h3>감정 분포</h3><div class="cap">별점 기반 (불만≤2 · 중립3 · 긍정≥4)</div><div class="chart" id="cSent"></div></div>
   </div>`;
 
-  // 추이 (60일) — 재현 가능한 의사난수
-  const days=60, dates=[],tot=[],neg=[];
-  let base=18;
-  for(let i=days-1;i>=0;i--){
-    const seed=(i*9301+49297)%233280/233280;
-    const wk=(new Date(Date.now()-i*864e5).getDay());
-    const weekend=(wk===5||wk===6)?1.25:1;
-    const v=Math.round((base+seed*10)*weekend);
-    dates.push(fmtDate(i)); tot.push(v); neg.push(Math.round(v*(0.52+seed*0.18)));
-    base+=0.12;
-  }
+  // 추이: 날짜 버킷
+  const byDate={}; REV.forEach(r=>{if(!r.date)return;byDate[r.date]=byDate[r.date]||{t:0,n:0};byDate[r.date].t++;if(r.sent==='불만')byDate[r.date].n++;});
+  const dates=Object.keys(byDate).sort();
   mkChart(document.getElementById('cTrend'),{
-    tooltip:{trigger:'axis'},legend:{data:['전체','불만성'],right:0,top:0,icon:'roundRect'},
+    tooltip:{trigger:'axis'},legend:{data:['전체','불만'],right:0,top:0,icon:'roundRect'},
     grid:{left:38,right:12,top:34,bottom:28},
-    xAxis:{type:'category',data:dates,axisLabel:{interval:9,color:'#9AA0A6'},axisLine:{lineStyle:{color:'#E6E8EB'}}},
+    xAxis:{type:'category',data:dates.map(d=>d.slice(5)),axisLabel:{interval:Math.max(0,Math.floor(dates.length/8)),color:'#9AA0A6'},axisLine:{lineStyle:{color:'#E6E8EB'}}},
     yAxis:{type:'value',axisLabel:{color:'#9AA0A6'},splitLine:{lineStyle:{color:'#F0F1F3'}}},
     series:[
-      {name:'전체',type:'line',smooth:true,data:tot,symbol:'none',areaStyle:{opacity:.08,color:'#F4295B'},lineStyle:{width:2.5,color:'#F4295B'},itemStyle:{color:'#F4295B'}},
-      {name:'불만성',type:'line',smooth:true,data:neg,symbol:'none',lineStyle:{width:2,color:'#E67E22'},itemStyle:{color:'#E67E22'}},
+      {name:'전체',type:'line',smooth:true,symbol:'none',data:dates.map(d=>byDate[d].t),areaStyle:{opacity:.08,color:'#F4295B'},lineStyle:{width:2.5,color:'#F4295B'},itemStyle:{color:'#F4295B'}},
+      {name:'불만',type:'line',smooth:true,symbol:'none',data:dates.map(d=>byDate[d].n),lineStyle:{width:2,color:'#E67E22'},itemStyle:{color:'#E67E22'}},
     ]});
-  mkChart(document.getElementById('cCh'),{
-    tooltip:{trigger:'item'},
-    series:[{type:'pie',radius:['45%','72%'],center:['50%','54%'],itemStyle:{borderColor:'#fff',borderWidth:2},
-      label:{formatter:'{b}\n{d}%',fontSize:11,color:'#44474B'},
-      data:CH.map((c,i)=>({name:c,value:st.byCh[c],itemStyle:{color:palette[i]}}))}]});
-  const catE=Object.entries(st.byCat).sort((a,b)=>b[1]-a[1]);
+  // 별점
+  const rc=[1,2,3,4,5].map(s=>REV.filter(r=>r.rating===s).length);
+  mkChart(document.getElementById('cRate'),{
+    tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},grid:{left:36,right:16,top:12,bottom:24},
+    xAxis:{type:'category',data:['1★','2★','3★','4★','5★'],axisLabel:{color:'#44474B',fontWeight:600}},
+    yAxis:{type:'value',axisLabel:{color:'#9AA0A6'},splitLine:{lineStyle:{color:'#F0F1F3'}}},
+    series:[{type:'bar',data:rc.map((v,i)=>({value:v,itemStyle:{color:['#C0392B','#E67E22','#E0A800','#8FBF6B','#1E7A42'][i],borderRadius:[5,5,0,0]}})),barWidth:'54%'}]});
+  // 카테고리
+  const catE=ALLCATS.map(c=>[c,st.byCat[c]]).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]);
   mkChart(document.getElementById('cCat'),{
-    tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},grid:{left:84,right:16,top:10,bottom:20},
+    tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},grid:{left:96,right:16,top:10,bottom:20},
     xAxis:{type:'value',axisLabel:{color:'#9AA0A6'},splitLine:{lineStyle:{color:'#F0F1F3'}}},
     yAxis:{type:'category',data:catE.map(e=>e[0]).reverse(),axisLabel:{color:'#44474B',fontWeight:600}},
     series:[{type:'bar',data:catE.map(e=>e[1]).reverse(),barWidth:'58%',itemStyle:{color:'#F4295B',borderRadius:[0,5,5,0]}}]});
-  mkChart(document.getElementById('cSev'),{
+  // 감정
+  mkChart(document.getElementById('cSent'),{
     tooltip:{trigger:'item'},
-    series:[{type:'pie',radius:'72%',center:['50%','54%'],itemStyle:{borderColor:'#fff',borderWidth:2},label:{formatter:'{b} {c}',fontSize:11},
-      data:[{name:'S1',value:st.bySev.S1,itemStyle:{color:'#C0392B'}},{name:'S2',value:st.bySev.S2,itemStyle:{color:'#E67E22'}},
-            {name:'S3',value:st.bySev.S3,itemStyle:{color:'#E0A800'}},{name:'S4',value:st.bySev.S4,itemStyle:{color:'#5B9BD5'}}]}]});
+    series:[{type:'pie',radius:['45%','72%'],center:['50%','54%'],itemStyle:{borderColor:'#fff',borderWidth:2},label:{formatter:'{b} {c}\n{d}%',fontSize:11},
+      data:[{name:'불만',value:st.bySent.불만,itemStyle:{color:'#C0392B'}},{name:'중립',value:st.bySent.중립,itemStyle:{color:'#E0A800'}},{name:'긍정',value:st.bySent.긍정,itemStyle:{color:'#1E7A42'}}]}]});
 }
 
+/* ---- 클러스터 ---- */
+const CAT_DEF={
+ '앱 오류·성능':'앱 실행·로그인·속도·업데이트 관련 오류 불만',
+ '취소·환불':'예약 취소·환불·위약금 처리 관련 불만',
+ '예약·결제':'예약 진행·결제·중복결제 관련 불만',
+ '쿠폰·가격':'쿠폰·할인·가격·최저가 체감 관련 불만',
+ '숙소정보·시설':'사진과 실제 차이·청결·시설 정보 불일치',
+ '광고·알림':'과도한 광고·푸시 알림 관련 불만',
+ '고객센터·CS':'상담 연결·응대·문의 처리 관련 불만',
+ 'UI·사용성':'화면·검색·사용 편의성 관련 불만',
+ '기타':'위 카테고리로 분류되지 않은 불만',
+};
+let CL=[];
 function renderDiscovery(){
-  const ranked=[...GROUPS].map(g=>({...g,sc:score(g)})).sort((a,b)=>b.sc-a.sc);
-  const max=ranked[0].sc;
-  C.innerHTML = disc + `<div class="card" style="margin-bottom:18px"><h3>우선순위 산정식</h3><div class="cap">우선순위 점수 = 빈도(A)·0.45 + 임팩트(B)·0.40 + 최근성(C)·0.15 — 각 지표 0~1 정규화 후 가중합</div></div>
-    <div class="pcards">` + ranked.map((g,i)=>`
-    <div class="pcard" data-g="${g.id}">
+  CL=clusters(REV);
+  if(!CL.length){C.innerHTML=disc+'<div class="card">불만(1~2점) 리뷰가 수집 표본에 없습니다.</div>';return;}
+  const max=CL[0].score||1;
+  C.innerHTML=disc+`<div class="card" style="margin-bottom:18px"><h3>우선순위 산정식</h3><div class="cap">점수 = 빈도(A)·0.45 + 심각도(B)·0.40 + 최근성(C·최근30일)·0.15 — 각 0~1 정규화 후 가중합. 모두 실제 리뷰에서 계산.</div></div>
+  <div class="pcards">`+CL.map((g,i)=>`
+    <div class="pcard" data-i="${i}">
       <div class="rank">#${i+1}</div>
-      <div class="cid">${g.id} · ${g.cat}</div>
-      <h4>${g.name}</h4>
-      <div class="def">${g.def}</div>
-      <div class="pscore"><span class="badge sev ${g.sev}">${g.sev} ${SEV_LABEL[g.sev]}</span><div class="bar"><i style="width:${g.sc/max*100}%"></i></div><span class="n">${g.sc}</span></div>
-      <div class="stats"><span>누적 <b>${g.count}</b>건</span><span>30일 <b>${g.d30}</b>건</span><span>빈도 <b>${(g.A*100|0)}</b></span><span>임팩트 <b>${(g.B*100|0)}</b></span></div>
-    </div>`).join('') + `</div>`;
-  document.querySelectorAll('.pcard').forEach(el=>el.onclick=()=>openGroup(el.dataset.g));
+      <h4>${esc(g.cat)}</h4>
+      <div class="def">${esc(CAT_DEF[g.cat]||'')}</div>
+      <div class="pscore"><div class="bar"><i style="width:${g.score/max*100}%"></i></div><span class="n">${g.score}</span></div>
+      <div class="stats"><span>불만 <b>${g.freq}</b>건</span><span>최근30일 <b>${g.recent}</b>건</span><span>심각도 <b>${(g.B*3).toFixed(1)}</b></span></div>
+    </div>`).join('')+`</div>`;
+  document.querySelectorAll('.pcard').forEach(el=>el.onclick=()=>openCluster(+el.dataset.i));
 }
-
-function openGroup(id){
-  const g=GROUPS.find(x=>x.id===id); if(!g)return;
+function stars(n){return '★★★★★☆☆☆☆☆'.slice(5-n,10-n);}
+function openCluster(i){
+  const g=CL[i]; if(!g)return;
+  const rep=g.items.slice(0,6);
   document.getElementById('drawer').innerHTML=`
-    <div class="dhead"><div><h2>${g.name}</h2><div class="cid">${g.id} · ${g.cat} · <span class="badge sev ${g.sev}">${g.sev} ${SEV_LABEL[g.sev]}</span></div></div><button class="x" onclick="closeDrawer()">✕</button></div>
-    <div class="dbody">
-      <div class="dsec"><h4>정의</h4><div>${g.def}</div></div>
-      <div class="dsec"><h4>우선순위</h4><div class="pscore"><div class="bar"><i style="width:${score(g)}%"></i></div><span class="n">${score(g)}</span></div>
-        <div class="stats" style="display:flex;gap:16px;margin-top:8px;font-size:12.5px;color:var(--ink-3)">누적 <b style="color:var(--ink)">${g.count}건</b> · 최근 30일 <b style="color:var(--ink)">${g.d30}건</b></div></div>
-      <div class="dsec"><h4>확인된 사실 (데이터 근거)</h4><ul class="clean">${g.facts.map(f=>`<li>${f}</li>`).join('')}</ul></div>
-      <div class="dsec"><h4>추정 원인 (가설 · 검증 필요)</h4><ul class="clean">${g.causes.map(f=>`<li>${f}</li>`).join('')}</ul></div>
-      <div class="dsec"><h4>권고 액션</h4><ul class="clean">${g.actions.map(f=>`<li>${f}</li>`).join('')}</ul></div>
-      <div class="dsec"><h4>대표 VOC</h4>${g.rep.map(r=>`<div class="voc-q"><div class="meta"><span class="badge sev ${r[0]}">${r[0]}</span><span class="badge tag ch">${r[1]}</span></div><div class="qt">"${r[2]}"</div><div class="rq2">→ 개선요청: ${r[3]}</div></div>`).join('')}</div>
-    </div>`;
+   <div class="dhead"><div><h2>${esc(g.cat)}</h2><div class="cid">불만 ${g.freq}건 · 우선순위 ${g.score}</div></div><button class="x" onclick="closeDrawer()">✕</button></div>
+   <div class="dbody">
+     <div class="dsec"><h4>정의</h4><div>${esc(CAT_DEF[g.cat]||'')}</div></div>
+     <div class="dsec"><h4>지표 (실제 리뷰 계산)</h4><ul class="clean">
+       <li>빈도 A: <b>${(g.A*100|0)}</b>/100 (불만 ${g.freq}건)</li>
+       <li>심각도 B: 평균 <b>${(g.B*3).toFixed(2)}</b> (S1=3 ~ S4=0.5)</li>
+       <li>최근성 C: 최근 30일 <b>${g.recent}</b>건 (${(g.C*100|0)}%)</li></ul></div>
+     <div class="dsec"><h4>대표 리뷰 (실제)</h4>${rep.map(r=>`<div class="voc-q"><div class="meta"><span class="badge sev ${r.sev}">${r.sev}</span><span class="stars">${stars(r.rating)}</span><span>${r.date||''}</span>${r.version?`<span class="badge tag">v${esc(r.version)}</span>`:''}</div><div class="qt"><b>${esc(r.title)}</b><br>${esc(r.content)}</div></div>`).join('')}</div>
+   </div>`;
   document.getElementById('drawer').classList.add('open');
   document.getElementById('drawerBg').classList.add('open');
 }
 function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('drawerBg').classList.remove('open');}
 
-let expFilter={ch:'',cat:'',sev:'',q:''};
+/* ---- 탐색기 ---- */
+let expF={rate:'',cat:'',sent:'',q:''};
 function renderExplorer(){
-  C.innerHTML = disc + `
+  C.innerHTML=disc+`
     <div class="filters">
-      <span class="lbl">채널</span><select id="fCh"><option value="">전체</option>${CH.map(c=>`<option>${c}</option>`).join('')}</select>
-      <span class="lbl">카테고리</span><select id="fCat"><option value="">전체</option>${CAT.map(c=>`<option>${c}</option>`).join('')}</select>
-      <span class="lbl">심각도</span><select id="fSev"><option value="">전체</option><option>S1</option><option>S2</option><option>S3</option><option>S4</option></select>
-      <input id="fQ" placeholder="VOC 내용 검색…">
+      <span class="lbl">별점</span><select id="fRate"><option value="">전체</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
+      <span class="lbl">카테고리</span><select id="fCat"><option value="">전체</option>${ALLCATS.map(c=>`<option>${c}</option>`).join('')}</select>
+      <span class="lbl">감정</span><select id="fSent"><option value="">전체</option><option>불만</option><option>중립</option><option>긍정</option></select>
+      <input id="fQ" placeholder="리뷰 내용 검색…">
       <span class="chip-count" id="expCount"></span>
     </div>
-    <div class="tbl-wrap"><table><thead><tr><th>날짜</th><th>채널</th><th>제휴점 유형</th><th>지역</th><th>카테고리</th><th>심각도</th><th>VOC / 개선요청</th></tr></thead><tbody id="expBody"></tbody></table></div>`;
-  const bind=(id,k)=>{const e=document.getElementById(id);e.value=expFilter[k];e.oninput=()=>{expFilter[k]=e.value;drawExp();};};
-  bind('fCh','ch');bind('fCat','cat');bind('fSev','sev');bind('fQ','q');
+    <div class="tbl-wrap"><table><thead><tr><th>날짜</th><th>별점</th><th>버전</th><th>카테고리</th><th>감정</th><th>리뷰</th></tr></thead><tbody id="expBody"></tbody></table></div>`;
+  const bind=(id,k)=>{const e=document.getElementById(id);e.value=expF[k];e.oninput=()=>{expF[k]=e.value;drawExp();};};
+  bind('fRate','rate');bind('fCat','cat');bind('fSent','sent');bind('fQ','q');
   drawExp();
 }
 function drawExp(){
-  const rows=EXPLORER.filter(r=>(!expFilter.ch||r.ch===expFilter.ch)&&(!expFilter.cat||r.cat===expFilter.cat)&&(!expFilter.sev||r.sev===expFilter.sev)&&(!expFilter.q||r.q.includes(expFilter.q)||r.rq.includes(expFilter.q)))
-    .sort((a,b)=>a.dayAgo-b.dayAgo);
-  document.getElementById('expCount').textContent=`${rows.length}건 / 전체 ${EXPLORER.length}건`;
-  document.getElementById('expBody').innerHTML=rows.map(r=>`<tr>
-    <td style="white-space:nowrap;color:var(--ink-3)">${iso(r.dayAgo)}</td>
-    <td><span class="badge tag ch">${r.ch}</span></td>
-    <td style="white-space:nowrap">${r.pt}</td>
-    <td style="color:var(--ink-3)">${r.region}</td>
-    <td style="white-space:nowrap">${r.cat}</td>
-    <td><span class="badge sev ${r.sev}">${r.sev}</span></td>
-    <td><div class="q">"${r.q}"</div><div class="rq">→ ${r.rq}</div></td></tr>`).join('') || `<tr><td colspan="7" style="text-align:center;color:var(--ink-4);padding:40px">조건에 맞는 VOC가 없습니다.</td></tr>`;
+  const rows=REV.filter(r=>(!expF.rate||r.rating===+expF.rate)&&(!expF.cat||r.cat===expF.cat)&&(!expF.sent||r.sent===expF.sent)&&(!expF.q||(r.title+r.content).includes(expF.q)))
+    .sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  document.getElementById('expCount').textContent=`${rows.length}건 / 전체 ${REV.length}건`;
+  document.getElementById('expBody').innerHTML=rows.slice(0,400).map(r=>`<tr>
+    <td style="white-space:nowrap;color:var(--ink-3)">${r.date||'-'}</td>
+    <td><span class="stars">${stars(r.rating)}</span></td>
+    <td style="color:var(--ink-3);white-space:nowrap">${r.version?'v'+esc(r.version):'-'}</td>
+    <td style="white-space:nowrap"><span class="badge tag cat">${r.cat}</span></td>
+    <td><span class="badge tag ${r.sent==='불만'?'neg':r.sent==='긍정'?'pos':'neu'}">${r.sent}</span></td>
+    <td><div class="q">${esc(r.title)}</div><div class="qc">${esc(r.content)}</div></td></tr>`).join('')
+    || `<tr><td colspan="6" style="text-align:center;color:var(--ink-4);padding:40px">조건에 맞는 리뷰가 없습니다.</td></tr>`;
 }
 
-function renderCompetitor(){
-  C.innerHTML = disc + `
-  <div class="card" style="margin-bottom:16px">
-    <h3>경쟁 포지셔닝 비교</h3><div class="cap">숙박·레저 예약 플랫폼 · 가정 데이터 기반</div>
-    <div class="tbl-wrap" style="max-height:none"><table class="cmp-table"><thead><tr><th>플랫폼</th><th>포지션</th><th>수수료(상대)</th><th>정산</th><th>주요 광고상품</th><th>강점</th><th>약점/기회</th></tr></thead>
-    <tbody>${COMPETITORS.map(c=>`<tr class="${c.us?'us':''}"><td class="co">${c.name}</td><td>${c.pos}</td><td>${c.fee}</td><td>${c.settle}</td><td>${c.product}</td><td>${c.strength}</td><td>${c.weak}</td></tr>`).join('')}</tbody></table></div>
+/* ---- 경쟁사 ---- */
+async function renderCompetitor(){
+  if(COMP){ paintCompetitor(); return; }
+  C.innerHTML=`<div class="loading"><div class="spinner"></div><div>경쟁사 앱 리뷰를 수집하는 중… (야놀자·아고다·에어비앤비·트립닷컴)</div></div>`;
+  try{
+    const res=await Promise.all(APPS.map(async a=>{
+      const raw = a.us ? REV : analyze(await fetchApp(a.id,4));
+      const st=stats(raw);
+      const cl=clusters(raw);
+      return {name:a.name,us:!!a.us,st,top:cl[0]?cl[0].cat:'-',negShare:st.n?Math.round(st.bySent.불만/st.n*100):0};
+    }));
+    COMP=res; paintCompetitor();
+  }catch(e){ C.innerHTML=disc+`<div class="errbox">경쟁사 리뷰 수집 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.<br><small>${esc(e.message||e)}</small></div>`; }
+}
+function paintCompetitor(){
+  const rows=COMP;
+  C.innerHTML=disc+`
+  <div class="card" style="margin-bottom:16px"><h3>경쟁 앱 리뷰 비교</h3><div class="cap">App Store 최근 리뷰 표본 기준 · 실데이터</div>
+    <div class="tbl-wrap" style="max-height:none"><table class="cmp-table"><thead><tr><th>앱</th><th>수집 리뷰</th><th>평균 별점</th><th>불만 비율</th><th>최다 불만 카테고리</th></tr></thead>
+    <tbody>${rows.map(r=>`<tr class="${r.us?'us':''}"><td class="co">${esc(r.name)}</td><td>${r.st.n}건</td><td><b>${r.st.avg.toFixed(2)}</b> <span class="stars">${stars(Math.round(r.st.avg))}</span></td><td>${r.negShare}%</td><td><span class="badge tag cat">${esc(r.top)}</span></td></tr>`).join('')}</tbody></table></div>
   </div>
   <div class="grid g2">
-    <div class="card"><h3>경쟁사 동향 모니터링</h3><div class="cap">최근 포착된 경쟁사 움직임 · VOC 연결</div>
-      <div class="timeline mt16">${MOVES.map(m=>`<div class="tl-item"><div class="d">${m.date} · ${m.who} <span class="badge ${m.impact==='high'?'sev S1':m.impact==='mid'?'sev S2':'tag'}">${m.impact==='high'?'영향 큼':m.impact==='mid'?'영향 중':'영향 작음'}</span></div><div class="t">${m.title}</div><div class="x">${m.x}</div></div>`).join('')}</div>
-    </div>
-    <div class="card"><h3>VOC × 경쟁 분석 기회(Gap)</h3><div class="cap">현장 VOC와 경쟁 구도에서 도출한 액션 기회</div>
-      <div class="mt16">${GAPS.map(g=>`<div class="card gapcard" style="box-shadow:none;margin-bottom:12px"><h4 style="margin:0 0 4px;font-size:14px">${g.title}</h4><div style="font-size:12.5px;color:var(--ink-2)">${g.ins}</div><div class="op">▶ ${g.op}</div></div>`).join('')}</div>
-    </div>
+    <div class="card"><h3>평균 별점 비교</h3><div class="cap">높을수록 사용자 만족</div><div class="chart" id="cCmpRate"></div></div>
+    <div class="card"><h3>불만 비율 비교</h3><div class="cap">낮을수록 불만 적음</div><div class="chart" id="cCmpNeg"></div></div>
   </div>`;
+  const names=rows.map(r=>r.name);
+  mkChart(document.getElementById('cCmpRate'),{
+    tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},grid:{left:38,right:16,top:14,bottom:50},
+    xAxis:{type:'category',data:names,axisLabel:{color:'#44474B',fontWeight:600,interval:0,rotate:18,fontSize:11}},
+    yAxis:{type:'value',max:5,axisLabel:{color:'#9AA0A6'},splitLine:{lineStyle:{color:'#F0F1F3'}}},
+    series:[{type:'bar',data:rows.map(r=>({value:+r.st.avg.toFixed(2),itemStyle:{color:r.us?'#F4295B':'#9AA0A6',borderRadius:[5,5,0,0]}})),barWidth:'48%',label:{show:true,position:'top',fontWeight:700,formatter:'{c}'}}]});
+  mkChart(document.getElementById('cCmpNeg'),{
+    tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},grid:{left:38,right:16,top:14,bottom:50},
+    xAxis:{type:'category',data:names,axisLabel:{color:'#44474B',fontWeight:600,interval:0,rotate:18,fontSize:11}},
+    yAxis:{type:'value',axisLabel:{color:'#9AA0A6',formatter:'{value}%'},splitLine:{lineStyle:{color:'#F0F1F3'}}},
+    series:[{type:'bar',data:rows.map(r=>({value:r.negShare,itemStyle:{color:r.us?'#F4295B':'#E67E22',borderRadius:[5,5,0,0]}})),barWidth:'48%',label:{show:true,position:'top',fontWeight:700,formatter:'{c}%'}}]});
 }
 
+/* ---- 방법론 ---- */
 function renderMethod(){
   const steps=[
-    ['VOC 자동 수집','영업 미팅 메모·제휴점 CS 티켓·파트너 설문·공개 리뷰(앱/포털)를 API·폼·스크래핑으로 매일 수집'],
-    ['정제·중복 제거','스팸/중복/무내용 제거, 제휴점·지역·날짜 정규화'],
-    ['LLM 분류·태깅','카테고리·심각도(S1~S4)·감정·개선요청을 자동 태깅, 근거 문장 추출'],
-    ['문제그룹 클러스터','의미 유사도로 VOC를 문제그룹으로 묶고 빈도·임팩트·최근성 산출'],
-    ['우선순위·액션','가중합으로 우선순위 스코어링 → 권고 액션·대표 VOC와 함께 대시보드화'],
+    ['App Store 수집','Apple 고객 리뷰 RSS(JSON)에서 여기어때·경쟁사 최근 리뷰를 페이지별로 실시간 수집'],
+    ['정제·중복 제거','리뷰 ID 기준 중복 제거, 별점·버전·날짜·내용 정규화'],
+    ['규칙 기반 분류','키워드 규칙으로 카테고리·감정(별점)·심각도(S1~S4) 자동 태깅'],
+    ['불만 클러스터','불만(1~2점) 리뷰를 카테고리로 묶어 빈도·심각도·최근성 산출'],
+    ['우선순위·대표리뷰','가중합으로 우선순위화 → 실제 대표 리뷰와 함께 대시보드화'],
   ];
-  C.innerHTML = disc + `
-    <div class="card" style="margin-bottom:18px"><h3>수집 → 인사이트 파이프라인</h3><div class="cap">사람이 다 읽지 않아도 핵심 문제가 우선순위로 올라오게 하는 흐름</div>
+  C.innerHTML=disc+`
+    <div class="card" style="margin-bottom:18px"><h3>수집 → 인사이트 파이프라인</h3><div class="cap">정적 사이트에서도 바로 쓰도록 브라우저에서 실시간 수집·분석</div>
       <div class="steps mt16">${steps.map((s,i)=>`<div class="step"><div class="n">${i+1}</div><div class="st">${s[0]}</div><div class="sx">${s[1]}</div></div>`).join('')}</div>
     </div>
     <div class="grid g2">
-      <div class="card"><h3>우선순위 산정 기준</h3>
+      <div class="card"><h3>데이터 소스</h3>
         <ul class="clean">
-          <li><b>빈도(A·0.45)</b> — 같은 문제가 얼마나 자주 반복되는가</li>
-          <li><b>임팩트(B·0.40)</b> — 이탈·정산·New Business 전환에 미치는 영향 + 심각도(S1~S4)</li>
-          <li><b>최근성(C·0.15)</b> — 최근 30/90일 집중도 (떠오르는 문제 가중)</li>
-          <li>세 지표를 0~1로 정규화 후 가중합 → 0~100 점수</li>
+          <li>Apple App Store 고객 리뷰 RSS (공개·CORS 허용)</li>
+          <li>여기어때 외 야놀자·아고다·에어비앤비·트립닷컴 동시 비교</li>
+          <li>앱당 최대 10페이지(~500건)의 <b>최근</b> 리뷰 표본</li>
+          <li>각 리뷰: 별점·제목·본문·버전·작성일·추천수</li>
         </ul>
       </div>
-      <div class="card"><h3>분석의 한계 (정직하게)</h3>
+      <div class="card"><h3>한계 (정직하게)</h3>
         <ul class="clean">
-          <li>공개 리뷰·설문은 <b>불만 편향</b>이 있어 전체 제휴점 의견과 다를 수 있음</li>
-          <li>추정 원인은 <b>가설</b>이며 실제 데이터(정산 로그·전환)로 검증 필요</li>
-          <li>경쟁사 수치는 공개 정보 기반 <b>가정값</b>으로, 실제와 다를 수 있음</li>
-          <li>본 화면은 포트폴리오용 <b>가상 데이터</b> 데모</li>
+          <li><b>iOS App Store만</b> — Google Play·인앱 문의·설문은 미포함(정식 수집엔 백엔드 필요)</li>
+          <li>리뷰는 <b>불만 편향</b>이 있어 전체 사용자 의견과 다를 수 있음</li>
+          <li>분류는 <b>키워드 규칙</b> 기반 — 정밀 분류엔 LLM(서버 키) 연동 필요</li>
+          <li>경쟁사 비교는 <b>최근 표본</b> 기준이라 전체 평점과 차이가 있을 수 있음</li>
         </ul>
       </div>
     </div>`;
 }
 
-/* ---- 최신 VOC 수집 (시뮬레이션) ---- */
-const NEW_VOC=[
- ['S1','제휴점 CS','정산·수수료','이번 달 정산이 또 밀렸어요. 경쟁사로 옮기는 거 진지하게 보고 있어요.','정산 주기 단축'],
- ['S2','영업 미팅','광고 성과','광고 효과를 숫자로 보여주시면 예산 더 쓸게요.','성과 리포트'],
- ['S3','공개 리뷰','입점·온보딩','신규인데 등록이 복잡해서 일주일째 노출이 안 돼요.','온보딩 간소화'],
- ['S2','파트너 설문','노출·랭킹','성수기 광고 단가가 감당이 안 돼요.','단가 가이드'],
-];
-let newIdx=0;
-function collect(){
+/* ---- 수집 & init ---- */
+function toast(msg){const t=document.getElementById('toast');document.getElementById('toastTx').textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2800);}
+function updateMeta(){const st=stats(REV);document.getElementById('topMeta').innerHTML=`<div>수집 <b>${st.n}</b>건</div><div>평균 <b>${st.avg.toFixed(2)}</b>★</div><div>갱신 <b>방금</b></div>`;}
+async function loadMain(){
   const btn=document.getElementById('refreshBtn');
-  if(btn.classList.contains('busy'))return;
-  btn.classList.add('busy'); btn.querySelector('.tx').textContent='수집 중…';
-  toast('영업·CS·설문·리뷰 채널에서 신규 VOC 수집 중…');
-  setTimeout(()=>{
-    const add=3+(newIdx%2);
-    STATE.total_raw+=12+newIdx*3;
-    for(let k=0;k<add;k++){
-      const v=NEW_VOC[(newIdx+k)%NEW_VOC.length];
-      EXPLORER.unshift({sev:v[0],ch:v[1],cat:v[2],q:v[3],rq:v[4],pt:PT[(newIdx+k)%PT.length],region:REGIONS[(newIdx+k)%REGIONS.length],dayAgo:0});
-    }
-    newIdx++;
-    btn.classList.remove('busy'); btn.querySelector('.tx').textContent='최신 VOC 수집';
+  btn.classList.add('busy');btn.querySelector('.tx').textContent='수집 중…';
+  try{
+    const raw=await fetchApp(MAIN.id,10);
+    if(!raw.length) throw new Error('리뷰를 가져오지 못했습니다.');
+    REV=analyze(raw);
+    COMP=null; // 경쟁사 캐시 무효화
     updateMeta();
-    toast(`신규 VOC ${add}건 수집·분류 완료 (원천 +${12+(newIdx-1)*3})`);
-    const cur=document.querySelector('#nav button.active').dataset.s;
-    if(cur==='overview'||cur==='explorer')render(cur);
-  },1300);
+    const cur=(document.querySelector('#nav button.active')||{dataset:{s:'overview'}}).dataset.s;
+    render(cur);
+    toast(`여기어때 리뷰 ${REV.length}건 수집·분석 완료`);
+  }catch(e){
+    C.innerHTML=`<div class="errbox">리뷰 수집에 실패했습니다. 네트워크 상태를 확인하거나 잠시 후 다시 시도해 주세요.<br><small>${esc(e.message||e)}</small></div>`;
+  }finally{
+    btn.classList.remove('busy');btn.querySelector('.tx').textContent='최신 리뷰 수집';
+  }
 }
-function toast(msg){const t=document.getElementById('toast');document.getElementById('toastTx').textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2600);}
-function updateMeta(){
-  document.getElementById('topMeta').innerHTML=`<div>유효 VOC <b>${EXPLORER.length}</b></div><div>문제그룹 <b>${GROUPS.length}</b></div><div>갱신 <b>방금</b></div>`;
-}
-
-/* ---- init ---- */
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>render(b.dataset.s));
-document.getElementById('refreshBtn').onclick=collect;
+document.getElementById('refreshBtn').onclick=()=>{if(!document.getElementById('refreshBtn').classList.contains('busy'))loadMain();};
 document.getElementById('drawerBg').onclick=closeDrawer;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer();});
 window.addEventListener('resize',()=>charts.forEach(c=>c.resize()));
-updateMeta();
-render('overview');
+loadMain();
 </script>
 </body>
 </html>
