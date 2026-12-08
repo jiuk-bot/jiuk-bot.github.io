@@ -133,6 +133,19 @@ section{padding:46px 0}
   .hero .chips{grid-template-columns:repeat(2,1fr)}
   section{padding:34px 0}
 }
+
+/* ===== 공통 상단 네비 ===== */
+.ubar{position:sticky;top:0;z-index:200;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid #ECEDF0}
+.ubar-in{max-width:1120px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between;gap:14px;font-family:'Pretendard','Apple SD Gothic Neo',-apple-system,system-ui,sans-serif}
+.ubar .ulogo{font-weight:900;font-size:18px;letter-spacing:-.03em;color:#17181C;display:flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap}
+.ubar .ulogo .d{width:9px;height:9px;border-radius:99px;background:#F50B52;box-shadow:0 0 0 4px #FFEDF2}
+.ulinks{display:flex;align-items:center;gap:2px;font-size:14px;font-weight:600}
+.ulinks a{color:#4A4A4F;padding:8px 12px;border-radius:9px;text-decoration:none;white-space:nowrap;transition:.14s}
+.ulinks a:hover{background:#FFEDF2;color:#F50B52}
+.ulinks a.on{color:#F50B52;font-weight:800;background:#FFEDF2}
+.ubar-tog{display:none;width:40px;height:40px;border:1px solid #ECEDF0;background:#fff;border-radius:10px;font-size:18px;cursor:pointer;color:#17181C}
+@media(max-width:700px){.ulinks{display:none}.ulinks.open{display:flex;position:absolute;top:60px;left:0;right:0;flex-direction:column;align-items:stretch;background:#fff;border-bottom:1px solid #ECEDF0;padding:10px 16px;gap:4px;box-shadow:0 10px 30px -16px rgba(0,0,0,.2)}.ulinks.open a{padding:12px}.ubar-tog{display:inline-grid;place-items:center}}
+@media print{.ubar{display:none}}
 </style>
 </head>
 <body>
@@ -145,19 +158,7 @@ section{padding:46px 0}
 </div>
 
 <!-- 네비 -->
-<nav class="nav">
-  <div class="wrap nav-in">
-    <a class="logo" href="index.html"><span class="dot"></span>JIUK·YOON</a>
-    <div class="nav-links" id="navLinks">
-      <a href="portfolio.html">포트폴리오</a>
-      <a href="resume.html">이력서</a>
-      <a href="dashboard.html">제휴점 대시보드</a>
-      <a href="voc.html">VOC·경쟁사</a>
-      <a href="https://marketing-dashboard-demo-br6gpdt4i2yrshdygxanp8.streamlit.app/" target="_blank" rel="noopener">성과 대시보드</a>
-    </div>
-    <button class="nav-toggle" id="navToggle" aria-label="메뉴">☰</button>
-  </div>
-</nav>
+<nav class="ubar"><div class="ubar-in"><a class="ulogo" href="index.html"><span class="d"></span>JIUK·YOON</a><div class="ulinks" id="ulinks"><a href="resume.html">이력서</a><a href="portfolio.html">포트폴리오</a><a href="dashboard.html">제휴점 대시보드</a><a href="voc.html">VOC·경쟁사</a><a href="https://marketing-dashboard-demo-br6gpdt4i2yrshdygxanp8.streamlit.app/" target="_blank" rel="noopener">성과 대시보드</a></div><button class="ubar-tog" id="ubartog" aria-label="메뉴">☰</button></div></nav><script>(function(){var t=document.getElementById("ubartog");if(t)t.onclick=function(){document.getElementById("ulinks").classList.toggle("open");};})();</script>
 
 <!-- 히어로 -->
 <header class="hero">
@@ -166,9 +167,9 @@ section{padding:46px 0}
     <h1 class="rise" style="animation-delay:.05s">제휴점의 매출을,<br><span class="em">데이터로 키우는</span> 세일즈 매니저</h1>
     <p class="sub rise" style="animation-delay:.1s">거래처 발굴부터 광고상품 제안·계약 클로징·운영까지 — 제휴점(광고주)과 매체 양쪽을 아는 세일즈 매니저 윤지욱입니다.</p>
     <div class="btns rise" style="animation-delay:.15s">
-      <a class="btn primary" href="portfolio.html">❖ 포트폴리오 보기</a>
+      <a class="btn primary" href="resume.html">▤ 이력서</a>
+      <a class="btn" href="portfolio.html">❖ 포트폴리오 보기</a>
       <a class="btn" href="voc.html">◎ VOC·경쟁사 분석</a>
-      <a class="btn" href="resume.html">▤ 이력서</a>
     </div>
     <div class="chips rise" style="animation-delay:.2s">
       <div class="chip"><b>취급고 +817%</b><span>파트너 매출 성장</span></div>
@@ -266,8 +267,7 @@ section{padding:46px 0}
 (function(){var sp=document.getElementById('splash');var done=function(){sp.classList.add('gone')};
   var t=setTimeout(done,1650);sp.addEventListener('click',function(){clearTimeout(t);done();});})();
 // 모바일 메뉴
-document.getElementById('navToggle').onclick=function(){document.getElementById('navLinks').classList.toggle('open');};
-document.querySelectorAll('#navLinks a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('navLinks').classList.remove('open');});});
+var _nt=document.getElementById('navToggle'); if(_nt)_nt.onclick=function(){document.getElementById('navLinks').classList.toggle('open');};
 // 카드 등장 지연
 document.querySelectorAll('.cards .card').forEach(function(el,i){el.style.animationDelay=(0.05+i*0.06)+'s';});
 </script>

@@ -124,16 +124,24 @@
     .advhead > div:nth-child(3),.advhead > div:nth-child(4),.advhead > div:nth-child(5){ display:none; }
     .adv-top .cell:not(.big),.adv-top .status{ display:none; }
   }
+
+/* ===== 공통 상단 네비 ===== */
+.ubar{position:sticky;top:0;z-index:200;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid #ECEDF0}
+.ubar-in{max-width:1120px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between;gap:14px;font-family:'Pretendard','Apple SD Gothic Neo',-apple-system,system-ui,sans-serif}
+.ubar .ulogo{font-weight:900;font-size:18px;letter-spacing:-.03em;color:#17181C;display:flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap}
+.ubar .ulogo .d{width:9px;height:9px;border-radius:99px;background:#F50B52;box-shadow:0 0 0 4px #FFEDF2}
+.ulinks{display:flex;align-items:center;gap:2px;font-size:14px;font-weight:600}
+.ulinks a{color:#4A4A4F;padding:8px 12px;border-radius:9px;text-decoration:none;white-space:nowrap;transition:.14s}
+.ulinks a:hover{background:#FFEDF2;color:#F50B52}
+.ulinks a.on{color:#F50B52;font-weight:800;background:#FFEDF2}
+.ubar-tog{display:none;width:40px;height:40px;border:1px solid #ECEDF0;background:#fff;border-radius:10px;font-size:18px;cursor:pointer;color:#17181C}
+@media(max-width:700px){.ulinks{display:none}.ulinks.open{display:flex;position:absolute;top:60px;left:0;right:0;flex-direction:column;align-items:stretch;background:#fff;border-bottom:1px solid #ECEDF0;padding:10px 16px;gap:4px;box-shadow:0 10px 30px -16px rgba(0,0,0,.2)}.ulinks.open a{padding:12px}.ubar-tog{display:inline-grid;place-items:center}}
+@media print{.ubar{display:none}}
 </style>
 </head>
 <body>
 
-<nav style="position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(180%) blur(12px);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid #E5E8EB">
-  <div style="max-width:1040px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:'Pretendard',-apple-system,system-ui,sans-serif">
-    <a href="index.html" style="font-weight:800;font-size:17px;color:#191F28;text-decoration:none;letter-spacing:-.02em;white-space:nowrap">JIUK<span style="color:#F50B52">.</span>YOON</a>
-    <div style="display:flex;gap:2px;align-items:center;font-size:14.5px;flex-wrap:wrap;justify-content:flex-end"><a href="index.html" style="color:#4E5968;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">Home</a><a href="portfolio.html" style="color:#4E5968;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">Portfolio</a><a href="resume.html" style="color:#4E5968;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">이력서</a><a href="dashboard.html" style="color:#F50B52;text-decoration:none;font-weight:800;padding:8px 12px;border-radius:10px;background:#FFEDF2">제휴점 대시보드</a><a href="mailto:jiuk2038@gmail.com" style="background:#F50B52;color:#fff;text-decoration:none;font-weight:700;padding:8px 15px;border-radius:999px;margin-left:4px;white-space:nowrap">✉️ 지원 문의</a></div>
-  </div>
-</nav>
+<nav class="ubar"><div class="ubar-in"><a class="ulogo" href="index.html"><span class="d"></span>JIUK·YOON</a><div class="ulinks" id="ulinks"><a href="resume.html">이력서</a><a href="portfolio.html">포트폴리오</a><a href="dashboard.html" class="on">제휴점 대시보드</a><a href="voc.html">VOC·경쟁사</a><a href="https://marketing-dashboard-demo-br6gpdt4i2yrshdygxanp8.streamlit.app/" target="_blank" rel="noopener">성과 대시보드</a></div><button class="ubar-tog" id="ubartog" aria-label="메뉴">☰</button></div></nav><script>(function(){var t=document.getElementById("ubartog");if(t)t.onclick=function(){document.getElementById("ulinks").classList.toggle("open");};})();</script>
 
 <div class="wrap">
   <div class="head">
