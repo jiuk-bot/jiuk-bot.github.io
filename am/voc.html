@@ -612,7 +612,7 @@ function drawPvoc(){
 /* ---- 방법론 ---- */
 function renderMethod(){
   const steps=[
-    ['App Store 수집','Apple 고객 리뷰 RSS(JSON)에서 여기어때·경쟁사 리뷰를 페이지별로 수집해 스냅샷 생성'],
+    ['App Store 자동 수집','GitHub Actions가 3시간마다 Apple 고객 리뷰 RSS에서 여기어때·경쟁사 리뷰를 수집해 스냅샷 자동 갱신'],
     ['정제·중복 제거','리뷰 ID 기준 중복 제거, 별점·버전·날짜·내용 정규화'],
     ['규칙 기반 분류','키워드 규칙으로 카테고리·감정(별점)·심각도(S1~S4) 자동 태깅'],
     ['불만 클러스터','불만(1~2점) 리뷰를 카테고리로 묶어 빈도·심각도·최근성 산출'],
@@ -633,7 +633,7 @@ function renderMethod(){
       </div>
       <div class="card"><h3>한계 (정직하게)</h3>
         <ul class="clean">
-          <li><b>iOS App Store만</b> — Google Play·인앱 문의·설문은 미포함(정식 수집엔 백엔드 필요)</li>
+          <li><b>iOS App Store만</b> — Google Play·인앱 문의·설문은 미포함</li>
           <li>리뷰는 <b>불만 편향</b>이 있어 전체 사용자 의견과 다를 수 있음</li>
           <li>분류는 <b>키워드 규칙</b> 기반 — 정밀 분류엔 LLM(서버 키) 연동 필요</li>
           <li>경쟁사 비교는 <b>최근 표본</b> 기준이라 전체 평점과 차이가 있을 수 있음</li>
@@ -659,7 +659,7 @@ async function loadMain(){
     const me=SNAP.apps.find(a=>a.us)||SNAP.apps[0];
     REV=analyze(me.reviews.map(mapRev));
     COMP=null;
-    disc=`<div class="disclaimer">ℹ️ <div><b>실데이터</b> — Apple App Store 공개 리뷰 스냅샷 (<b>${SNAP.collected_at}</b> 수집, 여기어때 ${REV.length}건). 브라우저에서 Apple을 직접 호출하면 CORS로 차단되어, 서버에서 수집한 실제 iOS 리뷰를 사이트에 담았습니다. 분류는 <b>규칙(키워드) 기반</b>.</div></div>`;
+    disc=`<div class="disclaimer">ℹ️ <div><b>실데이터 · 자동 갱신</b> — Apple App Store 공개 리뷰 (<b>${SNAP.collected_at}</b> 수집, 여기어때 ${REV.length}건) · <b>GitHub Actions가 3시간마다 자동 수집·갱신</b>합니다. 브라우저 직접 호출은 Apple이 CORS로 막아, 러너가 실제 iOS 리뷰를 수집해 커밋합니다. 분류는 <b>규칙(키워드) 기반</b>.</div></div>`;
     setupDateInput(); updateMeta();
     const cur=(document.querySelector('#nav button.active')||{dataset:{s:'overview'}}).dataset.s;
     render(cur);
