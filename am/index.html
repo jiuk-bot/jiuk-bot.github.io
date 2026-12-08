@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>윤지욱 · 여기어때 Sales & Operations Manager [New Business] 지원</title>
 <meta name="description" content="제휴점(광고주)을 데이터로 설득해 매출을 키우고, 거래처 발굴부터 계약 클로징·운영까지 수행하는 세일즈 매니저 윤지욱입니다. 여기어때 Sales & Operations Manager [New Business] 지원 포트폴리오." />
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
@@ -11,365 +11,277 @@
 :root{
   --pink:#F50B52; --pink-2:#FF3D77; --pink-ink:#fff;
   --pink-soft:#FFEDF2; --pink-soft2:#FFF5F8;
-  --ink:#191919; --ink-2:#4A4A4F; --ink-3:#8A8D93; --ink-4:#B5B8BE;
-  --line:#EFEFF2; --bg:#F4F5F7; --panel:#fff;
+  --ink:#17181C; --ink-2:#44474D; --ink-3:#7E828A; --ink-4:#B2B6BD;
+  --line:#ECEDF0; --bg:#F6F7F9; --panel:#fff;
   --grad:linear-gradient(135deg,#FF4D83 0%,#F50B52 55%,#E0094A 100%);
   --radius:20px;
+  --shadow:0 1px 2px rgba(16,24,40,.04),0 12px 30px -16px rgba(20,24,40,.14);
   --font:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo",sans-serif;
-  --appw:460px;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
-body{font-family:var(--font);color:var(--ink);line-height:1.5;
-  background:
-    radial-gradient(60% 40% at 15% 0%, rgba(255,77,131,.18), transparent 60%),
-    radial-gradient(50% 40% at 100% 20%, rgba(245,11,82,.12), transparent 60%),
-    #ECEDF1;
-  -webkit-font-smoothing:antialiased;word-break:keep-all;
-  display:flex;justify-content:center;min-height:100vh;}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--ink);line-height:1.55;background:var(--bg);
+  -webkit-font-smoothing:antialiased;word-break:keep-all}
 a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 
-/* ===== 앱 컨테이너 ===== */
-.stage{width:100%;display:flex;justify-content:center}
-.deskside{display:none}
-.phone{display:contents}
-.app{width:min(var(--appw),100%);background:var(--bg);min-height:100vh;position:relative;padding-bottom:84px;}
-
-/* 태블릿: 폰처럼 떠 보이게 */
-@media(min-width:560px) and (max-width:959px){
-  .app{margin:26px auto;min-height:auto;border-radius:34px;overflow:hidden;
-    box-shadow:0 40px 90px -30px rgba(170,20,70,.35),0 10px 30px -10px rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.6);}
-}
-
-/* 데스크톱: 왼쪽 히어로(고정) + 오른쪽 앱 카드(페이지와 함께 스크롤) */
-@media(min-width:960px){
-  body{align-items:flex-start}
-  .stage{max-width:1160px;gap:60px;align-items:flex-start;padding:60px 40px 70px}
-  .deskside{display:flex;flex-direction:column;flex:1 1 auto;max-width:490px;position:sticky;top:56px}
-  .phone{display:block;flex:0 0 auto}
-  .app{width:400px;min-height:0;border-radius:30px;overflow:hidden;padding-bottom:12px;
-    box-shadow:0 50px 100px -34px rgba(120,10,50,.42),0 22px 55px -24px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.75);}
-  .tabbar{display:none}
-}
-
-/* 데스크톱 좌측 히어로 */
-.ds-logo{font-size:20px;font-weight:900;letter-spacing:-.03em;color:var(--pink);display:flex;align-items:center;gap:9px}
-.ds-logo .dot{width:11px;height:11px;border-radius:99px;background:var(--pink);box-shadow:0 0 0 4px var(--pink-soft)}
-.ds-eyebrow{margin-top:22px;align-self:flex-start;font-size:13px;font-weight:800;color:var(--pink);background:var(--pink-soft);padding:7px 14px;border-radius:99px}
-.ds-h1{margin-top:18px;font-size:46px;line-height:1.16;font-weight:900;letter-spacing:-.045em;color:var(--ink)}
-.ds-h1 .em{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.ds-sub{margin-top:18px;font-size:15px;color:var(--ink-2);font-weight:500;line-height:1.75;max-width:430px}
-.ds-stats{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:430px}
-.ds-chip{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 16px;box-shadow:0 12px 28px -22px rgba(0,0,0,.4)}
-.ds-chip b{display:block;font-size:20px;font-weight:900;letter-spacing:-.03em;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.ds-chip span{font-size:11.5px;color:var(--ink-3);font-weight:700}
-.ds-btns{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px}
-.ds-btn{padding:12px 22px;border-radius:99px;font-weight:800;font-size:14px;background:#fff;border:1px solid var(--line);color:var(--ink-2);transition:.16s}
-.ds-btn:hover{border-color:var(--pink);color:var(--pink);transform:translateY(-2px)}
-.ds-btn.primary{background:var(--grad);color:#fff;border:none;box-shadow:0 14px 28px -12px rgba(245,11,82,.6)}
-.ds-btn.primary:hover{color:#fff;filter:brightness(1.05)}
-.ds-note{margin-top:28px;font-size:12.5px;color:var(--ink-3);font-weight:600;display:flex;align-items:center;gap:7px}
-
-/* ===== 인트로 스플래시 ===== */
+/* ===== 인트로(브랜드 리빌) ===== */
 .splash{position:fixed;inset:0;z-index:9999;background:var(--grad);display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:18px;color:#fff;transition:opacity .5s ease, visibility .5s;}
+  align-items:center;justify-content:center;gap:16px;color:#fff;transition:opacity .5s ease,visibility .5s}
 .splash.gone{opacity:0;visibility:hidden}
-.splash .logo{font-size:30px;font-weight:900;letter-spacing:-.03em;transform:scale(.8);opacity:0;
-  animation:pop .7s cubic-bezier(.2,.9,.3,1.3) .15s forwards;display:flex;align-items:center;gap:10px}
-.splash .logo .dot{display:inline-block;width:13px;height:13px;border-radius:99px;background:#fff;
-  box-shadow:0 0 0 5px rgba(255,255,255,.3)}
-.splash .tl{font-size:13.5px;font-weight:600;opacity:0;animation:fadeup .6s ease .55s forwards}
-.splash .bar{width:46px;height:4px;border-radius:9px;background:rgba(255,255,255,.4);overflow:hidden;opacity:0;animation:fadeup .5s ease .7s forwards}
-.splash .bar i{display:block;height:100%;width:0;background:#fff;border-radius:9px;animation:load 1.25s ease .7s forwards}
+.splash .logo{font-size:30px;font-weight:900;letter-spacing:-.03em;display:flex;align-items:center;gap:10px;
+  transform:scale(.85);opacity:0;animation:pop .7s cubic-bezier(.2,.9,.3,1.3) .1s forwards}
+.splash .logo .dot{width:13px;height:13px;border-radius:99px;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.3)}
+.splash .tl{font-size:13.5px;font-weight:600;opacity:0;animation:fadeup .6s ease .5s forwards}
+.splash .bar{width:46px;height:4px;border-radius:9px;background:rgba(255,255,255,.4);overflow:hidden;opacity:0;animation:fadeup .5s ease .65s forwards}
+.splash .bar i{display:block;height:100%;width:0;background:#fff;border-radius:9px;animation:load 1.2s ease .65s forwards}
 @keyframes pop{to{transform:scale(1);opacity:1}}
 @keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes load{to{width:100%}}
 
-/* ===== 상단 헤더(핑크) ===== */
-.top{background:var(--grad);color:#fff;padding:18px 20px 60px;position:relative;overflow:hidden}
-.top::after{content:"";position:absolute;right:-40px;top:-50px;width:170px;height:170px;border-radius:99px;background:rgba(255,255,255,.1)}
-.top .loc{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:600;opacity:.95}
-.top .loc .pin{display:flex;align-items:center;gap:5px}
-.top .gh{color:#fff;background:rgba(255,255,255,.16);padding:5px 11px;border-radius:99px;font-size:11.5px;font-weight:700}
-.top .hi{margin-top:16px;font-size:13px;font-weight:600;opacity:.95}
-.top .hh{margin-top:3px;font-size:22px;font-weight:900;letter-spacing:-.03em;line-height:1.32}
-.top .tag{display:inline-block;margin-top:11px;background:rgba(255,255,255,.18);backdrop-filter:blur(4px);
-  padding:6px 13px;border-radius:99px;font-size:12px;font-weight:700}
+/* ===== 네비 (웹) ===== */
+.nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.82);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font-weight:900;font-size:19px;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}
+.logo .dot{width:10px;height:10px;border-radius:99px;background:var(--pink);box-shadow:0 0 0 4px var(--pink-soft)}
+.nav-links{display:flex;align-items:center;gap:4px;font-size:14px;font-weight:600}
+.nav-links a{color:var(--ink-2);padding:9px 13px;border-radius:10px;transition:.14s;white-space:nowrap}
+.nav-links a:hover{background:var(--pink-soft);color:var(--pink)}
+.nav-links a.cta{background:var(--grad);color:#fff;font-weight:800;padding:9px 18px;border-radius:99px;margin-left:6px;box-shadow:0 10px 22px -10px rgba(245,11,82,.55)}
+.nav-links a.cta:hover{filter:brightness(1.05)}
+.nav-toggle{display:none}
 
-/* ===== 검색바(히어로) ===== */
-.searchwrap{padding:0 16px;margin-top:-34px;position:relative;z-index:3}
-.search{background:#fff;border-radius:16px;box-shadow:0 14px 34px -14px rgba(170,20,70,.4);
-  padding:15px 17px;display:flex;align-items:center;gap:11px}
-.search .mag{width:22px;height:22px;flex:0 0 22px;color:var(--pink)}
-.search .st{font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
-.search .ss{font-size:11.5px;color:var(--ink-3);font-weight:600;margin-top:1px}
+/* ===== 히어로 ===== */
+.hero{position:relative;overflow:hidden;padding:76px 0 60px;text-align:center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(60% 50% at 50% -8%,rgba(245,11,82,.14),transparent 62%),radial-gradient(40% 40% at 88% 18%,rgba(255,61,119,.12),transparent 60%)}
+.eyebrow{display:inline-block;background:var(--pink-soft);color:var(--pink);font-size:13px;font-weight:800;padding:8px 16px;border-radius:99px}
+.hero h1{margin-top:20px;font-size:clamp(30px,5.2vw,54px);line-height:1.14;font-weight:900;letter-spacing:-.045em}
+.hero h1 .em{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero .sub{margin:20px auto 0;max-width:620px;font-size:clamp(14px,1.8vw,16.5px);color:var(--ink-2);font-weight:500;line-height:1.75}
+.hero .btns{margin-top:30px;display:flex;gap:11px;justify-content:center;flex-wrap:wrap}
+.btn{padding:13px 24px;border-radius:99px;font-weight:800;font-size:15px;transition:.16s;border:1px solid var(--line);background:#fff;color:var(--ink-2)}
+.btn:hover{transform:translateY(-2px);border-color:var(--pink);color:var(--pink)}
+.btn.primary{background:var(--grad);color:#fff;border:none;box-shadow:0 16px 30px -12px rgba(245,11,82,.6)}
+.btn.primary:hover{color:#fff;filter:brightness(1.05)}
+.hero .chips{margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:860px;margin-left:auto;margin-right:auto}
+.chip{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 16px;box-shadow:var(--shadow);transition:.18s}
+.chip:hover{transform:translateY(-3px);box-shadow:0 20px 40px -20px rgba(245,11,82,.3)}
+.chip b{display:block;font-size:24px;font-weight:900;letter-spacing:-.03em;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.chip span{font-size:12px;color:var(--ink-3);font-weight:700;display:block;margin-top:4px}
 
-/* ===== 카테고리 아이콘 ===== */
-.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 4px;padding:20px 12px 6px}
-.cat{display:flex;flex-direction:column;align-items:center;gap:7px;padding:6px 2px;border-radius:14px;transition:.15s}
-.cat:active{transform:scale(.94)}
-.cat .ico{width:52px;height:52px;border-radius:17px;display:grid;place-items:center;font-size:23px;
-  box-shadow:0 6px 16px -8px rgba(0,0,0,.2)}
-.cat .cl{font-size:11.5px;font-weight:700;color:var(--ink-2);text-align:center;line-height:1.25}
-.c1{background:var(--pink-soft)} .c2{background:#E9F0FF} .c3{background:#E6F7EE}
-.c4{background:#FFF3DF} .c5{background:#F0ECFF} .c6{background:#E6F6F8} .c7{background:#FFECEC} .c8{background:#EEF1F4}
+/* ===== 섹션 ===== */
+section{padding:46px 0}
+.sec-head{text-align:center;margin-bottom:30px}
+.sec-head .k{font-size:13px;font-weight:800;color:var(--pink);letter-spacing:.02em}
+.sec-head h2{font-size:clamp(22px,3vw,30px);font-weight:900;letter-spacing:-.035em;margin-top:6px}
+.sec-head p{margin-top:9px;color:var(--ink-3);font-size:14px;font-weight:500}
 
-/* ===== 섹션 공통 ===== */
-.sec{padding:10px 16px 4px}
-.sec-h{display:flex;align-items:baseline;justify-content:space-between;margin:16px 0 11px}
-.sec-h h2{font-size:17px;font-weight:900;letter-spacing:-.03em}
-.sec-h .more{font-size:12px;color:var(--ink-3);font-weight:700}
-.sec-h .em{color:var(--pink)}
-
-/* ===== 프로모 캐러셀 ===== */
-.promo{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 16px 6px;scrollbar-width:none}
-.promo::-webkit-scrollbar{display:none}
-.pcard{scroll-snap-align:start;flex:0 0 86%;border-radius:18px;padding:20px 20px 18px;color:#fff;position:relative;overflow:hidden;min-height:132px;display:flex;flex-direction:column;justify-content:center}
+/* 성과 그라데이션 카드 */
+.promo{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pcard{border-radius:20px;padding:24px 22px;color:#fff;position:relative;overflow:hidden;min-height:150px;display:flex;flex-direction:column;justify-content:center;transition:.2s}
+.pcard:hover{transform:translateY(-4px)}
 .pcard.p1{background:var(--grad)}
 .pcard.p2{background:linear-gradient(135deg,#3D5AFE,#2238C8)}
 .pcard.p3{background:linear-gradient(135deg,#00C2A8,#059B86)}
 .pcard.p4{background:linear-gradient(135deg,#7C4DFF,#5B2DD6)}
-.pcard .k{font-size:12px;font-weight:700;opacity:.9}
-.pcard .big{font-size:30px;font-weight:900;letter-spacing:-.03em;margin:4px 0 3px}
-.pcard .d{font-size:12.5px;opacity:.92;line-height:1.45}
-.pcard .glow{position:absolute;right:-30px;bottom:-40px;width:130px;height:130px;border-radius:99px;background:rgba(255,255,255,.12)}
-.dots{display:flex;gap:5px;justify-content:center;margin:10px 0 2px}
-.dots i{width:6px;height:6px;border-radius:99px;background:var(--ink-4);opacity:.4;transition:.2s}
-.dots i.on{opacity:1;width:16px;background:var(--pink)}
+.pcard .k{font-size:12.5px;font-weight:700;opacity:.92}
+.pcard .big{font-size:34px;font-weight:900;letter-spacing:-.03em;margin:6px 0 4px}
+.pcard .d{font-size:13px;opacity:.92;line-height:1.5}
+.pcard .glow{position:absolute;right:-36px;bottom:-44px;width:150px;height:150px;border-radius:99px;background:rgba(255,255,255,.13)}
 
-/* ===== 추천 리스트(숙소 카드 스타일) ===== */
-.list{display:flex;flex-direction:column;gap:14px;padding:4px 16px}
-.item{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 10px 26px -18px rgba(0,0,0,.3);transition:.18s;display:block}
-.item:active{transform:scale(.985)}
-.item .thumb{height:120px;position:relative;display:grid;place-items:center;font-size:40px;color:#fff}
-.item .thumb .badge{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.42);color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:99px;backdrop-filter:blur(3px)}
-.item .thumb .badge.live{background:var(--pink)}
-.item .thumb .heart{position:absolute;right:12px;top:10px;font-size:18px;opacity:.9}
-.item .b{padding:13px 15px 15px}
-.item .b .t{font-size:15.5px;font-weight:800;letter-spacing:-.02em}
-.item .b .desc{font-size:12.5px;color:var(--ink-3);font-weight:500;margin-top:4px;line-height:1.5}
-.item .b .meta{display:flex;align-items:center;gap:8px;margin-top:10px}
-.item .b .star{font-size:12.5px;font-weight:800;color:var(--ink)}
-.item .b .star b{color:#FFB400}
-.item .b .rev{font-size:11.5px;color:var(--ink-4);font-weight:600}
-.item .b .go{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--pink)}
+/* 콘텐츠 카드 그리드 */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);transition:.2s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-5px);box-shadow:0 30px 60px -28px rgba(245,11,82,.32)}
+.card .thumb{height:130px;position:relative;display:grid;place-items:center;font-size:44px;color:#fff}
+.card .thumb .badge{position:absolute;left:14px;top:14px;background:rgba(0,0,0,.4);color:#fff;font-size:11px;font-weight:800;padding:5px 11px;border-radius:99px;backdrop-filter:blur(3px)}
+.card .thumb .badge.live{background:var(--pink)}
+.card .b{padding:18px 19px 20px;flex:1;display:flex;flex-direction:column}
+.card .b .t{font-size:16.5px;font-weight:800;letter-spacing:-.02em}
+.card .b .desc{font-size:13px;color:var(--ink-3);font-weight:500;margin-top:7px;line-height:1.6;flex:1}
+.card .b .meta{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
+.card .b .star{font-size:12.5px;font-weight:800;color:var(--ink)}
+.card .b .rev{font-size:11.5px;color:var(--ink-4);font-weight:600}
+.card .b .go{margin-left:auto;font-size:13px;font-weight:800;color:var(--pink)}
 .th1{background:var(--grad)} .th2{background:linear-gradient(135deg,#3D5AFE,#2238C8)}
 .th3{background:linear-gradient(135deg,#00C2A8,#059B86)} .th4{background:linear-gradient(135deg,#FF9A3D,#F76B1C)}
-.th5{background:linear-gradient(135deg,#7C4DFF,#5B2DD6)} .th6{background:linear-gradient(135deg,#536076,#2E3444)}
+.th5{background:linear-gradient(135deg,#7C4DFF,#5B2DD6)}
 
-/* ===== 요약 스탯(미니) ===== */
-.stat2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:4px 16px}
-.st2{background:#fff;border-radius:15px;padding:14px 15px;box-shadow:0 8px 22px -18px rgba(0,0,0,.3)}
-.st2 .cat{font-size:11px;color:var(--ink-3);font-weight:700}
-.st2 .v{font-size:21px;font-weight:900;letter-spacing:-.03em;margin-top:4px;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.st2 .d{font-size:10.5px;color:var(--ink-4);font-weight:600;margin-top:2px}
-
-/* ===== 하이라이트 pill ===== */
-.hl{padding:6px 16px 2px;display:flex;flex-direction:column;gap:7px}
-.hlrow{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);font-weight:600;line-height:1.5}
-.hlrow .k{flex:0 0 auto;background:var(--pink-soft);color:var(--pink);font-weight:800;font-size:11px;padding:3px 9px;border-radius:99px}
+/* 하이라이트 */
+.hlbox{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:28px;max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.hlrow{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--ink-2);font-weight:500;line-height:1.6}
+.hlrow .k{flex:0 0 auto;background:var(--pink-soft);color:var(--pink);font-weight:800;font-size:12px;padding:5px 12px;border-radius:99px}
 .hlrow b{color:var(--ink);font-weight:800}
 
-/* ===== CTA / 연락 ===== */
-.contact{margin:18px 16px 10px;background:#fff;border-radius:18px;padding:18px;text-align:center;box-shadow:0 10px 26px -18px rgba(0,0,0,.3)}
-.contact .t{font-size:14.5px;font-weight:900}
-.contact .info{font-size:12.5px;color:var(--ink-3);font-weight:600;margin-top:6px;line-height:1.7}
-.contact .btn{display:inline-flex;align-items:center;gap:7px;margin-top:13px;background:var(--grad);color:#fff;font-weight:800;font-size:14px;padding:12px 26px;border-radius:99px;box-shadow:0 12px 24px -10px rgba(245,11,82,.6)}
-.foot{text-align:center;font-size:10.5px;color:var(--ink-4);padding:14px 16px 22px;font-weight:600}
-
-/* ===== 하단 탭바 ===== */
-.tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(var(--appw),100%);
-  background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);
-  display:flex;justify-content:space-around;padding:9px 6px calc(9px + env(safe-area-inset-bottom));z-index:50;}
-@media(min-width:500px){.tabbar{bottom:26px;border-radius:0 0 34px 34px;border:1px solid var(--line);border-top:1px solid var(--line)}}
-.tb{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:700;color:var(--ink-4);flex:1;padding:2px}
-.tb .i{font-size:19px;line-height:1}
-.tb.on{color:var(--pink)}
+/* 연락 CTA */
+.contact{background:var(--grad);border-radius:24px;padding:46px 28px;text-align:center;color:#fff;position:relative;overflow:hidden}
+.contact::after{content:"";position:absolute;right:-50px;top:-60px;width:220px;height:220px;border-radius:99px;background:rgba(255,255,255,.1)}
+.contact h2{font-size:clamp(22px,3vw,30px);font-weight:900;letter-spacing:-.03em;position:relative}
+.contact p{margin-top:12px;font-size:14.5px;opacity:.95;position:relative;line-height:1.7}
+.contact .btn-w{display:inline-flex;align-items:center;gap:8px;margin-top:22px;background:#fff;color:var(--pink);font-weight:900;font-size:15px;padding:14px 30px;border-radius:99px;position:relative;transition:.16s}
+.contact .btn-w:hover{transform:translateY(-2px);box-shadow:0 16px 34px -14px rgba(0,0,0,.4)}
+.foot{text-align:center;color:var(--ink-4);font-size:12px;font-weight:600;padding:30px 0 44px}
+.foot a{color:var(--ink-3);font-weight:700}
 
 /* 등장 애니메이션 */
-.rise{opacity:0;transform:translateY(14px);animation:fadeup .55s cubic-bezier(.2,.8,.2,1) forwards}
+.rise{opacity:0;transform:translateY(16px);animation:fadeup .6s cubic-bezier(.2,.8,.2,1) forwards}
 @media (prefers-reduced-motion:reduce){.rise{animation:none;opacity:1;transform:none}.splash *{animation:none!important;opacity:1!important}}
+
+/* 반응형 */
+@media(max-width:900px){
+  .promo{grid-template-columns:repeat(2,1fr)}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .hero .chips{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:620px){
+  .nav-links{display:none}
+  .nav-links.open{display:flex;position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:12px 16px;gap:4px;border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+  .nav-links.open a{padding:12px}
+  .nav-toggle{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:18px;cursor:pointer}
+  .promo{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  .hero .chips{grid-template-columns:repeat(2,1fr)}
+  section{padding:34px 0}
+}
 </style>
 </head>
 <body>
 
-<!-- 인트로 스플래시 -->
+<!-- 인트로 -->
 <div class="splash" id="splash">
   <div class="logo"><span class="dot"></span>JIUK·YOON</div>
   <div class="tl">여기어때 · Sales &amp; Operations Manager [New Business]</div>
   <div class="bar"><i></i></div>
 </div>
 
-<div class="stage">
-
-<!-- 데스크톱 전용 좌측 히어로 -->
-<aside class="deskside">
-  <div class="ds-logo"><span class="dot"></span>JIUK·YOON</div>
-  <div class="ds-eyebrow">여기어때 · Sales &amp; Operations Manager [New Business] 지원</div>
-  <h1 class="ds-h1">제휴점의 매출을,<br><span class="em">데이터로 키우는</span><br>세일즈 매니저</h1>
-  <p class="ds-sub">거래처 발굴부터 광고상품 제안·계약 클로징·운영까지 — 제휴점(광고주)과 매체 양쪽을 아는 세일즈 매니저 윤지욱입니다.</p>
-  <div class="ds-stats">
-    <div class="ds-chip"><b>취급고 +817%</b><span>파트너 매출 성장</span></div>
-    <div class="ds-chip"><b>ROAS +226%</b><span>광고주 설득</span></div>
-    <div class="ds-chip"><b>신규 1건 클로징</b><span>B2B 거래처 개발</span></div>
-    <div class="ds-chip"><b>약 8억 운영</b><span>신규 광고상품 제안</span></div>
-  </div>
-  <div class="ds-btns">
-    <a class="ds-btn primary" href="portfolio.html">❖ 포트폴리오</a>
-    <a class="ds-btn" href="resume.html">이력서</a>
-    <a class="ds-btn" href="voc.html">VOC·경쟁사</a>
-    <a class="ds-btn" href="mailto:jiuk2038@gmail.com">✉️ 문의하기</a>
-  </div>
-  <div class="ds-note">📱 오른쪽은 실제 앱처럼 만든 포트폴리오 홈입니다 — 자유롭게 스크롤해 보세요.</div>
-</aside>
-
-<div class="phone">
-<div class="app">
-
-  <!-- 상단 헤더 -->
-  <header class="top" id="top">
-    <div class="loc">
-      <span class="pin">📍 경기 용인 · 즉시 합류 가능</span>
-      <a class="gh" href="https://github.com/jiuk-bot" target="_blank" rel="noopener">GitHub ↗</a>
+<!-- 네비 -->
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="index.html"><span class="dot"></span>JIUK·YOON</a>
+    <div class="nav-links" id="navLinks">
+      <a href="portfolio.html">포트폴리오</a>
+      <a href="resume.html">이력서</a>
+      <a href="dashboard.html">제휴점 대시보드</a>
+      <a href="voc.html">VOC·경쟁사</a>
+      <a href="https://marketing-dashboard-demo-br6gpdt4i2yrshdygxanp8.streamlit.app/" target="_blank" rel="noopener">성과 대시보드</a>
+      <a class="cta" href="mailto:jiuk2038@gmail.com">✉️ 문의하기</a>
     </div>
-    <div class="hi">안녕하세요 👋</div>
-    <div class="hh">제휴점의 매출을,<br>데이터로 키우는 세일즈 매니저</div>
-    <span class="tag">여기어때 S&amp;O Manager [New Business] 지원 · 윤지욱</span>
-  </header>
-
-  <!-- 검색바 히어로 -->
-  <div class="searchwrap rise" style="animation-delay:.05s">
-    <a class="search" href="portfolio.html">
-      <svg class="mag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-      <div>
-        <div class="st">어떤 걸 보고 싶으세요?</div>
-        <div class="ss">거래처 발굴 · 광고상품 제안 · 제휴점 동반성장 케이스</div>
-      </div>
-    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="메뉴">☰</button>
   </div>
-
-  <!-- 카테고리 아이콘 -->
-  <nav class="cats rise" style="animation-delay:.1s">
-    <a class="cat" href="portfolio.html"><div class="ico c1">📂</div><div class="cl">포트폴리오</div></a>
-    <a class="cat" href="resume.html"><div class="ico c2">🧾</div><div class="cl">이력서</div></a>
-    <a class="cat" href="dashboard.html"><div class="ico c3">📊</div><div class="cl">제휴점<br>대시보드</div></a>
-    <a class="cat" href="voc.html"><div class="ico c4">🛰️</div><div class="cl">VOC·<br>경쟁사</div></a>
-    <a class="cat" href="https://marketing-dashboard-demo-br6gpdt4i2yrshdygxanp8.streamlit.app/" target="_blank" rel="noopener"><div class="ico c5">📈</div><div class="cl">성과<br>대시보드</div></a>
-    <a class="cat" href="mailto:jiuk2038@gmail.com"><div class="ico c6">✉️</div><div class="cl">문의하기</div></a>
-    <a class="cat" href="#reco"><div class="ico c7">⭐</div><div class="cl">추천 콘텐츠</div></a>
-    <a class="cat" href="#stat"><div class="ico c8">🏆</div><div class="cl">핵심 성과</div></a>
-  </nav>
-
-  <!-- 프로모 배너 캐러셀 -->
-  <div class="sec">
-    <div class="sec-h"><h2>🔥 핵심 <span class="em">성과</span> 모아보기</h2></div>
-  </div>
-  <div class="promo" id="promo">
-    <div class="pcard p1"><span class="glow"></span><div class="k">치과 임플란트 · 파트너 매출 성장</div><div class="big">취급고 +817%</div><div class="d">6개월 만에 0.6억 → 5.5억</div></div>
-    <div class="pcard p2"><span class="glow"></span><div class="k">치과 임플란트 · 광고주 설득</div><div class="big">ROAS +226%</div><div class="d">103% → 336%로 개선</div></div>
-    <div class="pcard p3"><span class="glow"></span><div class="k">셀프스토리지 · B2B 거래처 개발</div><div class="big">신규 1건 클로징</div><div class="d">콜 100건→제안·발표·현장계약 단독 완주</div></div>
-    <div class="pcard p4"><span class="glow"></span><div class="k">KB국민은행 · 신규 광고상품 제안</div><div class="big">약 8억 운영</div><div class="d">신규 매체 직접 발굴·제안 단독 운영</div></div>
-  </div>
-  <div class="dots" id="dots"></div>
-
-  <!-- 추천 콘텐츠 리스트 -->
-  <div class="sec" id="reco"><div class="sec-h"><h2>윤지욱 <span class="em">추천</span> 콘텐츠</h2><span class="more">전체 ></span></div></div>
-  <div class="list">
-    <a class="item rise" href="portfolio.html">
-      <div class="thumb th1">📂<span class="badge">케이스 6</span><span class="heart">🤍</span></div>
-      <div class="b"><div class="t">포트폴리오 — 제휴점 동반성장 케이스</div>
-        <div class="desc">글로벌랩스·KB·박스풀 B2B·어스텀 창업까지, 업종을 넘나들며 매출을 키운 6개 실제 기록.</div>
-        <div class="meta"><span class="star">⭐ <b>대표 케이스</b></span><span class="rev">서비스→과제→실행→성과</span><span class="go">보기 →</span></div></div>
-    </a>
-    <a class="item rise" href="voc.html">
-      <div class="thumb th4">🛰️<span class="badge live">LIVE · 실데이터</span><span class="heart">🤍</span></div>
-      <div class="b"><div class="t">앱 리뷰 VOC · 시장·경쟁사 분석</div>
-        <div class="desc">여기어때·경쟁사 App Store 리뷰를 실시간 수집→불만 우선순위화·경쟁 비교, 광고주 영업 인사이트까지.</div>
-        <div class="meta"><span class="star">⭐ <b>실시간 수집</b></span><span class="rev">App Store API</span><span class="go">열기 →</span></div></div>
-    </a>
-    <a class="item rise" href="dashboard.html">
-      <div class="thumb th3">📊<span class="badge">데모</span><span class="heart">🤍</span></div>
-      <div class="b"><div class="t">제휴점 광고 성과 모니터링 대시보드</div>
-        <div class="desc">여러 제휴점의 성과 하락 자동 감지·기간 비교·드릴다운·메모 히스토리를 한 화면에서 (직접 기획·제작).</div>
-        <div class="meta"><span class="star">⭐ <b>직접 제작</b></span><span class="rev">가상 데이터</span><span class="go">열기 →</span></div></div>
-    </a>
-    <a class="item rise" href="https://marketing-dashboard-demo-br6gpdt4i2yrshdygxanp8.streamlit.app/" target="_blank" rel="noopener">
-      <div class="thumb th5">📈<span class="badge">Live Demo</span><span class="heart">🤍</span></div>
-      <div class="b"><div class="t">퍼포먼스 마케팅 성과분석 대시보드</div>
-        <div class="desc">글로벌랩스 근무 시 광고 캠페인 분석을 위해 직접 개발·운영한 라이브 대시보드 (체험).</div>
-        <div class="meta"><span class="star">⭐ <b>라이브</b></span><span class="rev">Streamlit</span><span class="go">새 탭 →</span></div></div>
-    </a>
-    <a class="item rise" href="resume.html">
-      <div class="thumb th2">🧾<span class="badge">이력서</span><span class="heart">🤍</span></div>
-      <div class="b"><div class="t">이력서 — Sales & Operations Manager</div>
-        <div class="desc">B2B 거래처 개발·세일즈 풀퍼널, 제휴점 예산 증액 설득, 신규 광고상품 제안·운영 경력.</div>
-        <div class="meta"><span class="star">⭐ <b>직무 맞춤</b></span><span class="rev">경력 + 프로젝트</span><span class="go">보기 →</span></div></div>
-    </a>
-  </div>
-
-  <!-- 핵심 성과 미니 스탯 -->
-  <div class="sec" id="stat"><div class="sec-h"><h2>한눈에 보는 <span class="em">숫자</span></h2></div></div>
-  <div class="stat2">
-    <div class="st2"><div class="cat">파트너 매출 성장</div><div class="v">취급고 +817%</div><div class="d">0.6억 → 5.5억 (6개월)</div></div>
-    <div class="st2"><div class="cat">광고주 설득</div><div class="v">ROAS +226%</div><div class="d">103% → 336%</div></div>
-    <div class="st2"><div class="cat">B2B 거래처 개발</div><div class="v">신규 1건 클로징</div><div class="d">약 7,000만원 성사</div></div>
-    <div class="st2"><div class="cat">신규 광고상품 제안</div><div class="v">약 8억 운영</div><div class="d">KB 신규 매체 발굴</div></div>
-  </div>
-
-  <!-- 하이라이트 -->
-  <div class="hl">
-    <div class="hlrow"><span class="k">거래처 발굴</span><div>셀프스토리지 콜 100건 → 제안 → 발표 → <b>현장 계약 클로징 단독 완주</b></div></div>
-    <div class="hlrow"><span class="k">파트너 성장</span><div>글로벌랩스 마케팅 팀장 · 데이터로 예산 증액 설득 → 6개월 <b>취급고 9.2배·ROAS 3.3배</b></div></div>
-    <div class="hlrow"><span class="k">현장 운영</span><div>뷰티 스마트스토어 직접 운영 → 월매출 <b>+167%</b> (제휴점 입점·운영자 관점 이해)</div></div>
-  </div>
-
-  <!-- 연락 CTA -->
-  <div class="contact">
-    <div class="t">여기어때에서 함께 제휴점을 키우고 싶습니다</div>
-    <div class="info">jiuk2038@gmail.com · 010-5540-2038<br>경기도 용인시 · Sales &amp; Operations Manager [New Business] 지원</div>
-    <a class="btn" href="mailto:jiuk2038@gmail.com">✉️ 연락하기</a>
-  </div>
-  <div class="foot">© 2026 윤지욱 (JIUK.YOON) · 광고 세일즈 · Sales &amp; Operations Manager</div>
-
-</div><!-- /app -->
-</div><!-- /phone -->
-</div><!-- /stage -->
-
-<!-- 하단 탭바 -->
-<nav class="tabbar">
-  <a class="tb on" href="#top"><span class="i">🏠</span>홈</a>
-  <a class="tb" href="portfolio.html"><span class="i">📂</span>포트폴리오</a>
-  <a class="tb" href="voc.html"><span class="i">🛰️</span>VOC</a>
-  <a class="tb" href="resume.html"><span class="i">🧾</span>이력서</a>
-  <a class="tb" href="mailto:jiuk2038@gmail.com"><span class="i">✉️</span>문의</a>
 </nav>
 
+<!-- 히어로 -->
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow rise">여기어때 · Sales &amp; Operations Manager [New Business] 지원</span>
+    <h1 class="rise" style="animation-delay:.05s">제휴점의 매출을,<br><span class="em">데이터로 키우는</span> 세일즈 매니저</h1>
+    <p class="sub rise" style="animation-delay:.1s">거래처 발굴부터 광고상품 제안·계약 클로징·운영까지 — 제휴점(광고주)과 매체 양쪽을 아는 세일즈 매니저 윤지욱입니다.</p>
+    <div class="btns rise" style="animation-delay:.15s">
+      <a class="btn primary" href="portfolio.html">❖ 포트폴리오 보기</a>
+      <a class="btn" href="voc.html">🛰️ VOC·경쟁사 분석</a>
+      <a class="btn" href="resume.html">🧾 이력서</a>
+    </div>
+    <div class="chips rise" style="animation-delay:.2s">
+      <div class="chip"><b>취급고 +817%</b><span>파트너 매출 성장</span></div>
+      <div class="chip"><b>ROAS +226%</b><span>광고주 설득</span></div>
+      <div class="chip"><b>신규 1건 클로징</b><span>B2B 거래처 개발</span></div>
+      <div class="chip"><b>약 8억 운영</b><span>신규 광고상품 제안</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- 핵심 성과 -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><div class="k">KEY RESULTS</div><h2>🔥 핵심 성과 모아보기</h2><p>업종을 넘나들며 만든 실제 성과 기록</p></div>
+    <div class="promo">
+      <div class="pcard p1"><span class="glow"></span><div class="k">치과 임플란트 · 파트너 매출 성장</div><div class="big">취급고 +817%</div><div class="d">6개월 만에 0.6억 → 5.5억</div></div>
+      <div class="pcard p2"><span class="glow"></span><div class="k">치과 임플란트 · 광고주 설득</div><div class="big">ROAS +226%</div><div class="d">103% → 336%로 개선</div></div>
+      <div class="pcard p3"><span class="glow"></span><div class="k">셀프스토리지 · B2B 거래처 개발</div><div class="big">신규 1건 클로징</div><div class="d">콜 100건→제안·발표·현장계약 단독 완주</div></div>
+      <div class="pcard p4"><span class="glow"></span><div class="k">KB국민은행 · 신규 광고상품 제안</div><div class="big">약 8억 운영</div><div class="d">신규 매체 직접 발굴·제안 단독 운영</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 콘텐츠 -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><div class="k">EXPLORE</div><h2>무엇을 보고 싶으세요?</h2><p>포트폴리오 · 라이브 데이터 분석 · 대시보드 · 이력서</p></div>
+    <div class="cards">
+      <a class="card rise" href="portfolio.html">
+        <div class="thumb th1">📂<span class="badge">케이스 6</span></div>
+        <div class="b"><div class="t">포트폴리오 — 제휴점 동반성장 케이스</div>
+          <div class="desc">글로벌랩스·KB·박스풀 B2B·어스텀 창업까지, 업종을 넘나들며 매출을 키운 6개 실제 기록. 서비스→과제→실행→성과→인사이트.</div>
+          <div class="meta"><span class="star">⭐ 대표 케이스</span><span class="rev">6 cases</span><span class="go">보기 →</span></div></div>
+      </a>
+      <a class="card rise" href="voc.html">
+        <div class="thumb th4">🛰️<span class="badge live">LIVE · 실데이터</span></div>
+        <div class="b"><div class="t">앱 리뷰 VOC · 시장·경쟁사 분석</div>
+          <div class="desc">여기어때·경쟁사 App Store 리뷰를 실시간 수집→불만 우선순위화·경쟁 비교. 고객 VOC를 제휴점(광고주) 영업 인사이트로 연결.</div>
+          <div class="meta"><span class="star">⭐ 실시간 수집</span><span class="rev">App Store API</span><span class="go">열기 →</span></div></div>
+      </a>
+      <a class="card rise" href="dashboard.html">
+        <div class="thumb th3">📊<span class="badge">데모</span></div>
+        <div class="b"><div class="t">제휴점 광고 성과 모니터링 대시보드</div>
+          <div class="desc">여러 제휴점의 성과 하락 자동 감지·기간 비교·드릴다운·메모 히스토리를 한 화면에서 (직접 기획·제작, 가상 데이터).</div>
+          <div class="meta"><span class="star">⭐ 직접 제작</span><span class="rev">Demo</span><span class="go">열기 →</span></div></div>
+      </a>
+      <a class="card rise" href="https://marketing-dashboard-demo-br6gpdt4i2yrshdygxanp8.streamlit.app/" target="_blank" rel="noopener">
+        <div class="thumb th5">📈<span class="badge">Live Demo</span></div>
+        <div class="b"><div class="t">퍼포먼스 마케팅 성과분석 대시보드</div>
+          <div class="desc">글로벌랩스 근무 시 광고 캠페인 분석을 위해 직접 개발·운영한 라이브 대시보드 (가상 데이터 체험).</div>
+          <div class="meta"><span class="star">⭐ 라이브</span><span class="rev">Streamlit</span><span class="go">새 탭 →</span></div></div>
+      </a>
+      <a class="card rise" href="resume.html">
+        <div class="thumb th2">🧾<span class="badge">이력서</span></div>
+        <div class="b"><div class="t">이력서 — Sales & Operations Manager</div>
+          <div class="desc">B2B 거래처 개발·세일즈 풀퍼널, 제휴점 예산 증액 설득, 신규 광고상품 제안·운영 경력을 직무에 맞춰 정리.</div>
+          <div class="meta"><span class="star">⭐ 직무 맞춤</span><span class="rev">경력+프로젝트</span><span class="go">보기 →</span></div></div>
+      </a>
+      <a class="card rise" href="mailto:jiuk2038@gmail.com">
+        <div class="thumb th1" style="background:linear-gradient(135deg,#FF6B8A,#F50B52)">✉️<span class="badge">Contact</span></div>
+        <div class="b"><div class="t">연락하기</div>
+          <div class="desc">jiuk2038@gmail.com · 010-5540-2038 · 경기도 용인시. 여기어때 Sales & Operations Manager [New Business] 지원.</div>
+          <div class="meta"><span class="star">⭐ 즉시 합류 가능</span><span class="rev">Email</span><span class="go">메일 →</span></div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 하이라이트 -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><div class="k">HIGHLIGHTS</div><h2>한 줄 요약</h2></div>
+    <div class="hlbox">
+      <div class="hlrow"><span class="k">거래처 발굴</span><div>셀프스토리지 콜 100건 → 제안 → 발표 → <b>현장 계약 클로징 단독 완주</b></div></div>
+      <div class="hlrow"><span class="k">파트너 성장</span><div>글로벌랩스 마케팅 팀장 · 데이터로 예산 증액 설득 → 6개월 <b>취급고 9.2배 · ROAS 3.3배</b></div></div>
+      <div class="hlrow"><span class="k">현장 운영</span><div>뷰티 스마트스토어 직접 운영 → 월매출 <b>+167%</b> (제휴점 입점·운영자 관점 이해)</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 연락 -->
+<section>
+  <div class="wrap">
+    <div class="contact">
+      <h2>여기어때에서 함께 제휴점을 키우고 싶습니다</h2>
+      <p>jiuk2038@gmail.com · 010-5540-2038 · 경기도 용인시<br>Sales &amp; Operations Manager [New Business] 지원 · 윤지욱</p>
+      <a class="btn-w" href="mailto:jiuk2038@gmail.com">✉️ 연락하기</a>
+    </div>
+    <div class="foot">© 2026 윤지욱 (JIUK.YOON) · 광고 세일즈 · Sales &amp; Operations Manager · <a href="https://github.com/jiuk-bot" target="_blank" rel="noopener">GitHub</a></div>
+  </div>
+</section>
+
 <script>
-// 인트로 스플래시 — 1.6초 후 사라짐, 탭하면 즉시 스킵
-(function(){
-  var sp=document.getElementById('splash');
-  var done=function(){sp.classList.add('gone')};
-  var t=setTimeout(done,1750);
-  sp.addEventListener('click',function(){clearTimeout(t);done();});
-})();
-
-// 프로모 캐러셀 자동 슬라이드 + 도트
-(function(){
-  var p=document.getElementById('promo'), dots=document.getElementById('dots');
-  var n=p.children.length, cur=0;
-  for(var i=0;i<n;i++){var d=document.createElement('i');if(i===0)d.className='on';dots.appendChild(d);}
-  function go(i){cur=i%n;var card=p.children[cur];p.scrollTo({left:card.offsetLeft-p.offsetLeft,behavior:'smooth'});
-    for(var k=0;k<n;k++)dots.children[k].className=(k===cur?'on':'');}
-  var timer=setInterval(function(){go(cur+1)},3200);
-  // 수동 스크롤 시 도트 동기화
-  var raf;p.addEventListener('scroll',function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){
-    var idx=Math.round(p.scrollLeft/(p.children[0].offsetWidth+12));idx=Math.max(0,Math.min(n-1,idx));
-    for(var k=0;k<n;k++)dots.children[k].className=(k===idx?'on':'');cur=idx;});});
-  p.addEventListener('pointerdown',function(){clearInterval(timer)});
-})();
-
-// 등장 애니메이션 순차 지연
-document.querySelectorAll('.list .item').forEach(function(el,i){el.style.animationDelay=(0.12+i*0.06)+'s';});
+// 인트로
+(function(){var sp=document.getElementById('splash');var done=function(){sp.classList.add('gone')};
+  var t=setTimeout(done,1650);sp.addEventListener('click',function(){clearTimeout(t);done();});})();
+// 모바일 메뉴
+document.getElementById('navToggle').onclick=function(){document.getElementById('navLinks').classList.toggle('open');};
+document.querySelectorAll('#navLinks a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('navLinks').classList.remove('open');});});
+// 카드 등장 지연
+document.querySelectorAll('.cards .card').forEach(function(el,i){el.style.animationDelay=(0.05+i*0.06)+'s';});
 </script>
 </body>
 </html>
