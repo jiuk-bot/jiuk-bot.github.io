@@ -30,12 +30,45 @@ body{font-family:var(--font);color:var(--ink);line-height:1.5;
 a{color:inherit;text-decoration:none}
 
 /* ===== 앱 컨테이너 ===== */
-.app{width:min(var(--appw),100%);background:var(--bg);min-height:100vh;position:relative;overflow:hidden;
-  padding-bottom:84px;}
-@media(min-width:500px){
-  .app{margin:26px 0;min-height:auto;border-radius:34px;box-shadow:0 40px 90px -30px rgba(170,20,70,.35),0 10px 30px -10px rgba(0,0,0,.2);
-    border:1px solid rgba(255,255,255,.6);}
+.stage{width:100%;display:flex;justify-content:center}
+.deskside{display:none}
+.phone{display:contents}
+.app{width:min(var(--appw),100%);background:var(--bg);min-height:100vh;position:relative;padding-bottom:84px;}
+
+/* 태블릿: 폰처럼 떠 보이게 */
+@media(min-width:560px) and (max-width:959px){
+  .app{margin:26px auto;min-height:auto;border-radius:34px;overflow:hidden;
+    box-shadow:0 40px 90px -30px rgba(170,20,70,.35),0 10px 30px -10px rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.6);}
 }
+
+/* 데스크톱: 왼쪽 히어로(고정) + 오른쪽 앱 카드(페이지와 함께 스크롤) */
+@media(min-width:960px){
+  body{align-items:flex-start}
+  .stage{max-width:1160px;gap:60px;align-items:flex-start;padding:60px 40px 70px}
+  .deskside{display:flex;flex-direction:column;flex:1 1 auto;max-width:490px;position:sticky;top:56px}
+  .phone{display:block;flex:0 0 auto}
+  .app{width:400px;min-height:0;border-radius:30px;overflow:hidden;padding-bottom:12px;
+    box-shadow:0 50px 100px -34px rgba(120,10,50,.42),0 22px 55px -24px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.75);}
+  .tabbar{display:none}
+}
+
+/* 데스크톱 좌측 히어로 */
+.ds-logo{font-size:20px;font-weight:900;letter-spacing:-.03em;color:var(--pink);display:flex;align-items:center;gap:9px}
+.ds-logo .dot{width:11px;height:11px;border-radius:99px;background:var(--pink);box-shadow:0 0 0 4px var(--pink-soft)}
+.ds-eyebrow{margin-top:22px;align-self:flex-start;font-size:13px;font-weight:800;color:var(--pink);background:var(--pink-soft);padding:7px 14px;border-radius:99px}
+.ds-h1{margin-top:18px;font-size:46px;line-height:1.16;font-weight:900;letter-spacing:-.045em;color:var(--ink)}
+.ds-h1 .em{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.ds-sub{margin-top:18px;font-size:15px;color:var(--ink-2);font-weight:500;line-height:1.75;max-width:430px}
+.ds-stats{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:430px}
+.ds-chip{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 16px;box-shadow:0 12px 28px -22px rgba(0,0,0,.4)}
+.ds-chip b{display:block;font-size:20px;font-weight:900;letter-spacing:-.03em;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.ds-chip span{font-size:11.5px;color:var(--ink-3);font-weight:700}
+.ds-btns{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px}
+.ds-btn{padding:12px 22px;border-radius:99px;font-weight:800;font-size:14px;background:#fff;border:1px solid var(--line);color:var(--ink-2);transition:.16s}
+.ds-btn:hover{border-color:var(--pink);color:var(--pink);transform:translateY(-2px)}
+.ds-btn.primary{background:var(--grad);color:#fff;border:none;box-shadow:0 14px 28px -12px rgba(245,11,82,.6)}
+.ds-btn.primary:hover{color:#fff;filter:brightness(1.05)}
+.ds-note{margin-top:28px;font-size:12.5px;color:var(--ink-3);font-weight:600;display:flex;align-items:center;gap:7px}
 
 /* ===== 인트로 스플래시 ===== */
 .splash{position:fixed;inset:0;z-index:9999;background:var(--grad);display:flex;flex-direction:column;
@@ -167,6 +200,30 @@ a{color:inherit;text-decoration:none}
   <div class="bar"><i></i></div>
 </div>
 
+<div class="stage">
+
+<!-- 데스크톱 전용 좌측 히어로 -->
+<aside class="deskside">
+  <div class="ds-logo"><span class="dot"></span>JIUK·YOON</div>
+  <div class="ds-eyebrow">여기어때 · Sales &amp; Operations Manager [New Business] 지원</div>
+  <h1 class="ds-h1">제휴점의 매출을,<br><span class="em">데이터로 키우는</span><br>세일즈 매니저</h1>
+  <p class="ds-sub">거래처 발굴부터 광고상품 제안·계약 클로징·운영까지 — 제휴점(광고주)과 매체 양쪽을 아는 세일즈 매니저 윤지욱입니다.</p>
+  <div class="ds-stats">
+    <div class="ds-chip"><b>취급고 +817%</b><span>파트너 매출 성장</span></div>
+    <div class="ds-chip"><b>ROAS +226%</b><span>광고주 설득</span></div>
+    <div class="ds-chip"><b>신규 1건 클로징</b><span>B2B 거래처 개발</span></div>
+    <div class="ds-chip"><b>약 8억 운영</b><span>신규 광고상품 제안</span></div>
+  </div>
+  <div class="ds-btns">
+    <a class="ds-btn primary" href="portfolio.html">❖ 포트폴리오</a>
+    <a class="ds-btn" href="resume.html">이력서</a>
+    <a class="ds-btn" href="voc.html">VOC·경쟁사</a>
+    <a class="ds-btn" href="mailto:jiuk2038@gmail.com">✉️ 문의하기</a>
+  </div>
+  <div class="ds-note">📱 오른쪽은 실제 앱처럼 만든 포트폴리오 홈입니다 — 자유롭게 스크롤해 보세요.</div>
+</aside>
+
+<div class="phone">
 <div class="app">
 
   <!-- 상단 헤더 -->
@@ -275,6 +332,8 @@ a{color:inherit;text-decoration:none}
   <div class="foot">© 2026 윤지욱 (JIUK.YOON) · 광고 세일즈 · Sales &amp; Operations Manager</div>
 
 </div><!-- /app -->
+</div><!-- /phone -->
+</div><!-- /stage -->
 
 <!-- 하단 탭바 -->
 <nav class="tabbar">
