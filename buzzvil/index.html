@@ -1,373 +1,223 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>윤지욱 · 게임 UA·퍼포먼스 마케팅 포트폴리오 (버즈빌 지원)</title>
-<meta name="description" content="버즈빌 [Game UA] Product Specialist 지원 — 윤지욱. 4개 매체 캠페인을 직접 세팅·QA·모니터링하며 ROAS·CAC·코호트를 분석해 예산을 재배분하고, 서비스를 직접 써보며 참여·전환 병목을 찾아 개선한 퍼포먼스 마케터입니다. 광고 API 통합 대시보드를 직접 구축해 AI로 수치와 해석을 직접 검증합니다." />
-<link rel="stylesheet" href="../assets/style.css" />
+<meta name="description" content="버즈빌 [Game UA] Product Specialist 지원 — 윤지욱. 4개 매체 캠페인을 직접 세팅·QA·모니터링하며 ROAS·코호트·잔존을 분석하고, 유입 이후 전환 병목을 찾아 개선한 퍼포먼스 마케터입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.css">
 <style>
-  /* ===== HOME · 다크 네온 (내용 유지, 스타일만) ===== */
-  :root{ --nk:#EDEBFA; --nmute:#9E99BC; }
-  html,body{ background:#07070E !important; color:var(--nk); }
-  body::before{ content:""; position:fixed; inset:-12%; z-index:0; pointer-events:none;
-    background:
-      radial-gradient(38% 50% at 12% 6%, rgba(124,92,255,.26), transparent 62%),
-      radial-gradient(34% 46% at 92% 20%, rgba(255,92,225,.18), transparent 62%),
-      radial-gradient(46% 54% at 72% 104%, rgba(92,200,255,.16), transparent 64%);
-    filter:blur(26px); animation:homeAurora 18s ease-in-out infinite alternate; }
-  body::after{ content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
-    background-image:radial-gradient(rgba(255,255,255,.028) 1px, transparent 1px); background-size:26px 26px; opacity:.5; }
-  @keyframes homeAurora{ to{ transform:translate(2.5%,-2%) scale(1.09); } }
-  nav, header, section, footer{ position:relative; z-index:1; }
-
-  .hero .applytag{ background:rgba(124,92,255,.12) !important; color:#C9A6FF !important; border:1px solid rgba(124,92,255,.3) !important; }
-  .hero .hello{ color:var(--nmute) !important; }
-  .hero h1{ color:var(--nk) !important; font-weight:800; letter-spacing:-.045em; }
-  .hero h1 .hl{
-    background:linear-gradient(120deg,#9D7BFF,#C06BFF,#FF6BD6,#9D7BFF);
-    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent !important;
-    filter:drop-shadow(0 0 26px rgba(170,110,255,.5)); background-size:220% auto; animation:nshimmer 7s linear infinite; }
-  @keyframes nshimmer{ to{ background-position:220% center; } }
-  .hero .sub{ color:var(--nmute) !important; }
-  .hero .sub b{ color:#C9A6FF !important; }
-  .hi-list li{ color:var(--nmute) !important; }
-  .hi-list li b{ color:var(--nk) !important; }
-  .hil-k{ background:rgba(124,92,255,.15) !important; color:#C9A6FF !important; border:1px solid rgba(124,92,255,.28) !important; }
-
-  .btns .btn{ background:rgba(124,92,255,.05) !important; color:#EDEBFA !important; border:1px solid rgba(124,92,255,.45) !important; box-shadow:none !important; position:relative; overflow:hidden; transition:transform .2s, box-shadow .2s, background .2s, border-color .2s; }
-  .btns .btn:hover{ transform:translateY(-3px); background:rgba(124,92,255,.12) !important; border-color:rgba(170,120,255,.85) !important; box-shadow:0 0 26px -6px rgba(124,92,255,.5) !important; }
-
-  .stats .stat{ background:rgba(18,18,30,.6) !important; border:1px solid rgba(124,92,255,.16) !important; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); box-shadow:0 24px 60px -34px rgba(0,0,0,.8); transition:transform .4s, box-shadow .4s, border-color .4s; }
-  .stats .stat:hover{ transform:translateY(-4px); border-color:rgba(160,110,255,.5) !important; box-shadow:0 40px 90px -40px rgba(124,92,255,.45) !important; }
-  .stats .stat .cat{ color:var(--nmute) !important; }
-  .stats .stat .big{ background:linear-gradient(135deg,#B794F6,#FF6BD6); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent !important; }
-  .stats .stat .desc{ color:var(--nmute) !important; }
-
-  section .eyebrow{ color:#C9A6FF !important; }
-  section h2{ color:var(--nk) !important; }
-  .cards .card{ background:rgba(18,18,30,.55) !important; border:1px solid rgba(124,92,255,.16) !important; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); transition:transform .4s, box-shadow .4s, border-color .4s; }
-  .cards .card:hover{ transform:translateY(-5px); border-color:rgba(160,110,255,.55) !important; box-shadow:0 40px 90px -40px rgba(124,92,255,.5) !important; }
-  .cards .card h3{ color:var(--nk) !important; }
-  .cards .card p{ color:var(--nmute) !important; }
-  .cards .card .go{ color:#C9A6FF !important; }
-
-  footer{ background:transparent !important; border-top:1px solid rgba(124,92,255,.14) !important; color:var(--nmute) !important; }
-  footer a{ color:#C9A6FF !important; }
-  ::selection{ background:rgba(192,107,255,.4); color:#fff; }
-  @media (prefers-reduced-motion:reduce){ body::before{ animation:none; } .hero h1 .hl{ animation:none; } }
-
-  /* ===== 핵심역량 2×2 비주얼 카드 (hi-list 대체) ===== */
-  .capgrid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:26px 0 22px; }
-  .capcard{ background:rgba(18,18,30,.55); border:1px solid rgba(124,92,255,.16); border-radius:16px; padding:18px 20px; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); transition:transform .3s, border-color .3s, box-shadow .3s; }
-  .capcard:hover{ transform:translateY(-4px); border-color:rgba(160,110,255,.5); box-shadow:0 30px 70px -40px rgba(124,92,255,.5); }
-  .capcard .cap-top{ display:flex; align-items:center; gap:10px; margin-bottom:13px; }
-  .capcard .cap-ic{ font-size:21px; line-height:1; }
-  .capcard .cap-k{ font-size:12.5px; font-weight:800; letter-spacing:.01em; color:#C9A6FF; background:rgba(124,92,255,.14); border:1px solid rgba(124,92,255,.28); padding:4px 11px; border-radius:999px; }
-  .capcard .cap-v{ font-size:17px; font-weight:800; color:#EDEBFA; letter-spacing:-.015em; line-height:1.3; }
-  .capcard .cap-v b{ background:linear-gradient(135deg,#B794F6,#FF6BD6); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
-  .capcard .cap-s{ margin-top:7px; font-size:12.5px; font-weight:500; color:#9E99BC; line-height:1.5; }
-  @media(max-width:640px){ .capgrid{ grid-template-columns:1fr; } }
-  @media(max-width:760px){ nav a[href*="streamlit.app"], nav a[href*="videos.html"], nav a[href*="dashboard"]{ display:none !important; } }
-
-  /* ===== 모션 연출 (내용 유지 · 진행형 강화) ===== */
-  /* 위 버튼 가로폭을 아래 카드와 동일하게 (풀폭) */
-  .hero .btns{ max-width:none !important; gap:16px !important; }
-  /* 맨 아래 랜딩페이지 카드 풀폭 */
-  .cards .card:last-child{ grid-column:1 / -1; }
-  #fx{ position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
-  /* 인트로 오버레이 */
-  #intro{ position:fixed; inset:0; z-index:99999; background:#07070E; }
-  #intro.out{ opacity:0; transition:opacity .7s ease; pointer-events:none; }
-  /* 인트로 KPI 칩 — 이름 생성 후 순차로 떠오르며 카운트업 */
-  #intro .i-kpi{ position:absolute; left:0; right:0; top:53%; z-index:2; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; padding:0 18px; font-family:'Pretendard',system-ui,sans-serif; pointer-events:none; }
-  #intro .kchip{ background:rgba(124,92,255,.10); border:1px solid rgba(124,92,255,.34); border-radius:999px; padding:9px 17px; display:flex; align-items:center; gap:9px; opacity:0; transform:translateY(14px); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
-  #intro .kchip.show{ animation:kRise .6s cubic-bezier(.2,.9,.2,1) forwards; }
-  #intro .kchip .kk{ color:#C9A6FF; font-weight:800; font-size:12.5px; letter-spacing:.02em; }
-  #intro .kchip .kv{ color:#fff; font-weight:800; font-size:17px; font-variant-numeric:tabular-nums; letter-spacing:-.01em; }
-  #intro .kchip .kv i{ color:#6EE7FF; font-style:normal; font-size:13px; }
-  @keyframes kRise{ to{ opacity:1; transform:none; } }
-  @media(max-width:560px){ #intro .i-kpi{ top:50%; } #intro .kchip{ padding:7px 13px; } #intro .kchip .kv{ font-size:15px; } }
-
-  /* JS 인트로 진행 중엔 콘텐츠 숨김 → 인트로 끝나면 body.go 로 멋지게 등장 */
-  html.introjs .hero .hello, html.introjs .hero h1, html.introjs .hero .sub,
-  html.introjs .hero .hi-list, html.introjs .hero .btns, html.introjs .hero .stats,
-  html.introjs .eyebrow, html.introjs section h2, html.introjs .cards .card, html.introjs footer{ opacity:0; }
-
-  /* 인트로 후 등장 — 단계적(stagger) */
-  body.go .hero .hello{ animation:heroRise .75s cubic-bezier(.2,.9,.2,1) both; }
-  body.go .hero h1{ animation:heroRise .82s cubic-bezier(.2,.9,.2,1) both; animation-delay:.10s; }
-  body.go .hero .sub{ animation:heroRise .82s cubic-bezier(.2,.9,.2,1) both; animation-delay:.22s; }
-  body.go .hero .hi-list{ animation:heroRise .82s cubic-bezier(.2,.9,.2,1) both; animation-delay:.34s; }
-  body.go .hero .btns{ animation:heroRise .82s cubic-bezier(.2,.9,.2,1) both; animation-delay:.46s; }
-  body.go .hero .stats{ animation:heroRise .86s cubic-bezier(.2,.9,.2,1) both; animation-delay:.58s; }
-  body.go .eyebrow{ animation:heroRise .7s ease both; animation-delay:.2s; }
-  body.go section h2{ animation:heroRise .7s ease both; animation-delay:.28s; }
-  body.go .cards .card{ animation:heroRise .75s cubic-bezier(.2,.9,.2,1) both; }
-  body.go .cards .card:nth-child(1){ animation-delay:.34s; }
-  body.go .cards .card:nth-child(2){ animation-delay:.42s; }
-  body.go .cards .card:nth-child(3){ animation-delay:.50s; }
-  body.go .cards .card:nth-child(4){ animation-delay:.58s; }
-  body.go .cards .card:nth-child(5){ animation-delay:.66s; }
-  body.go footer{ animation:heroRise .7s ease both; animation-delay:.3s; }
-  @keyframes heroRise{ from{ opacity:0; transform:translateY(22px) scale(.985); filter:blur(3px); } to{ opacity:1; transform:none; filter:none; } }
-
-  /* 지표 카드 — 호버 시 광택 스윕 */
-  .stats .stat{ position:relative; overflow:hidden; }
-  .stats .stat::after{ content:''; position:absolute; top:0; left:-150%; width:70%; height:100%;
-    background:linear-gradient(100deg, transparent, rgba(180,130,255,.10), transparent); transform:skewX(-18deg); pointer-events:none; }
-  .stats .stat:hover::after{ animation:gloss 1s ease; }
-  /* 버튼 — 호버 시 광택 스윕 */
-  .btns .btn::after{ content:''; position:absolute; top:0; left:-130%; width:55%; height:100%;
-    background:linear-gradient(100deg, transparent, rgba(255,255,255,.16), transparent); transform:skewX(-18deg); pointer-events:none; }
-  .btns .btn:hover::after{ animation:gloss .8s ease; }
-  @keyframes gloss{ to{ left:150%; } }
-  /* 모션 최소화 환경(Windows '애니메이션 효과 끄기' 포함): 무거운 파티클/오로라는 끄되
-     콘텐츠는 transform/blur 없이 부드러운 페이드로만 등장 → 어느 OS에서도 멈춰 보이지 않음 */
-  @media (prefers-reduced-motion:reduce){
-    #fx{ display:none !important; }
-    body::before{ animation:none !important; }
-    .stats .stat::after,.btns .btn::after{ display:none; }
-    html.reduced body.go .hero .hello, html.reduced body.go .hero h1, html.reduced body.go .hero .sub,
-    html.reduced body.go .hero .hi-list, html.reduced body.go .hero .btns, html.reduced body.go .hero .stats,
-    html.reduced body.go .eyebrow, html.reduced body.go section h2, html.reduced body.go .cards .card,
-    html.reduced body.go footer{ animation:fadeSoft .5s ease both !important; }
+  :root{
+    --blue:#2355F6; --blue-dk:#173FC2; --ink:#14171C; --mute:#5B6670;
+    --line:#E7EBF0; --soft:#F6F8FB; --teal:#0E9AA7; --good:#15935F; --warn:#B5781A;
   }
-  @keyframes fadeSoft{ from{ opacity:0; } to{ opacity:1; } }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#fff;color:var(--ink);font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo',sans-serif;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+
+  /* nav */
+  nav.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.88);-webkit-backdrop-filter:saturate(1.3) blur(12px);backdrop-filter:saturate(1.3) blur(12px);border-bottom:1px solid var(--line)}
+  nav.top .in{max-width:1040px;margin:0 auto;padding:13px 28px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  nav.top .logo{font-weight:800;font-size:17px;letter-spacing:-.02em}
+  nav.top .logo b{color:var(--blue)}
+  nav.top .lk{display:flex;gap:2px;align-items:center;font-size:14.5px;flex-wrap:wrap;justify-content:flex-end}
+  nav.top .lk a{color:var(--mute);font-weight:600;padding:8px 12px;border-radius:10px}
+  nav.top .lk a.on{color:#fff;background:var(--blue);font-weight:800}
+  @media(max-width:720px){ nav.top .lk a.hideM{display:none} }
+
+  /* hero */
+  .hero{position:relative;background:linear-gradient(180deg,#F5F8FD 0%,#fff 58%);border-bottom:1px solid var(--line);overflow:hidden}
+  .hero .wrap{padding:66px 28px 56px;position:relative;z-index:1}
+  .eyebrow{font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--blue)}
+  .hero h1{font-size:40px;font-weight:800;letter-spacing:-.04em;line-height:1.2;margin:14px 0 0}
+  .hero h1 .hl{color:var(--blue)}
+  .hero .sub{font-size:16.5px;color:var(--mute);margin-top:16px;max-width:62ch}
+  .hero .sub b{color:var(--ink);font-weight:700}
+  .caps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:26px 0 22px}
+  .cap{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 15px}
+  .cap .ck{font-size:11px;font-weight:800;letter-spacing:.02em;color:var(--blue);background:rgba(35,85,246,.08);border:1px solid rgba(35,85,246,.16);padding:3px 9px;border-radius:999px;display:inline-block}
+  .cap .cv{font-size:14px;font-weight:700;color:var(--ink);margin-top:9px;line-height:1.45}
+  .cap .cv b{color:var(--blue-dk)}
+  .btns{display:flex;flex-wrap:wrap;gap:11px;margin-top:4px}
+  .btn{display:inline-flex;align-items:center;gap:7px;font-size:14.5px;font-weight:700;padding:13px 20px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);transition:.18s}
+  .btn:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px)}
+  .btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn.pri:hover{background:var(--blue-dk);border-color:var(--blue-dk);color:#fff}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+  .stat{border:1px solid var(--line);border-radius:16px;background:#fff;padding:18px 18px;box-shadow:0 1px 2px rgba(20,30,50,.03)}
+  .stat .cat{font-size:11.5px;font-weight:700;color:var(--mute)}
+  .stat .big{font-size:27px;font-weight:800;letter-spacing:-.02em;margin-top:4px;background:linear-gradient(120deg,var(--blue),var(--teal));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .stat .desc{font-size:12px;color:var(--mute);margin-top:6px;line-height:1.5}
+
+  /* explore */
+  section.exp{padding:56px 0 70px}
+  .ex-h{font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--blue)}
+  section.exp h2{font-size:24px;font-weight:800;letter-spacing:-.02em;margin:8px 0 22px}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .card{border:1px solid var(--line);border-radius:18px;background:#fff;padding:22px 22px;transition:.22s;display:block}
+  .card:hover{border-color:var(--blue);transform:translateY(-4px);box-shadow:0 26px 60px -40px rgba(35,85,246,.45)}
+  .card .ico{width:42px;height:42px;border-radius:12px;background:rgba(35,85,246,.08);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .card h3{font-size:17px;font-weight:800;letter-spacing:-.01em}
+  .card p{font-size:13.5px;color:var(--mute);margin-top:7px;line-height:1.6}
+  .card p b{color:var(--ink)}
+  .card .go{display:inline-block;margin-top:13px;font-size:13px;font-weight:700;color:var(--blue)}
+  .card.feat{grid-column:1 / -1;background:linear-gradient(110deg,#F4F8FF,#fff 60%);border-color:rgba(35,85,246,.28)}
+
+  footer{border-top:1px solid var(--line);padding:24px 0}
+  footer .in{max-width:1040px;margin:0 auto;padding:0 28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--mute)}
+  footer a{color:var(--blue);font-weight:600}
+
+  @media(max-width:760px){ .hero h1{font-size:30px} .caps{grid-template-columns:1fr 1fr} .stats{grid-template-columns:1fr 1fr} .cards{grid-template-columns:1fr} }
+
+  /* ===== 인트로 — 게임 UA 퍼널 "레벨 통과" 모션 (흰 배경·세련) ===== */
+  #intro{position:fixed;inset:0;z-index:9999;background:#fff;display:flex;align-items:center;justify-content:center}
+  #intro.out{opacity:0;transition:opacity .6s ease;pointer-events:none}
+  #intro .ic{width:min(560px,86vw);text-align:center}
+  #intro .ieye{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);opacity:0;transform:translateY(8px);animation:iUp .5s .1s forwards}
+  #intro .iname{font-size:40px;font-weight:800;letter-spacing:-.04em;color:var(--ink);margin-top:8px;opacity:0;transform:translateY(8px);animation:iUp .5s .22s forwards}
+  #intro .iname b{color:var(--blue)}
+  /* 퍼널 진행 트랙 */
+  #intro .track{position:relative;height:6px;background:var(--soft);border:1px solid var(--line);border-radius:999px;margin:30px 0 14px;overflow:hidden}
+  #intro .track .fill{position:absolute;inset:0;width:0;background:linear-gradient(90deg,var(--blue),var(--teal));border-radius:999px;animation:iFill 1.7s .35s cubic-bezier(.3,.9,.3,1) forwards}
+  #intro .stg{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--mute)}
+  #intro .stg span{opacity:.35;transition:color .3s}
+  #intro .stg span.hit{opacity:1;color:var(--blue-dk)}
+  #intro .kpis{display:flex;justify-content:center;gap:10px;margin-top:24px;flex-wrap:wrap}
+  #intro .kchip{border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:13px;font-weight:800;color:var(--ink);background:#fff;opacity:0;transform:translateY(10px)}
+  #intro .kchip.show{animation:iUp .45s cubic-bezier(.3,1.4,.5,1) forwards}
+  #intro .kchip i{font-style:normal;color:var(--blue);margin-right:5px}
+  #intro .kchip small{color:var(--mute);font-weight:700;font-size:11px;margin-right:5px}
+  @keyframes iUp{to{opacity:1;transform:none}}
+  @keyframes iFill{to{width:100%}}
+  html.introjs body{overflow:hidden}
+  body .reveal{opacity:0;transform:translateY(16px)}
+  body.go .reveal{animation:rv .7s cubic-bezier(.2,.9,.2,1) both}
+  body.go .reveal.d1{animation-delay:.05s} body.go .reveal.d2{animation-delay:.13s} body.go .reveal.d3{animation-delay:.21s} body.go .reveal.d4{animation-delay:.29s}
+  @keyframes rv{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){ #intro .track .fill,#intro .ieye,#intro .iname,#intro .kchip{animation:none;opacity:1;transform:none;width:100%} body .reveal{opacity:1;transform:none} }
 </style>
 </head>
 <body>
-<canvas id="fx" aria-hidden="true"></canvas>
 
-<nav style="position:sticky;top:0;z-index:50;background:rgba(10,10,18,.74);-webkit-backdrop-filter:saturate(1.2) blur(14px);backdrop-filter:saturate(1.2) blur(14px);border-bottom:1px solid rgba(124,92,255,.16)">
-  <div style="max-width:1040px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:'Pretendard',-apple-system,system-ui,sans-serif">
-    <a href="index.html" style="font-weight:800;font-size:17px;color:#EDEBFA;text-decoration:none;letter-spacing:-.02em;white-space:nowrap">JIUK<span style="color:#C06BFF">.</span>YOON</a>
-    <div style="display:flex;gap:2px;align-items:center;font-size:14.5px;flex-wrap:wrap;justify-content:flex-end"><a href="index.html" style="color:#fff;text-decoration:none;font-weight:800;padding:8px 12px;border-radius:10px;background:rgba(124,92,255,.18)">Home</a><a href="resume.html" style="color:#9E99BC;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">이력서</a><a href="portfolio.html" style="color:#9E99BC;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">Portfolio</a><a href="../landing.html" style="color:#9E99BC;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">랜딩페이지</a><a href="../buzzvil-ua/" target="_blank" rel="noopener" style="color:#fff;text-decoration:none;font-weight:800;padding:8px 12px;border-radius:10px;background:rgba(124,92,255,.22)">게임 UA 분석 대시보드</a><a href="https://marketing-dashboard-demo-br6gpdt4i2yrshdygxanp8.streamlit.app/" target="_blank" rel="noopener" style="color:#9E99BC;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">성과분석 대시보드</a></div>
+<nav class="top"><div class="in">
+  <a class="logo" href="index.html">JIUK<b>.</b>YOON</a>
+  <div class="lk">
+    <a href="index.html" class="on">Home</a>
+    <a href="resume.html">이력서</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="../buzzvil-ua/" class="hideM">게임 UA 대시보드</a>
+    <a href="../landing.html" class="hideM">랜딩페이지</a>
   </div>
-</nav>
+</div></nav>
 
-<!-- 히어로 -->
-<header class="hero">
-  <div class="wrap">
-    <div class="hello">버즈빌 [Game UA] Product Specialist 지원 · 윤지욱 👋</div>
-    <h1>캠페인을 직접 돌리고,<br /><span class="hl">데이터로 유저 성장을 만드는 마케터입니다.</span></h1>
-    <p class="sub" style="margin-bottom:4px;"><b>캠페인을 직접 세팅·QA·모니터링하고, ROAS·코호트·잔존을 분석하고, 서비스를 직접 써보며</b> — 참여·전환 단계의 <b>병목을 찾아 지표를 움직이는</b> 퍼포먼스 마케터입니다.</p>
-    <ul class="hi-list">
-      <li><span class="hil-k">퍼포먼스 UA</span> 글로벌랩스 마케팅 팀장 · 4개 매체 직접 운영 → 6개월 <b>취급고 9.2배 · ROAS 3.3배</b></li>
-      <li><span class="hil-k">데이터 분석</span> 광고 API 통합 성과 대시보드 직접 구축 → <b>AI로 수치·해석 직접 검증</b></li>
-      <li><span class="hil-k">프로덕트</span> 서비스 직접 써보며 예약·결제 퍼널 병목 발굴 → <b>매출 16배↑</b></li>
-      <li><span class="hil-k">대형 캠페인</span> <img src="../assets/logo-kb.jpeg" alt="KB국민은행" style="height:3.3em;vertical-align:middle;border-radius:8px;padding:3px 8px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.35);" /> 약 <b>8억</b> 캠페인 대행 → <b>신규 매체 발굴·제안</b></li>
-    </ul>
-    <div class="btns">
-      <a class="btn btn-primary" href="resume.html">▤ 이력서</a>
-      <a class="btn btn-primary" href="portfolio.html">❖ 포트폴리오 — UA·퍼포먼스 캠페인 케이스</a>
-      <a class="btn btn-primary" href="../buzzvil-ua/" target="_blank" rel="noopener" style="grid-column:1 / -1;">◉ 게임 UA 분석 대시보드 — 코호트·LTV·미션 퍼널·AI 검증 (직접 구축 · 버즈빌 맞춤)</a>
-      <a class="btn btn-primary" href="https://marketing-dashboard-demo-br6gpdt4i2yrshdygxanp8.streamlit.app/" target="_blank" rel="noopener" style="grid-column:1 / -1;">◉ AI 성과분석 대시보드 — 다매체 데이터 통합·AI 수치 검증 (직접 구축)</a>
-    </div>
+<header class="hero"><div class="wrap">
+  <div class="eyebrow reveal d1">Buzzvil · [Game UA] Product Specialist 지원 — 윤지욱</div>
+  <h1 class="reveal d1">캠페인을 직접 돌리고,<br><span class="hl">데이터로 유저 성장을 만드는</span> 마케터입니다.</h1>
+  <p class="sub reveal d2"><b>캠페인을 직접 세팅·QA·모니터링하고, ROAS·코호트·잔존을 분석하고, 서비스를 직접 써보며</b> — 유입 이후 참여·전환 단계의 병목을 찾아 지표를 움직이는 퍼포먼스 마케터입니다.</p>
 
-    <div class="stats">
-      <div class="stat">
-        <div class="cat">퍼포먼스 UA · 다매체 직접 운영</div>
-        <div class="big num">ROAS 336%</div>
-        <div class="desc">6개월 103% → 336% (약 3.3배)<br>예산 재배분·신규 매체 확장</div>
-      </div>
-      <div class="stat">
-        <div class="cat">프로덕트 · 예약·결제 퍼널 병목 발굴</div>
-        <div class="big num">매출 16배↑</div>
-        <div class="desc">조회 1,698건 대비 결제 0건 진단<br>즉시결제 도입으로 전환 경로 단축</div>
-      </div>
-      <div class="stat">
-        <div class="cat">KB 스타틴즈 · 실측 기반 타겟 재정의</div>
-        <div class="big num">앱실행 단가 −41%</div>
-        <div class="desc">신규 매체 콴다 발굴 → VTR 99%<br>CPV 채널 평균 대비 −67%</div>
-      </div>
-      <div class="stat">
-        <div class="cat">소재 A/B · 직접 제작한 영상</div>
-        <div class="big num">CTR +42.7%</div>
-        <div class="desc">공감형 Hook 소재로 CTR 6.7% → 9.56%<br>전환 +31.3% · CPA −24%</div>
-      </div>
-    </div>
+  <div class="caps reveal d2">
+    <div class="cap"><span class="ck">퍼포먼스 UA</span><div class="cv">4개 매체 직접 운영 → 6개월 <b>취급고 9.2배·ROAS 3.3배</b></div></div>
+    <div class="cap"><span class="ck">데이터 분석</span><div class="cv">광고 API 통합 대시보드 직접 구축 → <b>AI로 수치·해석 검증</b></div></div>
+    <div class="cap"><span class="ck">프로덕트</span><div class="cv">서비스 직접 체험으로 결제 퍼널 병목 발굴 → <b>매출 16배↑</b></div></div>
+    <div class="cap"><span class="ck">대형 캠페인</span><div class="cv">KB국민은행 약 <b>8억 규모</b> 운영 · 신규 매체 발굴·제안</div></div>
   </div>
-</header>
 
-<!-- 탐색 카드 -->
-<section>
-  <div class="wrap">
-    <div class="eyebrow">EXPLORE</div>
-    <h2 style="margin-bottom:22px;">무엇을 보고 싶으세요?</h2>
-    <div class="cards">
-
-      <a class="card" href="../buzzvil-ua/" target="_blank" rel="noopener" style="grid-column:1 / -1;border-color:rgba(124,92,255,.5);">
-        <div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A6FF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/></svg></div>
-        <h3>게임 UA 분석 대시보드 (Live Demo · 버즈빌 맞춤)</h3>
-        <p><b>코호트 잔존·LTV 회수·미션 퍼널 병목·AI 수치 검증</b>을 한 흐름으로 재현한 직접 구축 대시보드. 리워드 매체의 미션 단계 이탈을 자동으로 짚어냅니다. <span style="opacity:.75">(가상 데이터)</span></p>
-        <span class="go">대시보드 열기 →</span>
-      </a>
-      <a class="card" href="resume.html">
-        <div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A6FF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 9.5h2"/><path d="M8.5 13h7"/><path d="M8.5 16.5h7"/></svg></div>
-        <h3>이력서</h3>
-        <p>다매체 캠페인 운영·ROAS·코호트 분석·퍼널 병목 개선 경험을 정리한 이력서입니다.</p>
-        <span class="go">자세히 보기 →</span>
-      </a>
-      <a class="card" href="portfolio.html">
-        <div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A6FF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display:block"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg></div>
-        <h3>Portfolio — UA·퍼포먼스 캠페인 케이스</h3>
-        <p>다매체 캠페인 운영·예산 재배분·퍼널 병목 개선을 <b>문제·가설·성과</b>로 정리한 케이스.</p>
-        <span class="go">자세히 보기 →</span>
-      </a>
-      <a class="card" href="https://marketing-dashboard-demo-br6gpdt4i2yrshdygxanp8.streamlit.app/" target="_blank" rel="noopener">
-        <div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A6FF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/></svg></div>
-        <h3>AI 성과분석 대시보드 (Live Demo)</h3>
-        <p><b>구글·메타·틱톡 API를 통합</b>해 KPI·코호트·A/B를 한 화면에서 관리하는 직접 구축 대시보드. <b>AI로 수치·해석을 직접 검증</b>합니다.</p>
-        <span class="go">툴 체험하기 →</span>
-      </a>
-      <a class="card" href="../landing.html">
-        <div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A6FF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display:block"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M6.5 6.5h.01"/><path d="M9.3 6.5h.01"/></svg></div>
-        <h3>임플란트 랜딩페이지 갤러리</h3>
-        <p><b>소구(견적할인·추가금폭로·치과매칭·가격)×매체</b>별로 직접 기획·제작한 LP를 실시간 미리보기로.</p>
-        <span class="go">랜딩페이지 보기 →</span>
-      </a>
-    </div>
+  <div class="btns reveal d3">
+    <a class="btn pri" href="portfolio.html">포트폴리오 보기</a>
+    <a class="btn" href="resume.html">이력서</a>
+    <a class="btn" href="../buzzvil-ua/" target="_blank" rel="noopener">게임 UA 분석 대시보드 (Live)</a>
   </div>
-</section>
 
-<footer>
-  <div class="wrap">
-    <div>© 2026 윤지욱 (JIUK.YOON) · Performance Marketer · Game UA</div>
-    <div><a href="https://github.com/jiuk-bot" target="_blank" rel="noopener">GitHub</a> · <a href="mailto:jiuk2038@gmail.com">Email</a></div>
+  <div class="stats reveal d4">
+    <div class="stat"><div class="cat">퍼포먼스 UA · 다매체 운영</div><div class="big">ROAS 336%</div><div class="desc">6개월 103% → 336% (약 3.3배)</div></div>
+    <div class="stat"><div class="cat">프로덕트 · 결제 퍼널 병목</div><div class="big">매출 16배↑</div><div class="desc">조회 1,698 대비 결제 0건 진단·개선</div></div>
+    <div class="stat"><div class="cat">KB 스타틴즈 · 타겟 재정의</div><div class="big">앱단가 −41%</div><div class="desc">신규 매체 콴다 발굴 → VTR 99%</div></div>
+    <div class="stat"><div class="cat">소재 A/B · 직접 제작</div><div class="big">CTR +42.7%</div><div class="desc">6.7% → 9.56% · 전환 +31.3%</div></div>
   </div>
-</footer>
+</div></header>
+
+<section class="exp"><div class="wrap">
+  <div class="ex-h">Explore</div>
+  <h2>무엇을 보고 싶으세요?</h2>
+  <div class="cards">
+    <a class="card feat" href="../buzzvil-ua/" target="_blank" rel="noopener">
+      <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2355F6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/></svg></div>
+      <h3>게임 UA 분석 대시보드 (Live Demo · 버즈빌 맞춤)</h3>
+      <p><b>코호트 잔존·LTV 회수·미션 퍼널 병목·AI 수치 검증</b>을 한 흐름으로 재현한 직접 구축 대시보드. 리워드 매체의 미션 단계 이탈을 자동으로 짚어냅니다. <span style="opacity:.7">(가상 데이터)</span></p>
+      <span class="go">대시보드 열기 →</span>
+    </a>
+    <a class="card" href="portfolio.html">
+      <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2355F6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg></div>
+      <h3>Portfolio — UA·퍼포먼스 케이스</h3>
+      <p>다매체 캠페인 운영·전환 퍼널 분석·예산 재배분을 <b>문제·가설·실험·결과</b>로 정리한 6개 케이스.</p>
+      <span class="go">자세히 보기 →</span>
+    </a>
+    <a class="card" href="resume.html">
+      <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2355F6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 13h7"/><path d="M8.5 16.5h7"/></svg></div>
+      <h3>이력서</h3>
+      <p>다매체 캠페인 운영·ROAS·코호트 분석·퍼널 병목 개선 경험을 정리했습니다.</p>
+      <span class="go">자세히 보기 →</span>
+    </a>
+    <a class="card" href="../landing.html">
+      <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2355F6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M6.5 6.5h.01"/></svg></div>
+      <h3>랜딩페이지 갤러리</h3>
+      <p>소구×매체별로 직접 기획·제작한 LP를 실시간 미리보기로.</p>
+      <span class="go">랜딩페이지 보기 →</span>
+    </a>
+  </div>
+</div></section>
+
+<footer><div class="in">
+  <div>© 2026 윤지욱 (JIUK.YOON) · Performance Marketer · Game UA</div>
+  <div><a href="https://github.com/jiuk-bot" target="_blank" rel="noopener">GitHub</a> · <a href="mailto:jiuk2038@gmail.com">jiuk2038@gmail.com</a></div>
+</div></footer>
 
 <script>
-/* ===== 인트로 — 파티클이 'JIUK.YOON'으로 모였다가 흩어지며 공개 (첫 접속 1회) ===== */
+/* 인트로 — 유입→참여→전환→잔존 퍼널이 차오르며 KPI 카운트업, 그 뒤 콘텐츠 등장 */
 (function(){
-  var reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches);
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
   var html = document.documentElement;
+  if (sessionStorage.getItem('bzSeen')) { document.body.classList.add('go'); return; }
   html.classList.add('introjs');
-  if(reduce) html.classList.add('reduced');
-  var revealed=false;
-  function reveal(){ if(revealed) return; revealed=true;
-    var i=document.getElementById('intro'); if(i){ i.classList.add('out'); setTimeout(function(){ if(i.parentNode) i.parentNode.removeChild(i); }, 760); }
-    document.body.classList.add('go'); }
-  /* 인트로는 모션 최소화 환경(Windows 애니메이션 끄기 포함)에서도 1회 재생 — 지속 애니메이션만 reduce 존중 */
-  var safety=setTimeout(reveal, 5200);
-  try{
-    var ov = document.createElement('div'); ov.id='intro';
-    var cv = document.createElement('canvas'); ov.appendChild(cv);
-    var kpi = document.createElement('div'); kpi.className='i-kpi';
-    kpi.innerHTML=
-      '<div class="kchip"><span class="kk">ROAS</span><span class="kv"><i>▲</i>&nbsp;<b data-to="336" data-dec="0">0</b>%</span></div>'+
-      '<div class="kchip"><span class="kk">CTR</span><span class="kv"><i>▲</i>&nbsp;<b data-to="42.7" data-dec="1">0.0</b>%</span></div>'+
-      '<div class="kchip"><span class="kk">매출</span><span class="kv"><i>▲</i>&nbsp;<b data-to="16" data-dec="0">0</b>배</span></div>';
-    ov.appendChild(kpi);
-    document.body.appendChild(ov);
-    /* KPI 칩: 파티클이 이름을 만든 뒤 순차로 떠오르며 숫자 카운트업 */
-    (function(){
-      var bs=kpi.querySelectorAll('b[data-to]');
-      [].forEach.call(bs, function(b, idx){
-        setTimeout(function(){
-          b.parentNode.parentNode.classList.add('show');
-          var to=parseFloat(b.getAttribute('data-to')), dec=parseInt(b.getAttribute('data-dec'),10), s=null;
-          function st(t){ if(s==null)s=t; var p=Math.min(1,(t-s)/850), e=1-Math.pow(1-p,3);
-            b.textContent=(to*e).toFixed(dec); if(p<1) requestAnimationFrame(st); }
-          requestAnimationFrame(st);
-        }, 1180 + idx*150);
-      });
-    })();
-    var g = cv.getContext('2d'), DPR = Math.min(2, window.devicePixelRatio||1), W, H;
-    function size(){ W=cv.width=innerWidth*DPR; H=cv.height=innerHeight*DPR; cv.style.width=innerWidth+'px'; cv.style.height=innerHeight+'px'; }
-    size();
-    function build(){
-      var off=document.createElement('canvas'); off.width=W; off.height=H;
-      var o=off.getContext('2d');
-      var fs=Math.min(W*0.14, 170*DPR);
-      o.fillStyle='#fff'; o.textAlign='center'; o.textBaseline='middle';
-      o.font='800 '+fs+'px "Pretendard Variable", Pretendard, system-ui, sans-serif';
-      o.fillText('윤지욱', W/2, H*0.38);
-      var d=o.getImageData(0,0,W,H).data, gap=Math.max(5, Math.round(7*DPR)), T=[];
-      for(var y=0;y<H;y+=gap) for(var x=0;x<W;x+=gap){ if(d[(y*W+x)*4+3]>130) T.push([x,y]); }
-      return T;
-    }
-    var T=build(), P=[];
-    function assign(){
-      P=T.map(function(t){
-        var a=Math.random()*6.2832, rad=Math.max(W,H)*(0.45+Math.random()*0.55);
-        return { x:W/2+Math.cos(a)*rad, y:H/2+Math.sin(a)*rad, tx:t[0], ty:t[1], h:Math.random() };
-      });
-    }
-    assign();
-    var CN=70, cpts=[];
-    for(var ci0=0; ci0<CN; ci0++){ var tt=ci0/(CN-1); cpts.push(0.92 - 0.8*tt + (Math.random()-0.5)*0.08); }
-    if(document.fonts && document.fonts.ready){ document.fonts.ready.then(function(){ try{ var n=build(); if(n.length>T.length*0.5){ T=n; assign(); } }catch(e){} }); }
-    addEventListener('resize', function(){ size(); T=build(); assign(); }, {passive:true});
-    var start=null, DUR=1300, HOLD=1600, done=false;
-    function ease(p){ return 1-Math.pow(1-p,3); }
-    function finish(){ if(done) return; done=true; clearTimeout(safety); reveal(); }
-    function frame(ts){
-      if(start==null) start=ts;
-      var el=ts-start, p=Math.min(1, el/DUR), e=ease(p);
-      g.clearRect(0,0,W,H);
-      if(e>0.15){ var gr=g.createRadialGradient(W/2,H*0.38,0,W/2,H*0.38,W*0.42);
-        gr.addColorStop(0,'rgba(140,100,255,'+(0.14*e)+')'); gr.addColorStop(1,'rgba(140,100,255,0)');
-        g.fillStyle=gr; g.fillRect(0,0,W,H); }
-      /* 이름 아래 '지표 상승' 그래프 — 파티클과 동기화되어 우상향으로 그려짐 */
-      var ce=e, cPadX=W*0.15, cTop=H*0.64, cH=H*0.22, cW=W-cPadX*2;
-      var ck=Math.max(1, Math.floor(ce*(CN-1)));
-      function CX(ii){ return cPadX + cW*(ii/(CN-1)); }
-      function CY(ii){ return cTop + cH*cpts[ii]; }
-      g.beginPath(); g.moveTo(CX(0),CY(0));
-      for(var ca=1;ca<=ck;ca++) g.lineTo(CX(ca),CY(ca));
-      g.lineTo(CX(ck), cTop+cH); g.lineTo(CX(0), cTop+cH); g.closePath();
-      var cg=g.createLinearGradient(0,cTop,0,cTop+cH);
-      cg.addColorStop(0,'rgba(150,110,255,'+(0.22*ce)+')'); cg.addColorStop(1,'rgba(150,110,255,0)');
-      g.fillStyle=cg; g.fill();
-      g.beginPath(); g.moveTo(CX(0),CY(0));
-      for(var cb=1;cb<=ck;cb++) g.lineTo(CX(cb),CY(cb));
-      g.strokeStyle='rgba(176,138,255,'+(0.5+0.45*ce)+')'; g.lineWidth=2.4*DPR; g.lineJoin='round';
-      g.shadowColor='rgba(140,100,255,0.7)'; g.shadowBlur=14*DPR; g.stroke(); g.shadowBlur=0;
-      g.beginPath(); g.arc(CX(ck),CY(ck),4*DPR,0,6.2832); g.fillStyle='#D7C4FF'; g.shadowColor='#9D7BFF'; g.shadowBlur=18*DPR; g.fill(); g.shadowBlur=0;
-      for(var i=0;i<P.length;i++){ var o=P[i];
-        var x=o.x+(o.tx-o.x)*e, y=o.y+(o.ty-o.y)*e;
-        if(p>=1){ x=o.tx+Math.sin((el+i*53)/330)*0.7*DPR; y=o.ty+Math.cos((el+i*41)/310)*0.7*DPR; }
-        g.beginPath(); g.arc(x,y,1.5*DPR,0,6.2832);
-        g.fillStyle='rgba('+Math.round(150+o.h*70)+','+Math.round(110+o.h*30)+',255,'+(0.55+0.4*e)+')'; g.fill();
-      }
-      if(el < DUR+HOLD){ requestAnimationFrame(frame); } else { finish(); }
-    }
-    requestAnimationFrame(frame);
-  }catch(e){ reveal(); }
-})();
+  var ov = document.createElement('div'); ov.id='intro';
+  ov.innerHTML =
+    '<div class="ic">'+
+      '<div class="ieye">Buzzvil · Game UA Product Specialist</div>'+
+      '<div class="iname">윤지욱<b>.</b></div>'+
+      '<div class="track"><span class="fill"></span></div>'+
+      '<div class="stg"><span data-s="0">유입</span><span data-s="1">참여</span><span data-s="2">전환</span><span data-s="3">잔존</span></div>'+
+      '<div class="kpis">'+
+        '<div class="kchip"><small>ROAS</small><i>▲</i><b data-to="336" data-dec="0">0</b>%</div>'+
+        '<div class="kchip"><small>CTR</small><i>▲</i><b data-to="42.7" data-dec="1">0.0</b>%</div>'+
+        '<div class="kchip"><small>매출</small><i>▲</i><b data-to="16" data-dec="0">0</b>배</div>'+
+      '</div>'+
+    '</div>';
+  document.body.appendChild(ov);
 
-/* 히어로 배경 — 보라 파티클 네트워크 (은은·저부하, 모션 축소 존중) */
-(function(){
-  try{
-    if (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-    var c = document.getElementById('fx'); if(!c) return;
-    var ctx = c.getContext('2d'), W, H, P = [], DPR = Math.min(2, window.devicePixelRatio || 1);
-    function size(){ W = c.width = innerWidth*DPR; H = c.height = innerHeight*DPR;
-      c.style.width = innerWidth+'px'; c.style.height = innerHeight+'px'; }
-    size(); addEventListener('resize', size, {passive:true});
-    var N = Math.max(26, Math.min(66, Math.floor(innerWidth/24)));
-    for (var i=0;i<N;i++) P.push({
-      x:Math.random()*W, y:Math.random()*H,
-      vx:(Math.random()-.5)*.16*DPR, vy:(Math.random()-.5)*.16*DPR,
-      r:(Math.random()*1.5+.6)*DPR });
-    var MD = 128*DPR; MD*=MD;
-    function loop(){
-      ctx.clearRect(0,0,W,H);
-      for (var i=0;i<P.length;i++){ var p=P[i]; p.x+=p.vx; p.y+=p.vy;
-        if(p.x<0||p.x>W) p.vx*=-1; if(p.y<0||p.y>H) p.vy*=-1;
-        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.2832);
-        ctx.fillStyle='rgba(176,138,255,.5)'; ctx.fill(); }
-      for (var a=0;a<P.length;a++) for (var b=a+1;b<P.length;b++){
-        var dx=P[a].x-P[b].x, dy=P[a].y-P[b].y, d=dx*dx+dy*dy;
-        if(d<MD){ var o=(1-d/MD)*.2;
-          ctx.beginPath(); ctx.moveTo(P[a].x,P[a].y); ctx.lineTo(P[b].x,P[b].y);
-          ctx.strokeStyle='rgba(145,105,255,'+o+')'; ctx.lineWidth=DPR*.55; ctx.stroke(); } }
-      requestAnimationFrame(loop);
-    }
-    loop();
-  }catch(e){}
+  function done(){
+    ov.classList.add('out'); html.classList.remove('introjs');
+    document.body.classList.add('go');
+    setTimeout(function(){ if(ov.parentNode) ov.remove(); }, 650);
+    sessionStorage.setItem('bzSeen','1');
+  }
+  if (reduce){ setTimeout(done, 650); return; }
+
+  // 스테이지 순차 하이라이트
+  var stg = ov.querySelectorAll('.stg span');
+  [0,1,2,3].forEach(function(i){ setTimeout(function(){ stg[i] && stg[i].classList.add('hit'); }, 450 + i*380); });
+  // KPI 카운트업 + 칩 등장
+  var chips = ov.querySelectorAll('.kchip');
+  chips.forEach(function(c, idx){
+    setTimeout(function(){
+      c.classList.add('show');
+      var b=c.querySelector('b'), to=parseFloat(b.dataset.to), dec=parseInt(b.dataset.dec,10), s=null;
+      (function step(t){ if(s==null)s=t; var p=Math.min(1,(t-s)/700), e=1-Math.pow(1-p,3);
+        b.textContent=(to*e).toFixed(dec); if(p<1) requestAnimationFrame(step); })(performance.now());
+    }, 1500 + idx*160);
+  });
+  setTimeout(done, 2850);
 })();
 </script>
 </body>

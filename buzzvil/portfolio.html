@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" style="background:#07070E;">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,21 +8,21 @@
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.css');
 
 :root{
-  --void:#07070E;
-  --panel:#101019;
-  --panel2:#14141F;
-  --line:#2B2842;
-  --line-soft:#201E30;
-  --ink:#EDEBFA;
-  --mute:#9E99BC;
-  --dim:#615D83;
-  --signal:#B794F6;
-  --signal-d:#7C5CFF;
-  --amber:#5CC8FF;
-  --cyan:#6EE7FF;
-  --red:#FF6B9D;
-  --neon:linear-gradient(135deg,#7C5CFF 0%,#C06BFF 52%,#FF5CE1 100%);
-  --shadow:0 28px 70px -34px rgba(0,0,0,.85);
+  --void:#FFFFFF;
+  --panel:#FFFFFF;
+  --panel2:#F4F7FB;
+  --line:#E7EBF0;
+  --line-soft:#EEF2F7;
+  --ink:#14171C;
+  --mute:#5B6670;
+  --dim:#9AA3AD;
+  --signal:#2355F6;
+  --signal-d:#173FC2;
+  --amber:#B5781A;
+  --cyan:#0E9AA7;
+  --red:#D23B3B;
+  --neon:linear-gradient(135deg,#2355F6 0%,#4F7BFF 52%,#0E9AA7 100%);
+  --shadow:0 18px 50px -30px rgba(20,30,50,.22);
 }
 
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -31,9 +31,9 @@ html{ scroll-behavior:smooth; }
 
 html,body{
   font-family:'Pretendard','Apple SD Gothic Neo',sans-serif;
-  color:#EDEBFA;
+  color:#14171C;
   color:var(--ink);
-  background:#07070E;
+  background:#FFFFFF;
   background:var(--void);
   line-height:1.72;
   word-break:keep-all;
@@ -49,9 +49,9 @@ body::before{
   content:"";
   position:fixed; inset:-12%; z-index:0; pointer-events:none;
   background:
-    radial-gradient(38% 50% at 12% 6%, rgba(124,92,255,.26), transparent 62%),
-    radial-gradient(34% 46% at 92% 20%, rgba(255,92,225,.18), transparent 62%),
-    radial-gradient(46% 54% at 72% 104%, rgba(92,200,255,.16), transparent 64%);
+    radial-gradient(38% 50% at 12% 6%, rgba(35,85,246,.26), transparent 62%),
+    radial-gradient(34% 46% at 92% 20%, rgba(31,122,224,.18), transparent 62%),
+    radial-gradient(46% 54% at 72% 104%, rgba(31,122,224,.16), transparent 64%);
   filter:blur(26px);
   animation:aurora 18s ease-in-out infinite alternate;
 }
@@ -67,7 +67,7 @@ body::after{
 /* ============ top status bar ============ */
 .statusbar{
   position:sticky; top:0; z-index:60;
-  background:rgba(26,23,20,.72);
+  background:rgba(255,255,255,.72);
   -webkit-backdrop-filter:blur(18px) saturate(1.2); backdrop-filter:blur(18px) saturate(1.2);
   border-bottom:1px solid var(--line-soft);
 }
@@ -85,7 +85,7 @@ body::after{
 .statusbar nav{ display:flex; gap:2px; font-size:13.5px; }
 .statusbar nav a{ color:var(--mute); text-decoration:none; font-weight:500; padding:8px 13px; border-radius:8px; transition:color .25s ease, background .25s ease; }
 .statusbar nav a:hover{ color:var(--ink); }
-.statusbar nav a.on{ color:var(--ink); background:rgba(156,181,150,.09); font-weight:600; }
+.statusbar nav a.on{ color:var(--ink); background:rgba(21,147,95,.09); font-weight:600; }
 
 /* ============ shell ============ */
 .shell{ position:relative; z-index:1; max-width:1280px; margin:0 auto; padding:0 40px 160px; }
@@ -170,7 +170,7 @@ main{ min-width:0; }
 .case-top h2{ font-size:clamp(23px,3vw,34px); font-weight:800; letter-spacing:-.032em; line-height:1.22; color:var(--ink); max-width:26ch; }
 .tags{ display:flex; flex-wrap:wrap; gap:8px; margin-top:24px; }
 .tag{ font-size:11.5px; font-weight:400; color:var(--mute); border:1px solid var(--line); background:transparent; padding:5px 12px; border-radius:999px; }
-.tag.role{ color:var(--signal); border-color:rgba(156,181,150,.35); }
+.tag.role{ color:var(--signal); border-color:rgba(21,147,95,.35); }
 
 .lead{
   margin:0; padding:34px 56px;
@@ -217,7 +217,7 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
 
 .note{
   margin-top:20px; font-size:13.5px; font-weight:500; color:var(--amber);
-  border-left:2px solid rgba(201,154,94,.45); border-radius:0; padding:4px 0 4px 16px; background:transparent;
+  border-left:2px solid rgba(181,120,26,.45); border-radius:0; padding:4px 0 4px 16px; background:transparent;
 }
 
 /* numbered execution steps (real sequence → numbering OK) */
@@ -233,7 +233,7 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
 
 .stepflow{ display:flex; flex-direction:column; gap:12px; margin:16px 0 6px; }
 .sc{ display:flex; gap:13px; align-items:flex-start; background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--signal); border-radius:12px; padding:12px 15px; }
-.sc .scn{ flex:0 0 24px; width:24px; height:24px; border-radius:50%; background:linear-gradient(135deg,#7C5CFF,#C06BFF); color:#fff; font-weight:800; font-size:12px; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+.sc .scn{ flex:0 0 24px; width:24px; height:24px; border-radius:50%; background:linear-gradient(135deg,#2355F6,#2355F6); color:#fff; font-weight:800; font-size:12px; display:flex; align-items:center; justify-content:center; margin-top:1px; }
 .sc .sct{ font-size:13px; line-height:1.5; color:var(--mute); }
 .sc .sct b{ display:block; color:var(--ink); font-weight:800; font-size:13.5px; margin-bottom:2px; }
 .sc .sct em{ font-style:normal; color:var(--signal); font-weight:700; }
@@ -257,9 +257,9 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
 /* before/after conflict cells */
 .ba{ display:grid; grid-template-columns:1fr auto 1fr; gap:16px; align-items:center; }
 .cell{ border:1px solid var(--line); border-radius:12px; padding:16px; text-align:center; background:var(--panel); }
-.cell.bad{ border-color:rgba(192,130,100,.3); background:rgba(192,130,100,.05); }
-.cell.good{ border-color:rgba(156,181,150,.35); background:rgba(156,181,150,.06); }
-.cell.warn{ border-color:rgba(201,154,94,.3); background:rgba(201,154,94,.05); }
+.cell.bad{ border-color:rgba(181,120,26,.3); background:rgba(181,120,26,.05); }
+.cell.good{ border-color:rgba(21,147,95,.35); background:rgba(21,147,95,.06); }
+.cell.warn{ border-color:rgba(181,120,26,.3); background:rgba(181,120,26,.05); }
 .cell .t{ font-size:11.5px; font-weight:800; letter-spacing:.02em; color:var(--mute); margin-bottom:8px; }
 .cell.good .t{ color:var(--signal); } .cell.bad .t{ color:var(--red); } .cell.warn .t{ color:var(--amber); }
 .cell .v{ font-size:16px; font-weight:800; color:var(--ink); line-height:1.4; }
@@ -270,7 +270,7 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
 
 /* gap meter */
 .meter .mh{ display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:700; color:var(--mute); margin-bottom:11px; flex-wrap:wrap; gap:6px; }
-.meter .gap{ color:var(--amber); font-weight:800; background:rgba(201,154,94,.1); border:1px solid rgba(201,154,94,.25); border-radius:999px; padding:3px 10px; }
+.meter .gap{ color:var(--amber); font-weight:800; background:rgba(181,120,26,.1); border:1px solid rgba(181,120,26,.25); border-radius:999px; padding:3px 10px; }
 .meter .track{ position:relative; height:34px; background:var(--void); border:1px solid var(--line); border-radius:9px; overflow:hidden; display:flex; align-items:center; }
 .meter .fill{ height:100%; background:linear-gradient(90deg,var(--signal-d),var(--signal)); display:flex; align-items:center; justify-content:flex-end; padding-right:11px; color:var(--void); font-size:12.5px; font-weight:800; }
 .meter .goal{ position:absolute; right:11px; font-size:12px; font-weight:800; color:var(--dim); }
@@ -301,8 +301,8 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
 /* system flow (dashboard) */
 .flow{ display:grid; grid-template-columns:1fr auto 1fr auto 1fr; gap:12px; align-items:center; }
 .flow .fn{ border:1px solid var(--line); border-radius:12px; background:var(--panel); padding:18px 14px; text-align:center; }
-.flow .fn.before{ border-color:rgba(201,154,94,.3); }
-.flow .fn.core{ border-color:rgba(156,181,150,.4); background:rgba(156,181,150,.06); }
+.flow .fn.before{ border-color:rgba(181,120,26,.3); }
+.flow .fn.core{ border-color:rgba(21,147,95,.4); background:rgba(21,147,95,.06); }
 .flow .fn .fi{ font-size:20px; line-height:1; }
 .flow .fn .ft{ font-size:13.5px; font-weight:800; color:var(--ink); margin:9px 0 5px; }
 .flow .fn .fd{ font-size:11.5px; color:var(--mute); line-height:1.5; }
@@ -313,8 +313,8 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
 /* myth vs measured split */
 .split{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
 .split .pane{ border:1px solid var(--line); border-radius:14px; padding:20px; }
-.split .pane.myth{ background:rgba(192,130,100,.05); border-color:rgba(192,130,100,.25); }
-.split .pane.real{ background:rgba(156,181,150,.06); border-color:rgba(156,181,150,.35); }
+.split .pane.myth{ background:rgba(181,120,26,.05); border-color:rgba(181,120,26,.25); }
+.split .pane.real{ background:rgba(21,147,95,.06); border-color:rgba(21,147,95,.35); }
 .split .pane .pl{ font-size:12px; font-weight:800; letter-spacing:.02em; margin-bottom:12px; }
 .split .pane.myth .pl{ color:var(--red); } .split .pane.real .pl{ color:var(--signal); }
 .split .pane .claim{ font-size:16px; font-weight:800; color:var(--ink); line-height:1.4; }
@@ -328,14 +328,14 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
 .map{ display:grid; grid-template-columns:1fr auto 1fr; gap:16px; align-items:center; }
 .chipcol{ display:flex; flex-direction:column; gap:8px; }
 .mchip{ border:1px solid var(--line); border-radius:9px; padding:10px 13px; font-size:13px; font-weight:700; color:var(--mute); background:var(--panel); }
-.mchip.fit{ color:var(--signal); border-color:rgba(156,181,150,.35); background:rgba(156,181,150,.06); }
+.mchip.fit{ color:var(--signal); border-color:rgba(21,147,95,.35); background:rgba(21,147,95,.06); }
 .mchip small{ display:block; font-size:11px; font-weight:600; color:var(--dim); margin-top:2px; }
 
 /* DMP targeting diagram */
 .dmp{ display:grid; grid-template-columns:1fr auto 1fr; gap:16px; align-items:center; }
 .dmp .funnelcol{ display:flex; flex-direction:column; gap:7px; align-items:center; }
 .dmp .seg{ border:1px solid var(--line); border-radius:8px; padding:9px 12px; font-size:12.5px; font-weight:700; color:var(--mute); background:var(--panel); text-align:center; width:100%; }
-.dmp .seg.pick{ color:var(--signal); border-color:rgba(156,181,150,.4); background:rgba(156,181,150,.08); font-weight:800; }
+.dmp .seg.pick{ color:var(--signal); border-color:rgba(21,147,95,.4); background:rgba(21,147,95,.08); font-weight:800; }
 
 /* sales funnel (b2b) */
 .sfun{ display:flex; flex-direction:column; align-items:center; gap:0; }
@@ -349,7 +349,7 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
   display:inline-flex; align-items:center; gap:10px; margin-top:4px;
   background:transparent; color:var(--signal); font-weight:600; font-size:15px;
   text-decoration:none; padding:14px 26px; border-radius:999px;
-  border:1px solid rgba(156,181,150,.4);
+  border:1px solid rgba(21,147,95,.4);
   transition:background .3s ease, color .3s ease, border-color .3s ease;
 }
 .cta-live:hover{ background:var(--signal); color:var(--void); border-color:var(--signal); }
@@ -435,80 +435,80 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
 }
 
 /* ============ NEON PREMIUM OVERLAY ============ */
-.statusbar{ background:rgba(10,10,18,.74); border-bottom:1px solid rgba(124,92,255,.16); }
-.logo b{ color:#C06BFF; }
-.pulse{ background:#C06BFF; box-shadow:0 0 10px rgba(192,107,255,.9); }
-.statusbar nav a.on{ background:rgba(124,92,255,.15); color:#fff; }
+.statusbar{ background:rgba(255,255,255,.74); border-bottom:1px solid rgba(35,85,246,.16); }
+.logo b{ color:#2355F6; }
+.pulse{ background:#2355F6; box-shadow:0 0 10px rgba(35,85,246,.9); }
+.statusbar nav a.on{ background:#2355F6; color:#fff; }
 
 .hero h1{ font-weight:800; letter-spacing:-.045em; }
 .hero h1 .glow{
-  background:linear-gradient(120deg,#9D7BFF,#C06BFF,#FF6BD6,#9D7BFF);
+  background:linear-gradient(120deg,#4F7BFF,#2355F6,#0E9AA7,#4F7BFF);
   -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent;
-  filter:drop-shadow(0 0 26px rgba(170,110,255,.5));
+  filter:drop-shadow(0 0 26px rgba(35,85,246,.5));
   background-size:220% auto; animation:nshimmer 7s linear infinite;
 }
 @keyframes nshimmer{ to{ background-position:220% center; } }
-.kicker .tick{ background:linear-gradient(90deg,#7C5CFF,#FF5CE1); height:2px; opacity:.95; box-shadow:0 0 8px rgba(124,92,255,.6); }
+.kicker .tick{ background:linear-gradient(90deg,#2355F6,#0E9AA7); height:2px; opacity:.95; box-shadow:0 0 8px rgba(35,85,246,.6); }
 
 /* glass + neon panels */
 .readout,.case,.viz,.mstrip{ position:relative; -webkit-backdrop-filter:blur(8px) saturate(1.1); backdrop-filter:blur(8px) saturate(1.1); }
-.case.alt{ background:linear-gradient(180deg, rgba(124,92,255,.07), rgba(16,16,26,.56) 200px); }
-.case.alt .case-top{ background:linear-gradient(180deg,rgba(124,92,255,.14),rgba(124,92,255,0)); }
-.case{ background:rgba(16,16,26,.56); border:1px solid rgba(124,92,255,.16);
+.case.alt{ background:linear-gradient(180deg, rgba(35,85,246,.07), rgba(255,255,255,.56) 200px); }
+.case.alt .case-top{ background:linear-gradient(180deg,rgba(35,85,246,.14),rgba(35,85,246,0)); }
+.case{ background:rgba(255,255,255,.56); border:1px solid rgba(35,85,246,.16);
   transition:transform .45s cubic-bezier(.22,.61,.36,1), box-shadow .45s ease, border-color .45s ease; }
-.case:hover{ transform:translateY(-5px); border-color:rgba(160,110,255,.55);
-  box-shadow:0 44px 100px -44px rgba(124,92,255,.5), var(--shadow); }
-.case-top{ background:linear-gradient(180deg,rgba(124,92,255,.09),rgba(124,92,255,0)); border-bottom:1px solid rgba(124,92,255,.14); }
+.case:hover{ transform:translateY(-5px); border-color:rgba(35,85,246,.55);
+  box-shadow:0 44px 100px -44px rgba(35,85,246,.5), var(--shadow); }
+.case-top{ background:linear-gradient(180deg,rgba(35,85,246,.09),rgba(35,85,246,0)); border-bottom:1px solid rgba(35,85,246,.14); }
 
 /* ===== 케이스별 고유 액센트 — 다크·보라 테마 유지, 사례 식별용 ===== */
-#ccom{ --ca:#B794F6; } #c1{ --ca:#45C4D6; } #cvid{ --ca:#C06BFF; }
-#c4{ --ca:#E0A94B; } #c5{ --ca:#63C08A; } #c6{ --ca:#6E9BFF; }
-#c6b{ --ca:#E27BB0; } #c2{ --ca:#8A7BFF; } #c7{ --ca:#9AA6C0; }
+#ccom{ --ca:#2355F6; } #c1{ --ca:#45C4D6; } #cvid{ --ca:#2355F6; }
+#c4{ --ca:#B5781A; } #c5{ --ca:#15935F; } #c6{ --ca:#4F7BFF; }
+#c6b{ --ca:#0E9AA7; } #c2{ --ca:#4F7BFF; } #c7{ --ca:#5B6670; }
 .case{ position:relative; }
 .case::before{ content:""; position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg, var(--ca,var(--signal)), transparent 58%); z-index:4; }
 .case .ch .idx, .case .abadge, .case .gal-badge{ color:var(--ca,var(--signal)); }
 .case.reveal .case-top{ background:linear-gradient(180deg, color-mix(in srgb, var(--ca) 22%, transparent), transparent 170px); border-bottom:1px solid color-mix(in srgb, var(--ca) 26%, transparent); }
 .case.reveal{ border-color:color-mix(in srgb, var(--ca) 22%, var(--line-soft)); }
 /* 케이스별 본문 배경 틴트 — 명시 rgba(브라우저 호환 보장) · 상단 짙게 → 아래로 다크 패널 */
-#ccom.case.reveal{ background:linear-gradient(172deg, rgba(183,148,246,.12), rgba(16,16,26,.62) 520px); }
-#c1.case.reveal{   background:linear-gradient(172deg, rgba(69,196,214,.12),  rgba(16,16,26,.62) 520px); }
-#cvid.case.reveal{ background:linear-gradient(172deg, rgba(192,107,255,.13), rgba(16,16,26,.62) 520px); }
-#c4.case.reveal{   background:linear-gradient(172deg, rgba(224,169,75,.12),  rgba(16,16,26,.62) 520px); }
-#c5.case.reveal{   background:linear-gradient(172deg, rgba(99,192,138,.12),  rgba(16,16,26,.62) 520px); }
-#c6.case.reveal{   background:linear-gradient(172deg, rgba(110,155,255,.12), rgba(16,16,26,.62) 520px); }
-#c6b.case.reveal{  background:linear-gradient(172deg, rgba(226,123,176,.13), rgba(16,16,26,.62) 520px); }
-#c2.case.reveal{   background:linear-gradient(172deg, rgba(138,123,255,.12), rgba(16,16,26,.62) 520px); }
-#c7.case.reveal{   background:linear-gradient(172deg, rgba(154,166,192,.12), rgba(16,16,26,.62) 520px); }
+#ccom.case.reveal{ background:linear-gradient(172deg, rgba(183,148,246,.12), rgba(255,255,255,.62) 520px); }
+#c1.case.reveal{   background:linear-gradient(172deg, rgba(69,196,214,.12),  rgba(255,255,255,.62) 520px); }
+#cvid.case.reveal{ background:linear-gradient(172deg, rgba(35,85,246,.13), rgba(255,255,255,.62) 520px); }
+#c4.case.reveal{   background:linear-gradient(172deg, rgba(224,169,75,.12),  rgba(255,255,255,.62) 520px); }
+#c5.case.reveal{   background:linear-gradient(172deg, rgba(21,147,95,.12),  rgba(255,255,255,.62) 520px); }
+#c6.case.reveal{   background:linear-gradient(172deg, rgba(110,155,255,.12), rgba(255,255,255,.62) 520px); }
+#c6b.case.reveal{  background:linear-gradient(172deg, rgba(226,123,176,.13), rgba(255,255,255,.62) 520px); }
+#c2.case.reveal{   background:linear-gradient(172deg, rgba(35,85,246,.12), rgba(255,255,255,.62) 520px); }
+#c7.case.reveal{   background:linear-gradient(172deg, rgba(154,166,192,.12), rgba(255,255,255,.62) 520px); }
 .case:hover{ border-color:color-mix(in srgb, var(--ca) 55%, transparent) !important; box-shadow:0 44px 100px -44px color-mix(in srgb, var(--ca) 45%, transparent), var(--shadow); }
 .case .sh .bar{ background:var(--ca,var(--signal)); }
 
 .rd,.m{ background:rgba(18,18,30,.62); transition:box-shadow .35s ease; }
 .rd::before{ content:""; position:absolute; left:0; top:0; width:100%; height:2px; background:var(--neon); opacity:.6; }
-.rd:hover,.m:hover{ box-shadow:inset 0 0 0 1px rgba(124,92,255,.32), 0 0 40px -10px rgba(124,92,255,.45); }
+.rd:hover,.m:hover{ box-shadow:inset 0 0 0 1px rgba(35,85,246,.32), 0 0 40px -10px rgba(35,85,246,.45); }
 .rd .val .u,.m .val .u{ background:var(--neon); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
 
 /* neon fills */
-.meter .track{ background:rgba(8,8,16,.85); border-color:rgba(124,92,255,.22); }
-.meter .fill{ background:linear-gradient(90deg,#7C5CFF,#C06BFF,#FF5CE1); color:#fff; box-shadow:0 0 24px rgba(160,100,255,.55); }
-.vbar.hi .col{ background:linear-gradient(180deg,#C06BFF,#7C5CFF)!important; box-shadow:0 0 28px rgba(140,90,255,.5); }
-.vbar.hi .pv{ color:#CBA7FF; }
-.sfun .rung{ box-shadow:0 0 22px -4px rgba(124,92,255,.42); }
+.meter .track{ background:rgba(8,8,16,.85); border-color:rgba(35,85,246,.22); }
+.meter .fill{ background:linear-gradient(90deg,#2355F6,#2355F6,#0E9AA7); color:#fff; box-shadow:0 0 24px rgba(35,85,246,.55); }
+.vbar.hi .col{ background:linear-gradient(180deg,#2355F6,#2355F6)!important; box-shadow:0 0 28px rgba(35,85,246,.5); }
+.vbar.hi .pv{ color:#4F7BFF; }
+.sfun .rung{ box-shadow:0 0 22px -4px rgba(35,85,246,.42); }
 
 /* accents */
-.sh .bar{ background:linear-gradient(90deg,#7C5CFF,#FF5CE1); height:2px; box-shadow:0 0 8px rgba(124,92,255,.6); }
-.quote{ border-left-color:#C06BFF; }
-.rail a:hover,.rail a.active{ border-left-color:#C06BFF; }
-.cta-live{ border-color:rgba(124,92,255,.5); color:#C9A6FF; }
-.cta-live:hover{ background:var(--neon); color:#fff; border-color:transparent; box-shadow:0 0 34px rgba(124,92,255,.55); }
-.closing h3 b, .hero .lead b{ color:#C9A6FF; }
-::selection{ background:rgba(192,107,255,.4); color:#fff; }
+.sh .bar{ background:linear-gradient(90deg,#2355F6,#0E9AA7); height:2px; box-shadow:0 0 8px rgba(35,85,246,.6); }
+.quote{ border-left-color:#2355F6; }
+.rail a:hover,.rail a.active{ border-left-color:#2355F6; }
+.cta-live{ border-color:rgba(35,85,246,.5); color:#2355F6; }
+.cta-live:hover{ background:var(--neon); color:#fff; border-color:transparent; box-shadow:0 0 34px rgba(35,85,246,.55); }
+.closing h3 b, .hero .lead b{ color:#2355F6; }
+::selection{ background:rgba(35,85,246,.4); color:#fff; }
 .mstrip.ctr .m{text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:40px 26px;}.mstrip.ctr .m .cap{font-size:14px;}.mstrip.ctr .m .val{font-size:44px;margin-top:18px;}.mstrip.ctr .m .val .u{font-size:20px;}.mstrip.ctr .m .sub{font-size:14px;margin-top:14px;}.hero .lead{padding:0;text-align:left;}</style>
 <style>
 /* ===== PDF/인쇄: A4 페이지 분리 (브라우저 Cmd+P·Claude Design 내보내기 모두 적용) ===== */
 @media print {
   @page { size: A4 portrait; margin: 10mm 9mm; }
   html { zoom: 0.62; }                 /* 1280px 데스크톱 레이아웃을 A4 폭에 맞춰 축소 */
-  html, body { background:#07070E !important; }
+  html, body { background:#FFFFFF !important; }
   *, *::before, *::after {
     -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important;
     -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
@@ -526,9 +526,9 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
   .case .body > .sec:last-child { break-before: avoid; page-break-before: avoid; }
   .insight { break-inside: avoid; page-break-inside: avoid; }
   /* 제목 글로우/지원동기 그라데이션 텍스트는 인쇄 시 색막대로 깨짐 → 단색 고정 */
-  .hero h1 .glow { background:none !important; -webkit-text-fill-color:#C98BFF !important; color:#C98BFF !important; }
-  .hero-anim[style*="border-left:3px solid #C06BFF"] { background:#140F28 !important; }
-  .hero-anim[style*="border-left:3px solid #C06BFF"] b[style*="text-fill-color"] { -webkit-text-fill-color:#D7A8FF !important; color:#D7A8FF !important; background:none !important; }
+  .hero h1 .glow { background:none !important; -webkit-text-fill-color:#4F7BFF !important; color:#4F7BFF !important; }
+  .hero-anim[style*="border-left:3px solid #2355F6"] { background:#140F28 !important; }
+  .hero-anim[style*="border-left:3px solid #2355F6"] b[style*="text-fill-color"] { -webkit-text-fill-color:#4F7BFF !important; color:#4F7BFF !important; background:none !important; }
 
   /* ===== PDF 제출용: 접힌 분석 전부 펼침 + UI 정리 + 페이지 나눔 ===== */
   nav, .ab-toggle, .railwrap { display:none !important; }
@@ -543,13 +543,23 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
   .vcap, .sh { break-after:avoid; page-break-after:avoid; }   /* 소제목이 내용과 붙게 */
 }
 </style>
+<style id="buzzvil-white-override">
+  html, body{ background:#FFFFFF !important; color:#14171C; }
+  body::before{ background:linear-gradient(180deg,#F5F8FD 0%, #FFFFFF 46%) !important; filter:none !important; animation:none !important; opacity:1 !important; inset:0 !important; height:420px !important; }
+  body::after{ display:none !important; }
+  .statusbar{ background:rgba(255,255,255,.88) !important; border-bottom:1px solid #E7EBF0 !important; }
+  .case.reveal.alt{ background:#F7F9FC; border-radius:22px; }
+  ::selection{ background:rgba(35,85,246,.18); color:#14171C; }
+  .key-phrase{ color:#173FC2; }
+  .btn-primary{ color:#fff !important; }
+</style>
 </head>
-<body style="background:#07070E;color:#EDEBFA;">
+<body>
 
-<nav style="position:sticky;top:0;z-index:50;background:rgba(10,10,18,.74);-webkit-backdrop-filter:saturate(1.2) blur(14px);backdrop-filter:saturate(1.2) blur(14px);border-bottom:1px solid rgba(124,92,255,.16)">
-  <div style="max-width:1040px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:'Pretendard',-apple-system,system-ui,sans-serif">
-    <a href="index.html" style="font-weight:800;font-size:17px;color:#EDEBFA;text-decoration:none;letter-spacing:-.02em;white-space:nowrap">JIUK<span style="color:#C06BFF">.</span>YOON</a>
-    <div style="display:flex;gap:2px;align-items:center;font-size:14.5px;flex-wrap:wrap;justify-content:flex-end"><a href="index.html" style="color:#9E99BC;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">Home</a><a href="resume.html" style="color:#9E99BC;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">이력서</a><a href="portfolio.html" style="color:#fff;text-decoration:none;font-weight:800;padding:8px 12px;border-radius:10px;background:rgba(124,92,255,.18)">Portfolio</a><a href="../landing.html" style="color:#9E99BC;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">랜딩페이지</a><a href="https://marketing-dashboard-demo-br6gpdt4i2yrshdygxanp8.streamlit.app/" target="_blank" rel="noopener" style="color:#9E99BC;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">성과분석 대시보드</a></div>
+<nav style="position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);-webkit-backdrop-filter:saturate(1.3) blur(12px);backdrop-filter:saturate(1.3) blur(12px);border-bottom:1px solid #E7EBF0">
+  <div style="max-width:1040px;margin:0 auto;padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:'Pretendard',-apple-system,system-ui,sans-serif">
+    <a href="index.html" style="font-weight:800;font-size:17px;color:#14171C;text-decoration:none;letter-spacing:-.02em;white-space:nowrap">JIUK<span style="color:#2355F6">.</span>YOON</a>
+    <div style="display:flex;gap:2px;align-items:center;font-size:14.5px;flex-wrap:wrap;justify-content:flex-end"><a href="index.html" style="color:#5B6670;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">Home</a><a href="resume.html" style="color:#5B6670;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">이력서</a><a href="portfolio.html" style="color:#fff;text-decoration:none;font-weight:800;padding:8px 12px;border-radius:10px;background:#2355F6">Portfolio</a><a href="../buzzvil-ua/" style="color:#5B6670;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">게임 UA 대시보드</a><a href="../landing.html" style="color:#5B6670;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">랜딩페이지</a></div>
   </div>
 </nav>
 
@@ -582,31 +592,29 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
     <aside class="railwrap">
       <div class="rail-h">CASE INDEX</div>
       <nav class="rail">
-        <a href="#c1"><span class="rn">01</span><span>임플란트 · 고객 전환 퍼널 분석·캠페인 최적화</span></a>
-        <a href="#c4"><span class="rn">02</span><span>KB 스타틴즈 · 5개 매체 운영과 신규 매체 발굴</span></a>
-        <a href="#c5"><span class="rn">03</span><span>KB 패밀리뱅킹 · 고객군별 앱 실행 비용 개선</span></a>
-        <a href="#ccom"><span class="rn">04</span><span>박스풀 소재 A/B · B2B 풀필먼트 셀러 리드확보</span></a>
-        <a href="#c6b"><span class="rn">05</span><span>취미공간 · 예약·결제 동선 개선 (커머스 전환)</span></a>
-        <a href="#c6"><span class="rn">06</span><span>공유창고 · GA4 구매 여정과 리마케팅</span></a>
-        <a href="#c2"><span class="rn">07</span><span>성과 분석 대시보드 · 다매체 데이터 통합 (직접 구축)</span></a>
-        <a href="#ustom"><span class="rn">08</span><span>어스텀 · 양면 플랫폼 창업 (프로덕트 기획)</span></a>
+        <a href="#c2"><span class="rn">01</span><span>AI 광고성과 대시보드 · 다매체 데이터 통합 (직접 구축)</span></a>
+        <a href="#c1"><span class="rn">02</span><span>임플란트 · 고객 전환 퍼널 분석·캠페인 최적화</span></a>
+        <a href="#c6b"><span class="rn">03</span><span>공유창고 · 예약·결제 동선 개선</span></a>
+        <a href="#c6"><span class="rn">04</span><span>공유창고 · GA4 구매 여정과 리마케팅</span></a>
+        <a href="#c4"><span class="rn">05</span><span>KB 스타틴즈 · 5개 매체 운영·신규 매체 발굴</span></a>
+        <a href="#ustom"><span class="rn">06</span><span>어스텀 · 양면 플랫폼 창업 (프로덕트 기획)</span></a>
       </nav>
     </aside>
 
     <!-- cases -->
     <main>
-    <nav class="mobilenav" aria-label="사례 바로가기">
-      <a href="#c1">임플란트 리드 확보</a>
-      <a href="#c4">KB 스타틴즈</a>
-      <a href="#c2">성과 분석 대시보드</a>
+        <nav class="mobilenav" aria-label="사례 바로가기">
+      <a href="#c2">AI 성과 대시보드</a>
+      <a href="#c1">임플란트 전환 분석</a>
+      <a href="#ustom">어스텀</a>
     </nav>
 
     <!-- ===================== ARCHIVE · 커머스·리드 소재 A/B ===================== -->
     <style>
-      #ccom .abadge{ display:inline-block; font-size:11px; font-weight:800; letter-spacing:.12em; color:#8fd3ff; background:rgba(92,200,255,.12); border:1px solid rgba(92,200,255,.32); padding:3px 10px; border-radius:999px; }
+      #ccom .abadge{ display:inline-block; font-size:11px; font-weight:800; letter-spacing:.12em; color:#1F7AE0; background:rgba(31,122,224,.12); border:1px solid rgba(31,122,224,.32); padding:3px 10px; border-radius:999px; }
       #ccom .method{ display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:2px 0 8px; }
       #ccom .method .ms{ font-size:12px; font-weight:800; color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:7px 14px; }
-      #ccom .method .ms.me{ border-color:rgba(124,92,255,.5); color:#C9A6FF; background:rgba(124,92,255,.08); }
+      #ccom .method .ms.me{ border-color:rgba(35,85,246,.5); color:#2355F6; background:rgba(35,85,246,.08); }
       #ccom .method .ma{ color:var(--signal); font-weight:800; }
       #ccom .abgrid{ display:flex; flex-direction:column; gap:30px; margin-top:8px; }
       /* 카드 1개 = 전체 폭 가로 행 (이미지 왼쪽 · 텍스트 오른쪽) */
@@ -621,14 +629,14 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
       .ab-toggle{ display:block; margin:22px auto 0; background:var(--panel); border:1px solid var(--line); color:var(--ink); font-weight:700; font-size:14px; padding:12px 24px; border-radius:12px; cursor:pointer; transition:border-color .2s,color .2s; }
       .ab-toggle:hover{ border-color:var(--signal); color:var(--signal); }
       /* 아카이브 '전체 실험 보기' — 크게·보라 CTA로 강조 */
-      .ab-toggle{ font-size:17px; font-weight:800; padding:18px 52px; border-radius:14px; margin-top:34px; color:var(--signal); border:1.5px solid var(--signal-d); background:rgba(124,92,255,.07); }
-      .ab-toggle:hover{ background:rgba(124,92,255,.16); border-color:var(--signal); }
+      .ab-toggle{ font-size:17px; font-weight:800; padding:18px 52px; border-radius:14px; margin-top:34px; color:var(--signal); border:1.5px solid var(--signal-d); background:rgba(35,85,246,.07); }
+      .ab-toggle:hover{ background:rgba(35,85,246,.16); border-color:var(--signal); }
       @media(max-width:560px){ .ab-toggle{ width:100%; padding:16px 20px; font-size:16px; } }
       .moredetail{ display:none; }
       .moredetail.show{ display:block; margin-top:32px; }
       .ifun{ display:flex; align-items:stretch; gap:8px; flex-wrap:wrap; }
       .ifun .fn{ flex:1; min-width:108px; border:1px solid var(--line); border-radius:12px; padding:12px 10px; background:var(--panel); text-align:center; }
-      .ifun .fn.hot{ border-color:var(--signal-d); background:rgba(124,92,255,.08); }
+      .ifun .fn.hot{ border-color:var(--signal-d); background:rgba(35,85,246,.08); }
       .ifun .fn b{ display:block; font-size:14px; color:var(--ink); margin:5px 0 2px; }
       .ifun .fn small{ display:block; font-size:10.5px; color:var(--mute); line-height:1.4; }
       .ifun .fns{ display:inline-flex; width:20px; height:20px; align-items:center; justify-content:center; border-radius:50%; background:var(--signal-d); color:#fff; font-size:11px; font-weight:700; }
@@ -637,8 +645,8 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
       .flowrow{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
       .flowrow .ifun{ flex:1; }
       .flab{ flex:0 0 auto; font-size:11px; font-weight:800; padding:4px 11px; border-radius:999px; }
-      .flab.bad{ color:#E6A6A6; background:rgba(230,120,120,.12); border:1px solid rgba(230,120,120,.3); }
-      .flab.good{ color:var(--signal); background:rgba(124,92,255,.1); border:1px solid var(--signal-d); }
+      .flab.bad{ color:#D23B3B; background:rgba(230,120,120,.12); border:1px solid rgba(230,120,120,.3); }
+      .flab.good{ color:var(--signal); background:rgba(35,85,246,.1); border:1px solid var(--signal-d); }
       .ifun .fn.bad2{ border-color:rgba(230,120,120,.4); background:rgba(230,120,120,.07); }
       @media(max-width:600px){ .flowrow{ flex-direction:column; align-items:stretch; } }
       .idxbars{ display:flex; flex-direction:column; gap:10px; }
@@ -650,10 +658,10 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
       .gtl{ display:flex; align-items:center; margin:8px 0 4px; }
       .gtl-pt{ display:flex; flex-direction:column; align-items:center; gap:8px; flex:0 0 auto; }
       .gtl-dot{ width:15px; height:15px; border-radius:50%; background:var(--mute); }
-      .gtl-dot.hot{ background:var(--signal); box-shadow:0 0 0 5px rgba(124,92,255,.2); }
+      .gtl-dot.hot{ background:var(--signal); box-shadow:0 0 0 5px rgba(35,85,246,.2); }
       .gtl-lab{ text-align:center; } .gtl-lab b{ display:block; font-size:13px; color:var(--ink); } .gtl-lab small{ font-size:11px; color:var(--mute); }
       .gtl-bar{ flex:1; height:6px; margin:0 4px 30px; background:linear-gradient(90deg,var(--line-soft),var(--signal-d)); border-radius:4px; position:relative; }
-      .gtl-band{ position:absolute; left:18%; right:3%; top:-26px; font-size:10.5px; font-weight:700; color:var(--signal); background:rgba(124,92,255,.12); border:1px solid var(--signal-d); border-radius:999px; padding:3px 10px; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .gtl-band{ position:absolute; left:18%; right:3%; top:-26px; font-size:10.5px; font-weight:700; color:var(--signal); background:rgba(35,85,246,.12); border:1px solid var(--signal-d); border-radius:999px; padding:3px 10px; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
       @media(max-width:600px){ .gtl-band{ font-size:9px; left:6%; } .gtl-lab b{ font-size:11.5px; } }
       @media(max-width:600px){ .idxbars .ibl{ flex-basis:80px; font-size:11px; } }
       .idxbars.big .ibtrack{ height:42px; } .idxbars.big .ibfill{ font-size:16px; } .idxbars.big .ibl{ font-size:13px; font-weight:700; }
@@ -661,7 +669,7 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
       .llist{ margin:10px 0 16px; padding:0; list-style:none; counter-reset:li; }
       .llist li{ position:relative; padding:11px 0 11px 34px; font-size:15px; line-height:1.62; color:var(--mute); border-top:1px solid var(--line-soft); counter-increment:li; }
       .llist li:last-child{ border-bottom:1px solid var(--line-soft); }
-      .llist li::before{ content:counter(li); position:absolute; left:0; top:11px; width:21px; height:21px; border-radius:50%; background:rgba(124,92,255,.15); color:var(--signal); font-size:11.5px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+      .llist li::before{ content:counter(li); position:absolute; left:0; top:11px; width:21px; height:21px; border-radius:50%; background:rgba(35,85,246,.15); color:var(--signal); font-size:11.5px; font-weight:800; display:flex; align-items:center; justify-content:center; }
       .llist li b{ color:var(--ink); }
       .selwork{ padding:66px 0 6px; margin-left:290px; }  /* 좌측 CASE INDEX 레일(250)+gap(40) 비우고 콘텐츠 컬럼 정렬 */
       @media(max-width:1000px){ .selwork{ margin-left:0; } }  /* 레일 숨김 시 풀너비 */
@@ -691,9 +699,9 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
       .cmptbl td.hl{ color:var(--signal); font-weight:700; }
       .sw-card:hover .sw-go{ color:var(--signal); }
       @media(max-width:820px){ .sw-grid{ grid-template-columns:1fr; } .selwork{ padding-top:44px; } }
-      #ccom .abcard:hover{ transform:translateY(-4px); border-color:rgba(160,110,255,.5); box-shadow:0 30px 60px -36px rgba(124,92,255,.6); }
-      #ccom .abcard .fmt{ align-self:flex-start; font-size:11px; font-weight:800; letter-spacing:.04em; padding:4px 11px; border-radius:7px; background:rgba(124,92,255,.14); color:var(--signal); border:1px solid rgba(124,92,255,.3); }
-      #ccom .abcard .fmt.img{ background:rgba(201,154,94,.1); color:var(--amber); border-color:rgba(201,154,94,.3); }
+      #ccom .abcard:hover{ transform:translateY(-4px); border-color:rgba(35,85,246,.5); box-shadow:0 30px 60px -36px rgba(35,85,246,.6); }
+      #ccom .abcard .fmt{ align-self:flex-start; font-size:11px; font-weight:800; letter-spacing:.04em; padding:4px 11px; border-radius:7px; background:rgba(35,85,246,.14); color:var(--signal); border:1px solid rgba(35,85,246,.3); }
+      #ccom .abcard .fmt.img{ background:rgba(181,120,26,.1); color:var(--amber); border-color:rgba(181,120,26,.3); }
       #ccom .abcard h4{ font-size:17px; font-weight:800; color:var(--ink); letter-spacing:-.01em; line-height:1.4; }
       #ccom .abcard .hyp{ font-size:12.5px; line-height:1.6; color:var(--mute); }
       #ccom .abcard .hyp b{ color:var(--cyan); font-weight:700; }
@@ -701,10 +709,10 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
       #ccom .abcard .ba2 .c{ border:1px solid var(--line); border-radius:9px; padding:9px 10px; font-size:11px; line-height:1.45; }
       #ccom .abcard .ba2 .c .l{ font-size:9.5px; font-weight:800; letter-spacing:.03em; margin-bottom:3px; }
       #ccom .abcard .ba2 .c.a{ background:rgba(255,107,157,.05); border-color:rgba(255,107,157,.25); color:var(--mute); } #ccom .abcard .ba2 .c.a .l{ color:var(--red); }
-      #ccom .abcard .ba2 .c.b{ background:rgba(156,181,150,.06); border-color:rgba(124,92,255,.3); color:var(--ink); } #ccom .abcard .ba2 .c.b .l{ color:var(--signal); }
+      #ccom .abcard .ba2 .c.b{ background:rgba(21,147,95,.06); border-color:rgba(35,85,246,.3); color:var(--ink); } #ccom .abcard .ba2 .c.b .l{ color:var(--signal); }
       #ccom .abcard .ba2 .ar{ display:flex; align-items:center; color:var(--signal); font-weight:800; font-size:14px; }
       /* 결과 수치 밴드 (성과 강조) */
-      #ccom .abcard .res{ display:flex; flex-wrap:wrap; gap:8px; padding:13px 14px; background:rgba(124,92,255,.05); border:1px solid rgba(124,92,255,.16); border-radius:12px; }
+      #ccom .abcard .res{ display:flex; flex-wrap:wrap; gap:8px; padding:13px 14px; background:rgba(35,85,246,.05); border:1px solid rgba(35,85,246,.16); border-radius:12px; }
       #ccom .abcard .res .r{ font-size:13px; font-weight:800; color:var(--ink); background:var(--void); border:1px solid var(--line); border-radius:999px; padding:6px 13px; }
       #ccom .abcard .res .r b{ color:var(--signal); }
       /* 보조 디테일 (라이트, 성과 밴드 바로 아래 각주) */
@@ -718,8 +726,8 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
       /* 종합 공식 4카드 */
       #ccom .formula{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:4px; }
       #ccom .fx{ border:1px solid var(--line); border-radius:13px; background:var(--panel); padding:18px 20px; display:flex; gap:14px; align-items:flex-start; transition:transform .3s,border-color .3s,box-shadow .3s; }
-      #ccom .fx:hover{ transform:translateY(-3px); border-color:rgba(160,110,255,.5); box-shadow:0 26px 54px -34px rgba(124,92,255,.55); }
-      #ccom .fx .fn{ flex:0 0 28px; width:28px; height:28px; border-radius:50%; background:linear-gradient(135deg,#7C5CFF,#C06BFF); color:#fff; font-size:14px; font-weight:800; display:flex; align-items:center; justify-content:center; box-shadow:0 5px 14px -4px rgba(124,92,255,.7); }
+      #ccom .fx:hover{ transform:translateY(-3px); border-color:rgba(35,85,246,.5); box-shadow:0 26px 54px -34px rgba(35,85,246,.55); }
+      #ccom .fx .fn{ flex:0 0 28px; width:28px; height:28px; border-radius:50%; background:linear-gradient(135deg,#2355F6,#2355F6); color:#fff; font-size:14px; font-weight:800; display:flex; align-items:center; justify-content:center; box-shadow:0 5px 14px -4px rgba(35,85,246,.7); }
       #ccom .fx .ft{ font-size:13.5px; line-height:1.55; color:var(--mute); }
       #ccom .fx .ft .k{ display:block; font-size:14.5px; font-weight:800; color:var(--ink); margin-bottom:5px; letter-spacing:-.01em; }
       #ccom .fx .ft b{ color:var(--ink); font-weight:800; }
@@ -728,21 +736,21 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
       /* 실제 소재 이미지 As-is → To-be */
       #ccom .imgab{ display:grid; grid-template-columns:1fr auto 1fr; gap:9px; align-items:center; }
       #ccom .imgab figure{ margin:0; }
-      #ccom .imgab img{ width:100%; height:250px; object-fit:contain; background:#0b0a12; border:1px solid var(--line); border-radius:10px; display:block; }
+      #ccom .imgab img{ width:100%; height:250px; object-fit:contain; background:#FFFFFF; border:1px solid var(--line); border-radius:10px; display:block; }
       #ccom .imgab figcaption{ font-size:11px; font-weight:800; letter-spacing:.03em; margin-top:7px; line-height:1.4; color:var(--mute); }
-      #ccom .imgab .fa figcaption{ color:#ff9b9b; } #ccom .imgab .fb figcaption{ color:var(--signal); }
-      #ccom .imgab .fb img{ border-color:rgba(124,92,255,.45); }
+      #ccom .imgab .fa figcaption{ color:#D23B3B; } #ccom .imgab .fb figcaption{ color:var(--signal); }
+      #ccom .imgab .fb img{ border-color:rgba(35,85,246,.45); }
       #ccom .imgab .ar{ display:flex; align-items:center; justify-content:center; color:var(--signal); font-weight:800; font-size:15px; }
       #c6b .imgab{ display:grid; grid-template-columns:1fr auto 1fr; gap:14px; align-items:center; margin-top:4px; }
       #c6b .imgab figure{ margin:0; }
-      #c6b .imgab img{ width:100%; height:360px; object-fit:contain; background:#0b0a12; border:1px solid var(--line); border-radius:12px; display:block; }
+      #c6b .imgab img{ width:100%; height:360px; object-fit:contain; background:#FFFFFF; border:1px solid var(--line); border-radius:12px; display:block; }
       #c6b .imgab figcaption{ font-size:11.5px; font-weight:700; margin-top:8px; line-height:1.45; color:var(--mute); text-align:center; }
-      #c6b .imgab .fa figcaption{ color:#ff9b9b; } #c6b .imgab .fb figcaption{ color:var(--signal); }
-      #c6b .imgab .fb img{ border-color:rgba(124,92,255,.45); }
+      #c6b .imgab .fa figcaption{ color:#D23B3B; } #c6b .imgab .fb figcaption{ color:var(--signal); }
+      #c6b .imgab .fb img{ border-color:rgba(35,85,246,.45); }
       #c6b .imgab .ar{ display:flex; align-items:center; justify-content:center; color:var(--signal); font-weight:800; font-size:18px; }
       .phonewrap{ display:grid; grid-template-columns:auto 1fr; gap:28px; align-items:center; }
-      .phone-mock{ width:260px; border:11px solid #202030; border-radius:34px; overflow:hidden; background:#0b0a12; box-shadow:0 26px 60px -24px rgba(0,0,0,.7); position:relative; }
-      .phone-mock::before{ content:""; position:absolute; top:0; left:50%; transform:translateX(-50%); width:46%; height:20px; background:#202030; border-radius:0 0 14px 14px; z-index:2; }
+      .phone-mock{ width:260px; border:11px solid #F4F7FB; border-radius:34px; overflow:hidden; background:#FFFFFF; box-shadow:0 26px 60px -24px rgba(0,0,0,.7); position:relative; }
+      .phone-mock::before{ content:""; position:absolute; top:0; left:50%; transform:translateX(-50%); width:46%; height:20px; background:#F4F7FB; border-radius:0 0 14px 14px; z-index:2; }
       .phone-mock img{ width:100%; display:block; }
       .phone-side{ display:flex; flex-direction:column; gap:12px; }
       .phone-side .ps-row{ font-size:14px; line-height:1.6; color:var(--mute); border-left:2px solid var(--line); padding-left:14px; }
@@ -761,14 +769,14 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
       /* 4종 토너먼트 */
       #ccom .tngrid{ display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
       #ccom .tngrid figure{ margin:0; }
-      #ccom .tngrid img{ width:100%; aspect-ratio:4/5; height:auto; object-fit:contain; background:#0b0a12; border:1px solid var(--line); border-radius:8px; display:block; }
+      #ccom .tngrid img{ width:100%; aspect-ratio:4/5; height:auto; object-fit:contain; background:#FFFFFF; border:1px solid var(--line); border-radius:8px; display:block; }
       #ccom .tngrid figcaption{ font-size:11.5px; font-weight:800; text-align:center; margin-top:6px; color:var(--dim); }
       #ccom .tngrid .win img{ border-color:var(--signal); box-shadow:0 0 0 1.5px var(--signal); }
       #ccom .tngrid .win figcaption{ color:var(--signal); }
       /* 타임라인 (5단계 저니) */
       #ccom .tl{ display:flex; align-items:stretch; gap:10px; margin-top:6px; flex-wrap:wrap; }
       #ccom .tl .tlc{ flex:1; background:var(--panel2); border:1px solid var(--line-soft); border-radius:13px; padding:20px 12px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:10px; }
-      #ccom .tl .tln{ width:32px; height:32px; border-radius:50%; background:linear-gradient(135deg,#7C5CFF,#C06BFF); color:#fff; font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 16px -4px rgba(124,92,255,.7); }
+      #ccom .tl .tln{ width:32px; height:32px; border-radius:50%; background:linear-gradient(135deg,#2355F6,#2355F6); color:#fff; font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 16px -4px rgba(35,85,246,.7); }
       #ccom .tl .tlt{ font-size:14.5px; font-weight:800; color:var(--ink); letter-spacing:-.01em; line-height:1.3; }
       #ccom .tl .tld{ font-size:11.5px; color:var(--mute); line-height:1.55; text-align:center; }
       #ccom .tl .tld b{ color:var(--ink); font-weight:700; }
@@ -785,20 +793,109 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
       /* 문제·가설·배운 점: 라벨 열 + 텍스트 2단 정렬 */
       #ccom .abcard .qa{ position:relative; padding-left:54px; font-size:14px; line-height:1.62; color:var(--mute); }
       #ccom .abcard .qa .lab{ position:absolute; left:0; top:1px; width:43px; box-sizing:border-box; text-align:center; font-size:10.5px; font-weight:800; letter-spacing:.02em; padding:4px 0; border-radius:7px; }
-      #ccom .abcard .qa.p .lab{ background:rgba(255,107,157,.1); color:#ff9b9b; border:1px solid rgba(255,107,157,.3); }
+      #ccom .abcard .qa.p .lab{ background:rgba(255,107,157,.1); color:#D23B3B; border:1px solid rgba(255,107,157,.3); }
       #ccom .abcard .qa.h .lab{ background:rgba(110,231,255,.1); color:var(--cyan); border:1px solid rgba(110,231,255,.3); }
       #ccom .abcard .qa.h b{ color:var(--cyan); font-weight:700; }
       #ccom .abcard .qa.l{ margin-top:4px; padding-top:16px; border-top:1px solid var(--line-soft); color:var(--ink); }
       #ccom .abcard .qa.l .lab{ top:17px; }
-      #ccom .abcard .qa.l .lab{ background:rgba(124,92,255,.14); color:var(--signal); border:1px solid rgba(124,92,255,.3); }
+      #ccom .abcard .qa.l .lab{ background:rgba(35,85,246,.14); color:var(--signal); border:1px solid rgba(35,85,246,.3); }
       #ccom .abcard .qa.l b{ color:var(--signal); font-weight:700; }
       #ccom .abcard .qa b{ color:var(--ink); font-weight:700; }
       @media(max-width:720px){ #ccom .commerce,#ccom .tl{ grid-template-columns:1fr; } }
       @media(max-width:860px){ #ccom .abcard{ grid-template-columns:1fr; } #ccom .abcard .imgab,#ccom .abcard .tngrid,#ccom .abcard .ba2{ grid-column:1; grid-row:auto; max-width:440px; } #ccom .abcard .qa,#ccom .abcard .res,#ccom .abcard .abx{ grid-column:1; } }
     </style>
-<section class="case reveal" id="c1">
+<section class="case reveal" id="c2">
       <div class="case-top">
         <div class="ch"><span class="idx num">CASE 01</span><span class="org">글로벌랩스 · 2026.01~2026.09</span></div>
+        <h2>광고 API 연동 성과 대시보드 직접 구축</h2>
+        <div class="tags">
+          <span class="tag">구글애즈·메타·틱톡 API</span>
+          <span class="tag">AI 직접 개발</span>
+          <span class="tag role">1인 · 100%</span>
+        </div>
+      </div>
+      <p class="lead"><strong class="key-phrase">Google Ads·Meta·TikTok API를 연동</strong>해 광고 성과와 변경 이력을 한 화면에 모았습니다. (1인 · 100%)</p>
+      <div class="body">
+
+        <div class="mstrip c2">
+          <div class="m"><div class="cap">운영 범위</div><div class="val"><span class="kpi">3개 매체</span>통합</div><div class="sub neu">소수 인원 운영</div></div>
+          <div class="m"><div class="cap">대시보드 구축</div><div class="val"><span class="kpi">API</span>직접 연동</div><div class="sub neu">수작업 데이터 가공 축소</div></div>
+        </div>
+
+        <div class="sec">
+          <div class="sh"><span class="bar"></span>어떤 대상인가</div>
+          <p><b>3개 매체</b>를 소수 인원으로 운영해야 하는 내부 운영 환경.</p>
+        </div>
+
+        <div class="sec">
+          <div class="sh"><span class="bar"></span>무엇이 문제였나</div>
+          <p>매일 반복되는 수작업 데이터 가공에 시간을 뺏겨 <b>의사결정이 느려지고</b>, 다매체·대규모 운영이 병목에 걸림.</p>
+          <div class="vcap">수작업 데이터 → 자동 대시보드 → 빠른 의사결정</div>
+          <div class="viz">
+            <div class="flow">
+              <div class="fn before"><div class="fi">🗂</div><div class="ft">수작업 데이터 가공</div><div class="fd">매일 반복 · 의사결정 지연</div></div>
+              <div class="far">→</div>
+              <div class="fn core"><div class="fi">⚙</div><div class="ft">자동 대시보드</div><div class="fd">구글애즈·메타·틱톡 API 연동<br>직접 구축</div></div>
+              <div class="far">→</div>
+              <div class="fn"><div class="fi">⚡</div><div class="ft">빠른 의사결정</div><div class="fd">KPI 조회 · 성과에 따라 계획 조정</div></div>
+            </div>
+            <div class="stackrow">
+              <span class="spill">성과 통합 조회</span>
+              <span class="spill">A/B 테스트 플래닝</span>
+              <span class="spill">코호트 분석</span>
+              <span class="spill">KPI 달성률 체크</span>
+              <span class="spill">운영 히스토리 챗봇</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec">
+          <div class="sh"><span class="bar"></span>어떻게 접근했나</div>
+          <p class="quote">"<b>수작업 데이터 가공을 없애야</b> 소수 인원 운영이 가능하다. 단순 조회 툴을 넘어, <b>운영 판단까지 돕는 도구를 직접 만들자</b>."</p>
+        </div>
+
+        <div class="sec">
+          <div class="sh"><span class="bar"></span>무엇을 했나 — 실행 과정</div>
+          <div class="vcap">대시보드 데이터 파이프라인 — 수집부터 운영 판단까지 자동화</div>
+          <div class="viz">
+            <div class="ifun">
+              <div class="fn"><span class="fns">1</span><b>데이터 수집</b><small>구글애즈·메타·틱톡 API</small></div>
+              <div class="fnar">→</div>
+              <div class="fn"><span class="fns">2</span><b>자동 가공</b><small>수작업 제거·정규화</small></div>
+              <div class="fnar">→</div>
+              <div class="fn"><span class="fns">3</span><b>통합 분석</b><small>성과·A/B·코호트·KPI 한 화면</small></div>
+              <div class="fnar">→</div>
+              <div class="fn hot"><span class="fns">4</span><b>운영 의사결정</b><small>성과에 따라 운영 계획 조정</small></div>
+            </div>
+          </div>
+
+          <div class="stepflow">
+            <div class="sc"><span class="scn">1</span><div class="sct"><b>API 연동 대시보드</b>구글애즈·메타·틱톡 성과를 API로 연동·자동 가공까지 직접 개발</div></div>
+            <div class="sc"><span class="scn">2</span><div class="sct"><b>한 화면 통합</b>실시간 성과 조회·A/B 플래닝·코호트·KPI를 한 화면에서 관리</div></div>
+            <div class="sc"><span class="scn">3</span><div class="sct"><b>운영 히스토리 챗봇</b>"언제·무엇을·왜 했는지"를 <em>자연어로 즉시 질의응답</em></div></div>
+            <div class="sc"><span class="scn">4</span><div class="sct"><b>KPI 달성률 체크</b>달성률을 보며 일·주·월 운영 계획을 조정</div></div>
+          </div>
+          <p class="note">원칙 : AI가 만든 산출물은 반드시 직접 검증·판단 후 반영</p>
+        </div>
+
+        <div class="sec">
+          <div class="sh"><span class="bar"></span>무엇을 배웠나</div>
+          <p class="insight" style="margin-bottom:2px"><b>대시보드에서 배운 것</b></p>
+          <ol class="llist">
+            <li>성과가 달라진 날의 <b>설정 변경 이력을 함께 확인</b>할 수 있게 했다.</li>
+            <li>디멘드젠은 ML이 과거 변경에 반응하므로, <b>변경 이력이 있어야 '지금 흔들림이 내 변경 탓인지 ML 학습 탓인지'</b>를 판단할 수 있다.</li>
+          </ol>
+        </div>
+
+        <div class="foot">
+          <a class="cta-live" href="https://marketing-dashboard-demo-br6gpdt4i2yrshdygxanp8.streamlit.app/" target="_blank" rel="noopener"><span class="pulse"></span>실제 대시보드 체험하기</a>
+        </div>
+      </div>
+    </section>
+
+<section class="case reveal alt" id="c1">
+      <div class="case-top">
+        <div class="ch"><span class="idx num">CASE 02</span><span class="org">글로벌랩스 · 2026.01~2026.09</span></div>
         <h2>치과 임플란트 고객 전환 퍼널 분석 및 캠페인 최적화</h2>
         <div class="tags">
           <span class="tag">구글애즈·메타·틱톡·GA4</span>
@@ -850,7 +947,7 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
             #c1 .kvk{ font-size:12px; font-weight:800; color:var(--mute); }
             #c1 .kvv{ font-size:13px; color:var(--ink); line-height:1.5; }
             #c1 .mdt{ font-size:17px; font-weight:800; color:var(--ink); letter-spacing:-.015em; line-height:1.3; margin:0 0 18px; }
-            #c1 .mdt .mn{ display:inline-flex; width:26px; height:26px; align-items:center; justify-content:center; border-radius:8px; background:rgba(124,92,255,.14); color:var(--signal); font-size:14px; font-weight:800; margin-right:10px; vertical-align:middle; }
+            #c1 .mdt .mn{ display:inline-flex; width:26px; height:26px; align-items:center; justify-content:center; border-radius:8px; background:rgba(35,85,246,.14); color:var(--signal); font-size:14px; font-weight:800; margin-right:10px; vertical-align:middle; }
             #c1 .mdt.div{ border-top:1px solid var(--line-soft); padding-top:28px; margin-top:38px; }
             @media(max-width:560px){ #c1 .mdt{ font-size:15.5px; } }
             @media(max-width:560px){ #c1 .ccmp-row{ grid-template-columns:1fr; gap:3px; } #c1 .axrow{ grid-template-columns:66px 1fr 56px; gap:8px; } #c1 .kv{ grid-template-columns:1fr; gap:2px; } }
@@ -867,9 +964,9 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
             #c1 .stage + .stage{ border-top:1px solid var(--line-soft); }
             #c1 .stage .sg{ font-size:10.5px; font-weight:800; letter-spacing:.01em; text-align:center; padding:4px 2px; border-radius:7px; white-space:nowrap; align-self:start; }
             #c1 .sg.obs{ background:rgba(110,231,255,.12); color:var(--cyan); }
-            #c1 .sg.hyp{ background:rgba(124,92,255,.16); color:var(--signal); }
+            #c1 .sg.hyp{ background:rgba(35,85,246,.16); color:var(--signal); }
             #c1 .sg.act{ background:rgba(255,255,255,.06); color:var(--mute); }
-            #c1 .sg.res{ background:rgba(92,200,255,.14); color:var(--amber); }
+            #c1 .sg.res{ background:rgba(31,122,224,.14); color:var(--amber); }
             #c1 .stage p{ font-size:13px; color:var(--ink); line-height:1.62; margin:0; }
             #c1 .xacc{ display:grid; grid-template-columns:1fr 50px 1fr; gap:10px; align-items:center; margin:12px 0 4px; }
             #c1 .xacc .xb{ border:1px solid var(--line); border-radius:12px; background:var(--panel); padding:13px 15px; }
@@ -1091,59 +1188,124 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
       </div>
     </section>
 
-    <style>
-      #cvid .gal-badge{ display:inline-block; font-size:11px; font-weight:800; letter-spacing:.12em; color:#C9A6FF; background:rgba(124,92,255,.14); border:1px solid rgba(124,92,255,.3); padding:3px 10px; border-radius:999px; }
-      #cvid .pgrid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:4px; }
-      #cvid .pcard{ border:1px solid var(--line); border-radius:12px; padding:14px; background:var(--panel); display:flex; flex-direction:column; gap:8px; }
-      #cvid .pcard .pt{ font-size:12px; font-weight:800; color:var(--ink); }
-      #cvid .pcard .pt small{ display:block; font-weight:600; color:var(--dim); font-size:10.5px; margin-top:1px; }
-      #cvid .pcard .prompt{ font-size:11px; line-height:1.5; color:var(--mute); background:rgba(124,92,255,.05); border:1px dashed rgba(124,92,255,.28); border-radius:8px; padding:9px 10px; font-family:ui-monospace,Menlo,monospace; }
-      #cvid .pcard .sub-ko{ font-size:12px; font-weight:700; color:var(--signal); }
-      #cvid .pcard .sub-ko::before{ content:'자막 '; font-size:10px; font-weight:800; color:var(--dim); }
-      #cvid .vidgrid{ display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-top:6px; }
-      #cvid .vfeat{ display:grid; grid-template-columns:2fr 1fr; gap:12px; margin-top:6px; align-items:stretch; }
-      #cvid .vfeat > div:first-child{ grid-row:1 / span 2; display:flex; flex-direction:column; }
-      #cvid .vfeat > div:first-child .vthumb{ flex:1 1 auto; padding-top:0; min-height:260px; }
-      #cvid .vfeat .vidcap{ margin-top:7px; }
-      @media(max-width:720px){ #cvid .vfeat{ grid-template-columns:1fr; } #cvid .vfeat > div:first-child{ grid-row:auto; display:block; } #cvid .vfeat > div:first-child .vthumb{ padding-top:56.25%; flex:none; min-height:0; } }
-      #cvid .vidgrid .feat{ grid-column:1 / -1; }
-      #cvid .vidgrid .feat .vidcap{ font-size:13px; }
-      #cvid .ytwrap{ position:relative; width:100%; padding-top:56.25%; border-radius:12px; overflow:hidden; border:1px solid var(--line); background:linear-gradient(135deg,#171427,#0f0d1c); }
-      #cvid .ytwrap iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
-      #cvid .vidcap{ font-size:12px; font-weight:700; color:var(--mute); margin-top:8px; }
-      #cvid .vidcap b{ color:var(--signal); }
-      #cvid .pipe{ display:flex; align-items:stretch; margin-top:10px; }
-      #cvid .pstep{ flex:1; min-width:0; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px 10px 14px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:6px; position:relative; transition:transform .3s,border-color .3s,box-shadow .3s; }
-      #cvid .pstep:hover{ transform:translateY(-4px); border-color:rgba(160,110,255,.55); box-shadow:0 24px 50px -30px rgba(124,92,255,.6); }
-      #cvid .pstep .pnum{ position:absolute; top:-11px; left:50%; transform:translateX(-50%); width:23px; height:23px; border-radius:50%; background:linear-gradient(135deg,#7C5CFF,#C06BFF); color:#fff; font-size:11px; font-weight:800; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 12px -2px rgba(124,92,255,.7); }
-      #cvid .pstep .pico{ margin-top:3px; height:30px; display:flex; align-items:center; justify-content:center; color:var(--signal); }
-      #cvid .pstep .pico svg{ width:26px; height:26px; stroke:currentColor; stroke-width:1.6; fill:none; stroke-linecap:round; stroke-linejoin:round; }
-      #cvid .pstep .ptitle{ font-size:12.5px; font-weight:800; color:var(--ink); letter-spacing:-.01em; }
-      #cvid .pstep .pdesc{ font-size:10.5px; color:var(--dim); line-height:1.45; }
-      #cvid .parrow{ display:flex; align-items:center; justify-content:center; flex:0 0 22px; color:var(--signal); font-size:15px; }
-      #cvid .vthumb{ display:block; position:relative; width:100%; padding-top:56.25%; border-radius:12px; overflow:hidden; border:1px solid var(--line); background:#0f0d1c; text-decoration:none; }
-      #cvid .vthumb .th{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .4s; }
-      #cvid .vthumb:hover .th{ transform:scale(1.05); }
-      #cvid .vthumb .pbtn{ position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:52px; height:52px; border-radius:50%; background:rgba(12,10,22,.58); border:1.5px solid rgba(255,255,255,.85); color:#fff; display:flex; align-items:center; justify-content:center; font-size:18px; transition:.25s; }
-      #cvid .vthumb:hover .pbtn{ background:var(--signal-d); border-color:transparent; transform:translate(-50%,-50%) scale(1.08); }
-      #cvid .vbtnrow{ margin-top:18px; }
-      #cvid .psolve{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:6px; }
-      #cvid .ps{ border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--panel); }
-      #cvid .ps.psx{ display:none; } #cvid .psolve.show-all .ps.psx{ display:block; }
-      #cvid .ps .ps-p,#cvid .ps .ps-s{ padding:11px 13px; font-size:12px; line-height:1.55; color:var(--mute); display:flex; gap:8px; align-items:flex-start; }
-      #cvid .ps .pst{ flex:1; min-width:0; }
-      #cvid .ps .ps-p{ border-bottom:1px solid var(--line); }
-      #cvid .ps b{ color:var(--ink); }
-      #cvid .ps .tg{ flex:0 0 auto; font-size:10px; font-weight:800; padding:2px 7px; border-radius:6px; margin-top:1px; }
-      #cvid .ps .tg.p{ background:rgba(255,120,120,.12); color:#ff9b9b; border:1px solid rgba(255,120,120,.32); }
-      #cvid .ps .tg.s{ background:rgba(124,92,255,.14); color:var(--signal); border:1px solid rgba(124,92,255,.32); }
-      @media(max-width:720px){ #cvid .psolve{ grid-template-columns:1fr; } }
-      @media(max-width:720px){ #cvid .pgrid,#cvid .vidgrid{ grid-template-columns:1fr; } #cvid .pipe{ flex-direction:column; } #cvid .parrow{ flex-basis:22px; transform:rotate(90deg); } }
-    </style>
-
-<section class="case reveal alt" id="c4">
+<section class="case reveal" id="c6b">
       <div class="case-top">
-        <div class="ch"><span class="idx num">CASE 02</span><span class="org">블루오렌지 · 2025.09~2025.12</span></div>
+        <div class="ch"><span class="idx num">CASE 03</span><span class="org">공유창고(박스풀) · 2024.07~2025.06</span></div>
+        <h2>취미공간 예약 페이지에 즉시결제를 도입했습니다</h2>
+        <div class="tags">
+          <span class="tag">전환율 최적화 · 랜딩/결제</span>
+          <span class="tag">UI/UX 개선</span>
+          <span class="tag role">2인 · 70%</span>
+        </div>
+      </div>
+      <p class="lead">예약 버튼이 <strong class="key-phrase">지점 문의</strong>로 연결되던 것을, 페이지에서 바로 결제할 수 있게 바꿨습니다.</p>
+      <div class="body">
+
+        <div class="sec">
+          <div class="sh"><span class="bar"></span>무엇을 했나 — 결제 경로 전후 (전환율 최적화)</div>
+          <div class="viz">
+            <div class="twophone">
+              <figure class="pcol">
+                <div class="phone-mock"><img src="../assets/cases/hobby_tobe.png" alt="개선 예약 화면 — 페이지 내 즉시결제 버튼"></div>
+                <figcaption><span class="flab good">개선</span> 예약 → <b>페이지 내 결제</b><br>(랜딩 내 실시간 결제)</figcaption>
+              </figure>
+              <div class="twoarrow">←</div>
+              <figure class="pcol">
+                <div class="phone-mock"><img src="../assets/cases/hobby_asis.png" alt="기존 예약 화면 — 예약하기가 지점 문의로 연결"></div>
+                <figcaption><span class="flab bad">기존</span> 예약 → <b>지점 문의</b> 경유<br>(즉시 결제 불가)</figcaption>
+              </figure>
+            </div>
+            <p class="note">실제 화면 · 지점 문의 경유 단계 제거 + 예약 페이지를 홈 메인에 노출 + 랜딩에서 <strong class="key-phrase">페이지 내 즉시결제</strong>로 전환.</p>
+          </div>
+
+          <div class="vcap">결과 — 매출 변화 (25.02 → 25.05)</div>
+          <div class="viz">
+            <div class="ba">
+              <div class="cell"><div class="t">기존 · 지점 문의 경유</div><div class="v">결제 0</div></div>
+              <div class="arrow">→</div>
+              <div class="cell good"><div class="t">개선 · 페이지 내 즉시결제</div><div class="v"><strong class="key-phrase">+1,653%</strong><small>매출 · 25.02→25.05 비교</small></div></div>
+            </div>
+            <p class="vnote">조회는 쌓이는데 결제가 0이던 구조에서, 즉시결제 도입 뒤 실매출이 발생했습니다. <b>같은 기간 랜딩 노출·유입도 함께 변경</b>됐습니다(매출 변화의 비교 조건).</p>
+          </div>
+        </div>
+
+        <div class="sec">
+          <div class="sh"><span class="bar"></span>어떤 상황이었나</div>
+          <p>취미공간 예약 페이지에 조회는 있었지만 <b>온라인 결제는 0건</b>이었습니다. 확인한 경쟁 서비스는 모두 페이지에서 바로 예약·결제할 수 있었고, 오전에 비어 있던 예약 시간대도 오후에 다시 확인하니 대부분 찼습니다. 예약이 당일에도 빠르게 이루어지는 서비스인 만큼, <b>지점에 문의한 뒤 예약해야 하는 과정이 결제 전환을 가로막는 병목</b>이라고 판단했습니다.</p>
+        </div>
+
+        <div class="sec">
+          <div class="sh"><span class="bar"></span>무엇을 배웠나</div>
+          <p class="insight" style="margin-bottom:2px"><b>전환 동선에서 배운 것</b></p>
+          <ol class="llist">
+            <li>예약 결정이 빠른 서비스에서는 <b>고객이 이용을 결정한 순간 예약·결제를 끝낼 수 있도록 동선을 설계</b>해야 한다.</li>
+            <li>GA4로 조회→결제 이탈 지점을 확인하고 경쟁 서비스·시간대별 예약 현황을 비교해, <b>가장 먼저 줄여야 할 단계가 지점 문의</b>라고 판단했다.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+<section class="case reveal alt" id="c6">
+      <div class="case-top">
+        <div class="ch"><span class="idx num">CASE 04</span><span class="org">공유창고(박스풀) · 2024.07~2025.06</span></div>
+        <h2>짐보관 구매 여정과 리뷰 광고</h2>
+        <div class="tags">
+          <span class="tag">GA4 · 구매 여정 분석</span>
+          <span class="tag">리뷰 리마케팅</span>
+          <span class="tag role">2인 · 70%</span>
+        </div>
+      </div>
+      <p class="lead">GA4로 구매까지 걸리는 시간을 분석하고, <strong class="key-phrase">고객 리뷰 광고</strong>의 노출 시점을 정했습니다.</p>
+      <div class="body">
+
+        <div class="sec">
+          <div class="sh"><span class="bar"></span>무엇을 했나 — 구매 여정 분석 → 리뷰 광고 타이밍 설계</div>
+          <div class="viz">
+            <div class="gtl">
+              <div class="gtl-pt"><span class="gtl-dot"></span><div class="gtl-lab"><b>첫 유입</b><small>Day 0</small></div></div>
+              <div class="gtl-bar"><span class="gtl-band">구매 여정 · 평균 <strong class="key-phrase">3.89일</strong></span></div>
+              <div class="gtl-pt"><span class="gtl-dot hot"></span><div class="gtl-lab"><b>결제</b><small>결제 지점</small></div></div>
+            </div>
+            <p class="note">첫 유입부터 결제까지 <b>평균 3.89일</b> · GA4.</p>
+            <p class="note">한 번의 노출로 바로 결제하지 않는 고관여 서비스임을 확인했습니다.</p>
+            <div class="ifun" style="margin-top:20px">
+              <div class="fn"><span class="fns">1</span><b>포털검색 유입</b><small>SEO 블로그·검색광고</small></div>
+              <div class="fnar">→</div>
+              <div class="fn"><span class="fns">2</span><b>Meta 리마케팅</b><small>평균 3.89일 안에 재도달</small></div>
+              <div class="fnar">→</div>
+              <div class="fn"><span class="fns">3</span><b>블로그 후기 신뢰</b><small>경쟁사 대비 차별점·리뷰</small></div>
+              <div class="fnar">→</div>
+              <div class="fn hot"><span class="fns">4</span><b>결제 전환</b><small>예약 페이지 전환</small></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mstrip c3">
+          <div class="m"><div class="cap">구매 여정</div><div class="val num"><span class="kpi">결제소요</span>3.89<span class="u">일</span></div></div>
+          <div class="m"><div class="cap">리뷰 리마케팅</div><div class="val num"><span class="kpi">CVR</span>62<span class="u">%</span></div></div>
+          <div class="m"><div class="cap">신규 고객 유입</div><div class="val num"><span class="kpi">신규고객</span>+63<span class="u">%</span></div></div>
+        </div>
+
+        <div class="sec">
+          <div class="sh"><span class="bar"></span>어떤 상황이었나</div>
+          <p>박스풀 공유창고(짐보관·셀프스토리지) — 온라인 유입을 홈페이지 예약·결제까지 전환시켜야 매출이 되는데, 유입은 있어도 어디서 전환이 이탈하는지 보이지 않았습니다. 그래서 GA4로 '첫 유입 → 결제' 경로와 소요 일수를 분해했습니다.</p>
+        </div>
+
+        <div class="sec">
+          <div class="sh"><span class="bar"></span>무엇을 배웠나</div>
+          <p class="insight" style="margin-bottom:2px"><b>구매 여정에서 배운 것</b></p>
+          <ol class="llist">
+            <li>구매 여정의 <b>단계마다 고객에게 필요한 정보와 다음 행동이 다르다</b>.</li>
+            <li>첫 유입부터 결제까지 흐름을 분석하고 <b>각 단계의 역할에 맞춰 매체·타깃·소재를 조정</b>해야 전체 캠페인이 최종 결제에 기여한다.</li>
+            <li>구매를 고민하는 고객에게 리뷰 광고를 다시 보여준 것이 이 판단을 적용한 사례.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+<section class="case reveal" id="c4">
+      <div class="case-top">
+        <div class="ch"><span class="idx num">CASE 05</span><span class="org">블루오렌지 · 2025.09~2025.12</span></div>
         <h2>KB국민은행 '스타틴즈' 서비스 캠페인 (5채널)</h2>
         <div class="tags">
           <span class="tag">유튜브·인스타·토스·틱톡·콴다·KB DMP</span>
@@ -1180,10 +1342,10 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
               <div class="donut-wrap">
                 <svg width="76" height="76" viewBox="0 0 76 76">
                   <circle cx="38" cy="38" r="30" fill="none" stroke="#3A342B" stroke-width="12"/>
-                  <circle cx="38" cy="38" r="30" fill="none" stroke="#C99A5E" stroke-width="12"
+                  <circle cx="38" cy="38" r="30" fill="none" stroke="#B5781A" stroke-width="12"
                     stroke-dasharray="130 189" stroke-dashoffset="0" transform="rotate(-90 38 38)" stroke-linecap="butt"/>
-                  <text x="38" y="35" text-anchor="middle" fill="#ECE3D3" font-size="17" font-weight="700">69%</text>
-                  <text x="38" y="49" text-anchor="middle" fill="#A99E89" font-size="9" font-weight="600">45세+</text>
+                  <text x="38" y="35" text-anchor="middle" fill="#B5781A" font-size="17" font-weight="700">69%</text>
+                  <text x="38" y="49" text-anchor="middle" fill="#9AA3AD" font-size="9" font-weight="600">45세+</text>
                 </svg>
                 <div class="dl">실측 결과 틱톡 조회의 <b>69%</b>·노출의 <b>57%</b>가 45세 이상 → <b>연령 범위를 조정</b>하고 학부모 관심사 타깃을 추가.</div>
               </div>
@@ -1268,483 +1430,9 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
       </div>
     </section>
 
-<section class="case reveal" id="c5">
-      <div class="case-top">
-        <div class="ch"><span class="idx num">CASE 03</span><span class="org">블루오렌지 · 2025.09~2025.12</span></div>
-        <h2>KB국민은행 '패밀리뱅킹' 브랜드 캠페인</h2>
-        <div class="tags">
-          <span class="tag">유튜브·토스·인스타·KB DMP</span>
-          <span class="tag role">1인 · 100%</span>
-        </div>
-      </div>
-      <p class="lead">고객군별 <strong class="key-phrase">앱 실행당 비용</strong>을 비교하고, 타깃과 예산을 조정했습니다. (1인 · 100%)</p>
-      <div class="body">
-
-        <div class="mstrip c3">
-          <div class="m"><div class="cap">패밀리뱅킹 캠페인</div><div class="val num"><span class="kpi">앱 실행당 비용</span>−29<span class="u">%</span></div><div class="sub">앱실행 단가 개선</div></div>
-          <div class="m"><div class="cap">토스 예산 재배분</div><div class="val num"><span class="kpi">예산</span>+50<span class="u">%</span></div><div class="sub num">1억 → 1.5억 (전환 효율 집중)</div></div>
-          <div class="m"><div class="cap">자녀 금융 DMP 타깃</div><div class="val num"><span class="kpi">앱 실행당 비용</span>−69<span class="u">%</span></div><div class="sub num">전체 평균 대비</div></div>
-        </div>
-
-        <div class="sec">
-          <div class="sh"><span class="bar"></span>어떤 서비스인가</div>
-          <p>KB국민은행의 가족 단위 금융 서비스 <b>'패밀리뱅킹'</b>(자녀 적금·펀드, 모임통장 등 가족 금융을 통합관리하는 서비스) 앱 실행 유도 (<b>집행 약 3억</b>).</p>
-        </div>
-
-        <div class="sec">
-          <div class="sh"><span class="bar"></span>무엇이 문제였나</div>
-          <p><b>앱 실행 단가 최적화 위주</b>의 낮은 효율을 개선해야 했다.</p>
-          <div class="vcap">고객군 세분화 — 신규 탐색 대신 조건 충족 고객을 활성화</div>
-          <div class="viz">
-            <div class="dmp">
-              <div class="cell bad" style="text-align:center"><div class="t">신규 고객 탐색</div><div class="v">넓은 모수 · 낮은 효율<small>조건 미상 → 비용 분산</small></div></div>
-              <div class="arrow">→</div>
-              <div class="funnelcol">
-                <div class="seg">KB 1st-party 고객리스트 (DMP)</div>
-                <div class="seg">마이데이터 · 모임통장 가입고객 · 공과금 납부이력 고객</div>
-                <div class="seg pick">자녀 적금/펀드 보유 고객 ✓</div>
-              </div>
-            </div>
-            <p class="vnote"><b>KB 1st-party 고객리스트(DMP)</b>를 조건별로 세분화해, 효율이 가장 높은 <b>'자녀 보유 고객'에 예산·소재를 집중</b>했습니다.</p>
-          </div>
-        </div>
-
-        <div class="sec">
-          <div class="sh"><span class="bar"></span>어떻게 접근했나</div>
-          <p class="quote">"새 고객을 찾기보다, <b>이미 조건에 맞는 고객(자녀 보유 고객)을 활성화</b>하는 게 더 효율적일 것이다"를 <b>DMP 데이터로 검증</b>.</p>
-        </div>
-
-        <div class="sec">
-          <div class="sh"><span class="bar"></span>무엇을 했나 — 실행 과정</div>
-
-          <div class="vcap">① 페르소나를 체계적으로 적립해 9개 타깃군 설계</div>
-          <div class="viz">
-            <div class="ba" style="grid-template-columns:1fr 1fr">
-              <div class="cell good"><div class="t">패밀리뱅킹 타깃 설계</div><div class="v"><span class="num">9개 타깃군</span><small>타 캠페인 대비 약 40% 많은 세분화</small></div></div>
-              <div class="cell"><div class="t">설계 원리</div><div class="v">통합 서비스 = 구성 기능 사용자<small>이미 유사 기능을 써본 유저가 전환 가능성 ↑</small></div></div>
-            </div>
-            <p class="vnote" style="margin-top:14px">패밀리뱅킹은 <b>모임통장·자녀 적금/펀드 등 가족 금융을 하나로 통합관리</b>하는 서비스 — 그래서 이미 그 구성 기능을 쓰고 있거나 가족 프로필에 맞는 유저를 <b>DMP로 세분화</b>해 타깃군을 설계했습니다.</p>
-            <table class="cmptbl" style="margin-top:24px">
-              <tr><th>타깃군</th><th>설정 이유</th></tr>
-              <tr><td>기존 모임통장 가입자</td><td>이미 모임통장을 쓰는 유저 → <b>가족 단위 통합관리(가족통장)</b>로 자연스럽게 확장될 핵심층</td></tr>
-              <tr><td>자녀 적금·펀드 가입 이력자</td><td>자녀 금융상품 보유 = <b>유자녀 가족</b> → 패밀리뱅킹이 바로 필요한 타깃</td></tr>
-              <tr><td>기혼자 · 자녀 있는 기혼자</td><td>가족 단위 서비스의 <b>인구통계 핵심층</b>(가족 구성 기준)</td></tr>
-              <tr><td>마이데이터 연동 유저</td><td>여러 자산을 '모아보기'하려는 니즈 → <b>통합관리 서비스</b>와 적합</td></tr>
-              <tr><td>앱 내 유사 기능 사용 유저</td><td>앱에서 모임·자녀 금융 등 유사 기능을 써본 유저 → <b>전환 가능성 높은 재타깃</b></td></tr>
-            </table>
-            <p class="note">※ 이렇게 세운 페르소나 가설로 9개 타깃군을 설계하고 앱 실행당 비용을 비교. DMP 타깃 예산 비중은 기존 고객 쏠림 방지를 위해 30% 이하로 제한.</p>
-          </div>
-
-          <div class="vcap">② 매체별 전환 효율 비교 → 토스로 예산 집중 (+50%)</div>
-          <div class="viz">
-            <div class="ba">
-              <div class="cell"><div class="t">인스타·유튜브</div><div class="v"><span class="num">토스 대비 ~97%↓</span><small>앱 실행당 비용 토스의 30배+</small></div></div>
-              <div class="arrow">→</div>
-              <div class="cell good"><div class="t">토스</div><div class="v"><span class="num">예산 +50%</span><small>1억 → 1.5억 · 앱실행·로그인 전환 우수</small></div></div>
-            </div>
-            <p class="vnote"><b>매체 간 비교</b> — 인스타·유튜브는 토스 대비 전환 효율이 약 97% 낮았습니다. 그래서 <b>토스에 예산을 더 배정</b>(+50%)했습니다.</p>
-          </div>
-
-          <div class="vcap">③ 고효율 고객군 발굴 — 인스타 '자녀 금융 DMP' 타깃</div>
-          <div class="viz">
-            <div class="idxbars big">
-              <div class="ib"><span class="ibl">전체 평균</span><div class="ibtrack"><div class="ibfill base" style="width:100%">100</div></div></div>
-              <div class="ib"><span class="ibl">자녀 금융 DMP</span><div class="ibtrack"><div class="ibfill" style="width:31%">31</div></div></div>
-            </div>
-            <p class="note" style="margin-top:8px">인스타그램 <b>내부 고객군 비교</b> · 앱 실행당 비용 상대 지수(인스타 전체 평균 = 100 · 낮을수록 효율)</p>
-            <p class="vnote">인스타그램 내 <strong class="key-phrase">자녀 금융 고객군</strong>의 앱 실행당 비용이 인스타 전체 평균보다 약 69% 낮았습니다(지수 100 vs 31) → 이 고객군에 예산·소재를 집중했습니다.</p>
-          </div>
-        </div>
-
-        <div class="sec">
-          <div class="sh"><span class="bar"></span>무엇을 배웠나</div>
-          <p class="insight" style="margin-bottom:2px"><b>타깃 세분화에서 배운 것</b></p>
-          <ol class="llist">
-            <li>여러 기능을 묶은 서비스는 <b>기능별로 어떤 고객이 바로 필요로 할지</b>를 나눠 봐야 한다.</li>
-            <li>기존 기능 이용 이력으로 고객군을 나누자, 인스타그램 <b>자녀 금융 고객군의 앱 실행당 비용이 캠페인 평균보다 약 69% 낮았다</b>.</li>
-            <li><b>고객의 기존 행동에서 타깃 가설을 세우고</b>, 실제 반응을 비교해 예산을 집중할 고객군을 찾는다.</li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-<section class="case reveal alt" id="ccom">
-      <div class="case-top">
-        <div class="ch"><span class="abadge">ARCHIVE · 소재 기획·제작 100%</span><span class="org">박스풀 공유창고·풀필먼트 · 2024.07~2025.05</span></div>
-        <h2>박스풀 소재 A/B 아카이브</h2>
-        <div class="tags">
-          <span class="tag">B2B 풀필먼트 셀러 리드</span>
-          <span class="tag">B2C 짐보관 커머스</span>
-          <span class="tag">프랜차이즈 리드</span>
-          <span class="tag role">소재 기획·제작 100%</span>
-        </div>
-      </div>
-
-      <p class="lead">박스풀 공유창고·풀필먼트에서 직접 기획·제작한 광고 소재를 문제·가설·결과로 비교했습니다. <strong class="key-phrase">① B2B 풀필먼트(해외 물류대행) 셀러 리드확보</strong> → ② B2C 짐보관·프랜차이즈 리드 순으로 정리했습니다.</p>
-
-      <div class="body">
-        <div class="sec">
-          <div class="sh"><span class="bar"></span>① B2B 풀필먼트(해외 물류대행) 셀러 리드확보</div>
-          <div class="mstrip c3">
-            <div class="m"><div class="cap">풀필먼트 셀러 리드 · 영상</div><div class="val num"><span class="kpi">CTR</span>+36.6<span class="u">%</span></div></div>
-            <div class="m"><div class="cap">풀필먼트 셀러 리드 · 영상</div><div class="val num"><span class="kpi">전환</span>+26.7<span class="u">%</span></div></div>
-            <div class="m"><div class="cap">풀필먼트 셀러 리드 · 영상</div><div class="val num"><span class="kpi">CPA</span>−20.9<span class="u">%</span></div></div>
-          </div>
-          <div class="abgrid">
-            <div class="abcard">
-              <div class="abhead"><span class="fmt">B2B 풀필먼트 · AI 영상</span><span class="per">2025.04</span></div>
-              <h4>B2B 풀필먼트 셀러 리드 — 현장 영상에 핵심가치를 입혔습니다</h4>
-              <div class="abhook">현장 영상에 'Hook·핵심가치'를 입히다</div>
-              <div class="qa p"><span class="lab">문제</span> <b>단일 영상 소재</b>로는 CTR·전환 개선에 한계 (텍스트 없는 현장 영상)</div>
-              <div class="qa h"><span class="lab">가설</span> <b>Hook → 신뢰 → 핵심가치(해외 물류대행)</b> 구조로 소재 구성 시 전환율 개선 기대</div>
-              <div class="imgab">
-                <figure class="fa"><img src="../assets/cases/b2b1_asis.png" alt="As-is 텍스트 없는 창고 현장 영상"><figcaption>AS-IS · 단순 현장</figcaption></figure>
-                <span class="ar">→</span>
-                <figure class="fb"><img src="../assets/cases/b2b1_tobe.png" alt="To-be 세계로 나가고 싶나요 Hook 영상"><figcaption>TO-BE · Hook+핵심가치</figcaption></figure>
-              </div>
-              <div class="res"><span class="r">CTR <b>3.06%</b> (+36.6%)</span><span class="r">전환 <b>+26.7%</b></span><span class="r">CPA <b>−20.9%</b></span></div>
-              <div class="abx">실행 : 현장 영상에 <b>서비스 설명(Hook → 신뢰 → 핵심가치)</b>을 추가했습니다</div>
-              <div class="qa l"><span class="lab">배운 점</span> 소재에 <b>명확한 서비스 정보 전달</b> 내용을 추가하여 <b>실 유효 타깃에 접근</b>하는 것이 필수라는 점을 배웠습니다.</div>
-            </div>
-            <div class="abcard">
-              <div class="abhead"><span class="fmt img">B2B 풀필먼트 · 이미지</span><span class="per">2025.05</span></div>
-              <h4>B2B 풀필먼트 셀러 리드 — 핵심 정보를 이미지 한 장으로 전달했습니다</h4>
-              <div class="abhook">이탈이 크면 '이미지 소재'의 전환 효율이 우수할 수 있다</div>
-              <div class="qa p"><span class="lab">문제</span> <b>영상만으로는 B2B 핵심 정보가 한눈에 안 들어온다</b> — 끝까지 봐야 메시지가 전달되는 포맷</div>
-              <div class="qa h"><span class="lab">가설</span> <b>한눈에 읽히는 텍스트 중심 이미지</b>가 이탈을 줄이고 전환을 올린다</div>
-              <div class="imgab">
-                <figure class="fa"><img src="../assets/cases/b2b2_tobe.png" alt="As-is 에펠탑 영상 소재"><figcaption>AS-IS · 영상 (이탈↑)</figcaption></figure>
-                <span class="ar">→</span>
-                <figure class="fb"><img src="../assets/cases/b2b2_asis.png" alt="To-be 업계최저 물류대행비 텍스트 이미지"><figcaption>TO-BE · 텍스트 이미지</figcaption></figure>
-              </div>
-              <div class="res"><span class="r">CTR <b>3.37%</b> (+12.3%)</span><span class="r">전환 <b>+17.6%</b></span><span class="r">CPA <b>−14.7%</b></span></div>
-              <div class="abx">실행 : 핵심 정보를 <b>한 화면의 이미지</b>로 제시했습니다 (영상 이탈 구간 대응)</div>
-              <div class="qa l"><span class="lab">배운 점</span> 이 B2B 소재에선 정보량이 많은 영상보다 <b>핵심만 담은 이미지</b>가 전환이 좋았다(관찰) — 상세는 랜딩으로 넘기는 구조가 맞았다.</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="sec">
-          <div class="sh"><span class="bar"></span>② B2C 짐보관 · 프랜차이즈 리드 — 소재 A/B</div>
-          <div class="mstrip c3">
-            <div class="m"><div class="cap">짐보관 AI영상</div><div class="val num"><span class="kpi">CTR</span>+42.7<span class="u">%</span></div></div>
-            <div class="m"><div class="cap">짐보관 리마케팅</div><div class="val num"><span class="kpi">CVR</span>62<span class="u">%</span></div></div>
-            <div class="m"><div class="cap">프랜차이즈 고객군 재정의</div><div class="val num"><span class="kpi">임대인 비중</span>40→70<span class="u">%</span></div></div>
-          </div>
-          <div class="abgrid">
-            <div class="abcard" style="order:1">
-              <div class="abhead"><span class="fmt">AI 영상</span><span class="per">2025.03</span></div>
-              <h4>짐보관 — 20초 공감형 → 12초 Hook형</h4>
-              <div class="abhook">첫 3초에 서비스 설명을 넣고, 영상을 20초에서 12초로 줄였습니다</div>
-              <div class="qa p"><span class="lab">문제</span> 20초 광고의 <b>평균 시청 시간은 7초</b>였습니다 — 핵심 메시지 전에 많이 이탈</div>
-              <div class="qa h"><span class="lab">가설</span> 후킹 인트로로 초반 시청을 유도하고, 평균 시청 시간 7초를 감안해 <b>7초 안에 핵심 메시지를 텍스트로 전달</b>하면 — 끝까지 보지 않아도 '짐보관 서비스'가 전달되어 전환으로 이어진다</div>
-              <div class="imgab">
-                <figure class="fa"><img src="../assets/cases/jim_asis.png" alt="As-is 짐보관 20초 공감형 소재"><figcaption>AS-IS · 20초 공감형</figcaption></figure>
-                <span class="ar">→</span>
-                <figure class="fb"><img src="../assets/cases/jim_tobe.png" alt="To-be 짐보관 12초 Hook형 소재"><figcaption>TO-BE · 12초 Hook형</figcaption></figure>
-              </div>
-              <table class="cmptbl">
-                <tr><th>지표</th><th>결과 (20초 → 12초)</th></tr>
-                <tr><td>구성</td><td>공감형 서사 → <b>Hook형(앞 3초 요약)</b></td></tr>
-                <tr><td>클릭률</td><td>6.70% → <strong class="key-phrase">9.56% (+2.86%p)</strong></td></tr>
-                <tr><td>전환 수</td><td><strong class="key-phrase">+31.3%</strong></td></tr>
-                <tr><td>전환당 비용</td><td><strong class="key-phrase">−24%</strong></td></tr>
-              </table>
-              <div class="qa l"><span class="lab">배운 점</span> 기존 20초 영상의 평균 시청 시간은 <b>7초</b>였습니다. 이 짧은 시간 안에 타깃이 '내게 필요한 서비스다'라고 느끼게 하고, 랜딩페이지에서 더 알아볼 이유를 만드는 것이 <b>광고 소재의 역할</b>이라는 점을 알게 됐습니다.</div>
-            </div>
-            <div class="abcard" style="order:2">
-              <div class="abhead"><span class="fmt">AI 영상</span><span class="per">2025.04~05</span></div>
-              <h4>직장인 공감형 시나리오 소재</h4>
-              <div class="abhook">직장인 일상 장면으로 바꾼 뒤 전환 수 +25%</div>
-              <div class="qa p"><span class="lab">문제</span> 기존 자극형 소재는 <b>CTR은 높지만 CVR이 낮다</b> — 유입 대비 전환 효율이 받쳐주지 못함</div>
-              <div class="qa h"><span class="lab">가설</span> 자극적 인트로 대신, 주 고객층이 <b>3050 직장인</b>인 만큼 직장인 공감형 소재로 바꾸면 전환율이 오른다</div>
-              <div class="imgab">
-                <figure class="fa"><img src="../assets/cases/jim_tobe.png" alt="As-is 자극적 시선집중형 소재"><figcaption>AS-IS · 자극 시선집중</figcaption></figure>
-                <span class="ar">→</span>
-                <figure class="fb"><img src="../assets/cases/office_tobe.png" alt="To-be 퇴근 후 집 공감형 소재"><figcaption>TO-BE · 퇴근 후 공감</figcaption></figure>
-              </div>
-              <div class="res"><span class="r">전환 <b>+25%</b></span><span class="r">CTR 일부 하락</span></div>
-              <div class="abx">실행 : 오프닝을 '퇴근 후 집' 장면으로 바꿨습니다 (2025.04 vs 05 기간 비교)</div>
-              <div class="qa l"><span class="lab">배운 점</span> 타깃이 공감할 수 있는 일상 장면으로 소재를 바꾼 뒤 <b>실제 전환 수가 늘었습니다</b>. 이 경험을 통해 서비스가 필요한 고객의 관심을 끌고, <b>전환으로 이어질 가능성이 높은 클릭을 유도</b>하는 것이 광고 성과를 높이는 데 중요하다는 점을 배웠습니다.</div>
-            </div>
-            <div class="abcard" style="order:3">
-              <div class="abhead"><span class="fmt">AI 영상</span><span class="per">2025.05</span></div>
-              <h4>리마케팅 · 리뷰 기반 정보전달 소재</h4>
-              <div class="abhook">리마케팅은 반복 노출이 아니라 구매 신뢰도 강화</div>
-              <div class="qa p"><span class="lab">문제</span> 결제까지 평균 <b>3.89일</b> 소요되는 고관여 서비스로, 신규고객 확보를 위한 <b>전환율 상승</b>이 필요</div>
-              <div class="qa h"><span class="lab">가설</span> GA4로 구매여정 확인 시 <b>소비자가 블로그로 리뷰를 찾은 후 전환 비율이 높음</b>을 확인 — 리마케팅 단계에서 고객 리뷰 소재를 노출하면 전환율이 상승할 것이다.</div>
-              <div class="imgab">
-                <figure class="fa"><img src="../assets/cases/office_tobe.png" alt="초기 공감형 소재"><figcaption>초기 · 공감형</figcaption></figure>
-                <span class="ar">→</span>
-                <figure class="fb"><img src="../assets/cases/remk_review.png" alt="실고객 리뷰 정보형 리마케팅 소재"><figcaption>추가 · 리뷰 정보형</figcaption></figure>
-              </div>
-              <div class="res"><span class="r">CVR <b>62%</b></span><span class="r">신규고객 <b>+63%</b></span></div>
-              <div class="qa l"><span class="lab">배운 점</span> 리마케팅은 같은 소재 반복보다 <b>구매 단계에 맞춘 소재(실고객 리뷰)</b>로 바꿨을 때 전환율이 더 높았다 (2025.05 · CVR 62%)</div>
-            </div>
-            <div class="abcard extra" style="order:4">
-              <div class="abhead"><span class="fmt">이미지 → AI 영상</span><span class="per">2025.01~03</span></div>
-              <h4>프랜차이즈 리드 — 고객군 재정의 및 소구 변경</h4>
-              <div class="abhook">상가 공실을 가진 임대인에게 맞춰 광고 메시지를 바꿨습니다</div>
-              <div class="qa p"><span class="lab">문제</span> 단순 자극형 소재는 <b>CPA는 우수하나 리드 품질 저하에 큰 영향</b> — 임차인이 아닌 '임대인' 리드의 계약률이 10배 높음. 임대인 리드 확보가 관건</div>
-              <div class="qa h"><span class="lab">가설</span> 실제 리드콜 분석 결과 <b>'상가공실' 임대인이 임대인 리드의 80% 이상</b> → 핵심 타깃 도달을 강화한 공감 영상으로 핵심 고객군 유입 비중 개선</div>
-              <div class="imgab">
-                <figure class="fa"><img src="../assets/cases/fr_asis.png" alt="As-is 5000으로 연봉1억 자극 이미지"><figcaption>AS-IS · 자극 이미지 (40%)</figcaption></figure>
-                <span class="ar">→</span>
-                <figure class="fb"><img src="../assets/cases/fr_tobe.png" alt="To-be 상가공실 공감 영상"><figcaption>TO-BE · 공감 영상 (70%)</figcaption></figure>
-              </div>
-              <div class="res"><span class="r">임대인 비중 <b>40→70%</b></span><span class="r">전환 <b>+67.7%</b></span><span class="r">CPA <b>−38.6%</b></span><span class="r">CTR <b>+16.9%</b></span></div>
-              <div class="abx">실행 : '상가 공실 임대인'에 맞춘 공감 영상으로 메시지를 바꿨습니다 <span class="raw">(동일 비용 지출 기준 · 전체 리드 중 임대인 비중 40%→70%)</span></div>
-              <div class="qa l"><span class="lab">배운 점</span> 잠재고객과의 상담 통화에서 임대인이 겪는 상가 공실 고민을 확인하고, 이를 영상의 첫 메시지로 활용했습니다. 소재를 바꾼 뒤 <b>전체 리드 중 임대인 비중이 높아졌고</b>, <b>고객이 실제로 겪는 문제를 광고에 담는 것</b>이 원하는 고객을 유입시키는 데 효과적일 수 있다는 점을 배웠습니다.</div>
-            </div>
-          </div>
-          <button class="ab-toggle" onclick="var g=this.previousElementSibling;g.classList.toggle('show-all');this.textContent=g.classList.contains('show-all')?'접기 \u25B4':'전체 실험 보기 (+1) \u25BE';">전체 실험 보기 (+1) ▾</button>
-        </div>
-
-        <style>
-          #ccom .exp2{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:6px; align-items:start; }
-          #ccom .exp2c{ border:1px solid var(--line); border-radius:16px; background:var(--panel); padding:22px 24px; text-align:left; }
-          #ccom .e2t{ font-size:14px; font-weight:800; color:var(--signal); letter-spacing:-.01em; }
-          #ccom .e2n{ font-size:31px; font-weight:800; color:var(--cyan); font-variant-numeric:tabular-nums; margin:12px 0 4px; line-height:1.1; white-space:nowrap; }
-          #ccom .e2n .ar{ color:var(--mute); font-size:23px; font-weight:700; margin:0 3px; }
-          #ccom .e2l{ font-size:12px; font-weight:600; color:var(--mute); }
-          #ccom .e2d{ font-size:13px; color:var(--dim); line-height:1.6; margin:14px 0 0; }
-          #ccom .xlist{ margin-top:20px; border-top:1px solid var(--line-soft); }
-          #ccom .xli{ display:grid; grid-template-columns:168px 1fr; gap:18px; padding:14px 2px; border-bottom:1px solid var(--line-soft); align-items:baseline; }
-          #ccom .xln{ font-size:13.5px; font-weight:800; color:var(--signal); }
-          #ccom .xld{ font-size:13px; color:var(--mute); line-height:1.55; }
-          #ccom .xlink{ display:inline-block; margin-top:18px; font-size:12.5px; font-weight:700; color:var(--signal); text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:8px 16px; transition:border-color .2s,color .2s; }
-          #ccom .xlink:hover{ border-color:var(--signal); }
-          #ccom .ssone{ border:1px solid var(--line); border-left:3px solid var(--cyan); border-radius:14px; background:var(--panel); padding:20px 24px; max-width:480px; }
-          #ccom .ssmeta{ font-size:11.5px; font-weight:700; color:var(--mute); letter-spacing:.02em; }
-          #ccom .ssbig{ font-size:22px; font-weight:800; color:var(--ink); margin:8px 0 10px; }
-          #ccom .ssbig b{ color:var(--cyan); }
-          #ccom .ssd{ font-size:13px; color:var(--dim); line-height:1.6; margin:0; }
-          #ccom .caselink{ display:inline-flex; align-items:center; gap:6px; font-size:13.5px; font-weight:700; color:var(--signal); text-decoration:none; margin-top:18px; }
-          #ccom .caselink:hover{ text-decoration:underline; }
-          @media(max-width:560px){ #ccom .exp2{ grid-template-columns:1fr; } #ccom .xli{ grid-template-columns:1fr; gap:4px; } }
-        </style>
-        <div class="sec">
-          <div class="sh"><span class="bar"></span>스마트스토어 운영</div>
-          <div class="ssone">
-            <div class="ssmeta">뷰티 스마트스토어</div>
-            <div class="ssbig">상품 상세페이지 <b>30건</b></div>
-            <p class="ssd">직접 기획·디자인하고 검색 유입을 관리했습니다.</p>
-          </div>
-          <div><a class="caselink" href="#c6b">취미공간 즉시결제 사례 보기 →</a></div>
-        </div>
-
-      </div>
-    </section>
-
-<section class="case reveal" id="c6b">
-      <div class="case-top">
-        <div class="ch"><span class="idx num">CASE 04</span><span class="org">공유창고(박스풀) · 2024.07~2025.06</span></div>
-        <h2>취미공간 예약 페이지에 즉시결제를 도입했습니다</h2>
-        <div class="tags">
-          <span class="tag">전환율 최적화 · 랜딩/결제</span>
-          <span class="tag">UI/UX 개선</span>
-          <span class="tag role">2인 · 70%</span>
-        </div>
-      </div>
-      <p class="lead">예약 버튼이 <strong class="key-phrase">지점 문의</strong>로 연결되던 것을, 페이지에서 바로 결제할 수 있게 바꿨습니다.</p>
-      <div class="body">
-
-        <div class="sec">
-          <div class="sh"><span class="bar"></span>무엇을 했나 — 결제 경로 전후 (전환율 최적화)</div>
-          <div class="viz">
-            <div class="twophone">
-              <figure class="pcol">
-                <div class="phone-mock"><img src="../assets/cases/hobby_tobe.png" alt="개선 예약 화면 — 페이지 내 즉시결제 버튼"></div>
-                <figcaption><span class="flab good">개선</span> 예약 → <b>페이지 내 결제</b><br>(랜딩 내 실시간 결제)</figcaption>
-              </figure>
-              <div class="twoarrow">←</div>
-              <figure class="pcol">
-                <div class="phone-mock"><img src="../assets/cases/hobby_asis.png" alt="기존 예약 화면 — 예약하기가 지점 문의로 연결"></div>
-                <figcaption><span class="flab bad">기존</span> 예약 → <b>지점 문의</b> 경유<br>(즉시 결제 불가)</figcaption>
-              </figure>
-            </div>
-            <p class="note">실제 화면 · 지점 문의 경유 단계 제거 + 예약 페이지를 홈 메인에 노출 + 랜딩에서 <strong class="key-phrase">페이지 내 즉시결제</strong>로 전환.</p>
-          </div>
-
-          <div class="vcap">결과 — 매출 변화 (25.02 → 25.05)</div>
-          <div class="viz">
-            <div class="ba">
-              <div class="cell"><div class="t">기존 · 지점 문의 경유</div><div class="v">결제 0</div></div>
-              <div class="arrow">→</div>
-              <div class="cell good"><div class="t">개선 · 페이지 내 즉시결제</div><div class="v"><strong class="key-phrase">+1,653%</strong><small>매출 · 25.02→25.05 비교</small></div></div>
-            </div>
-            <p class="vnote">조회는 쌓이는데 결제가 0이던 구조에서, 즉시결제 도입 뒤 실매출이 발생했습니다. <b>같은 기간 랜딩 노출·유입도 함께 변경</b>됐습니다(매출 변화의 비교 조건).</p>
-          </div>
-        </div>
-
-        <div class="sec">
-          <div class="sh"><span class="bar"></span>어떤 상황이었나</div>
-          <p>취미공간 예약 페이지에 조회는 있었지만 <b>온라인 결제는 0건</b>이었습니다. 확인한 경쟁 서비스는 모두 페이지에서 바로 예약·결제할 수 있었고, 오전에 비어 있던 예약 시간대도 오후에 다시 확인하니 대부분 찼습니다. 예약이 당일에도 빠르게 이루어지는 서비스인 만큼, <b>지점에 문의한 뒤 예약해야 하는 과정이 결제 전환을 가로막는 병목</b>이라고 판단했습니다.</p>
-        </div>
-
-        <div class="sec">
-          <div class="sh"><span class="bar"></span>무엇을 배웠나</div>
-          <p class="insight" style="margin-bottom:2px"><b>전환 동선에서 배운 것</b></p>
-          <ol class="llist">
-            <li>예약 결정이 빠른 서비스에서는 <b>고객이 이용을 결정한 순간 예약·결제를 끝낼 수 있도록 동선을 설계</b>해야 한다.</li>
-            <li>GA4로 조회→결제 이탈 지점을 확인하고 경쟁 서비스·시간대별 예약 현황을 비교해, <b>가장 먼저 줄여야 할 단계가 지점 문의</b>라고 판단했다.</li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-<section class="case reveal alt" id="c6">
-      <div class="case-top">
-        <div class="ch"><span class="idx num">CASE 05</span><span class="org">공유창고(박스풀) · 2024.07~2025.06</span></div>
-        <h2>짐보관 구매 여정과 리뷰 광고</h2>
-        <div class="tags">
-          <span class="tag">GA4 · 구매 여정 분석</span>
-          <span class="tag">리뷰 리마케팅</span>
-          <span class="tag role">2인 · 70%</span>
-        </div>
-      </div>
-      <p class="lead">GA4로 구매까지 걸리는 시간을 분석하고, <strong class="key-phrase">고객 리뷰 광고</strong>의 노출 시점을 정했습니다.</p>
-      <div class="body">
-
-        <div class="sec">
-          <div class="sh"><span class="bar"></span>무엇을 했나 — 구매 여정 분석 → 리뷰 광고 타이밍 설계</div>
-          <div class="viz">
-            <div class="gtl">
-              <div class="gtl-pt"><span class="gtl-dot"></span><div class="gtl-lab"><b>첫 유입</b><small>Day 0</small></div></div>
-              <div class="gtl-bar"><span class="gtl-band">구매 여정 · 평균 <strong class="key-phrase">3.89일</strong></span></div>
-              <div class="gtl-pt"><span class="gtl-dot hot"></span><div class="gtl-lab"><b>결제</b><small>결제 지점</small></div></div>
-            </div>
-            <p class="note">첫 유입부터 결제까지 <b>평균 3.89일</b> · GA4.</p>
-            <p class="note">한 번의 노출로 바로 결제하지 않는 고관여 서비스임을 확인했습니다.</p>
-            <div class="ifun" style="margin-top:20px">
-              <div class="fn"><span class="fns">1</span><b>포털검색 유입</b><small>SEO 블로그·검색광고</small></div>
-              <div class="fnar">→</div>
-              <div class="fn"><span class="fns">2</span><b>Meta 리마케팅</b><small>평균 3.89일 안에 재도달</small></div>
-              <div class="fnar">→</div>
-              <div class="fn"><span class="fns">3</span><b>블로그 후기 신뢰</b><small>경쟁사 대비 차별점·리뷰</small></div>
-              <div class="fnar">→</div>
-              <div class="fn hot"><span class="fns">4</span><b>결제 전환</b><small>예약 페이지 전환</small></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="mstrip c3">
-          <div class="m"><div class="cap">구매 여정</div><div class="val num"><span class="kpi">결제소요</span>3.89<span class="u">일</span></div></div>
-          <div class="m"><div class="cap">리뷰 리마케팅</div><div class="val num"><span class="kpi">CVR</span>62<span class="u">%</span></div></div>
-          <div class="m"><div class="cap">신규 고객 유입</div><div class="val num"><span class="kpi">신규고객</span>+63<span class="u">%</span></div></div>
-        </div>
-
-        <div class="sec">
-          <div class="sh"><span class="bar"></span>어떤 상황이었나</div>
-          <p>박스풀 공유창고(짐보관·셀프스토리지) — 온라인 유입을 홈페이지 예약·결제까지 전환시켜야 매출이 되는데, 유입은 있어도 어디서 전환이 이탈하는지 보이지 않았습니다. 그래서 GA4로 '첫 유입 → 결제' 경로와 소요 일수를 분해했습니다.</p>
-        </div>
-
-        <div class="sec">
-          <div class="sh"><span class="bar"></span>무엇을 배웠나</div>
-          <p class="insight" style="margin-bottom:2px"><b>구매 여정에서 배운 것</b></p>
-          <ol class="llist">
-            <li>구매 여정의 <b>단계마다 고객에게 필요한 정보와 다음 행동이 다르다</b>.</li>
-            <li>첫 유입부터 결제까지 흐름을 분석하고 <b>각 단계의 역할에 맞춰 매체·타깃·소재를 조정</b>해야 전체 캠페인이 최종 결제에 기여한다.</li>
-            <li>구매를 고민하는 고객에게 리뷰 광고를 다시 보여준 것이 이 판단을 적용한 사례.</li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-<section class="case reveal" id="c2">
-      <div class="case-top">
-        <div class="ch"><span class="idx num">CASE 06</span><span class="org">글로벌랩스 · 2026.01~2026.09</span></div>
-        <h2>광고 API 연동 성과 대시보드 직접 구축</h2>
-        <div class="tags">
-          <span class="tag">구글애즈·메타·틱톡 API</span>
-          <span class="tag">AI 직접 개발</span>
-          <span class="tag role">1인 · 100%</span>
-        </div>
-      </div>
-      <p class="lead"><strong class="key-phrase">Google Ads·Meta·TikTok API를 연동</strong>해 광고 성과와 변경 이력을 한 화면에 모았습니다. (1인 · 100%)</p>
-      <div class="body">
-
-        <div class="mstrip c2">
-          <div class="m"><div class="cap">운영 범위</div><div class="val"><span class="kpi">3개 매체</span>통합</div><div class="sub neu">소수 인원 운영</div></div>
-          <div class="m"><div class="cap">대시보드 구축</div><div class="val"><span class="kpi">API</span>직접 연동</div><div class="sub neu">수작업 데이터 가공 축소</div></div>
-        </div>
-
-        <div class="sec">
-          <div class="sh"><span class="bar"></span>어떤 대상인가</div>
-          <p><b>3개 매체</b>를 소수 인원으로 운영해야 하는 내부 운영 환경.</p>
-        </div>
-
-        <div class="sec">
-          <div class="sh"><span class="bar"></span>무엇이 문제였나</div>
-          <p>매일 반복되는 수작업 데이터 가공에 시간을 뺏겨 <b>의사결정이 느려지고</b>, 다매체·대규모 운영이 병목에 걸림.</p>
-          <div class="vcap">수작업 데이터 → 자동 대시보드 → 빠른 의사결정</div>
-          <div class="viz">
-            <div class="flow">
-              <div class="fn before"><div class="fi">🗂</div><div class="ft">수작업 데이터 가공</div><div class="fd">매일 반복 · 의사결정 지연</div></div>
-              <div class="far">→</div>
-              <div class="fn core"><div class="fi">⚙</div><div class="ft">자동 대시보드</div><div class="fd">구글애즈·메타·틱톡 API 연동<br>직접 구축</div></div>
-              <div class="far">→</div>
-              <div class="fn"><div class="fi">⚡</div><div class="ft">빠른 의사결정</div><div class="fd">KPI 조회 · 성과에 따라 계획 조정</div></div>
-            </div>
-            <div class="stackrow">
-              <span class="spill">성과 통합 조회</span>
-              <span class="spill">A/B 테스트 플래닝</span>
-              <span class="spill">코호트 분석</span>
-              <span class="spill">KPI 달성률 체크</span>
-              <span class="spill">운영 히스토리 챗봇</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="sec">
-          <div class="sh"><span class="bar"></span>어떻게 접근했나</div>
-          <p class="quote">"<b>수작업 데이터 가공을 없애야</b> 소수 인원 운영이 가능하다. 단순 조회 툴을 넘어, <b>운영 판단까지 돕는 도구를 직접 만들자</b>."</p>
-        </div>
-
-        <div class="sec">
-          <div class="sh"><span class="bar"></span>무엇을 했나 — 실행 과정</div>
-          <div class="vcap">대시보드 데이터 파이프라인 — 수집부터 운영 판단까지 자동화</div>
-          <div class="viz">
-            <div class="ifun">
-              <div class="fn"><span class="fns">1</span><b>데이터 수집</b><small>구글애즈·메타·틱톡 API</small></div>
-              <div class="fnar">→</div>
-              <div class="fn"><span class="fns">2</span><b>자동 가공</b><small>수작업 제거·정규화</small></div>
-              <div class="fnar">→</div>
-              <div class="fn"><span class="fns">3</span><b>통합 분석</b><small>성과·A/B·코호트·KPI 한 화면</small></div>
-              <div class="fnar">→</div>
-              <div class="fn hot"><span class="fns">4</span><b>운영 의사결정</b><small>성과에 따라 운영 계획 조정</small></div>
-            </div>
-          </div>
-
-          <div class="stepflow">
-            <div class="sc"><span class="scn">1</span><div class="sct"><b>API 연동 대시보드</b>구글애즈·메타·틱톡 성과를 API로 연동·자동 가공까지 직접 개발</div></div>
-            <div class="sc"><span class="scn">2</span><div class="sct"><b>한 화면 통합</b>실시간 성과 조회·A/B 플래닝·코호트·KPI를 한 화면에서 관리</div></div>
-            <div class="sc"><span class="scn">3</span><div class="sct"><b>운영 히스토리 챗봇</b>"언제·무엇을·왜 했는지"를 <em>자연어로 즉시 질의응답</em></div></div>
-            <div class="sc"><span class="scn">4</span><div class="sct"><b>KPI 달성률 체크</b>달성률을 보며 일·주·월 운영 계획을 조정</div></div>
-          </div>
-          <p class="note">원칙 : AI가 만든 산출물은 반드시 직접 검증·판단 후 반영</p>
-        </div>
-
-        <div class="sec">
-          <div class="sh"><span class="bar"></span>무엇을 배웠나</div>
-          <p class="insight" style="margin-bottom:2px"><b>대시보드에서 배운 것</b></p>
-          <ol class="llist">
-            <li>성과가 달라진 날의 <b>설정 변경 이력을 함께 확인</b>할 수 있게 했다.</li>
-            <li>디멘드젠은 ML이 과거 변경에 반응하므로, <b>변경 이력이 있어야 '지금 흔들림이 내 변경 탓인지 ML 학습 탓인지'</b>를 판단할 수 있다.</li>
-          </ol>
-        </div>
-
-        <div class="foot">
-          <a class="cta-live" href="https://marketing-dashboard-demo-br6gpdt4i2yrshdygxanp8.streamlit.app/" target="_blank" rel="noopener"><span class="pulse"></span>실제 대시보드 체험하기</a>
-        </div>
-      </div>
-    </section>
-
-
-
 <section class="case reveal alt" id="ustom">
       <div class="case-top">
-        <div class="ch"><span class="idx num">CASE 07</span><span class="org">어스텀(USTOM) · 2022.05~2023.04</span></div>
+        <div class="ch"><span class="idx num">CASE 06</span><span class="org">어스텀(USTOM) · 2022.05~2023.04</span></div>
         <h2>소비자와 전문가를 잇는 양면 플랫폼을 처음부터 기획했습니다</h2>
         <div class="tags">
           <span class="tag">서비스·프로덕트 기획</span>
