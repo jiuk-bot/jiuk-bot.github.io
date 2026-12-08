@@ -131,7 +131,7 @@
 <nav style="position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(180%) blur(12px);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid #E5E8EB">
   <div style="max-width:1040px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:'Pretendard',-apple-system,system-ui,sans-serif">
     <a href="index.html" style="font-weight:800;font-size:17px;color:#191F28;text-decoration:none;letter-spacing:-.02em;white-space:nowrap">JIUK<span style="color:#3182F6">.</span>YOON</a>
-    <div style="display:flex;gap:2px;align-items:center;font-size:14.5px;flex-wrap:wrap;justify-content:flex-end"><a href="index.html" style="color:#4E5968;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">Home</a><a href="portfolio.html" style="color:#4E5968;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">Portfolio</a><a href="resume.html" style="color:#4E5968;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">이력서</a><a href="dashboard.html" style="color:#3182F6;text-decoration:none;font-weight:800;padding:8px 12px;border-radius:10px;background:#EAF2FE">제휴점 대시보드</a><a href="prd.html" style="color:#4E5968;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">광고상품 PRD</a><a href="mailto:jiuk2038@gmail.com" style="background:#3182F6;color:#fff;text-decoration:none;font-weight:700;padding:8px 15px;border-radius:999px;margin-left:4px;white-space:nowrap">✉️ 지원 문의</a></div>
+    <div style="display:flex;gap:2px;align-items:center;font-size:14.5px;flex-wrap:wrap;justify-content:flex-end"><a href="index.html" style="color:#4E5968;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">Home</a><a href="portfolio.html" style="color:#4E5968;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">Portfolio</a><a href="resume.html" style="color:#4E5968;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">이력서</a><a href="dashboard.html" style="color:#3182F6;text-decoration:none;font-weight:800;padding:8px 12px;border-radius:10px;background:#EAF2FE">제휴점 대시보드</a><a href="mailto:jiuk2038@gmail.com" style="background:#3182F6;color:#fff;text-decoration:none;font-weight:700;padding:8px 15px;border-radius:999px;margin-left:4px;white-space:nowrap">✉️ 지원 문의</a></div>
   </div>
 </nav>
 
@@ -220,28 +220,6 @@ const C=(b,dr,dp,s,n=0.07)=>gen(b,dr,dp,s,n,false), R=(b,dr,dp,s,n=0.06)=>gen(b,
 
 // 제휴점 광고 '구좌' 데모 데이터 · 구좌 > 광고세트 > 소재 계층
 const CFG=[
- {name:'에이블리',cat:'패션 커머스',camps:[
-   {name:'최상단 AD (동영상 쿠폰)',sets:[
-     {name:'45세+ 결제이력',crs:[
-       {name:'15% 쿠폰 소개 15s',imp:C(26000,.12,0,101),ctr:R(.011,.05,0,102),cvr:R(.07,.10,0,103),cpc:R(950,.03,0,104)},
-       {name:'혜택 강조 15s',imp:C(20000,.10,0,105),ctr:R(.012,.04,0,106),cvr:R(.075,.08,0,107),cpc:R(980,.02,0,108)},
-     ]},
-     {name:'결제이력 리타겟',crs:[
-       {name:'재구매 유도 10s',imp:C(16000,.08,0,109),ctr:R(.013,.03,0,110),cvr:R(.085,.06,0,111),cpc:R(1020,0,0,112)},
-     ]},
-   ]},
-   {name:'오늘딜 쿠폰',sets:[
-     {name:'전체 노출',crs:[
-       {name:'오늘딜 배너 A',imp:C(17000,.05,0,113),ctr:R(.013,0,0,114),cvr:R(.09,.06,0,115),cpc:R(1100,.02,0,116)},
-       {name:'오늘딜 배너 B',imp:C(13000,.04,0,117),ctr:R(.012,0,0,118),cvr:R(.082,.05,0,119),cpc:R(1050,0,0,120)},
-     ]},
-   ]},
-   {name:'기본딜 쿠폰',sets:[
-     {name:'전체 노출',crs:[
-       {name:'상시 쿠폰 배너',imp:C(45000,.03,0,121),ctr:R(.010,0,0,122),cvr:R(.06,0,0,123),cpc:R(820,0,0,124)},
-     ]},
-   ]},
- ]},
  {name:'올리브영',cat:'뷰티 커머스',camps:[
    {name:'오늘딜 쿠폰',sets:[
      {name:'전체 노출',crs:[
@@ -327,11 +305,6 @@ function isFlag(m,ch){if(ch===null)return false;return MET[m].g==='up'?ch<=-12:(
 function seedMemo(){
   const t=(i,hm)=>{const [y,mo,d]=DATES[i].iso.split('-');return `${y}.${mo}.${d} ${hm}`;};
   return {
-   '에이블리':[
-     {ts:t(DAYS-2,'09:40'),text:'최상단 AD CVR ▼18% (전주比) — 소재 피로 의심. 신규 쿠폰 소재 2종 교체 제안 예정.'},
-     {ts:t(DAYS-6,'14:10'),text:'오늘딜 쿠폰 CPA 안정권 유지. 다음 주 일예산 +15% 증액 논의.'},
-     {ts:t(DAYS-11,'11:05'),text:'월간 리뷰 — 기본딜은 상시 전환, 최상단 AD는 신상품 버스트 중심으로 운영 합의.'},
-   ],
    '올리브영':[
      {ts:t(DAYS-4,'16:22'),text:'방문미션 CTR 하락 추세 — 결제이력 타겟 A/B 제안.'},
      {ts:t(DAYS-13,'10:48'),text:'행사 버스트 종료. 상시 전환 구좌(오늘딜 쿠폰)로 예산 이관 완료.'},
@@ -346,7 +319,7 @@ function seedMemo(){
 }
 
 /* 저장 (최초 1회 시드) */
-const KPI=JSON.parse(localStorage.getItem('amdemo_kpi')||'null')||{'에이블리':'cpa','컬리':'cpa'};
+const KPI=JSON.parse(localStorage.getItem('amdemo_kpi')||'null')||{'올리브영':'cpa','컬리':'cpa'};
 const MEMO=JSON.parse(localStorage.getItem('amdemo_memo')||'null')||seedMemo();
 const saveKPI=()=>localStorage.setItem('amdemo_kpi',JSON.stringify(KPI));
 const saveMemoLS=()=>localStorage.setItem('amdemo_memo',JSON.stringify(MEMO));
