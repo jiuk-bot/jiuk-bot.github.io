@@ -175,6 +175,8 @@ ul.clean li{margin:4px 0;font-size:13px;color:var(--ink-2)}
       <button data-s="explorer"><span class="ic">▤</span>리뷰 상세 조회</button>
       <div class="grp">시장 인텔리전스</div>
       <button data-s="competitor"><span class="ic">⚔</span>시장·경쟁사 리뷰 비교</button>
+      <div class="grp">광고 세일즈</div>
+      <button data-s="advertiser"><span class="ic">◈</span>광고주·제휴점 관점</button>
       <div class="nav-bottom">
         <button data-s="method"><span class="ic">⚙</span>수집·분석 기준</button>
       </div>
@@ -283,6 +285,7 @@ const TITLES={
  discovery:['주요 불만(VOC) 클러스터','불만 리뷰를 카테고리로 묶어 빈도·심각도·최근성으로 우선순위화'],
  explorer:['리뷰 상세 조회','수집한 개별 리뷰를 별점·카테고리·감정으로 필터'],
  competitor:['시장·경쟁사 리뷰 비교','여기어때 vs 야놀자·아고다·에어비앤비·트립닷컴 리뷰 비교'],
+ advertiser:['광고주·제휴점 관점','고객 VOC를 제휴점 영업 액션으로 연결 + 현장 제휴점 VOC 수집'],
  method:['수집·분석 기준','App Store RSS 수집 → 규칙 분류 → 클러스터 → 우선순위'],
 };
 function setActive(s){
@@ -291,7 +294,7 @@ function setActive(s){
   document.getElementById('pageSub').textContent=TITLES[s][1];
 }
 function render(s){ clearCharts(); setActive(s);
-  ({overview:renderOverview,discovery:renderDiscovery,explorer:renderExplorer,competitor:renderCompetitor,method:renderMethod}[s])();
+  ({overview:renderOverview,discovery:renderDiscovery,explorer:renderExplorer,competitor:renderCompetitor,advertiser:renderAdvertiser,method:renderMethod}[s])();
   window.scrollTo(0,0);
 }
 const disc='<div class="disclaimer">ℹ️ <div><b>실데이터</b> — Apple App Store 공개 리뷰 RSS에서 실시간 수집한 iOS 리뷰입니다(최근 리뷰 표본, 앱당 최대 500건). 분류는 <b>규칙(키워드) 기반</b>이며, 리뷰는 불만 작성 비중이 높은 편향이 있을 수 있습니다.</div></div>';
@@ -459,18 +462,22 @@ function drawExp(){
 }
 
 /* ---- 경쟁사 ---- */
+async function ensureComp(){
+  if(COMP) return COMP;
+  COMP=await Promise.all(APPS.map(async a=>{
+    const raw = a.us ? REV : analyze(await fetchApp(a.id,4));
+    const st=stats(raw); const cl=clusters(raw);
+    return {name:a.name,us:!!a.us,st,top:cl[0]?cl[0].cat:'-',negShare:st.n?Math.round(st.bySent.불만/st.n*100):0};
+  }));
+  return COMP;
+}
 async function renderCompetitor(){
-  if(COMP){ paintCompetitor(); return; }
-  C.innerHTML=`<div class="loading"><div class="spinner"></div><div>경쟁사 앱 리뷰를 수집하는 중… (야놀자·아고다·에어비앤비·트립닷컴)</div></div>`;
-  try{
-    const res=await Promise.all(APPS.map(async a=>{
-      const raw = a.us ? REV : analyze(await fetchApp(a.id,4));
-      const st=stats(raw);
-      const cl=clusters(raw);
-      return {name:a.name,us:!!a.us,st,top:cl[0]?cl[0].cat:'-',negShare:st.n?Math.round(st.bySent.불만/st.n*100):0};
-    }));
-    COMP=res; paintCompetitor();
-  }catch(e){ C.innerHTML=disc+`<div class="errbox">경쟁사 리뷰 수집 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.<br><small>${esc(e.message||e)}</small></div>`; }
+  if(!COMP){
+    C.innerHTML=`<div class="loading"><div class="spinner"></div><div>경쟁사 앱 리뷰를 수집하는 중… (야놀자·아고다·에어비앤비·트립닷컴)</div></div>`;
+    try{ await ensureComp(); }
+    catch(e){ C.innerHTML=disc+`<div class="errbox">경쟁사 리뷰 수집 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.<br><small>${esc(e.message||e)}</small></div>`; return; }
+  }
+  paintCompetitor();
 }
 function paintCompetitor(){
   const rows=COMP;
@@ -494,6 +501,103 @@ function paintCompetitor(){
     xAxis:{type:'category',data:names,axisLabel:{color:'#44474B',fontWeight:600,interval:0,rotate:18,fontSize:11}},
     yAxis:{type:'value',axisLabel:{color:'#9AA0A6',formatter:'{value}%'},splitLine:{lineStyle:{color:'#F0F1F3'}}},
     series:[{type:'bar',data:rows.map(r=>({value:r.negShare,itemStyle:{color:r.us?'#F4295B':'#E67E22',borderRadius:[5,5,0,0]}})),barWidth:'48%',label:{show:true,position:'top',fontWeight:700,formatter:'{c}%'}}]});
+}
+
+/* ---- 광고주·제휴점 관점 ---- */
+// 고객 리뷰 카테고리 → 광고주(제휴점) 시사점 + 영업 액션
+const SALES_MAP={
+ '취소·환불':['취소·환불 불만이 큼 = 유연 취소 정책 숙소가 전환·재예약에서 유리','무료취소 설정 제휴점에 "안심예약" 노출 배지·광고 우대 제안'],
+ '앱 오류·성능':['앱 안정성은 플랫폼 과제지만, 개선 시 제휴점 광고 전환율 직접 상승','앱 개선 로드맵을 제휴점 리텐션·재계약 메시지로 활용'],
+ '예약·결제':['결제·예약 이탈 = 제휴점 예약 손실로 직결','즉시확정·간편결제 지원 숙소를 우대 노출하는 광고상품 제안'],
+ '쿠폰·가격':['가격 민감 고객 多 = 특가·쿠폰 광고상품 수요가 크다','타임특가·쿠폰 광고의 예약 기여를 ROI 자료로 제시해 세일즈'],
+ '숙소정보·시설':['사진·실제 불일치 불만 = 평점 하락 → 노출 불리 → 광고 효율 저하','정품 사진·정보 최신화 컨설팅 + "우수 숙소" 인증 배지 제안'],
+ '광고·알림':['과도한 광고 피로 호소 = 무차별 노출보다 정밀 타겟이 효과적','관심·지역 기반 정밀 타겟 광고상품으로 전환(스팸 아닌 가치)'],
+ '고객센터·CS':['CS 불만 = 제휴점 평판 리스크로 전이','빠른 응대·분쟁관리 지원을 제휴점 신뢰 혜택으로 패키징'],
+ 'UI·사용성':['탐색 불편 = 상단 노출의 가치가 그만큼 큼','검색 상단 플러스광고의 가시성 가치를 세일즈 포인트로'],
+};
+const PVOC_CATS=['광고 성과','정산·수수료','입점·온보딩','노출·랭킹','리뷰 관리','CS 응대','기타'];
+const PKW=[['광고 성과',['광고','성과','효과','roi','리포트','전환','예약이']],['정산·수수료',['정산','수수료','수수']],['입점·온보딩',['입점','등록','온보딩','가입','심사','사진']],['노출·랭킹',['노출','상단','순위','랭킹','검색']],['리뷰 관리',['리뷰','평점','별점','답글']],['CS 응대',['응대','문의','상담','연락','담당','전화']]];
+function pclassify(t){const s=t.toLowerCase();for(const [k,kw] of PKW)if(kw.some(w=>s.includes(w)))return k;return '기타';}
+const PVOC_SEED=[
+ {type:'호텔·리조트',ch:'영업 미팅',text:'광고비는 나가는데 예약이 얼마나 늘었는지 체감이 안 돼요. 성과 리포트 주세요.',dayAgo:3},
+ {type:'모텔·중소호텔',ch:'제휴점 CS',text:'정산이 자꾸 밀려요. 야놀자가 더 빨리 준다던데요.',dayAgo:6},
+ {type:'펜션·풀빌라',ch:'파트너 설문',text:'입점 등록할 게 너무 많아서 중간에 포기할 뻔했어요.',dayAgo:9},
+ {type:'레저·액티비티',ch:'영업 미팅',text:'성수기엔 큰 업체만 상단에 뜨고 저흰 노출이 안 돼요.',dayAgo:12},
+ {type:'다이닝',ch:'제휴점 CS',text:'악성 리뷰가 달렸는데 사장이 답글 달 방법이 없어요.',dayAgo:15},
+ {type:'게스트하우스',ch:'파트너 설문',text:'내 숙소가 얼마나 노출되는지 숫자로 보고 싶어요.',dayAgo:20},
+ {type:'호텔·리조트',ch:'영업 미팅',text:'문의 넣은 지 3일째 답이 없어요. 담당자도 자꾸 바뀌고요.',dayAgo:24},
+ {type:'모텔·중소호텔',ch:'제휴점 CS',text:'특가 넣으라고 해서 넣었는데 수수료까지 떼면 남는 게 없어요.',dayAgo:28},
+];
+function loadPVOC(){try{const v=JSON.parse(localStorage.getItem('am_partner_voc'));return Array.isArray(v)?v:null}catch(e){return null}}
+let PVOC=loadPVOC()||PVOC_SEED.map(s=>({...s}));
+function savePVOC(){localStorage.setItem('am_partner_voc',JSON.stringify(PVOC));}
+function pvocDate(d){const x=new Date();x.setDate(x.getDate()-(d.dayAgo!=null?d.dayAgo:0));return x.toISOString().slice(0,10);}
+
+async function renderAdvertiser(){
+  const cls=clusters(REV).slice(0,6);
+  C.innerHTML=`<div class="disclaimer" style="background:var(--accent-soft);border-color:#F7C6D4;color:#9B2246">◈ <div><b>광고 세일즈 관점</b> — 위 고객 리뷰(실데이터)를 <b>제휴점(광고주) 영업 액션</b>으로 연결하고, 영업 현장에서 직접 수집하는 <b>제휴점 VOC를 로그</b>합니다. 광고영업 직무에선 고객의 목소리가 곧 제휴점 설득 근거가 됩니다.</div></div>
+  <div class="card" style="margin-bottom:16px"><h3>① 고객 VOC → 광고 세일즈 인사이트</h3><div class="cap">실제 고객 불만 클러스터에서 도출한 제휴점 설득 포인트</div>
+    <div class="mt16" id="salesIns"></div></div>
+  <div class="card" id="cmpPoint" style="margin-bottom:16px"><h3>② 경쟁 우위 세일즈 포인트</h3><div class="cap">경쟁사 리뷰 비교 기반 · 실데이터</div><div class="mt16" style="color:var(--ink-3);font-size:13px">경쟁사 데이터를 불러오는 중…</div></div>
+  <div class="card"><div class="row-between"><div><h3>③ 제휴점(광고주) VOC 직접 수집</h3><div class="cap">영업 미팅·CS에서 들은 제휴점 VOC를 입력하면 자동 분류·저장됩니다 (브라우저 저장)</div></div></div>
+    <div class="filters" style="margin-top:4px">
+      <select id="pType">${PT_OPT()}</select>
+      <select id="pCh"><option>영업 미팅</option><option>제휴점 CS</option><option>파트너 설문</option><option>재계약 면담</option></select>
+      <input id="pText" placeholder="제휴점이 말한 VOC를 입력…" style="min-width:300px;flex:1">
+      <button id="pAdd" class="refresh-btn" style="padding:8px 16px">+ 추가</button>
+    </div>
+    <div class="grid g2" style="margin-top:4px">
+      <div><div class="chart" id="cPvoc" style="height:240px"></div></div>
+      <div class="tbl-wrap" style="max-height:300px"><table><thead><tr><th>날짜</th><th>유형</th><th>채널</th><th>카테고리</th><th>VOC</th></tr></thead><tbody id="pBody"></tbody></table></div>
+    </div>
+  </div>`;
+
+  // ① 세일즈 인사이트
+  document.getElementById('salesIns').innerHTML = cls.filter(g=>SALES_MAP[g.cat]).map(g=>{
+    const m=SALES_MAP[g.cat];
+    return `<div class="card" style="box-shadow:none;border-left:3px solid var(--accent);margin-bottom:10px;padding:14px 16px">
+      <div style="font-size:12px;color:var(--ink-4);font-weight:700">고객 신호 · 실데이터</div>
+      <div style="font-weight:800;margin:2px 0 6px">${esc(g.cat)} 불만 <span style="color:var(--accent)">${g.freq}건</span> (우선순위 ${g.score})</div>
+      <div style="font-size:13px;color:var(--ink-2)"><b>제휴점 시사점</b> — ${esc(m[0])}</div>
+      <div style="margin-top:7px;padding:9px 12px;background:var(--accent-soft);border-radius:9px;font-size:12.5px;color:#9B2246;font-weight:600">▶ 영업 액션 — ${esc(m[1])}</div>
+    </div>`;
+  }).join('');
+
+  // ② 경쟁 우위 (경쟁사 데이터 필요)
+  ensureComp().then(comp=>{
+    const us=comp.find(c=>c.us), others=comp.filter(c=>!c.us);
+    const beat=others.filter(o=>us.st.avg>o.st.avg);
+    const box=document.getElementById('cmpPoint');
+    if(!box) return;
+    const lines=[];
+    if(beat.length) lines.push(`여기어때 평균 별점 <b>${us.st.avg.toFixed(2)}</b>로 ${beat.map(b=>`${esc(b.name)}(${b.st.avg.toFixed(2)})`).join('·')} 대비 우위 → <b>"만족도 높은 플랫폼"</b>을 제휴점 유치·재계약 세일즈 포인트로`);
+    others.forEach(o=>{ if(o.st.avg<us.st.avg-0.3) lines.push(`${esc(o.name)}는 "${esc(o.top)}" 불만이 최다(불만율 ${o.negShare}%) → 해당 숙소군에 <b>이탈 제휴점 타깃 영업</b> 기회`); });
+    if(!lines.length) lines.push('현재 표본에선 평균 별점 우위가 뚜렷하지 않음 → 카테고리별 강점(예약·결제 안정성 등)으로 세일즈 포인트 세분화 권장');
+    box.querySelector('.mt16').innerHTML = `<ul class="clean">${lines.map(l=>`<li>${l}</li>`).join('')}</ul>`;
+  }).catch(()=>{const box=document.getElementById('cmpPoint');if(box)box.querySelector('.mt16').innerHTML='<span style="color:var(--ink-4)">경쟁사 데이터를 불러오지 못했습니다.</span>';});
+
+  // ③ 제휴점 VOC 로그
+  document.getElementById('pAdd').onclick=()=>{
+    const t=document.getElementById('pText').value.trim(); if(!t)return;
+    PVOC.unshift({type:document.getElementById('pType').value,ch:document.getElementById('pCh').value,text:t,dayAgo:0});
+    savePVOC(); document.getElementById('pText').value=''; drawPvoc();
+    toast('제휴점 VOC 1건 추가·분류 완료');
+  };
+  drawPvoc();
+}
+function PT_OPT(){return ['호텔·리조트','펜션·풀빌라','모텔·중소호텔','게스트하우스','레저·액티비티','다이닝'].map(p=>`<option>${p}</option>`).join('');}
+function drawPvoc(){
+  const body=document.getElementById('pBody'); if(!body)return;
+  const rows=[...PVOC].sort((a,b)=>(a.dayAgo||0)-(b.dayAgo||0));
+  body.innerHTML=rows.map(r=>{const cat=pclassify(r.text);return `<tr><td style="white-space:nowrap;color:var(--ink-3)">${pvocDate(r)}</td><td style="white-space:nowrap">${esc(r.type)}</td><td><span class="badge tag cat">${esc(r.ch)}</span></td><td style="white-space:nowrap">${cat}</td><td class="q">"${esc(r.text)}"</td></tr>`;}).join('');
+  const by={}; PVOC_CATS.forEach(c=>by[c]=0); PVOC.forEach(r=>{by[pclassify(r.text)]++;});
+  const e=PVOC_CATS.map(c=>[c,by[c]]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+  mkChart(document.getElementById('cPvoc'),{
+    title:{text:'제휴점 VOC 카테고리',left:0,top:0,textStyle:{fontSize:13,fontWeight:800,color:'#17191C'}},
+    tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},grid:{left:84,right:16,top:34,bottom:16},
+    xAxis:{type:'value',axisLabel:{color:'#9AA0A6'},splitLine:{lineStyle:{color:'#F0F1F3'}}},
+    yAxis:{type:'category',data:e.map(x=>x[0]).reverse(),axisLabel:{color:'#44474B',fontWeight:600}},
+    series:[{type:'bar',data:e.map(x=>x[1]).reverse(),barWidth:'56%',itemStyle:{color:'#F4295B',borderRadius:[0,5,5,0]}}]});
 }
 
 /* ---- 방법론 ---- */
