@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>게임 UA 분석 대시보드 · 윤지욱 (버즈빌 지원)</title>
+<meta name="description" content="게임 UA 코호트·LTV·미션 퍼널 분석 대시보드. 윤지욱 · 버즈빌 Game UA Product Specialist 지원 · 가상 데이터 기반.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.css">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+<script src="data.js"></script>
+<style>
+  :root{
+    --blue:#2355F6; --blue-dk:#173FC2; --ink:#14171C; --mute:#6B7480;
+    --line:#E7EBF0; --soft:#F6F8FB; --good:#15935F; --warn:#B5781A; --bad:#D23B3B;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo',sans-serif;color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+  a{color:inherit;text-decoration:none}
+
+  /* 헤더 */
+  .top{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:20;backdrop-filter:saturate(1.3) blur(8px)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{font-weight:800;font-size:16px;letter-spacing:-.02em}
+  .brand b{color:var(--blue)}
+  .top .back{font-size:13px;font-weight:600;color:var(--mute);border:1px solid var(--line);padding:7px 13px;border-radius:9px}
+  .top .back:hover{border-color:var(--blue);color:var(--blue)}
+
+  .hero{background:linear-gradient(180deg,#F6F8FD,#fff);border-bottom:1px solid var(--line)}
+  .hero .wrap{padding:44px 28px 38px}
+  .eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+  .hero h1{font-size:33px;font-weight:800;letter-spacing:-.035em;margin:10px 0 0;line-height:1.22}
+  .hero p{font-size:15px;color:var(--mute);margin-top:12px;max-width:72ch}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .flow span{font-size:12.5px;font-weight:600;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 13px}
+  .flow span b{color:var(--blue)}
+  .disc{font-size:12px;color:var(--mute);margin-top:16px}
+  .disc b{color:var(--ink)}
+
+  /* 탭 */
+  .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:26px;flex-wrap:wrap}
+  .tabs button{font-family:inherit;font-size:14px;font-weight:700;color:var(--mute);background:none;border:none;border-bottom:2px solid transparent;padding:12px 16px;cursor:pointer}
+  .tabs button .n{font-variant-numeric:tabular-nums;color:#AEB6C0;margin-right:7px}
+  .tabs button.on{color:var(--ink);border-bottom-color:var(--blue)}
+  .tabs button.on .n{color:var(--blue)}
+  .pane{display:none;padding:26px 0 60px}
+  .pane.on{display:block}
+
+  .sec{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:6px 0 3px;padding-left:12px;position:relative}
+  .sec::before{content:'';position:absolute;left:0;top:3px;width:4px;height:17px;background:var(--blue);border-radius:2px}
+  .sub{font-size:13px;color:var(--mute);margin-bottom:16px}
+
+  .kgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+  .kcard{border:1px solid var(--line);border-radius:14px;padding:15px 17px;background:#fff}
+  .kcard .kl{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+  .kcard .kv{font-size:25px;font-weight:800;letter-spacing:-.02em;margin-top:3px;font-variant-numeric:tabular-nums}
+  .kcard .ks{font-size:11.5px;color:var(--mute);margin-top:2px}
+
+  table.gt{width:100%;border-collapse:collapse;font-size:13px;margin:4px 0}
+  table.gt th{text-align:right;font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--mute);padding:9px 11px;border-bottom:1px solid var(--line)}
+  table.gt th:first-child,table.gt td:first-child{text-align:left}
+  table.gt td{text-align:right;padding:11px 11px;border-bottom:1px solid var(--soft);font-variant-numeric:tabular-nums}
+  table.gt tr:hover td{background:var(--soft)}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+  .pill .dot{width:7px;height:7px;border-radius:50%}
+
+  .note{border:1px solid var(--line);border-left:3px solid var(--blue);background:var(--soft);border-radius:10px;padding:13px 16px;font-size:13px;line-height:1.7;margin-top:16px}
+  .note b{color:var(--blue-dk)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .panel{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:#fff}
+  .panel .ph{font-size:13px;font-weight:800;margin-bottom:9px}
+  .panel ul{margin:0;padding-left:17px} .panel li{font-size:13px;line-height:1.9}
+  .selrow{display:flex;align-items:center;gap:10px;margin:2px 0 14px}
+  .selrow label{font-size:12.5px;font-weight:700;color:var(--mute)}
+  select{font-family:inherit;font-size:13px;font-weight:600;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:8px 12px;background:#fff}
+  .chk{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:var(--ink);padding:7px 0;line-height:1.6}
+  .chk input{margin-top:3px}
+  .foot{text-align:center;color:var(--mute);font-size:12px;padding:24px 0;border-top:1px solid var(--line)}
+  .chart{width:100%}
+  @media(max-width:820px){.kgrid{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.hero h1{font-size:26px}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <div class="brand">JIUK<b>.</b>YOON · Game UA Analytics</div>
+  <a class="back" href="../buzzvil/">← 포트폴리오</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="eyebrow">Buzzvil · Game UA Product Specialist 지원 — 윤지욱</div>
+  <h1>게임 UA 코호트 · LTV · 미션 퍼널 분석 대시보드</h1>
+  <p>캠페인을 세팅·모니터링하고, 코호트 잔존과 LTV 회수로 매체의 질을 가르고, 미션 퍼널에서 병목을 찾아 개선 가설을 세우기까지 — 게임 UA 퍼포먼스 분석의 전 과정을 하나의 흐름으로 재현했습니다.</p>
+  <div class="flow">
+    <span><b>01</b> 캠페인 모니터링</span><span><b>02</b> 코호트 리텐션</span><span><b>03</b> LTV · 회수</span><span><b>04</b> 미션 퍼널 병목</span><span><b>05</b> AI 인사이트</span>
+  </div>
+  <div class="disc">참고 — 모든 수치는 재현 가능한 난수로 생성한 <b>가상(시뮬레이션) 데이터</b>입니다. 실제 게임·광고주 데이터가 아니며, 분석 방법과 의사결정 역량을 보여주기 위한 데모입니다.</div>
+</div></section>
+
+<div class="wrap">
+  <div class="tabs" id="tabs">
+    <button class="on" data-t="t1"><span class="n">01</span>캠페인 모니터링</button>
+    <button data-t="t2"><span class="n">02</span>코호트 리텐션</button>
+    <button data-t="t3"><span class="n">03</span>LTV · 회수</button>
+    <button data-t="t4"><span class="n">04</span>미션 퍼널 병목</button>
+    <button data-t="t5"><span class="n">05</span>AI 인사이트</button>
+  </div>
+
+  <section class="pane on" id="t1">
+    <div class="sec">직영 캠페인 성과 모니터링</div>
+    <div class="sub">매체별 설치·CPI·D30 ROAS·잔존을 비교하고, 단일 일자 노이즈 대신 추세로 판단합니다.</div>
+    <div class="kgrid" id="t1kpi"></div>
+    <div id="t1table"></div>
+    <div class="grid2" style="margin-top:16px">
+      <div class="chart" id="t1roas"></div>
+      <div class="chart" id="t1trend"></div>
+    </div>
+    <div class="note"><b>읽는 법</b> — ROAS는 D30 기준입니다. 단일 일자 급등락은 노이즈로 보고 7일 추세로 판단합니다. 리워드 매체는 CPI가 가장 싸지만 ROAS·깊은 단계 전환은 따로 봐야 합니다 (→ 04 미션 퍼널).</div>
+  </section>
+
+  <section class="pane" id="t2">
+    <div class="sec">설치일 코호트 × Day N 잔존율</div>
+    <div class="sub">같은 날 설치한 유저 집단이 시간이 지나며 얼마나 남는지를 봅니다.</div>
+    <div class="selrow"><label>캠페인</label><select id="t2sel"></select></div>
+    <div class="chart" id="t2heat"></div>
+    <div class="chart" id="t2curve" style="margin-top:8px"></div>
+    <div class="note"><b>해석</b> — Buzzvil Reward는 <b>D1 잔존이 가장 높지만</b>(보상 동기) 감쇠가 빨라 D30에서는 순위가 역전됩니다. 초기 잔존만으로 매체를 평가하면 오판 — 곡선 전체와 03 LTV를 함께 봅니다.</div>
+  </section>
+
+  <section class="pane" id="t3">
+    <div class="sec">누적 LTV vs CPI — 회수(Payback) 분석</div>
+    <div class="sub">설치 1인당 누적 수익이 설치 단가를 언제 넘어서는지로 매체의 질을 판단합니다.</div>
+    <div class="chart" id="t3ltv"></div>
+    <div style="margin-top:14px" id="t3table"></div>
+    <div class="note"><b>액션 관점</b> — 회수배수(LTV30/CPI) 1.0x 미만은 30일 내 미회수입니다. CPI가 싸도 회수가 느리면 현금 흐름·확장 속도에 불리합니다. 예산은 <b>회수배수와 회수일</b>을 함께 보고 재배분합니다.</div>
+  </section>
+
+  <section class="pane" id="t4">
+    <div class="sec">미션 퍼널 — 병목 단계 자동 발굴</div>
+    <div class="sub">설치 이후 단계별 전환을 보고, 가장 많이 이탈하는 구간을 찾아 개선 가설을 세웁니다.</div>
+    <div class="selrow"><label>캠페인</label><select id="t4sel"></select></div>
+    <div class="grid2">
+      <div class="chart" id="t4funnel"></div>
+      <div id="t4panel"></div>
+    </div>
+    <div class="note"><b>직무 연결</b> — 이 화면이 ‘게임을 직접 플레이하며 참여·진행·결제 단계의 병목을 발굴’하는 업무의 <b>정량 버전</b>입니다. 리워드 매체는 보상 수령률은 높지만 미션 2에서 급락 — 보상만 노린 유저와 진성 유저를 분리해 봐야 한다는 신호입니다.</div>
+  </section>
+
+  <section class="pane" id="t5">
+    <div class="sec">AI 인사이트 — 수치와 해석을 ‘사실 / 가설’로 분리해 검증</div>
+    <div class="sub">공고 우대사항: AI를 분석에 활용하여 수치와 해석을 직접 검증. 데이터로 확인된 사실과 해석(가설)을 먼저 분리하고, 사람이 체크리스트로 확인합니다.</div>
+    <div class="grid2" id="t5panels"></div>
+    <div class="sec" style="margin-top:22px">검증 체크리스트 (사람이 확인)</div>
+    <div style="margin-top:8px">
+      <label class="chk"><input type="checkbox">단일 일자 급등락이 아니라 7일 추세인지 확인</label>
+      <label class="chk"><input type="checkbox">ROAS 저조가 CPC·CTR·CVR 중 무엇에서 비롯됐는지 분해</label>
+      <label class="chk"><input type="checkbox">미션 병목을 세그먼트(매체·소재·국가)별로 쪼개 재확인</label>
+      <label class="chk"><input type="checkbox">리워드 유저를 보상 수령 후 재방문 여부로 분리해 LTV 재계산</label>
+    </div>
+  </section>
+</div>
+
+<div class="foot">윤지욱 · 가상 데이터 기반 데모 · Buzzvil Game UA Product Specialist 지원</div>
+
+<script>
+const D = window.UA_DATA;
+const C = {blue:'#2355F6',ink:'#14171C',mute:'#6B7480',line:'#E7EBF0',soft:'#F6F8FB',good:'#15935F',warn:'#B5781A',bad:'#D23B3B'};
+const PAL = ['#2355F6','#15935F','#B5781A','#8A5CF0','#D23B3B','#0E9AA7'];
+const FONT = {family:"Pretendard, -apple-system, sans-serif", color:C.ink, size:13};
+const won = v => '₩'+Math.round(v).toLocaleString();
+const gradeColor = g => g==='우수'?C.good : g==='ROAS 저조'?C.bad : g==='조기 이탈'?C.warn : C.mute;
+const baseLayout = (title,extra={}) => Object.assign({
+  title:{text:title,font:{size:14,color:C.ink}}, font:FONT, paper_bgcolor:'#fff', plot_bgcolor:'#fff',
+  margin:{l:48,r:16,t:46,b:40}, height:360,
+  xaxis:{showgrid:false,linecolor:C.line,tickfont:{size:11,color:C.mute}},
+  yaxis:{gridcolor:C.soft,zeroline:false,tickfont:{size:11,color:C.mute}},
+  legend:{orientation:'h',y:1.16,x:0,font:{size:11.5}}
+}, extra);
+const CFG = {displayModeBar:false, responsive:true};
+
+/* 탭 전환 */
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.t));
+  setTimeout(()=>window.dispatchEvent(new Event('resize')),30); // 숨겨졌던 차트 리사이즈
+});
+
+/* 01 캠페인 모니터링 */
+(function(){
+  const s=D.summary;
+  const totI=s.reduce((a,x)=>a+x.installs,0), totS=s.reduce((a,x)=>a+x.spend,0);
+  const bRoas=s.reduce((a,x)=>a+x.roas30*x.spend,0)/totS;
+  document.getElementById('t1kpi').innerHTML=[
+    ['총 설치',totI.toLocaleString(),'선택 기간 합계',C.ink],
+    ['총 광고비',won(totS),'선택 기간 합계',C.ink],
+    ['Blended CPI',won(totS/totI),'설치당 비용',C.ink],
+    ['Blended ROAS · D30',(bRoas*100).toFixed(0)+'%','손익분기 100%', bRoas>=1?C.good:C.warn]
+  ].map(([l,v,k,c])=>`<div class="kcard"><div class="kl">${l}</div><div class="kv" style="color:${c}">${v}</div><div class="ks">${k}</div></div>`).join('');
+
+  const sorted=[...s].sort((a,b)=>b.roas30-a.roas30);
+  document.getElementById('t1table').innerHTML =
+    `<table class="gt"><tr><th>캠페인</th><th>설치</th><th>광고비</th><th>CPI</th><th>ROAS D30</th><th>D1</th><th>D7</th><th>D30</th><th>회수일</th><th>등급</th></tr>`+
+    sorted.map(r=>{const c=gradeColor(r.grade);return `<tr><td><b>${r.campaign}</b></td><td>${r.installs.toLocaleString()}</td><td>${won(r.spend)}</td><td>${won(r.cpi)}</td><td style="color:${r.roas30>=1?C.good:C.ink}">${(r.roas30*100).toFixed(0)}%</td><td>${(r.d1*100).toFixed(1)}%</td><td>${(r.d7*100).toFixed(1)}%</td><td>${(r.d30*100).toFixed(1)}%</td><td>${r.payback?'D+'+r.payback:'미회수'}</td><td><span class="pill" style="background:${c}14;color:${c}"><span class="dot" style="background:${c}"></span>${r.grade}</span></td></tr>`}).join('')+`</table>`;
+
+  const g=[...s].sort((a,b)=>a.roas30-b.roas30);
+  Plotly.newPlot('t1roas',[{type:'bar',orientation:'h',x:g.map(r=>r.roas30),y:g.map(r=>r.campaign),
+    marker:{color:C.blue}, text:g.map(r=>(r.roas30*100).toFixed(0)+'%'), textposition:'outside', cliponaxis:false}],
+    baseLayout('캠페인별 D30 ROAS',{xaxis:{tickformat:'.0%',showgrid:false,linecolor:C.line,tickfont:{size:11,color:C.mute}},
+      shapes:[{type:'line',x0:1,x1:1,y0:-.5,y1:5.5,line:{color:C.mute,dash:'dash',width:1}}]}),CFG);
+
+  const t=D.trend;
+  Plotly.newPlot('t1trend',[
+    {type:'bar',x:t.dates,y:t.installs,name:'설치',marker:{color:'rgba(35,85,246,0.18)'}},
+    {type:'scatter',mode:'lines',x:t.dates,y:t.cpi,name:'CPI',yaxis:'y2',line:{color:C.bad,width:2}}
+  ],baseLayout('일자별 설치 · CPI 추이',{yaxis:{title:'설치',gridcolor:C.soft,tickfont:{size:11,color:C.mute}},
+    yaxis2:{title:'CPI',overlaying:'y',side:'right',showgrid:false,tickfont:{size:11,color:C.mute}}}),CFG);
+})();
+
+/* 02 코호트 */
+(function(){
+  const sel=document.getElementById('t2sel');
+  sel.innerHTML=D.campaigns.map(c=>`<option>${c}</option>`).join('');
+  function heat(camp){
+    const h=D.cohort[camp];
+    Plotly.newPlot('t2heat',[{type:'heatmap',z:h.z,x:h.days,y:h.weeks,
+      colorscale:[[0,'#FFFFFF'],[.4,'#C3D4FF'],[1,C.blue]],
+      text:h.z.map(r=>r.map(v=>v+'%')),texttemplate:'%{text}',textfont:{size:11,color:C.ink},
+      colorbar:{title:'잔존%',thickness:12}}],
+      baseLayout(camp+' · 코호트 잔존 히트맵',{height:360,margin:{l:64,r:16,t:46,b:36}}),CFG);
+  }
+  const curves=D.campaigns.map((c,i)=>({type:'scatter',mode:'lines',name:c,
+    x:D.retcurves[c].map((_,d)=>d+1),y:D.retcurves[c],line:{color:PAL[i%PAL.length],width:2}}));
+  Plotly.newPlot('t2curve',curves,baseLayout('캠페인별 잔존 곡선 (Day 1–30)',
+    {xaxis:{title:'Day',showgrid:false,linecolor:C.line,tickfont:{size:11,color:C.mute}},
+     yaxis:{tickformat:'.0%',gridcolor:C.soft,tickfont:{size:11,color:C.mute}}}),CFG);
+  sel.onchange=()=>heat(sel.value); heat(D.campaigns[0]);
+})();
+
+/* 03 LTV */
+(function(){
+  const tr=D.campaigns.map((c,i)=>{const col=PAL[i%PAL.length];const L=D.ltv[c];
+    return {type:'scatter',mode:'lines',name:c,x:L.cum.map((_,d)=>d+1),y:L.cum,line:{color:col,width:2}};});
+  const shapes=D.campaigns.map((c,i)=>({type:'line',x0:1,x1:30,y0:D.ltv[c].cpi,y1:D.ltv[c].cpi,
+    line:{color:PAL[i%PAL.length],dash:'dot',width:1},opacity:.4}));
+  Plotly.newPlot('t3ltv',tr,baseLayout('누적 LTV 곡선 · 점선 = 각 매체 CPI(회수 목표선)',
+    {height:410,shapes,xaxis:{title:'설치 후 경과일',showgrid:false,linecolor:C.line,tickfont:{size:11,color:C.mute}},
+     yaxis:{title:'누적 LTV (₩)',gridcolor:C.soft,tickfont:{size:11,color:C.mute}}}),CFG);
+  const rows=D.campaigns.map(c=>{const L=D.ltv[c];const l30=L.cum[29];const mult=l30/L.cpi;
+    return {c,cpi:L.cpi,l30,mult,pb:L.payback?'D+'+L.payback:'30일 내 미회수'};}).sort((a,b)=>b.mult-a.mult);
+  document.getElementById('t3table').innerHTML=
+    `<table class="gt"><tr><th>캠페인</th><th>CPI</th><th>LTV D30</th><th>회수배수</th><th>회수일</th></tr>`+
+    rows.map(r=>{const col=r.mult>=1?C.good:C.bad;return `<tr><td><b>${r.c}</b></td><td>${won(r.cpi)}</td><td>${won(r.l30)}</td><td style="color:${col}">${r.mult.toFixed(2)}x</td><td>${r.pb}</td></tr>`}).join('')+`</table>`;
+})();
+
+/* 04 미션 퍼널 */
+(function(){
+  const sel=document.getElementById('t4sel');
+  sel.innerHTML=D.campaigns.map(c=>`<option>${c}</option>`).join('');
+  const HINTS={
+    '미션 2':['난이도 급상승 의심 → 튜토리얼–미션2 난이도 커브 점검','보상 체감가치 부족 → 미션2 보상 상향 A/B','리워드 유저의 목적 이탈(보상만 받고 종료) 세분화'],
+    '미션 3':['콘텐츠 피로도 → 세이브포인트·휴지 구간 추가','난이도 벽 → 단계 분할 또는 힌트 제공'],
+    '미션 1':['온보딩–미션1 연결 끊김 → 첫 미션 진입 동선·가이드 보강'],
+    '튜토리얼 완료':['튜토리얼 이탈 → 길이 단축·스킵 허용·핵심 재미 조기 노출'],
+    '보상 수령':['수령 플로우 마찰 → 단계 단순화'],
+    'D1 재방문':['복귀 훅 부재 → D1 푸시·복귀 보상·일일 미션 설계']
+  };
+  function bottleneck(f){let mi=1,mv=1e9;for(let i=1;i<f.users.length;i++){const cvr=f.users[i]/f.users[i-1];if(cvr<mv){mv=cvr;mi=i;}}return {i:mi,cvr:mv};}
+  function draw(camp){
+    const f=D.funnel[camp];const b=bottleneck(f);const step=f.steps[b.i];const prev=f.steps[b.i-1];
+    Plotly.newPlot('t4funnel',[{type:'funnel',y:f.steps,x:f.users,textposition:'inside',
+      texttemplate:'%{label} · %{value:,} (%{percentInitial})',
+      marker:{color:f.steps.map(s=>s===step?C.bad:C.blue)}}],
+      Object.assign(baseLayout(camp+' · 미션 퍼널',{height:430}),{xaxis:{visible:false},yaxis:{tickfont:{size:12,color:C.ink}}}),CFG);
+    document.getElementById('t4panel').innerHTML=
+      `<div class="panel" style="border-left:3px solid ${C.bad}"><div class="ph">병목 구간 · ${step}</div>
+      <div style="font-size:13px;line-height:1.7"><b>${prev} → ${step}</b> 전환율이 <b style="color:${C.bad}">${(b.cvr*100).toFixed(0)}%</b>로 가장 낮습니다. 이 구간에서 가장 많은 유저가 이탈합니다.</div></div>
+      <div class="panel" style="margin-top:12px"><div class="ph">개선 가설 (검증 대상)</div><ul>${(HINTS[step]||['단계 전후 이벤트 로그를 세분화해 이탈 원인 분해']).map(h=>`<li>${h}</li>`).join('')}</ul>
+      <div style="font-size:11.5px;color:${C.mute};margin-top:8px">가설이며, 실제로는 A/B·세그먼트 분석으로 검증해야 합니다.</div></div>`;
+  }
+  sel.onchange=()=>draw(sel.value); draw(D.campaigns[0]);
+})();
+
+/* 05 AI 인사이트 */
+(function(){
+  const s=[...D.summary].sort((a,b)=>b.roas30-a.roas30);
+  const best=s[0],worst=s[s.length-1],cheap=[...D.summary].sort((a,b)=>a.cpi-b.cpi)[0];
+  function bottleneck(f){let mi=1,mv=1e9;for(let i=1;i<f.users.length;i++){const cvr=f.users[i]/f.users[i-1];if(cvr<mv){mv=cvr;mi=i;}}return f.steps[mi];}
+  const counts={};D.campaigns.forEach(c=>{const b=bottleneck(D.funnel[c]);counts[b]=(counts[b]||0)+1;});
+  const common=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0][0];
+  const br=D.summary.find(x=>x.campaign==='Buzzvil Reward');
+  document.getElementById('t5panels').innerHTML=
+    `<div class="panel" style="border-left:3px solid ${C.good}"><div class="ph" style="color:${C.good}">확인된 사실 (데이터)</div><ul>
+      <li>D30 ROAS 최고 <b>${best.campaign} ${(best.roas30*100).toFixed(0)}%</b> · 최저 <b>${worst.campaign} ${(worst.roas30*100).toFixed(0)}%</b></li>
+      <li>CPI 최저 <b>${cheap.campaign} ${won(cheap.cpi)}</b></li>
+      <li>가장 흔한 미션 병목 <b>${common}</b></li>
+      <li>Buzzvil Reward D1 ${(br.d1*100).toFixed(0)}%(최고) → D30 ${(br.d30*100).toFixed(1)}%(중위권)</li>
+    </ul></div>
+    <div class="panel" style="border-left:3px solid ${C.warn}"><div class="ph" style="color:${C.warn}">해석 · 가설 (검증 필요)</div><ul>
+      <li>리워드 매체는 보상 동기 설치라 초기 잔존↑·깊은 미션 이탈↑ (목적성 유저 혼입)</li>
+      <li>${worst.campaign} 저ROAS는 소재 피로보다 <b>LTV 낮은 유저 유입</b> 가능성</li>
+      <li>${common} 병목은 난이도·보상 체감 문제 가설 → A/B로 분리 검증</li>
+      <li>CPI 최저 매체가 회수배수까지 최고인지 03 LTV로 교차 확인</li>
+    </ul></div>`;
+})();
+</script>
+</body>
+</html>
