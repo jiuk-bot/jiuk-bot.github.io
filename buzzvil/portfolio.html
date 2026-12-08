@@ -502,7 +502,21 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
 .cta-live:hover{ background:var(--neon); color:#fff; border-color:transparent; box-shadow:0 0 34px rgba(35,85,246,.10); }
 .closing h3 b, .hero .lead b{ color:#2355F6; }
 ::selection{ background:rgba(35,85,246,.4); color:#fff; }
-.mstrip.ctr .m{text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:40px 26px;}.mstrip.ctr .m .cap{font-size:14px;}.mstrip.ctr .m .val{font-size:44px;margin-top:18px;}.mstrip.ctr .m .val .u{font-size:20px;}.mstrip.ctr .m .sub{font-size:14px;margin-top:14px;}.hero .lead{padding:0;text-align:left;}</style>
+.mstrip.ctr .m{text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:40px 26px;}.mstrip.ctr .m .cap{font-size:14px;}.mstrip.ctr .m .val{font-size:44px;margin-top:18px;}.mstrip.ctr .m .val .u{font-size:20px;}.mstrip.ctr .m .sub{font-size:14px;margin-top:14px;}.hero .lead{padding:0;text-align:left;}
+/* ===== 공통 상단 네비 (전 페이지 통일) ===== */
+.ubar{position:sticky;top:0;z-index:200;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid #ECEDF0}
+.ubar-in{max-width:1120px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between;gap:14px;font-family:'Pretendard','Apple SD Gothic Neo',-apple-system,system-ui,sans-serif}
+.ubar .ulogo{font-weight:900;font-size:18px;letter-spacing:-.03em;color:#17181C;display:flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap}
+.ubar .ulogo .d{width:9px;height:9px;border-radius:99px;background:#2355F6;box-shadow:0 0 0 4px #EAF0FE}
+.ubar .ulinks{display:flex;align-items:center;gap:2px;font-size:14px;font-weight:600}
+.ubar .ulinks a{color:#4A4A4F;padding:8px 12px;border-radius:9px;text-decoration:none;white-space:nowrap;transition:.14s}
+.ubar .ulinks a:hover{background:#EAF0FE;color:#2355F6}
+.ubar .ulinks a.on{color:#2355F6;font-weight:800;background:#EAF0FE}
+.ubar-tog{display:none;width:40px;height:40px;border:1px solid #ECEDF0;background:#fff;border-radius:10px;font-size:18px;cursor:pointer;color:#17181C}
+@media(max-width:700px){.ubar .ulinks{display:none}.ubar .ulinks.open{display:flex;position:absolute;top:60px;left:0;right:0;flex-direction:column;align-items:stretch;background:#fff;border-bottom:1px solid #ECEDF0;padding:10px 16px;gap:4px;box-shadow:0 10px 30px -16px rgba(0,0,0,.2)}.ubar .ulinks.open a{padding:12px}.ubar-tog{display:inline-grid;place-items:center}}
+@media print{.ubar{display:none}}
+
+</style>
 <style>
 /* ===== PDF/인쇄: A4 페이지 분리 (브라우저 Cmd+P·Claude Design 내보내기 모두 적용) ===== */
 @media print {
@@ -647,12 +661,7 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
 </head>
 <body>
 
-<nav style="position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);-webkit-backdrop-filter:saturate(1.3) blur(12px);backdrop-filter:saturate(1.3) blur(12px);border-bottom:1px solid #E7EBF0">
-  <div style="max-width:1040px;margin:0 auto;padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:'Pretendard',-apple-system,system-ui,sans-serif">
-    <a href="index.html" style="font-weight:800;font-size:17px;color:#14171C;text-decoration:none;letter-spacing:-.02em;white-space:nowrap">JIUK<span style="color:#2355F6">.</span>YOON</a>
-    <div style="display:flex;gap:2px;align-items:center;font-size:14.5px;flex-wrap:wrap;justify-content:flex-end"><a href="index.html" style="color:#5B6670;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">Home</a><a href="resume.html" style="color:#5B6670;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">이력서</a><a href="portfolio.html" style="color:#fff;text-decoration:none;font-weight:800;padding:8px 12px;border-radius:10px;background:#2355F6">Portfolio</a><a href="../buzzvil-ua/" style="color:#5B6670;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">게임 UA 대시보드</a><a href="../landing.html" style="color:#5B6670;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">랜딩페이지</a></div>
-  </div>
-</nav>
+<nav class="ubar"><div class="ubar-in"><a class="ulogo" href="index.html"><span class="d"></span>JIUK·YOON</a><div class="ulinks" id="ulinks"><a href="index.html">홈</a><a href="resume.html">이력서</a><a href="portfolio.html" class="on">포트폴리오</a><a href="../buzzvil-ua/" target="_blank" rel="noopener">게임 UA 대시보드</a></div><button class="ubar-tog" id="ubartog" aria-label="메뉴">☰</button></div></nav><script>(function(){var t=document.getElementById("ubartog");if(t)t.onclick=function(){document.getElementById("ulinks").classList.toggle("open");};})();</script>
 
 <div class="shell">
 
@@ -1522,89 +1531,385 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
     </section>
 
 <section class="case reveal alt" id="ustom">
-      <div class="case-top">
-        <div class="ch"><span class="idx num">CASE 06</span><span class="org">어스텀(USTOM) · 2022.05~2023.04</span></div>
-        <h2>소비자와 전문가를 잇는 양면 플랫폼을 처음부터 기획했습니다</h2>
-        <div class="tags">
-          <span class="tag">서비스·프로덕트 기획</span>
-          <span class="tag">양면 플랫폼 · 참여/거래 퍼널</span>
-          <span class="tag role">대표 · 4인 · 기여 40%</span>
-        </div>
-      </div>
-      <p class="lead">개인화 패션 수요와 제작자의 일감 확보 문제를 <strong class="key-phrase">양면(소비자·전문가) 중개 플랫폼</strong>으로 구조화하고, 수요 검증·공급 확보·거래 정책·UI까지 직접 설계했습니다.</p>
-      <div class="body">
+      <style>
+      .c6-hyp{ margin-top:14px; background:rgba(35,85,246,.08); border:1px solid #E7EBF0; border-left:3px solid var(--signal); border-radius:12px; padding:14px 16px; font-size:14.5px; color:var(--ink); line-height:1.6; } .c6-hyp b{ color:var(--signal); }
+      .au-stat{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; } @media(max-width:720px){ .au-stat{ grid-template-columns:1fr 1fr; } }
+      .au-st{ background:#F3F7FF; border:1px solid var(--line); border-radius:14px; padding:16px; } .au-st .n{ font-size:30px; font-weight:800; color:var(--signal); letter-spacing:-.02em; } .au-st .l{ font-size:12.5px; color:var(--mute); margin-top:5px; line-height:1.4; }
+      .au-rev{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:4px; } @media(max-width:600px){ .au-rev{ grid-template-columns:1fr; } }
+      .au-rc{ background:#F3F7FF; border:1px solid var(--line); border-radius:14px; padding:16px 18px; } .au-rc.pick{ border-color:var(--signal); background:#2b2f26; } .au-rc .h{ font-size:14px; font-weight:800; color:var(--ink); margin-bottom:9px; } .au-rc.pick .h{ color:var(--signal); } .au-rc ul{ margin:0; padding-left:1.1em; } .au-rc li{ font-size:12.5px; color:var(--mute); line-height:1.6; margin:4px 0; }
+      .au-res{ display:grid; gap:8px; } .au-res .r{ display:flex; gap:10px; align-items:center; font-size:13.5px; background:#F3F7FF; border:1px solid var(--line); border-radius:10px; padding:11px 14px; color:var(--ink); } .au-res .r .dot{ color:var(--signal); font-weight:900; flex:0 0 auto; } .au-res .r b{ color:var(--signal); }
+      .au-imgcap{ font-size:11.5px; color:var(--dim); margin-top:8px; line-height:1.55; } .au-imgcap b{ color:var(--mute); }
+      .au-sub{ font-size:12px; font-weight:800; color:var(--signal); letter-spacing:.02em; margin:0 0 13px; display:flex; align-items:center; gap:7px; } .au-sub::before{ content:""; width:14px; height:2px; background:var(--signal); } .au-sub+.au-sub{ margin-top:4px; }
+      .au-subg{ margin-top:40px; }
+      .au-trend{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; } @media(max-width:720px){ .au-trend{ grid-template-columns:1fr 1fr; } }
+      .au-tc{ background:#F3F7FF; border:1px solid var(--line); border-radius:12px; padding:14px 15px; } .au-tc .t{ font-size:13.5px; font-weight:800; color:var(--ink); line-height:1.42; } .au-tc .d{ font-size:11.5px; color:var(--mute); margin-top:6px; line-height:1.5; }
+      .au-bars{ display:grid; gap:10px; margin-top:4px; }
+      .au-bar .bl{ display:flex; justify-content:space-between; font-size:13px; color:var(--ink); margin-bottom:5px; } .au-bar .bl b{ color:var(--signal); font-weight:800; }
+      .au-bar .track{ height:11px; background:#2a2f36; border-radius:6px; overflow:hidden; } .au-bar .fill{ height:100%; background:var(--signal); border-radius:6px; }
+      .au-bar.neg .fill{ background:#ff9b9b; } .au-bar.neg .bl b{ color:#ff9b9b; }
+      .au-flow3{ display:grid; grid-template-columns:1fr auto 1fr; gap:12px; align-items:stretch; } @media(max-width:600px){ .au-flow3{ grid-template-columns:1fr; } }
+      .au-node{ background:#F3F7FF; border:1px solid var(--line); border-radius:14px; padding:16px; text-align:center; display:flex; flex-direction:column; justify-content:center; } .au-node.hub{ border-color:var(--signal); background:#2b2f26; }
+      .au-node .nt{ font-size:15px; font-weight:800; color:var(--ink); } .au-node.hub .nt{ color:var(--signal); } .au-node .nd{ font-size:11.5px; color:var(--mute); margin-top:6px; line-height:1.5; }
+      .au-conn{ display:flex; align-items:center; justify-content:center; color:var(--signal); font-weight:900; font-size:18px; } @media(max-width:600px){ .au-conn{ transform:rotate(90deg); } }
+      .au-reason{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; } @media(max-width:600px){ .au-reason{ grid-template-columns:1fr; } }
+      .au-rsn{ background:#F3F7FF; border:1px solid var(--line); border-radius:12px; padding:14px 15px; font-size:13.5px; font-weight:700; color:var(--ink); line-height:1.45; }
+      .au-learn5{ display:grid; grid-template-columns:1fr 1fr; gap:10px; } @media(max-width:600px){ .au-learn5{ grid-template-columns:1fr; } }
+      .au-l5{ background:#F3F7FF; border:1px solid var(--line); border-radius:12px; padding:14px 16px; } .au-l5 .t{ font-size:13.5px; font-weight:800; color:var(--signal); line-height:1.4; } .au-l5 .d{ font-size:12px; color:var(--mute); margin-top:5px; line-height:1.55; }
+      .au-kpi{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; } @media(max-width:600px){ .au-kpi{ grid-template-columns:1fr; } }
+      .au-k{ background:#F3F7FF; border:1px solid var(--line); border-radius:14px; padding:18px 20px; text-align:center; display:flex; flex-direction:column; justify-content:center; } .au-k .n{ font-size:28px; font-weight:800; color:var(--signal); letter-spacing:-.02em; line-height:1.05; } .au-k .l{ font-size:12px; color:var(--mute); margin-top:8px; line-height:1.45; }
+      .au-mkt{ display:grid; grid-template-columns:1fr 1fr; gap:12px; } @media(max-width:720px){ .au-mkt{ grid-template-columns:1fr; } }
+      .au-mc{ background:#F3F7FF; border:1px solid var(--line); border-radius:14px; padding:18px 18px 16px; display:flex; flex-direction:column; }
+      .au-mc .mh{ font-size:11.5px; font-weight:800; color:var(--signal); letter-spacing:.03em; } .au-mc .mt{ font-size:15px; font-weight:800; color:var(--ink); margin:5px 0 14px; line-height:1.4; }
+      .au-mbar{ display:grid; gap:8px; margin-bottom:6px; }
+      .au-mbar .row{ display:grid; grid-template-columns:52px 1fr; align-items:center; gap:10px; } .au-mbar .yr{ font-size:12px; color:var(--mute); font-weight:700; }
+      .au-mbar .bar{ height:26px; border-radius:7px; display:flex; align-items:center; justify-content:flex-end; padding:0 10px; font-size:13px; font-weight:800; color:#191919; background:var(--signal); min-width:52px; } .au-mbar .bar.dim{ background:#3a3f47; color:var(--ink); }
+      .au-mmul{ font-size:12.5px; color:var(--mute); margin:2px 0 12px; } .au-mmul b{ color:var(--signal); font-size:21px; font-weight:800; letter-spacing:-.02em; vertical-align:-1px; }
+      .au-mnum{ display:flex; gap:22px; margin-bottom:12px; } .au-mnum .n{ font-size:33px; font-weight:800; color:var(--signal); letter-spacing:-.02em; line-height:1; } .au-mnum .l{ font-size:11.5px; color:var(--mute); margin-top:7px; line-height:1.45; }
+      .au-mc .sub{ font-size:11.5px; color:var(--dim); margin:0 0 12px; line-height:1.55; } .au-mc .sub b{ color:var(--mute); }
+      .au-mc .jp{ font-size:12.5px; color:var(--mute); line-height:1.6; border-top:1px solid var(--line); padding-top:11px; margin-top:auto; } .au-mc .jp b{ color:var(--ink); }
+      .au-pcmp{ display:grid; grid-template-columns:1fr 1fr; gap:12px; } @media(max-width:600px){ .au-pcmp{ grid-template-columns:1fr; } }
+      .au-pc{ background:#F3F7FF; border:1px solid var(--line); border-radius:14px; padding:16px 18px; } .au-pc .h{ font-size:13px; font-weight:800; color:var(--ink); margin-bottom:10px; } .au-pc ul{ margin:0; padding-left:1.05em; } .au-pc li{ font-size:12.5px; color:var(--mute); line-height:1.6; margin:4px 0; }
 
-        <div class="mstrip">
-          <div class="m"><div class="cap">직접 수요조사</div><div class="val num"><span class="kpi">표본</span>190<span class="u">명</span></div><div class="sub neu num">현장 100 · 온라인 90 (2022.06 홍대)</div></div>
-          <div class="m"><div class="cap">정부 창업지원금</div><div class="val num"><span class="kpi">선정</span>1,000<span class="u">만원</span></div><div class="sub neu num">경기도 대학생 융합기술 창업지원</div></div>
-          <div class="m"><div class="cap">초기 공급자 확보</div><div class="val num"><span class="kpi">MOU</span>68<span class="u">명</span></div><div class="sub neu num">디자이너 단체(MAMA INK)와 입점 MOU</div></div>
-        </div>
+      /* ===== USTOM 케이스 재구축 v2 ===== */
+      #ustom .note, #ustom .au-imgcap{ color:var(--mute); }
+      .au-ic{ width:26px; height:26px; stroke:var(--signal); fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+      .au-sec{ margin-top:66px; } .au-sec:first-child{ margin-top:0; } @media(max-width:600px){ .au-sec{ margin-top:48px; } }
+      #ustom .c6-hyp{ margin-top:22px !important; } #ustom .au-mou{ margin-top:18px; } #ustom .note{ margin-top:12px; }
+      #c6b .c6-hyp, #c6b .c6-q, #c6b .c6-obs2, #c6b .c6-steps, #c6b .c6-res, #c6b .c6-jrny, #c6b .twophone, #c6b .note{ margin-top:24px; }
+      #c6b .sh{ margin-bottom:24px; }
+      .au-eyebrow{ font-size:11px; font-weight:800; color:var(--signal); letter-spacing:.09em; }
+      .au-stitle{ font-size:23px; font-weight:800; color:var(--ink); line-height:1.34; margin:7px 0 22px; letter-spacing:-.01em; } @media(max-width:600px){ .au-stitle{ font-size:20px; } }
+      /* 인트로 */
+      .au-intro{ display:grid; grid-template-columns:55fr 45fr; gap:30px; align-items:center; padding:48px 56px 42px; border-bottom:1px solid var(--line-soft); } @media(max-width:760px){ .au-intro{ grid-template-columns:1fr; gap:22px; padding:36px 26px 32px; } }
+      .au-ieyebrow{ font-size:12px; font-weight:700; color:var(--mute); letter-spacing:.02em; margin-bottom:11px; } .au-ieyebrow b{ color:var(--signal); font-weight:800; }
+      .au-ititle{ font-size:33px; font-weight:800; color:var(--ink); line-height:1.3; letter-spacing:-.02em; } @media(max-width:600px){ .au-ititle{ font-size:25px; } }
+      .au-ilead{ font-size:14.5px; color:var(--mute); line-height:1.65; margin:14px 0 0; }
+      .au-imeta{ display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 0; } .au-imeta span{ font-size:12px; font-weight:700; color:var(--ink); background:#F3F7FF; border:1px solid var(--line); border-radius:8px; padding:6px 11px; } .au-imeta span b{ color:var(--signal); }
+      .au-ikpi{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:16px; }
+      .au-ikpi .it{ background:#F3F7FF; border:1px solid var(--line); border-radius:12px; padding:13px 12px; display:flex; flex-direction:column; justify-content:center; } .au-ikpi .n{ font-size:22px; font-weight:800; color:var(--signal); letter-spacing:-.02em; line-height:1; } .au-ikpi .l{ font-size:11px; color:var(--mute); margin-top:6px; line-height:1.4; }
+      .au-browser{ background:#F3F7FF; border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:0 10px 34px rgba(0,0,0,.3); }
+      .au-bbar{ display:flex; align-items:center; gap:6px; padding:9px 12px; background:#171a1e; border-bottom:1px solid var(--line); }
+      .au-bbar i{ width:9px; height:9px; border-radius:50%; background:#3a3f47; display:block; } .au-bbar i.r{ background:#e06c5b; } .au-bbar i.y{ background:#e0b24f; } .au-bbar i.g{ background:#5bbd6b; }
+      .au-bbar .url{ margin-left:9px; font-size:11px; color:var(--dim); background:#F3F7FF; border-radius:6px; padding:4px 12px; flex:1; }
+      .au-browser>img{ width:100%; display:block; }
+      /* 도넛 */
+      .au-donuts{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:11px; }
+      .au-donut{ display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; }
+      .au-donut .ring{ position:relative; width:82px; height:82px; border-radius:50%; background:conic-gradient(var(--signal) calc(var(--p)*1%), #2f343c 0); flex:0 0 auto; }
+      .au-donut .ring::after{ content:""; position:absolute; inset:11px; background:#F3F7FF; border-radius:50%; }
+      .au-donut .ring .pct{ position:absolute; inset:0; display:grid; place-items:center; font-size:18px; font-weight:800; color:var(--signal); z-index:1; }
+      .au-donut .dl{ font-size:11.5px; color:var(--mute); line-height:1.45; }
+      /* S01 압축 */
+      .au-mfig{ display:flex; align-items:baseline; gap:9px; margin-bottom:10px; } .au-mfig .big{ font-size:40px; font-weight:800; color:var(--signal); letter-spacing:-.03em; line-height:1; } .au-mfig .cap{ font-size:12px; color:var(--mute); line-height:1.35; }
+      .au-mkey{ font-size:14px; font-weight:800; color:var(--ink); background:rgba(35,85,246,.1); border-left:3px solid var(--signal); border-radius:0 8px 8px 0; padding:9px 13px; margin:12px 0 10px; line-height:1.4; } .au-mc .au-mkey{ margin-top:auto; }
+      .au-mfoot{ min-height:50px; } @media(max-width:720px){ .au-mfoot{ min-height:0; } }
+      .au-fn{ font-size:11px; color:var(--dim); line-height:1.5; margin:0; } .au-fn b{ color:var(--mute); }
+      .au-src{ font-size:10px; color:#6a7078; line-height:1.5; margin:4px 0 0; }
+      .au-bar .ik{ font-size:11.5px; font-weight:700; color:var(--signal); margin-top:5px; } .au-bar.neg .ik{ color:#ff9b9b; }
+      /* 연결 질문 */
+      .au-q1{ text-align:center; margin:18px 0 2px; } .au-q1 .qt{ font-size:15.5px; font-weight:800; color:var(--ink); } .au-q1 .dn{ font-size:19px; color:var(--signal); margin-top:7px; line-height:1; }
+      /* 설문 30/70 */
+      .au-svy{ display:grid; grid-template-columns:32fr 68fr; gap:14px; align-items:start; } @media(max-width:640px){ .au-svy{ grid-template-columns:1fr; } }
+      .au-svy-l{ background:#F3F7FF; border:1px solid var(--line); border-radius:14px; padding:16px; } .au-svy-l .big{ font-size:34px; font-weight:800; color:var(--signal); letter-spacing:-.02em; line-height:1; } .au-svy-l .sm{ font-size:12px; color:var(--mute); margin-top:7px; line-height:1.5; } .au-svy-l img{ width:100%; border-radius:9px; margin-top:12px; display:block; }
+      .au-svy-r{ display:grid; gap:13px; align-content:start; padding-top:2px; }
+      /* 문제 정의 다이어그램 */
+      .au-pdiag{ display:grid; grid-template-columns:1fr auto 1fr; gap:12px; align-items:stretch; } @media(max-width:620px){ .au-pdiag{ grid-template-columns:1fr; } .au-pdiag .mid{ transform:rotate(90deg); } }
+      .au-pcol{ background:#F3F7FF; border:1px solid var(--line); border-radius:14px; padding:15px 16px; } .au-pcol .h{ font-size:13px; font-weight:800; color:var(--ink); margin-bottom:9px; } .au-pcol ul{ margin:0; padding-left:1.05em; } .au-pcol li{ font-size:12.5px; color:var(--mute); line-height:1.55; margin:4px 0; }
+      .au-pdiag .mid{ display:flex; align-items:center; justify-content:center; font-size:22px; color:var(--signal); font-weight:900; }
+      .au-hub{ margin-top:12px; background:#2b2f26; border:1px solid var(--signal); border-radius:14px; padding:15px 18px; text-align:center; } .au-hub .t{ font-size:15px; font-weight:800; color:var(--signal); } .au-hub .d{ font-size:13px; color:var(--ink); margin-top:6px; line-height:1.55; }
+      /* 플랫폼 구조 한 줄 */
+      .au-flow3{ grid-template-columns:1fr auto 1fr auto 1fr; align-items:stretch; }
+      .au-node .ico{ display:flex; justify-content:center; margin-bottom:9px; } .au-node .proc{ font-size:11.5px; color:var(--mute); margin-top:9px; line-height:1.55; } .au-node .pval{ font-size:12px; color:var(--ink); font-weight:700; margin-top:10px; border-top:1px solid var(--line); padding-top:10px; } .au-node.hub .pval{ color:var(--signal); }
+      .au-node .flist{ font-size:11.5px; color:var(--mute); line-height:1.6; margin-top:8px; }
+      /* MOU */
+      .au-mou{ display:flex; align-items:center; gap:18px; background:#F3F7FF; border:1px solid var(--line); border-radius:14px; padding:16px 20px; margin-top:14px; } @media(max-width:600px){ .au-mou{ flex-direction:column; align-items:flex-start; gap:10px; } }
+      .au-mou .logo{ font-size:17px; font-weight:800; color:var(--ink); white-space:nowrap; } .au-mou .logo b{ color:var(--signal); }
+      .au-mou .mt{ font-size:12.5px; color:var(--mute); line-height:1.55; } .au-mou .mt b{ color:var(--ink); }
+      /* Section03 와이어프레임 */
+      .au-wfrow{ display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:stretch; } @media(max-width:720px){ .au-wfrow{ grid-template-columns:1fr; } }
+      .au-wfcard{ background:#F3F7FF; border:1px solid var(--line); border-radius:14px; padding:16px; display:flex; flex-direction:column; } .au-wfcard.pick{ border-color:var(--signal); }
+      .au-wfcard>.h{ font-size:13.5px; font-weight:800; color:var(--ink); margin-bottom:12px; } .au-wfcard.pick>.h{ color:var(--signal); }
+      .au-mini{ display:flex; gap:10px; align-items:center; } @media(max-width:600px){ .au-mini{ flex-direction:column; } .au-mini .arr{ transform:rotate(90deg); } }
+      .au-mini .arr{ color:var(--signal); font-weight:900; flex:0 0 auto; }
+      .wf{ flex:1; background:#171a1e; border:1px solid var(--line); border-radius:9px; overflow:hidden; min-width:0; }
+      .wf .bar{ display:flex; gap:4px; padding:7px 9px; background:#0f1113; border-bottom:1px solid var(--line); align-items:center; } .wf .bar i{ width:6px;height:6px;border-radius:50%;background:#3a3f47; } .wf .bar .nm{ font-size:9px; color:var(--dim); margin-left:5px; }
+      .wf .nav{ display:flex; gap:8px; padding:7px 9px; border-bottom:1px solid var(--line); flex-wrap:wrap; } .wf .nav span{ font-size:9px; color:var(--mute); } .wf .nav span.on{ color:var(--signal); font-weight:800; }
+      .wf .bd{ padding:9px; } .wf .ln{ height:7px; border-radius:4px; background:#2a2f36; margin:6px 0; } .wf .ln.s{ width:62%; } .wf .ln.t{ background:var(--signal); opacity:.5; width:42%; height:9px; }
+      .au-wfcap{ font-size:11.5px; color:var(--mute); margin-top:12px; line-height:1.5; }
+      .au-demo-tabs{ display:inline-flex; gap:4px; background:#171a1e; border:1px solid var(--line); border-radius:10px; padding:4px; margin-bottom:13px; }
+      .au-demo-tabs button{ font:inherit; font-size:12.5px; font-weight:800; color:var(--mute); background:transparent; border:0; border-radius:7px; padding:8px 18px; cursor:pointer; }
+      .au-demo-tabs button.on{ background:var(--signal); color:#191919; }
+      .au-demo-panel{ display:none; } .au-demo-panel.on{ display:block; }
+      /* Section04 */
+      .au-risk{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; } @media(max-width:700px){ .au-risk{ grid-template-columns:1fr; } }
+      .au-rk{ background:#F3F7FF; border:1px solid var(--line); border-radius:14px; padding:16px 17px; } .au-rk .ico{ margin-bottom:9px; } .au-rk .t{ font-size:14px; font-weight:800; color:var(--ink); } .au-rk .d{ font-size:12.5px; color:var(--mute); margin-top:6px; line-height:1.55; }
+      .au-tl{ display:grid; grid-template-columns:repeat(5,1fr); gap:22px; position:relative; margin-top:4px; } @media(max-width:760px){ .au-tl{ grid-template-columns:1fr; gap:26px; } }
+      .au-tlstep{ background:#F3F7FF; border:1px solid var(--line); border-radius:12px; padding:14px 10px; text-align:center; position:relative; } .au-tlstep.hi{ border-color:var(--signal); background:#2b2f26; }
+      .au-tlstep .ico{ display:flex; justify-content:center; margin-bottom:8px; } .au-tlstep .t{ font-size:11.5px; font-weight:700; color:var(--ink); line-height:1.4; } .au-tlstep.hi .t{ color:var(--signal); }
+      .au-tlstep::after{ content:"→"; position:absolute; right:-16px; top:50%; transform:translateY(-50%); color:var(--signal); font-weight:900; } .au-tlstep:last-child::after{ display:none; }
+      @media(max-width:760px){ .au-tlstep::after{ content:"↓"; right:auto; left:50%; top:auto; bottom:-20px; transform:translateX(-50%); } }
+      /* 수평 스텝 플로우 */
+      .au-pline{ display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:22px; position:relative; margin-top:4px; }
+      .au-pstep{ background:#F3F7FF; border:1px solid var(--line); border-radius:11px; padding:13px 10px; text-align:center; font-size:12px; font-weight:700; color:var(--ink); line-height:1.4; position:relative; display:flex; flex-direction:column; justify-content:center; gap:4px; }
+      .au-pstep .sn{ font-size:10px; font-weight:800; color:var(--signal); } .au-pstep.hi{ border-color:var(--signal); background:#2b2f26; color:var(--signal); } .au-pstep.off{ border-style:dashed; color:var(--dim); background:transparent; } .au-pstep.off .sn{ color:var(--dim); }
+      .au-pstep::after{ content:"→"; position:absolute; right:-15px; top:50%; transform:translateY(-50%); color:var(--signal); font-weight:900; font-size:14px; } .au-pstep:last-child::after{ display:none; }
+      @media(max-width:760px){ .au-pline{ grid-auto-flow:row; gap:24px; } .au-pstep::after{ content:"↓"; right:auto; left:50%; top:auto; bottom:-19px; transform:translateX(-50%); } }
+      /* Section05 표 */
+      .au-tbl{ width:100%; border-collapse:separate; border-spacing:0; border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+      .au-tbl th, .au-tbl td{ padding:12px 14px; text-align:left; font-size:13px; border-bottom:1px solid var(--line); vertical-align:top; }
+      .au-tbl thead th{ background:#171a1e; font-size:12px; font-weight:800; color:var(--mute); } .au-tbl thead th.pick{ color:var(--signal); }
+      .au-tbl td.k{ font-weight:700; color:var(--ink); background:#F3F7FF; width:24%; } .au-tbl td{ color:var(--mute); }
+      .au-tbl td.pick{ color:var(--ink); background:rgba(35,85,246,.07); font-weight:600; }
+      .au-tbl tr:last-child th, .au-tbl tr:last-child td{ border-bottom:0; }
+      /* Section06 화면 + 라이트박스 */
+      .au-shots{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:8px; } @media(max-width:600px){ .au-shots{ grid-template-columns:1fr; } }
+      .au-shot{ background:#F3F7FF; border:1px solid var(--line); border-radius:14px; overflow:hidden; cursor:zoom-in; } .au-shot.big{ grid-column:1/-1; }
+      .au-shot img{ width:100%; display:block; }
+      .au-shot .cap{ font-size:12px; color:var(--mute); padding:11px 14px; line-height:1.5; } .au-shot .cap b{ color:var(--ink); }
+      .au-lb{ position:fixed; inset:0; background:rgba(0,0,0,.88); display:none; align-items:center; justify-content:center; z-index:9999; padding:26px; cursor:zoom-out; } .au-lb.on{ display:flex; } .au-lb img{ max-width:95vw; max-height:92vh; border-radius:10px; }
+      /* Section07 */
+      .au-end{ display:grid; grid-template-columns:1fr 1fr; gap:12px; } @media(max-width:600px){ .au-end{ grid-template-columns:1fr; } }
+      .au-ec{ background:#F3F7FF; border:1px solid var(--line); border-radius:14px; padding:16px 18px; } .au-ec .ico{ margin-bottom:9px; } .au-ec .t{ font-size:14px; font-weight:800; color:var(--ink); } .au-ec .d{ font-size:12.5px; color:var(--mute); margin-top:7px; line-height:1.6; }
+      .au-retro-top{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; } @media(max-width:720px){ .au-retro-top{ grid-template-columns:1fr; } }
+      .au-retro-bot{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; } @media(max-width:600px){ .au-retro-bot{ grid-template-columns:1fr; } }
+      .au-rt{ background:#F3F7FF; border:1px solid var(--line); border-radius:12px; padding:15px 16px; } .au-rt.key{ border-color:var(--signal); background:#23271f; }
+      .au-rt .num{ font-size:12px; font-weight:800; color:var(--signal); } .au-rt .tt{ font-size:14px; font-weight:800; color:var(--ink); margin:5px 0 8px; line-height:1.35; }
+      .au-rt .ex{ font-size:11.5px; color:var(--dim); line-height:1.5; } .au-rt .ex b{ color:var(--mute); } .au-rt .ds{ font-size:12.5px; color:var(--mute); line-height:1.6; margin-top:7px; }
+      section#ustom{ padding:0 !important; overflow:hidden; }
+      #ustom .body{ padding:34px 40px 12px !important; }
+      @media(max-width:600px){ #ustom .body{ padding:22px 20px !important; } }
+      </style>
 
-        <div class="sec">
-          <div class="sh"><span class="bar"></span>어떤 문제였나 — 양면의 미충족 수요</div>
-          <p>개인 맞춤형 상품 수요는 커지는데, <b>소비자는 원하는 디자인·제작자를 찾기 어렵고</b> <b>전문 제작자는 인맥 밖에서 일감을 얻을 채널이 부족</b>했습니다. 두 집단을 연결하면 소비자에게는 <b>디자인 선택지</b>를, 전문가에게는 <b>새로운 수익 기회</b>를 만들 수 있다고 봤습니다.</p>
-          <p class="insight" style="margin-bottom:2px"><b>가설을 직접 검증</b></p>
-          <ol class="llist">
-            <li>홍대 현장·온라인 <b>190명 수요조사</b>: 중개 플랫폼 이용 의향 ‘있다’ <strong class="key-phrase">84.2%</strong>, 구매 욕구 ‘있다’ 78%.</li>
-            <li>다만 <b>관심(설문)과 실제 구매는 다르다</b>고 보고, 설문 수치를 전환율로 간주하지 않았습니다. (문항별 응답이며 실제 구매 전환율 아님)</li>
-          </ol>
-        </div>
-
-        <div class="sec">
-          <div class="sh"><span class="bar"></span>핵심 의사결정 — 양면 중 어느 쪽을 먼저 확보할까 (콜드스타트)</div>
-          <p>소비자를 먼저 모아도 <b>전문가 선택지가 부족하면 거래가 일어나지 않는다</b>고 판단해, <strong class="key-phrase">공급(전문가) 우선 확보</strong>를 택했습니다. 디자이너 단체(MAMA INK, 소속 68명)와 초기 입점 MOU를 체결해 선택지를 먼저 쌓았습니다. <span class="note" style="display:inline">(68명 규모 단체와의 MOU이며, 68명이 실제 입점한 것은 아닙니다.)</span></p>
-          <p class="insight" style="margin-bottom:2px"><b>참여·거래 퍼널 설계</b></p>
-          <ol class="llist">
-            <li>소비자: 전문가 탐색 → 작업물 비교 → 채팅·의뢰, 전문가: 포트폴리오 등록 → 문의 → 의뢰 수락. <b>역할이 고정되지 않는</b> 양면 흐름으로 UI를 구성.</li>
-            <li>양면 플랫폼은 한쪽(공급)의 밀도가 반대쪽(수요)의 전환을 좌우한다 — <b>어느 쪽 병목을 먼저 풀지</b>가 초기 성장의 핵심이었습니다.</li>
-          </ol>
-        </div>
-
-        <div class="sec">
-          <div class="sh"><span class="bar"></span>신뢰 설계 — 편의성만큼 거래 안전성</div>
-          <p>개인 소장품을 제작·교환하는 특성상 <b>상품 훼손·거래 분쟁·장외 거래</b> 위험이 있었습니다. 이에 <b>단계별 상태 기록(발송 전 촬영 → 수령 후 기록 → 제작 완료 사진 → 플랫폼 검수)</b>과 <strong class="key-phrase">플랫폼 내 안전결제</strong>를 정책으로 설계해, 분쟁 시 판단 근거와 거래 보호 범위를 확보하고자 했습니다.</p>
-          <p class="vnote">사업계획서에 포함된 거래 정책 기획안으로, 정식 출시·운영 이전 단계입니다. 금융 인증·보안 시스템을 실제 구현한 경험은 아닙니다.</p>
-        </div>
-
-        <div class="sec">
-          <div class="sh"><span class="bar"></span>수익 모델 — 유행보다 구매 특성</div>
-          <p>구매 빈도가 높지 않은 서비스라, <b>구독료로 전문가에게 고정비를 지우면 참여 장벽</b>이 된다고 봤습니다. 대신 <strong class="key-phrase">거래가 발생할 때만 수수료</strong>를 받는 구조를 택해 초기 공급자의 진입 부담을 낮췄습니다. (초기 무료 중개 → 공급·수요 확보 → 거래 활성화 → 거래당 수수료 도입의 단계적 수익화. 실제 수수료 운영까지 진행하진 않았습니다.)</p>
-        </div>
-
-        <div class="sec">
-          <div class="sh"><span class="bar"></span>실제 수행 범위 — 기획부터 UI까지</div>
-          <p>시장조사 → 서비스·정책 기획 → 공급자 확보 → SNS 중개 거래 1건(실수익 4만원) → 웹 UI/UX 구축까지 진행했고, <b>정식 출시 전 단계</b>에서 마무리했습니다.</p>
-          <div class="viz">
-            <div class="twophone">
-              <figure class="pcol">
-                <div class="phone-mock"><img src="../assets/images/austem/ui.png" alt="어스텀 홈 화면 — 서비스 탐색·전문가 발견"></div>
-                <figcaption><span class="flab good">홈</span> 서비스 탐색·전문가 발견</figcaption>
-              </figure>
-              <figure class="pcol">
-                <div class="phone-mock"><img src="../assets/images/austem/screen_list.png" alt="작업물 탐색 화면 — 전문가 작업물 비교"></div>
-                <figcaption><span class="flab good">탐색</span> 전문가 작업물 비교</figcaption>
-              </figure>
-              <figure class="pcol">
-                <div class="phone-mock"><img src="../assets/images/austem/screen_detail.png" alt="상품 상세·의뢰 화면"></div>
-                <figcaption><span class="flab good">상세·의뢰</span> 시안·의뢰 정보 확인</figcaption>
-              </figure>
-            </div>
-            <p class="note">직접 제작한 UI 시안 · 화면 속 상품·가격·후기는 디자인 예시이며 실제 운영 실적이 아닙니다.</p>
+      <div class="au-intro">
+        <div class="au-intro-l">
+          <div class="au-ieyebrow"><b>CASE 06</b> · 어스텀(USTOM)</div>
+          <h2 class="au-ititle">소비자와 전문가를 연결하는<br>커스터마이징 플랫폼을 기획했습니다</h2>
+          <p class="au-ilead">개인화 패션 수요와 프리랜서의 일감 확보 문제에 주목해, 소비자와 전문 제작자를 연결하는 중개 플랫폼을 기획했습니다.</p>
+          <div class="au-imeta"><span>2022.05–2023.04</span><span>4인 · 본인 <b>40%</b></span><span>사업·서비스 기획</span><span>정식 출시 전 UI/UX 구축</span></div>
+          <div class="au-ikpi">
+            <div class="it"><div class="n">190명</div><div class="l">소비자 수요조사</div></div>
+            <div class="it"><div class="n">1,000만원</div><div class="l">창업지원금 확보</div></div>
+            <div class="it"><div class="n">1건</div><div class="l">출시 전 SNS 중개 거래</div></div>
           </div>
         </div>
+        <div class="au-intro-r">
+          <div class="au-browser"><div class="au-bbar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="url">ustom.co.kr</span></div><img src="../assets/images/austem/ui.png" alt="어스텀(USTOM) 홈 화면"></div>
+        </div>
+      </div>
 
-        <div class="sec">
-          <div class="sh"><span class="bar"></span>무엇을 배웠나</div>
-          <ol class="llist">
-            <li><b>관심 ≠ 구매</b> — 긍정 설문만으로 사업성을 판단하지 않고 실제 거래 행동까지 검증해야 한다.</li>
-            <li><b>고객 역할은 고정되지 않는다</b> — 소비자/전문가 전환 상황을 고려해야 더 나은 경험을 설계할 수 있다.</li>
-            <li><b>법률·정책은 기획의 시작</b> — 상표권 등 운영 조건을 초기에 검토하지 않으면 좋은 아이디어도 서비스가 되지 못한다.</li>
-            <li><b>좋은 기획은 실행 가능한 기획</b> — 주어진 인력·비용 안에서 무엇을 먼저 만들고 검증할지 결정하는 것이 중요하다.</li>
-          </ol>
-          <p class="vnote">상표권 리스크와 외주 의존 한계로 정식 출시 전 사업을 종료했습니다. “수요 확인 → 법률·정책 검토 → 기술·비용 검토 → 최소 기능 구현 → 실제 행동 검증” 순서의 중요성을 체득한 경험입니다.</p>
+      <div class="body">
+
+        <!-- SECTION 01 -->
+        <div class="au-sec">
+          <div class="au-eyebrow">SECTION 01</div>
+          <h3 class="au-stitle">개인화 소비의 성장과 전문가의 일감 확보 문제에 주목했습니다</h3>
+          <div class="au-mkt">
+            <div class="au-mc">
+              <div class="mh">소비자 시장</div>
+              <div class="au-mfig"><span class="big">6.4배</span><span class="cap">커스텀 프린팅 기업<br>마플 매출 변화</span></div>
+              <div class="au-mbar">
+                <div class="row"><span class="yr">2016</span><div class="bar dim" style="width:16%">12억</div></div>
+                <div class="row"><span class="yr">당시</span><div class="bar" style="width:100%">77억</div></div>
+              </div>
+              <div class="au-mkey">개인 맞춤형 상품 수요 확대 가능성</div>
+              <div class="au-mfoot">
+                <p class="au-fn">보조 — 삼성 비스포크 출시 약 1년 6개월 만에 100만 대(패션 시장 직접 성장 지표 아님).</p>
+                <p class="au-src">출처 — 2022 사업계획서 수록(마플 2016년 12억→지난해 77억, 삼성 비스포크 판매량 인용)</p>
+              </div>
+            </div>
+            <div class="au-mc">
+              <div class="mh">전문가 시장</div>
+              <div class="au-donuts">
+                <div class="au-donut"><div class="ring" style="--p:52"><span class="pct">52%</span></div><div class="dl">생활고로 N잡 병행</div></div>
+                <div class="au-donut"><div class="ring" style="--p:52.3"><span class="pct">52.3%</span></div><div class="dl">인맥 기반 일감 확보</div></div>
+              </div>
+              <div class="au-mkey">새로운 일감 확보 채널의 필요성</div>
+              <div class="au-mfoot">
+                <p class="au-fn"><b>프리랜서 전반</b> 조사로, 커스터마이징 전문가만을 조사한 수치는 아님.</p>
+                <p class="au-src">출처 — 경기콘텐츠진흥원 프리랜서 조사자료(2022 사업계획서 인용)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="au-q1"><div class="qt">“실제 커스터마이징 중개 수요가 있을까?”</div><div class="dn">↓</div></div>
+
+          <div class="au-sub au-subg">직접 소비자 수요조사 — 190명</div>
+          <div class="au-svy">
+            <div class="au-svy-l">
+              <div class="big">190명</div>
+              <div class="sm">현장 100명 · 온라인 90명<br>2022.06.26 홍대 경의선숲길</div>
+              <img src="../assets/images/austem/survey.png" alt="2022년 6월 홍대 현장 설문조사 사진">
+            </div>
+            <div class="au-svy-r">
+              <div class="au-bar"><div class="bl"><span>제품 구매 욕구 ‘있다’</span><b>78%</b></div><div class="track"><div class="fill" style="width:78%"></div></div><div class="ik">→ 구매 관심 확인</div></div>
+              <div class="au-bar neg"><div class="bl"><span>구매로 이어지지 않음</span><b>70.3%</b></div><div class="track"><div class="fill" style="width:70.3%"></div></div><div class="ik">→ 구매 과정의 문제 가능성</div></div>
+              <div class="au-bar"><div class="bl"><span>중개 플랫폼 이용 의향 ‘있다’</span><b>84.2%</b></div><div class="track"><div class="fill" style="width:84.2%"></div></div><div class="ik">→ 중개 서비스 수요 가설</div></div>
+              <p class="au-fn" style="margin-top:2px;">문항별 설문 응답 결과이며 실제 구매 전환율은 아님.</p>
+            </div>
+          </div>
+
+          <div class="au-sub au-subg">최종 문제 정의</div>
+          <div class="au-pcmp">
+            <div class="au-pc"><div class="h">소비자</div><ul><li>원하는 디자인 탐색의 어려움</li><li>전문 제작자 탐색의 어려움</li></ul></div>
+            <div class="au-pc"><div class="h">전문가</div><ul><li>인맥 중심의 일감 확보</li><li>신규 고객 확보 채널 부족 가능성</li></ul></div>
+          </div>
+          <div style="text-align:center;color:var(--signal);font-size:19px;font-weight:900;margin:8px 0 0;">↓</div>
+          <div class="au-hub"><div class="t">USTOM</div><div class="d">소비자에게는 <b>디자인 선택지</b>를, 전문가에게는 <b>새로운 수익 기회</b>를.</div></div>
+        </div>
+
+                <!-- SECTION 02 -->
+        <div class="au-sec">
+          <div class="au-eyebrow">SECTION 02</div>
+          <h3 class="au-stitle">소비자보다 전문가 확보를 우선했습니다</h3>
+          <div class="au-flow3">
+            <div class="au-node"><div class="ico"><svg class="au-ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-4 3.1-6 7-6s7 2 7 6"/></svg></div><div class="nt">소비자</div><div class="proc">전문가 탐색 → 작업물 비교 → 채팅·제작 의뢰</div><div class="pval">원하는 디자인과 전문가를 직접 선택</div></div>
+            <div class="au-conn">↔</div>
+            <div class="au-node hub"><div class="ico"><svg class="au-ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div><div class="nt">USTOM</div><div class="flist">포트폴리오 탐색 · 채팅·의뢰 · 거래 중개</div></div>
+            <div class="au-conn">↔</div>
+            <div class="au-node"><div class="ico"><svg class="au-ic" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18c1 0 1.5-.8 1.5-1.6 0-1.2-1-1.6-1-2.6 0-.8.7-1.3 1.6-1.3H16a5 5 0 005-5c0-4-4-7.5-9-7.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16" cy="11" r="1"/></svg></div><div class="nt">전문 제작자</div><div class="proc">포트폴리오 등록 → 고객 문의 → 제작 의뢰 수락</div><div class="pval">새로운 고객 확보·추가 수익 창출</div></div>
+          </div>
+          <div class="au-sub au-subg">초기 운영 전략 — 소비자와 전문가 중 누구를 먼저 확보할까?</div>
+          <div class="au-rev">
+            <div class="au-rc"><div class="h">소비자 확보 우선</div><ul><li>소비자 유입</li><li>전문가 선택지 부족</li><li>원하는 디자인을 찾지 못할 가능성</li><li>고객 이탈 우려</li></ul></div>
+            <div class="au-rc pick"><div class="h">전문가 확보 우선 · 선택</div><ul><li>다양한 전문가 확보</li><li>포트폴리오·디자인 선택지 확대</li><li>소비자 유입</li><li>거래 활성화 기대</li></ul></div>
+          </div>
+          <p class="note">실제 검증된 이탈률이 아니라 당시 운영 가설입니다.</p>
+          <div class="au-mou"><div class="logo"><b>MAMA INK</b> × USTOM</div><div class="mt">소속 아티스트 <b>68명 규모의 디자이너 단체</b>와 초기 공급자 확보를 위한 MOU 체결. 68명이 실제 플랫폼에 입점한 것은 아닙니다.</div></div>
+          <div class="c6-hyp" style="margin-top:12px;">소비자를 먼저 유입시키더라도 <b>전문가 선택지가 부족하면 거래가 이루어지기 어렵다</b>고 판단했습니다.</div>
+        </div>
+
+        <!-- SECTION 03 -->
+        <div class="au-sec">
+          <div class="au-eyebrow">SECTION 03</div>
+          <h3 class="au-stitle">거래의 편의성만큼 안전성도 중요했습니다</h3>
+          <div class="au-sub">거래 과정에서 발생할 수 있는 문제</div>
+          <div class="au-risk">
+            <div class="au-rk"><div class="ico"><svg class="au-ic" viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 9v4.5"/><path d="M12 16.6v.1"/></svg></div><div class="t">상품 훼손</div><div class="d">개인 소장 상품을 전달하는 과정에서 훼손 여부를 확인하기 어려움</div></div>
+            <div class="au-rk"><div class="ico"><svg class="au-ic" viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.5 7.2L4 20l1-4.5A8 8 0 1121 12z"/></svg></div><div class="t">거래 분쟁</div><div class="d">제작 전후 상품 상태에 대한 소비자·전문가의 의견 차이 발생 가능</div></div>
+            <div class="au-rk"><div class="ico"><svg class="au-ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div><div class="t">거래 안전성</div><div class="d">개인 간 직접 결제에서 사기·플랫폼 외 거래 위험 발생 가능</div></div>
+          </div>
+          <div class="au-sub au-subg">상품 상태 기록 및 검수 정책</div>
+          <div class="au-tl">
+            <div class="au-tlstep hi"><div class="ico"><svg class="au-ic" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.2"/><path d="M8 7l1.5-2.5h5L16 7"/></svg></div><div class="t">발송 전 촬영</div></div>
+            <div class="au-tlstep"><div class="ico"><svg class="au-ic" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg></div><div class="t">수령 후 상태 기록</div></div>
+            <div class="au-tlstep hi"><div class="ico"><svg class="au-ic" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 7.5L20 18M8 16.5L20 6"/></svg></div><div class="t">제작 완료 사진 등록</div></div>
+            <div class="au-tlstep hi"><div class="ico"><svg class="au-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></div><div class="t">플랫폼 최종 검수</div></div>
+            <div class="au-tlstep"><div class="ico"><svg class="au-ic" viewBox="0 0 24 24"><rect x="2" y="6" width="12" height="9" rx="1"/><path d="M14 9h4l3 3v3h-7z"/><circle cx="7" cy="17" r="1.6"/><circle cx="17.5" cy="17" r="1.6"/></svg></div><div class="t">소비자 배송</div></div>
+          </div>
+          <div class="c6-hyp" style="margin-top:16px;">거래 단계별로 <b>상품 상태를 기록</b>해, 분쟁 발생 시 판단할 수 있는 근거를 마련하고자 했습니다.</div>
+          <div class="au-sub au-subg">안전결제 정책</div>
+          <div class="au-rev">
+            <div class="au-rc"><div class="h">플랫폼 외 직접 거래</div><ul><li>플랫폼의 거래 보호 범위에서 제외</li><li>거래 분쟁 대응에 어려움</li></ul></div>
+            <div class="au-rc pick"><div class="h">플랫폼 내 안전결제 · 선택</div><ul><li>거래 내역 확인</li><li>상품 검수·분쟁 대응 정책 적용</li><li>플랫폼을 통한 안전한 거래 유도</li></ul></div>
+          </div>
+          <details style="margin-top:12px;background:#F3F7FF;border:1px solid var(--line);border-radius:12px;padding:0 16px;">
+            <summary style="cursor:pointer;font-size:12.5px;font-weight:700;color:var(--mute);padding:13px 0;">우회결제 방지 안내 (기획안) 펼치기</summary>
+            <p style="font-size:12.5px;color:var(--mute);line-height:1.65;padding:0 0 15px;margin:0;">채팅에서 계좌번호·연락처 등 플랫폼 외 결제를 유도하는 문구가 감지되면 안전결제를 안내하는 방식을 기획안으로 제안했습니다. 실제 탐지 기능을 구현하지는 않았습니다.</p>
+          </details>
+          <div class="c6-hyp" style="margin-top:14px;">소비자와 전문가가 편리하게 소통하되, <b>거래에 대한 신뢰</b>를 확보할 수 있도록 서비스 정책을 함께 설계했습니다.</div>
+          <p class="vnote">당시 사업계획서에 포함된 거래 정책 기획안으로, 정식 출시·운영 이전 단계입니다. 금융 인증 기술이나 정보보안 시스템을 실제 구현한 경험은 아닙니다.</p>
+        </div>
+
+        <!-- SECTION 04 -->
+        <div class="au-sec">
+          <div class="au-eyebrow">SECTION 04</div>
+          <h3 class="au-stitle">구독경제의 유행보다 서비스의 구매 특성을 고려했습니다</h3>
+          <div class="au-q1" style="margin-top:0;"><div class="qt">“전문가에게 매월 비용을 받을까, 거래가 발생할 때 받을까?”</div></div>
+          <table class="au-tbl" style="margin-top:14px;">
+            <thead><tr><th>비교 항목</th><th>구독료</th><th class="pick">거래당 수수료 · 선택</th></tr></thead>
+            <tbody>
+              <tr><td class="k">비용 발생 시점</td><td>매월 고정 비용</td><td class="pick">거래가 발생할 때만</td></tr>
+              <tr><td class="k">전문가의 초기 부담</td><td>거래 없이도 비용 발생</td><td class="pick">미거래 시 수수료 없음</td></tr>
+              <tr><td class="k">낮은 구매 빈도와의 적합성</td><td>부담 가능성</td><td class="pick">거래 실적에 연동</td></tr>
+              <tr><td class="k">초기 공급자 확보</td><td>참여 장벽 우려</td><td class="pick">초기 비용 부담 완화 기대</td></tr>
+            </tbody>
+          </table>
+          <p class="note">객관적으로 검증된 평가가 아니라, 당시 서비스 특성을 고려한 기획자의 판단입니다.</p>
+          <div class="au-sub au-subg">단계별 수익화 전략</div>
+          <div class="au-pline">
+            <div class="au-pstep"><span class="sn">01</span>초기 무료 중개</div>
+            <div class="au-pstep"><span class="sn">02</span>전문가·소비자 확보</div>
+            <div class="au-pstep"><span class="sn">03</span>거래 활성화</div>
+            <div class="au-pstep hi"><span class="sn">04</span>거래당 수수료 도입</div>
+          </div>
+          <div class="c6-hyp" style="margin-top:16px;">거래 빈도가 높지 않은 서비스에서 전문가에게 고정비를 부담시키기보다, <b>실제 거래가 발생할 때 수수료</b>를 받는 구조를 선택했습니다.</div>
+          <p class="note">실제 수수료 운영까지 진행하지는 않았습니다.</p>
+        </div>
+
+        <!-- SECTION 05 -->
+        <div class="au-sec">
+          <div class="au-eyebrow">SECTION 05</div>
+          <h3 class="au-stitle">시장조사부터 실제 거래와 서비스 UI/UX 구축까지 진행했습니다</h3>
+          <div class="au-kpi">
+            <div class="au-k"><div class="n">1,000만원</div><div class="l">정부 창업지원금 확보</div></div>
+            <div class="au-k"><div class="n">1건</div><div class="l">출시 전 SNS 중개 거래 성사<br>(실수익 4만원)</div></div>
+            <div class="au-k"><div class="n">MOU 체결</div><div class="l">초기 전문가 확보 파트너십</div></div>
+          </div>
+          <div class="au-sub au-subg">실제 수행 범위</div>
+          <div class="au-pline">
+            <div class="au-pstep">시장조사</div>
+            <div class="au-pstep">서비스·정책 기획</div>
+            <div class="au-pstep">전문가 확보 활동</div>
+            <div class="au-pstep">SNS 중개 거래</div>
+            <div class="au-pstep">웹 UI/UX 구축</div>
+            <div class="au-pstep off">정식 출시 미진행</div>
+          </div>
+          <div class="au-sub au-subg">실제 제작 화면</div>
+          <div class="au-shots">
+            <div class="au-shot big"><img src="../assets/images/austem/ui.png" alt="어스텀 홈 화면"><div class="cap"><b>홈 화면</b> — 서비스 탐색 및 전문가 발견</div></div>
+            <div class="au-shot"><img src="../assets/images/austem/screen_list.png" alt="신발 커스텀 탐색 화면"><div class="cap"><b>작업물 탐색</b> — 전문가 작업물 비교·탐색</div></div>
+            <div class="au-shot"><img src="../assets/images/austem/screen_detail.png" alt="상품 상세·의뢰 화면"><div class="cap"><b>상품 상세·의뢰</b> — 디자인 시안과 의뢰 정보 확인</div></div>
+          </div>
+          <p class="au-imgcap">당시 제작한 UI 시안으로, 화면 속 상품·가격·후기는 디자인 예시이며 실제 운영 실적이 아닙니다. 이미지를 클릭하면 크게 볼 수 있습니다.</p>
+        </div>
+
+        <!-- SECTION 06 -->
+        <div class="au-sec">
+          <div class="au-eyebrow">SECTION 06</div>
+          <h3 class="au-stitle">좋은 아이디어만으로는 서비스를 출시할 수 없다는 것을 배웠습니다</h3>
+          <div class="au-sub">사업 종료 사유</div>
+          <div class="au-end">
+            <div class="au-ec"><div class="ico"><svg class="au-ic" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/></svg></div><div class="t">법률적 리스크</div><div class="d">브랜드 상품의 커스터마이징 과정에서 발생할 수 있는 상표권 문제를 사업 초기에 충분히 검토하지 못했습니다.</div></div>
+            <div class="au-ec"><div class="ico"><svg class="au-ic" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 7.5L20 18M8 16.5L20 6"/></svg></div><div class="t">기술적 실행 가능성</div><div class="d">팀의 개발·디자인 경험만으로 구현하기 어려운 기능이 있었고, 외주 개발 의존도가 높았습니다.</div></div>
+          </div>
+          <div class="c6-hyp" style="margin-top:12px;">고객 수요를 확인하는 것만큼 <b>실제로 운영할 수 있는 조건을 검토</b>하는 것이 중요했습니다.</div>
+          <div class="au-sub au-subg">창업을 통해 배운 다섯 가지 — 경험 → 깨달은 점</div>
+          <div class="au-retro-top">
+            <div class="au-rt"><div class="num">01 고객 수요 검증</div><div class="tt">관심과 실제 구매는 다르다</div><div class="ex"><b>경험</b> · 190명 수요조사와 84.2% 이용 의향 확인</div><div class="ds">긍정적인 설문 결과만으로 사업성을 판단하지 않고, 실제 거래 행동까지 검증해야 한다는 점을 배웠습니다.</div></div>
+            <div class="au-rt"><div class="num">02 고객 경험 설계</div><div class="tt">고객의 역할은 고정되어 있지 않다</div><div class="ex"><b>경험</b> · 소비자·전문가 역할 전환 UI/UX 기획</div><div class="ds">고객을 하나의 유형으로 정의하기보다 다양한 이용 목적·상황을 고려해야 더 편리한 서비스를 만들 수 있다고 느꼈습니다.</div></div>
+            <div class="au-rt"><div class="num">03 사업 모델 설계</div><div class="tt">유행보다 서비스 특성이 중요하다</div><div class="ex"><b>경험</b> · 구독료와 거래당 수수료 비교</div><div class="ds">주목받는 모델을 그대로 적용하기보다, 고객의 이용 빈도와 공급자의 비용 부담을 고려해야 한다는 점을 배웠습니다.</div></div>
+          </div>
+          <div class="au-retro-bot">
+            <div class="au-rt key"><div class="num">04 법률 및 서비스 정책</div><div class="tt">법률과 정책은 기획의 시작이다</div><div class="ex"><b>경험</b> · 상표권 문제로 인한 사업화 어려움</div><div class="ds">고객이 원하는 기능이라도 관련 법률·운영 정책을 초기 단계부터 검토하지 않으면 실제 서비스로 이어지기 어렵다는 점을 배웠습니다.</div></div>
+            <div class="au-rt key"><div class="num">05 기술 및 실행 가능성</div><div class="tt">좋은 기획은 실행할 수 있는 기획이다</div><div class="ex"><b>경험</b> · 개발 경험 부족과 외주 의존</div><div class="ds">기능을 많이 기획하는 것보다, 주어진 인력·비용 안에서 무엇을 먼저 만들고 검증할지 결정하는 것이 중요하다는 점을 배웠습니다.</div></div>
+          </div>
+          <div class="au-sub au-subg">지금 다시 서비스를 기획한다면?</div>
+          <div class="au-pline">
+            <div class="au-pstep">시장 수요 확인</div>
+            <div class="au-pstep">법률·정책 검토</div>
+            <div class="au-pstep">기술·비용 검토</div>
+            <div class="au-pstep">최소 기능 구현</div>
+            <div class="au-pstep hi">실제 고객 행동 검증</div>
+          </div>
+          <div class="c6-hyp" style="margin-top:16px;">고객이 원하는 서비스를 만드는 것에서 나아가, <b>실제로 안전하게 운영하고 지속적으로 개선할 수 있는 서비스</b>를 기획하겠습니다.</div>
         </div>
 
       </div>
+      <script>
+      (function(){
+        var sec=document.getElementById('ustom'); if(!sec) return;
+        sec.querySelectorAll('.au-demo-tabs button').forEach(function(b){
+          b.addEventListener('click',function(){
+            var wrap=b.closest('.au-demo'); var m=b.getAttribute('data-m');
+            wrap.querySelectorAll('.au-demo-tabs button').forEach(function(x){x.classList.toggle('on',x===b);});
+            wrap.querySelectorAll('.au-demo-panel').forEach(function(p){p.classList.toggle('on',p.getAttribute('data-m')===m);});
+          });
+        });
+        var lb=document.createElement('div'); lb.className='au-lb'; var im=document.createElement('img'); lb.appendChild(im); document.body.appendChild(lb);
+        sec.querySelectorAll('.au-shot').forEach(function(s){ s.addEventListener('click',function(){ var i=s.querySelector('img'); im.src=i.src; im.alt=i.alt; lb.classList.add('on'); }); });
+        lb.addEventListener('click',function(){ lb.classList.remove('on'); });
+      })();
+      </script>
     </section>
 
     </main>

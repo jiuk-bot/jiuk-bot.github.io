@@ -1,224 +1,226 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>윤지욱 · 게임 UA·퍼포먼스 마케팅 포트폴리오 (버즈빌 지원)</title>
-<meta name="description" content="버즈빌 [Game UA] Product Specialist 지원 — 윤지욱. 4개 매체 캠페인을 직접 세팅·QA·모니터링하며 ROAS·코호트·잔존을 분석하고, 유입 이후 전환 병목을 찾아 개선한 퍼포먼스 마케터입니다.">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.css">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>윤지욱 · 버즈빌 [Game UA] Product Specialist 지원</title>
+<meta name="description" content="4개 매체 캠페인을 직접 세팅·QA·모니터링하며 ROAS·코호트·잔존을 분석하고, 유입 이후 전환 병목을 찾아 개선한 퍼포먼스 마케터 윤지욱. 버즈빌 [Game UA] Product Specialist 지원 포트폴리오." />
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <style>
-  :root{
-    --blue:#2355F6; --blue-dk:#173FC2; --ink:#14171C; --mute:#5B6670;
-    --line:#E7EBF0; --soft:#F6F8FB; --teal:#0E9AA7; --good:#15935F; --warn:#B5781A;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html,body{background:#fff;color:var(--ink);font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo',sans-serif;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+:root{
+  --blue:#2355F6; --blue-2:#4F7BFF; --blue-ink:#fff;
+  --blue-soft:#EAF0FE; --blue-soft2:#F3F7FF;
+  --ink:#17181C; --ink-2:#44474D; --ink-3:#7E828A; --ink-4:#B2B6BD;
+  --line:#ECEDF0; --bg:#F6F7F9; --panel:#fff;
+  --grad:linear-gradient(135deg,#4F7BFF 0%,#2355F6 55%,#173FC2 100%);
+  --radius:20px;
+  --shadow:0 1px 2px rgba(16,24,40,.04),0 12px 30px -16px rgba(20,24,40,.14);
+  --font:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--ink);line-height:1.55;background:var(--bg);-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 
-  /* nav */
-  nav.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.88);-webkit-backdrop-filter:saturate(1.3) blur(12px);backdrop-filter:saturate(1.3) blur(12px);border-bottom:1px solid var(--line)}
-  nav.top .in{max-width:1040px;margin:0 auto;padding:13px 28px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-  nav.top .logo{font-weight:800;font-size:17px;letter-spacing:-.02em}
-  nav.top .logo b{color:var(--blue)}
-  nav.top .lk{display:flex;gap:2px;align-items:center;font-size:14.5px;flex-wrap:wrap;justify-content:flex-end}
-  nav.top .lk a{color:var(--mute);font-weight:600;padding:8px 12px;border-radius:10px}
-  nav.top .lk a.on{color:#fff;background:var(--blue);font-weight:800}
-  @media(max-width:720px){ nav.top .lk a.hideM{display:none} }
+/* ===== 인트로(브랜드 리빌) ===== */
+.splash{position:fixed;inset:0;z-index:9999;background:var(--grad);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#fff;transition:opacity .5s ease,visibility .5s}
+.splash.gone{opacity:0;visibility:hidden}
+.splash .logo{font-size:30px;font-weight:900;letter-spacing:-.03em;display:flex;align-items:center;gap:10px;transform:scale(.85);opacity:0;animation:pop .7s cubic-bezier(.2,.9,.3,1.3) .1s forwards}
+.splash .logo .dot{width:13px;height:13px;border-radius:99px;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.3)}
+.splash .tl{font-size:13.5px;font-weight:600;opacity:0;animation:fadeup .6s ease .5s forwards}
+.splash .bar{width:46px;height:4px;border-radius:9px;background:rgba(255,255,255,.4);overflow:hidden;opacity:0;animation:fadeup .5s ease .65s forwards}
+.splash .bar i{display:block;height:100%;width:0;background:#fff;border-radius:9px;animation:load 1.2s ease .65s forwards}
+@keyframes pop{to{transform:scale(1);opacity:1}}
+@keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes load{to{width:100%}}
 
-  /* hero */
-  .hero{position:relative;background:linear-gradient(180deg,#F5F8FD 0%,#fff 58%);border-bottom:1px solid var(--line);overflow:hidden}
-  .hero .wrap{padding:66px 28px 56px;position:relative;z-index:1}
-  .eyebrow{font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--blue)}
-  .hero h1{font-size:40px;font-weight:800;letter-spacing:-.04em;line-height:1.2;margin:14px 0 0}
-  .hero h1 .hl{color:var(--blue)}
-  .hero .sub{font-size:16.5px;color:var(--mute);margin-top:16px;max-width:62ch}
-  .hero .sub b{color:var(--ink);font-weight:700}
-  .caps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:26px 0 22px}
-  .cap{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 15px}
-  .cap .ck{font-size:11px;font-weight:800;letter-spacing:.02em;color:var(--blue);background:rgba(35,85,246,.08);border:1px solid rgba(35,85,246,.16);padding:3px 9px;border-radius:999px;display:inline-block}
-  .cap .cv{font-size:14px;font-weight:700;color:var(--ink);margin-top:9px;line-height:1.45}
-  .cap .cv b{color:var(--blue-dk)}
-  .btns{display:flex;flex-wrap:wrap;gap:11px;margin-top:4px}
-  .btn{display:inline-flex;align-items:center;gap:7px;font-size:14.5px;font-weight:700;padding:13px 20px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);transition:.18s}
-  .btn:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px)}
-  .btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
-  .btn.pri:hover{background:var(--blue-dk);border-color:var(--blue-dk);color:#fff}
+/* ===== 히어로 ===== */
+.hero{position:relative;overflow:hidden;padding:76px 0 60px;text-align:center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 50% at 50% -8%,rgba(35,85,246,.13),transparent 62%),radial-gradient(40% 40% at 88% 18%,rgba(79,123,255,.12),transparent 60%)}
+.eyebrow{display:inline-block;background:var(--blue-soft);color:var(--blue);font-size:13px;font-weight:800;padding:8px 16px;border-radius:99px}
+.hero h1{margin-top:20px;font-size:clamp(30px,5.2vw,54px);line-height:1.14;font-weight:900;letter-spacing:-.045em}
+.hero h1 .em{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero .sub{margin:20px auto 0;max-width:660px;font-size:clamp(14px,1.8vw,16.5px);color:var(--ink-2);font-weight:500;line-height:1.75}
+.hero .sub b{color:var(--ink);font-weight:800}
+.hero .btns{margin-top:30px;display:flex;gap:11px;justify-content:center;flex-wrap:wrap}
+.btn{padding:13px 24px;border-radius:99px;font-weight:800;font-size:15px;transition:.16s;border:1px solid var(--line);background:#fff;color:var(--ink-2)}
+.btn:hover{transform:translateY(-2px);border-color:var(--blue);color:var(--blue)}
+.btn.primary{background:var(--grad);color:#fff;border:none;box-shadow:0 16px 30px -12px rgba(35,85,246,.6)}
+.btn.primary:hover{color:#fff;filter:brightness(1.05)}
+.hero .chips{margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 16px;box-shadow:var(--shadow);transition:.18s}
+.chip:hover{transform:translateY(-3px);box-shadow:0 20px 40px -20px rgba(35,85,246,.3)}
+.chip b{display:block;font-size:24px;font-weight:900;letter-spacing:-.03em;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.chip span{font-size:12px;color:var(--ink-3);font-weight:700;display:block;margin-top:4px}
 
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
-  .stat{border:1px solid var(--line);border-radius:16px;background:#fff;padding:18px 18px;box-shadow:0 1px 2px rgba(20,30,50,.03)}
-  .stat .cat{font-size:11.5px;font-weight:700;color:var(--mute)}
-  .stat .big{font-size:27px;font-weight:800;letter-spacing:-.02em;margin-top:4px;background:linear-gradient(120deg,var(--blue),var(--teal));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-  .stat .desc{font-size:12px;color:var(--mute);margin-top:6px;line-height:1.5}
+/* ===== 섹션 ===== */
+section{padding:46px 0}
+.sec-head{text-align:center;margin-bottom:30px}
+.sec-head .k{font-size:13px;font-weight:800;color:var(--blue);letter-spacing:.02em}
+.sec-head h2{font-size:clamp(22px,3vw,30px);font-weight:900;letter-spacing:-.035em;margin-top:6px}
+.sec-head p{margin-top:9px;color:var(--ink-3);font-size:14px;font-weight:500}
 
-  /* explore */
-  section.exp{padding:56px 0 70px}
-  .ex-h{font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--blue)}
-  section.exp h2{font-size:24px;font-weight:800;letter-spacing:-.02em;margin:8px 0 22px}
-  .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .card{border:1px solid var(--line);border-radius:18px;background:#fff;padding:22px 22px;transition:.22s;display:block}
-  .card:hover{border-color:var(--blue);transform:translateY(-4px);box-shadow:0 26px 60px -40px rgba(35,85,246,.45)}
-  .card .ico{width:42px;height:42px;border-radius:12px;background:rgba(35,85,246,.08);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
-  .card h3{font-size:17px;font-weight:800;letter-spacing:-.01em}
-  .card p{font-size:13.5px;color:var(--mute);margin-top:7px;line-height:1.6}
-  .card p b{color:var(--ink)}
-  .card .go{display:inline-block;margin-top:13px;font-size:13px;font-weight:700;color:var(--blue)}
-  .card.feat{grid-column:1 / -1;background:linear-gradient(110deg,#F4F8FF,#fff 60%);border-color:rgba(35,85,246,.28)}
+.promo{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 20px;box-shadow:var(--shadow);transition:.18s}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 22px 44px -22px rgba(35,85,246,.26)}
+.pcard .k{font-size:12px;font-weight:700;color:var(--ink-3)}
+.pcard .big{font-size:30px;font-weight:900;letter-spacing:-.03em;margin:9px 0 5px;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.pcard .d{font-size:12.5px;color:var(--ink-3);font-weight:500;line-height:1.5}
 
-  footer{border-top:1px solid var(--line);padding:24px 0}
-  footer .in{max-width:1040px;margin:0 auto;padding:0 28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--mute)}
-  footer a{color:var(--blue);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 21px;box-shadow:var(--shadow);transition:.18s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-5px);box-shadow:0 28px 56px -28px rgba(35,85,246,.26);border-color:#BFD0FF}
+.card .ic{width:46px;height:46px;border-radius:13px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font-size:21px;font-weight:800}
+.card .t{font-size:16px;font-weight:800;letter-spacing:-.02em;margin-top:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card .live{font-size:10.5px;font-weight:800;color:#fff;background:var(--blue);padding:2px 8px;border-radius:99px}
+.card .desc{font-size:13px;color:var(--ink-3);font-weight:500;margin-top:8px;line-height:1.6;flex:1}
+.card .meta{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
+.card .mtag{font-size:11.5px;font-weight:800;color:var(--ink-2)}
+.card .go{margin-left:auto;font-size:13px;font-weight:800;color:var(--blue)}
 
-  @media(max-width:760px){ .hero h1{font-size:30px} .caps{grid-template-columns:1fr 1fr} .stats{grid-template-columns:1fr 1fr} .cards{grid-template-columns:1fr} }
+.hlbox{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:28px;display:flex;flex-direction:column;gap:14px}
+.hlrow{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--ink-2);font-weight:500;line-height:1.6}
+.hlrow .k{flex:0 0 auto;background:var(--blue-soft);color:var(--blue);font-weight:800;font-size:12px;padding:5px 12px;border-radius:99px}
+.hlrow b{color:var(--ink);font-weight:800}
 
-  /* ===== 인트로 — 게임 UA 퍼널 "레벨 통과" 모션 (흰 배경·세련) ===== */
-  #intro{position:fixed;inset:0;z-index:9999;background:#fff;display:flex;align-items:center;justify-content:center}
-  #intro.out{opacity:0;transition:opacity .6s ease;pointer-events:none}
-  #intro .ic{width:min(560px,86vw);text-align:center}
-  #intro .ieye{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);opacity:0;transform:translateY(8px);animation:iUp .5s .1s forwards}
-  #intro .iname{font-size:40px;font-weight:800;letter-spacing:-.04em;color:var(--ink);margin-top:8px;opacity:0;transform:translateY(8px);animation:iUp .5s .22s forwards}
-  #intro .iname b{color:var(--blue)}
-  /* 퍼널 진행 트랙 */
-  #intro .track{position:relative;height:6px;background:var(--soft);border:1px solid var(--line);border-radius:999px;margin:30px 0 14px;overflow:hidden}
-  #intro .track .fill{position:absolute;inset:0;width:0;background:linear-gradient(90deg,var(--blue),var(--teal));border-radius:999px;animation:iFill 1.7s .35s cubic-bezier(.3,.9,.3,1) forwards}
-  #intro .stg{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--mute)}
-  #intro .stg span{opacity:.35;transition:color .3s}
-  #intro .stg span.hit{opacity:1;color:var(--blue-dk)}
-  #intro .kpis{display:flex;justify-content:center;gap:10px;margin-top:24px;flex-wrap:wrap}
-  #intro .kchip{border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:13px;font-weight:800;color:var(--ink);background:#fff;opacity:0;transform:translateY(10px)}
-  #intro .kchip.show{animation:iUp .45s cubic-bezier(.3,1.4,.5,1) forwards}
-  #intro .kchip i{font-style:normal;color:var(--blue);margin-right:5px}
-  #intro .kchip small{color:var(--mute);font-weight:700;font-size:11px;margin-right:5px}
-  @keyframes iUp{to{opacity:1;transform:none}}
-  @keyframes iFill{to{width:100%}}
-  html.introjs body{overflow:hidden}
-  body .reveal{opacity:0;transform:translateY(16px)}
-  body.go .reveal{animation:rv .7s cubic-bezier(.2,.9,.2,1) both}
-  body.go .reveal.d1{animation-delay:.05s} body.go .reveal.d2{animation-delay:.13s} body.go .reveal.d3{animation-delay:.21s} body.go .reveal.d4{animation-delay:.29s}
-  @keyframes rv{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-  @media(prefers-reduced-motion:reduce){ #intro .track .fill,#intro .ieye,#intro .iname,#intro .kchip{animation:none;opacity:1;transform:none;width:100%} body .reveal{opacity:1;transform:none} }
+.contact{background:var(--grad);border-radius:24px;padding:46px 28px;text-align:center;color:#fff;position:relative;overflow:hidden}
+.contact::after{content:"";position:absolute;right:-50px;top:-60px;width:220px;height:220px;border-radius:99px;background:rgba(255,255,255,.1)}
+.contact h2{font-size:clamp(22px,3vw,30px);font-weight:900;letter-spacing:-.03em;position:relative}
+.contact p{margin-top:12px;font-size:14.5px;opacity:.95;position:relative;line-height:1.7}
+.contact .btn-w{display:inline-flex;align-items:center;gap:8px;margin-top:22px;background:#fff;color:var(--blue);font-weight:900;font-size:15px;padding:14px 30px;border-radius:99px;position:relative;transition:.16s}
+.contact .btn-w:hover{transform:translateY(-2px);box-shadow:0 16px 34px -14px rgba(0,0,0,.4)}
+.foot{text-align:center;color:var(--ink-4);font-size:12px;font-weight:600;padding:30px 0 44px}
+.foot a{color:var(--ink-3);font-weight:700}
+
+.rise{opacity:0;transform:translateY(16px);animation:fadeup .6s cubic-bezier(.2,.8,.2,1) forwards}
+@media (prefers-reduced-motion:reduce){.rise{animation:none;opacity:1;transform:none}.splash *{animation:none!important;opacity:1!important}}
+
+@media(max-width:900px){ .promo{grid-template-columns:repeat(2,1fr)} .cards{grid-template-columns:repeat(2,1fr)} .hero .chips{grid-template-columns:repeat(2,1fr)} }
+@media(max-width:620px){ .promo{grid-template-columns:1fr} .cards{grid-template-columns:1fr;grid-auto-rows:auto} .hero .chips{grid-template-columns:repeat(2,1fr)} section{padding:34px 0} }
+
+/* ===== 공통 상단 네비 (전 페이지 통일) ===== */
+.ubar{position:sticky;top:0;z-index:200;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid #ECEDF0}
+.ubar-in{max-width:1120px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between;gap:14px;font-family:var(--font)}
+.ubar .ulogo{font-weight:900;font-size:18px;letter-spacing:-.03em;color:#17181C;display:flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap}
+.ubar .ulogo .d{width:9px;height:9px;border-radius:99px;background:#2355F6;box-shadow:0 0 0 4px #EAF0FE}
+.ulinks{display:flex;align-items:center;gap:2px;font-size:14px;font-weight:600}
+.ulinks a{color:#4A4A4F;padding:8px 12px;border-radius:9px;text-decoration:none;white-space:nowrap;transition:.14s}
+.ulinks a:hover{background:#EAF0FE;color:#2355F6}
+.ulinks a.on{color:#2355F6;font-weight:800;background:#EAF0FE}
+.ubar-tog{display:none;width:40px;height:40px;border:1px solid #ECEDF0;background:#fff;border-radius:10px;font-size:18px;cursor:pointer;color:#17181C}
+@media(max-width:700px){.ulinks{display:none}.ulinks.open{display:flex;position:absolute;top:60px;left:0;right:0;flex-direction:column;align-items:stretch;background:#fff;border-bottom:1px solid #ECEDF0;padding:10px 16px;gap:4px;box-shadow:0 10px 30px -16px rgba(0,0,0,.2)}.ulinks.open a{padding:12px}.ubar-tog{display:inline-grid;place-items:center}}
+@media print{.ubar{display:none}}
 </style>
 </head>
 <body>
 
-<nav class="top"><div class="in">
-  <a class="logo" href="index.html">JIUK<b>.</b>YOON</a>
-  <div class="lk">
-    <a href="index.html" class="on">Home</a>
-    <a href="resume.html">이력서</a>
-    <a href="portfolio.html">Portfolio</a>
-    <a href="../buzzvil-ua/" class="hideM">게임 UA 대시보드</a>
-    <a href="../landing.html" class="hideM">랜딩페이지</a>
+<!-- 인트로 -->
+<div class="splash" id="splash">
+  <div class="logo"><span class="dot"></span>JIUK·YOON</div>
+  <div class="tl">Buzzvil · [Game UA] Product Specialist 지원</div>
+  <div class="bar"><i></i></div>
+</div>
+
+<!-- 공통 네비 -->
+<nav class="ubar"><div class="ubar-in"><a class="ulogo" href="index.html"><span class="d"></span>JIUK·YOON</a><div class="ulinks" id="ulinks"><a href="index.html" class="on">홈</a><a href="resume.html">이력서</a><a href="portfolio.html">포트폴리오</a><a href="../buzzvil-ua/" target="_blank" rel="noopener">게임 UA 대시보드</a></div><button class="ubar-tog" id="ubartog" aria-label="메뉴">☰</button></div></nav>
+<script>(function(){var t=document.getElementById("ubartog");if(t)t.onclick=function(){document.getElementById("ulinks").classList.toggle("open");};})();</script>
+
+<!-- 히어로 -->
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow rise">Buzzvil · [Game UA] Product Specialist 지원</span>
+    <h1 class="rise" style="animation-delay:.05s">캠페인을 직접 돌리고,<br><span class="em">데이터로 유저 성장을</span> 만드는 마케터</h1>
+    <p class="sub rise" style="animation-delay:.1s"><b>캠페인을 직접 세팅·QA·모니터링하고, ROAS·코호트·잔존을 분석하고, 서비스를 직접 써보며</b> — 유입 이후 참여·전환 단계의 병목을 찾아 지표를 움직이는 퍼포먼스 마케터 윤지욱입니다.</p>
+    <div class="btns rise" style="animation-delay:.15s">
+      <a class="btn primary" href="portfolio.html">❖ 포트폴리오 보기</a>
+      <a class="btn" href="resume.html">▤ 이력서</a>
+      <a class="btn" href="../buzzvil-ua/" target="_blank" rel="noopener">◈ 게임 UA 대시보드 (Live)</a>
+    </div>
+    <div class="chips rise" style="animation-delay:.2s">
+      <div class="chip"><b>ROAS 336%</b><span>6개월 103% → 336%</span></div>
+      <div class="chip"><b>매출 16배↑</b><span>결제 퍼널 병목 발굴·개선</span></div>
+      <div class="chip"><b>앱단가 −41%</b><span>신규 매체 발굴·타겟 재정의</span></div>
+      <div class="chip"><b>CTR +42.7%</b><span>소재 A/B · 직접 제작</span></div>
+    </div>
   </div>
-</div></nav>
+</header>
 
-<header class="hero"><div class="wrap">
-  <div class="eyebrow reveal d1">Buzzvil · [Game UA] Product Specialist 지원 — 윤지욱</div>
-  <h1 class="reveal d1">캠페인을 직접 돌리고,<br><span class="hl">데이터로 유저 성장을 만드는</span> 마케터입니다.</h1>
-  <p class="sub reveal d2"><b>캠페인을 직접 세팅·QA·모니터링하고, ROAS·코호트·잔존을 분석하고, 서비스를 직접 써보며</b> — 유입 이후 참여·전환 단계의 병목을 찾아 지표를 움직이는 퍼포먼스 마케터입니다.</p>
-
-  <div class="caps reveal d2">
-    <div class="cap"><span class="ck">퍼포먼스 UA</span><div class="cv">4개 매체 직접 운영 → 6개월 <b>취급고 9.2배·ROAS 3.3배</b></div></div>
-    <div class="cap"><span class="ck">데이터 분석</span><div class="cv">광고 API 통합 대시보드 직접 구축 → <b>AI로 수치·해석 검증</b></div></div>
-    <div class="cap"><span class="ck">프로덕트</span><div class="cv">서비스 직접 체험으로 결제 퍼널 병목 발굴 → <b>매출 16배↑</b></div></div>
-    <div class="cap"><span class="ck">대형 캠페인</span><div class="cv">KB국민은행 약 <b>8억 규모</b> 운영 · 신규 매체 발굴·제안</div></div>
+<!-- 핵심 성과 -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><div class="k">KEY RESULTS</div><h2>핵심 성과</h2><p>캠페인 운영부터 전환 분석까지 만든 실제 성과 기록</p></div>
+    <div class="promo">
+      <div class="pcard"><div class="k">퍼포먼스 UA · 다매체 운영</div><div class="big">ROAS 336%</div><div class="d">6개월 103% → 336% (약 3.3배) · 예산 재배분</div></div>
+      <div class="pcard"><div class="k">프로덕트 · 결제 퍼널 병목</div><div class="big">매출 16배↑</div><div class="d">조회 1,698 대비 결제 0건 진단·개선</div></div>
+      <div class="pcard"><div class="k">KB 스타틴즈 · 타겟 재정의</div><div class="big">앱단가 −41%</div><div class="d">신규 매체 콴다 발굴 → VTR 99%</div></div>
+      <div class="pcard"><div class="k">소재 A/B · 직접 제작</div><div class="big">CTR +42.7%</div><div class="d">6.7% → 9.56% · 전환 +31.3%</div></div>
+    </div>
   </div>
+</section>
 
-  <div class="btns reveal d3">
-    <a class="btn pri" href="portfolio.html">포트폴리오 보기</a>
-    <a class="btn" href="resume.html">이력서</a>
-    <a class="btn" href="../buzzvil-ua/" target="_blank" rel="noopener">게임 UA 분석 대시보드 (Live)</a>
+<!-- 콘텐츠 -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><div class="k">EXPLORE</div><h2>무엇을 보고 싶으세요?</h2><p>게임 UA 대시보드 · 포트폴리오 · 이력서</p></div>
+    <div class="cards">
+      <a class="card rise" href="../buzzvil-ua/" target="_blank" rel="noopener">
+        <div class="ic">◈</div>
+        <div class="t">게임 UA 분석 대시보드 <span class="live">LIVE</span></div>
+        <div class="desc">코호트 잔존·LTV 회수·미션 퍼널 병목·AI 수치 검증을 한 흐름으로 재현한 직접 구축 대시보드. 리워드 매체의 미션 단계 이탈을 자동으로 짚어냅니다. (가상 데이터)</div>
+        <div class="meta"><span class="mtag">버즈빌 맞춤 · 라이브</span><span class="go">열기 →</span></div>
+      </a>
+      <a class="card rise" href="portfolio.html">
+        <div class="ic">❖</div>
+        <div class="t">포트폴리오 — UA·퍼포먼스 케이스</div>
+        <div class="desc">AI 대시보드·임플란트 전환 퍼널·공유창고·KB 스타틴즈·어스텀까지, 문제→가설→실험→결과로 정리한 6개 케이스.</div>
+        <div class="meta"><span class="mtag">대표 케이스 6</span><span class="go">보기 →</span></div>
+      </a>
+      <a class="card rise" href="resume.html">
+        <div class="ic">▤</div>
+        <div class="t">이력서 — Performance / Game UA</div>
+        <div class="desc">다매체 캠페인 운영·ROAS·코호트 분석·퍼널 병목 개선 경험을 직무에 맞춰 정리.</div>
+        <div class="meta"><span class="mtag">직무 맞춤</span><span class="go">보기 →</span></div>
+      </a>
+      <a class="card rise" href="mailto:jiuk2038@gmail.com">
+        <div class="ic">✦</div>
+        <div class="t">연락하기</div>
+        <div class="desc">jiuk2038@gmail.com · 010-5540-2038 · 경기도 용인시. 버즈빌 [Game UA] Product Specialist 지원.</div>
+        <div class="meta"><span class="mtag">즉시 합류 가능</span><span class="go">메일 →</span></div>
+      </a>
+    </div>
   </div>
+</section>
 
-  <div class="stats reveal d4">
-    <div class="stat"><div class="cat">퍼포먼스 UA · 다매체 운영</div><div class="big">ROAS 336%</div><div class="desc">6개월 103% → 336% (약 3.3배)</div></div>
-    <div class="stat"><div class="cat">프로덕트 · 결제 퍼널 병목</div><div class="big">매출 16배↑</div><div class="desc">조회 1,698 대비 결제 0건 진단·개선</div></div>
-    <div class="stat"><div class="cat">KB 스타틴즈 · 타겟 재정의</div><div class="big">앱단가 −41%</div><div class="desc">신규 매체 콴다 발굴 → VTR 99%</div></div>
-    <div class="stat"><div class="cat">소재 A/B · 직접 제작</div><div class="big">CTR +42.7%</div><div class="desc">6.7% → 9.56% · 전환 +31.3%</div></div>
+<!-- 하이라이트 -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><div class="k">HIGHLIGHTS</div><h2>한 줄 요약</h2></div>
+    <div class="hlbox">
+      <div class="hlrow"><span class="k">퍼포먼스 UA</span><div>글로벌랩스 마케팅 팀장 · 4개 매체 직접 운영 → 6개월 <b>취급고 9.2배 · ROAS 3.3배</b></div></div>
+      <div class="hlrow"><span class="k">데이터·AI</span><div>광고 API 통합 성과 대시보드 직접 구축 → <b>AI로 수치·해석 직접 검증</b></div></div>
+      <div class="hlrow"><span class="k">프로덕트</span><div>서비스 직접 체험으로 결제 퍼널 병목 발굴 → <b>매출 16배↑</b></div></div>
+      <div class="hlrow"><span class="k">대형 캠페인</span><div>KB국민은행 약 <b>8억 규모</b> 운영 · 신규 매체 직접 발굴·제안</div></div>
+    </div>
   </div>
-</div></header>
+</section>
 
-<section class="exp"><div class="wrap">
-  <div class="ex-h">Explore</div>
-  <h2>무엇을 보고 싶으세요?</h2>
-  <div class="cards">
-    <a class="card feat" href="../buzzvil-ua/" target="_blank" rel="noopener">
-      <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2355F6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/></svg></div>
-      <h3>게임 UA 분석 대시보드 (Live Demo · 버즈빌 맞춤)</h3>
-      <p><b>코호트 잔존·LTV 회수·미션 퍼널 병목·AI 수치 검증</b>을 한 흐름으로 재현한 직접 구축 대시보드. 리워드 매체의 미션 단계 이탈을 자동으로 짚어냅니다. <span style="opacity:.7">(가상 데이터)</span></p>
-      <span class="go">대시보드 열기 →</span>
-    </a>
-    <a class="card" href="portfolio.html">
-      <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2355F6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg></div>
-      <h3>Portfolio — UA·퍼포먼스 케이스</h3>
-      <p>다매체 캠페인 운영·전환 퍼널 분석·예산 재배분을 <b>문제·가설·실험·결과</b>로 정리한 6개 케이스.</p>
-      <span class="go">자세히 보기 →</span>
-    </a>
-    <a class="card" href="resume.html">
-      <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2355F6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 13h7"/><path d="M8.5 16.5h7"/></svg></div>
-      <h3>이력서</h3>
-      <p>다매체 캠페인 운영·ROAS·코호트 분석·퍼널 병목 개선 경험을 정리했습니다.</p>
-      <span class="go">자세히 보기 →</span>
-    </a>
-    <a class="card" href="../landing.html">
-      <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2355F6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M6.5 6.5h.01"/></svg></div>
-      <h3>랜딩페이지 갤러리</h3>
-      <p>소구×매체별로 직접 기획·제작한 LP를 실시간 미리보기로.</p>
-      <span class="go">랜딩페이지 보기 →</span>
-    </a>
+<!-- 연락 -->
+<section>
+  <div class="wrap">
+    <div class="contact">
+      <h2>버즈빌에서 게임 UA를 데이터로 키우고 싶습니다</h2>
+      <p>jiuk2038@gmail.com · 010-5540-2038 · 경기도 용인시<br>[Game UA] Product Specialist 지원 · 윤지욱</p>
+      <a class="btn-w" href="mailto:jiuk2038@gmail.com">✉️ 연락하기</a>
+    </div>
+    <div class="foot">© 2026 윤지욱 (JIUK.YOON) · Performance Marketer · Game UA · <a href="https://github.com/jiuk-bot" target="_blank" rel="noopener">GitHub</a></div>
   </div>
-</div></section>
-
-<footer><div class="in">
-  <div>© 2026 윤지욱 (JIUK.YOON) · Performance Marketer · Game UA</div>
-  <div><a href="https://github.com/jiuk-bot" target="_blank" rel="noopener">GitHub</a> · <a href="mailto:jiuk2038@gmail.com">jiuk2038@gmail.com</a></div>
-</div></footer>
+</section>
 
 <script>
-/* 인트로 — 유입→참여→전환→잔존 퍼널이 차오르며 KPI 카운트업, 그 뒤 콘텐츠 등장 */
-(function(){
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var html = document.documentElement;
-  if (sessionStorage.getItem('bzSeen')) { document.body.classList.add('go'); return; }
-  html.classList.add('introjs');
-  var ov = document.createElement('div'); ov.id='intro';
-  ov.innerHTML =
-    '<div class="ic">'+
-      '<div class="ieye">Buzzvil · Game UA Product Specialist</div>'+
-      '<div class="iname">윤지욱<b>.</b></div>'+
-      '<div class="track"><span class="fill"></span></div>'+
-      '<div class="stg"><span data-s="0">유입</span><span data-s="1">참여</span><span data-s="2">전환</span><span data-s="3">잔존</span></div>'+
-      '<div class="kpis">'+
-        '<div class="kchip"><small>ROAS</small><i>▲</i><b data-to="336" data-dec="0">0</b>%</div>'+
-        '<div class="kchip"><small>CTR</small><i>▲</i><b data-to="42.7" data-dec="1">0.0</b>%</div>'+
-        '<div class="kchip"><small>매출</small><i>▲</i><b data-to="16" data-dec="0">0</b>배</div>'+
-      '</div>'+
-    '</div>';
-  document.body.appendChild(ov);
-
-  function done(){
-    ov.classList.add('out'); html.classList.remove('introjs');
-    document.body.classList.add('go');
-    setTimeout(function(){ if(ov.parentNode) ov.remove(); }, 650);
-    sessionStorage.setItem('bzSeen','1');
-  }
-  if (reduce){ setTimeout(done, 650); return; }
-
-  // 스테이지 순차 하이라이트
-  var stg = ov.querySelectorAll('.stg span');
-  [0,1,2,3].forEach(function(i){ setTimeout(function(){ stg[i] && stg[i].classList.add('hit'); }, 450 + i*380); });
-  // KPI 카운트업 + 칩 등장
-  var chips = ov.querySelectorAll('.kchip');
-  chips.forEach(function(c, idx){
-    setTimeout(function(){
-      c.classList.add('show');
-      var b=c.querySelector('b'), to=parseFloat(b.dataset.to), dec=parseInt(b.dataset.dec,10), s=null;
-      (function step(t){ if(s==null)s=t; var p=Math.min(1,(t-s)/700), e=1-Math.pow(1-p,3);
-        b.textContent=(to*e).toFixed(dec); if(p<1) requestAnimationFrame(step); })(performance.now());
-    }, 1500 + idx*160);
-  });
-  setTimeout(done, 2850);
-})();
+(function(){var sp=document.getElementById('splash');if(!sp)return;var done=function(){sp.classList.add('gone')};var t=setTimeout(done,1650);sp.addEventListener('click',function(){clearTimeout(t);done();});})();
+document.querySelectorAll('.cards .card').forEach(function(el,i){el.style.animationDelay=(0.05+i*0.06)+'s';});
 </script>
 </body>
 </html>
