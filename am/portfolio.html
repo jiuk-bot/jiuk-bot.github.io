@@ -211,6 +211,11 @@ body::after{
   background:transparent; max-width:62ch; letter-spacing:-.005em;
 }
 .insight b{ color:var(--cyan); font-weight:600; }
+.llist{ margin:10px 0 16px; padding:0; list-style:none; counter-reset:li; }
+.llist li{ position:relative; padding:11px 0 11px 34px; font-size:15px; line-height:1.62; color:var(--mute); border-top:1px solid var(--line-soft); counter-increment:li; }
+.llist li:last-child{ border-bottom:1px solid var(--line-soft); }
+.llist li::before{ content:counter(li); position:absolute; left:0; top:11px; width:21px; height:21px; border-radius:50%; background:rgba(245,11,82,.1); color:var(--signal); font-size:11.5px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+.llist li b{ color:var(--ink); }
 
 .vcap{ font-size:12.5px; font-weight:600; letter-spacing:.005em; color:var(--signal); margin:44px 0 18px; }
 .vcap.amb{ color:var(--amber); }
@@ -734,7 +739,7 @@ body::after{
 
         <div class="sec">
           <div class="sh"><span class="bar"></span>무엇을 배웠나</div>
-          <p class="insight">세일즈는 <b>'숫자(참석자)'가 아니라 '구조(전환 단계)'를 바꿔야</b> 움직인다. <b>실물 체험이 깊이있는 신뢰와 전환</b>을 만든다.</p>
+          <p class="insight">모든 잠재 고객에게 동일한 세일즈 전략을 적용하기보다 <b>고객의 상황과 니즈에 따라 우선순위를 설정</b>하고, 맞춤형 제안을 제공하는 것이 중요하다는 것을 배웠습니다. 단순한 리드 확대보다 <b>고객의 계약 가능성을 높이는 과정</b>에 집중해야 합니다.</p>
         </div>
       </div>
     </section>
@@ -1060,7 +1065,12 @@ body::after{
 
         <div class="sec">
           <div class="sh"><span class="bar"></span>무엇을 배웠나</div>
-          <p class="insight"><b>통념이 아닌 실측 데이터가 타겟을 정한다</b>. <b>신규 매체 발굴은 강력한 효율 레버</b>다.</p>
+          <p class="insight" style="margin-bottom:2px"><b>미디어믹스에서 배운 것</b></p>
+          <ol class="llist">
+            <li>미디어믹스는 집행 전 계획이 아니라 <b>집행 후 '실제로 누구에게 도달했는지'를 확인하며 조정</b>한다.</li>
+            <li>틱톡 노출·조회가 <b>45세 이상에 더 많았던</b>(조회 69%·노출 57%) 실측을 근거로 기존 매체의 타깃·소재별 예산을 조정했다.</li>
+            <li>10대에게 닿을 접점을 넓히려 콴다를 추가 — <b>'유명한 매체'가 아니라 '타깃이 실제 모인 매체'</b>를 실측으로 찾는 것이 핵심.</li>
+          </ol>
         </div>
       </div>
     </section>
@@ -1194,7 +1204,11 @@ body::after{
         <!-- 9. 배운 점 -->
         <div class="sec">
           <div class="sh"><span class="bar"></span>배운 점</div>
-          <p class="insight">광고주가 요구하는 지표와 실제 <b>사업 성장에 필요한 지표</b>가 항상 일치하지는 않는다는 것을 배웠습니다. 고객사의 <b>수익구조를 이해</b>하고 데이터를 기반으로 개선 방향을 제안하는 것이 <b>장기적인 신뢰와 파트너십</b> 형성에 중요하다는 것을 경험했습니다.</p>
+          <p class="insight" style="margin-bottom:2px"><b>이 캠페인에서 배운 것</b></p>
+          <ol class="llist">
+            <li>캠페인 확장 시 <b>추가 예산으로 늘린 전환 수</b>와 <b>추가 전환 한 건당 비용</b>을 함께 봐야 한다.</li>
+            <li>타깃 풀이 포화되면 CPA가 빠르게 오르므로, <b>목표 CPA를 유지할 수 있는 일예산 범위</b>를 찾고 성과에 따라 유동적으로 조정한다.</li>
+          </ol>
         </div>
       </div>
     </section>
@@ -1262,7 +1276,11 @@ body::after{
 
         <div class="sec">
           <div class="sh"><span class="bar"></span>무엇을 배웠나</div>
-          <p class="insight">성과 조회를 넘어 <b>'운영의 맥락(히스토리)'까지 관리</b>해야 판단이 축적된다.</p>
+          <p class="insight" style="margin-bottom:2px"><b>대시보드에서 배운 것</b></p>
+          <ol class="llist">
+            <li>성과가 달라진 날의 <b>설정 변경 이력을 함께 확인</b>할 수 있게 했다.</li>
+            <li>디멘드젠은 ML이 과거 변경에 반응하므로, <b>변경 이력이 있어야 '지금 흔들림이 내 변경 탓인지 ML 학습 탓인지'</b>를 판단할 수 있다.</li>
+          </ol>
         </div>
 
         <div class="foot">
