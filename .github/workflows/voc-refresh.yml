@@ -1,7 +1,7 @@
 name: refresh-voc-reviews
 
-# 여기어때·경쟁사 App Store 리뷰를 주기적으로 실제 수집해 am/voc_data.json을 자동 갱신한다.
-#  → 정적 사이트(GitHub Pages)에서도 데이터가 "살아있게" 유지된다. (Apple RSS는 브라우저 직접 호출이 CORS로 막혀 러너에서 수집)
+# 여기어때·경쟁사 리뷰를 App Store(iOS) + Google Play(Android)에서 주기 수집해 am/voc_data.json을 자동 갱신한다.
+#  → 정적 사이트(GitHub Pages)에서도 데이터가 "살아있게" 유지된다. (두 소스 모두 브라우저 직접 호출이 CORS로 막혀 러너에서 수집)
 on:
   schedule:
     - cron: "0 */3 * * *"   # 3시간마다 (UTC) — 하루 8회
@@ -23,7 +23,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Collect reviews
+      - name: Install deps
+        run: pip install --quiet google-play-scraper
+      - name: Collect reviews (App Store + Google Play)
         run: python am/scripts/fetch_voc.py
       - name: Commit if changed
         run: |

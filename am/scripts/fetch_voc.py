@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
-"""여기어때 + 경쟁사 App Store 리뷰를 수집해 am/voc_data.json 스냅샷으로 저장.
-GitHub Actions(voc-refresh.yml)에서 주기적으로 실행되어 데이터를 자동 갱신한다.
-- Apple RSS는 브라우저 직접 호출이 CORS로 막히므로, 서버(러너)에서 수집해 커밋한다.
-- 실패한 앱은 기존 스냅샷 데이터를 보존해 데이터가 사라지지 않게 한다.
+"""여기어때 + 경쟁사 리뷰를 App Store(iOS) + Google Play(Android)에서 수집해
+am/voc_data.json 스냅샷으로 저장. GitHub Actions(voc-refresh.yml)에서 주기 실행.
+- Apple RSS / Google Play 모두 브라우저 직접 호출이 CORS로 막히므로 서버(러너)에서 수집.
+- 각 리뷰에 플랫폼 태그 "s"(ios/and)를 부착. 실패한 소스는 기존 스냅샷을 보존.
 """
 import subprocess, json, datetime, time, os, sys
 
+# (이름, App Store ID, 자사여부, iOS 페이지수, Google Play 패키지명, Play 수집수)
 APPS = [
-    ("여기어때", 884043462, True, 10),
-    ("야놀자(NOL)", 436731843, False, 6),
-    ("아고다", 440676901, False, 5),
-    ("에어비앤비", 401626263, False, 5),
-    ("트립닷컴", 681752345, False, 5),
+    ("여기어때", 884043462, True, 10, "kr.goodchoice.abouthere", 400),
+    ("야놀자(NOL)", 436731843, False, 6, "com.cultsotry.yanolja.nativeapp", 300),
+    ("아고다", 440676901, False, 5, "com.agoda.mobile.consumer", 250),
+    ("에어비앤비", 401626263, False, 5, "com.airbnb.android", 250),
+    ("트립닷컴", 681752345, False, 5, "ctrip.english", 250),
 ]
 
 def fetch_page(app_id, p):
@@ -30,10 +31,37 @@ def fetch_page(app_id, p):
         time.sleep(3)
     return []
 
+def fetch_play(pkg, count):
+    """Google Play 리뷰 수집 (google-play-scraper, 키 불필요). 미설치/실패 시 빈 리스트."""
+    try:
+        from google_play_scraper import reviews as gp_reviews, Sort
+    except Exception:
+        print("  (google-play-scraper 미설치 — Play 생략)")
+        return []
+    out = []
+    try:
+        rs, _ = gp_reviews(pkg, lang="ko", country="kr", sort=Sort.NEWEST, count=count)
+    except Exception as e:
+        print(f"  [play] {pkg} 실패: {e}")
+        return []
+    for r in rs:
+        at = r.get("at")
+        out.append({
+            "r": int(r.get("score") or 0),
+            "t": "",  # Play 리뷰는 제목 없음
+            "c": r.get("content", "") or "",
+            "v": r.get("reviewCreatedVersion", "") or "",
+            "d": at.strftime("%Y-%m-%d") if at else "",
+            "vo": int(r.get("thumbsUpCount") or 0),
+            "s": "and",
+        })
+    return out
+
 def collect():
     out = {"collected_at": datetime.date.today().isoformat(), "apps": []}
-    for name, app_id, us, pages in APPS:
+    for name, app_id, us, pages, pkg, pcount in APPS:
         revs, seen = [], set()
+        # 1) App Store (iOS)
         for p in range(1, pages + 1):
             ents = fetch_page(app_id, p)
             if not ents and p > 1:
@@ -52,30 +80,53 @@ def collect():
                     "v": e.get("im:version", {}).get("label", ""),
                     "d": e.get("updated", {}).get("label", "")[:10],
                     "vo": int(e.get("im:voteCount", {}).get("label", "0") or 0),
+                    "s": "ios",
                 })
             time.sleep(1.5)
+        ios_n = len(revs)
+        # 2) Google Play (Android)
+        play = fetch_play(pkg, pcount)
+        pseen = set()
+        for r in play:
+            key = (r["c"][:60], r["d"])
+            if not r["c"] or key in pseen:
+                continue
+            pseen.add(key)
+            revs.append(r)
         out["apps"].append({"name": name, "id": app_id, "us": us, "reviews": revs})
-        print(f"{name}: {len(revs)}")
+        print(f"{name}: iOS {ios_n} + Android {len(revs)-ios_n} = {len(revs)}")
     return out
+
+def src_of(r):
+    return r.get("s", "ios")
 
 def main():
     path = os.path.join(os.path.dirname(__file__), "..", "voc_data.json")
     new = collect()
     me = next(a for a in new["apps"] if a["us"])
-    # 메인 앱이 0건이면(일시적 차단) 기존 스냅샷을 그대로 둔다 — 덮어쓰지 않음
+    old = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {"apps": []}
+    oldby = {a["name"]: a for a in old.get("apps", [])}
+
+    # 소스별(iOS/Android) 보존 병합:
+    #  이번 수집에서 특정 소스가 0건이면(레이트리밋 등) 기존 스냅샷의 그 소스 리뷰를 유지하고,
+    #  새로 받은 다른 소스는 추가한다. → 한 소스가 실패해도 데이터가 사라지지 않음.
+    for a in new["apps"]:
+        oldrevs = oldby.get(a["name"], {}).get("reviews", [])
+        for src in ("ios", "and"):
+            has_new = any(src_of(r) == src for r in a["reviews"])
+            if not has_new:
+                keep = [r for r in oldrevs if src_of(r) == src]
+                a["reviews"].extend(keep)
+
+    # 메인 앱이 완전히 0건이면 갱신 생략
     if len(me["reviews"]) == 0:
         print("여기어때 0건 — 갱신 생략(기존 스냅샷 유지)")
         return
-    # 실패한(0건) 경쟁사는 기존 데이터 보존
-    if os.path.exists(path):
-        old = json.load(open(path, encoding="utf-8"))
-        oldby = {a["name"]: a for a in old.get("apps", [])}
-        for a in new["apps"]:
-            if len(a["reviews"]) == 0 and oldby.get(a["name"], {}).get("reviews"):
-                a["reviews"] = oldby[a["name"]]["reviews"]
     json.dump(new, open(path, "w", encoding="utf-8"),
               ensure_ascii=False, separators=(",", ":"))
-    print("written:", sum(len(a["reviews"]) for a in new["apps"]))
+    tot = sum(len(a["reviews"]) for a in new["apps"])
+    ios = sum(1 for a in new["apps"] for r in a["reviews"] if src_of(r) == "ios")
+    print(f"written: {tot} (iOS {ios} / Android {tot-ios})")
 
 if __name__ == "__main__":
     main()

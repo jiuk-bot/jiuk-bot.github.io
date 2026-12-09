@@ -179,7 +179,7 @@ ul.clean li{margin:4px 0;font-size:13px;color:var(--ink-2)}
     <a class="back-home" href="index.html">← 지원 포트폴리오 홈</a>
     <div class="brand">
       <div class="mark">여</div>
-      <div><div class="t">앱 리뷰 VOC · 경쟁사</div><div class="s">App Store 실시간 수집</div></div>
+      <div><div class="t">앱 리뷰 VOC · 경쟁사</div><div class="s">App Store · Google Play 수집</div></div>
     </div>
     <div class="nav" id="nav">
       <div class="grp">사용자 VOC</div>
@@ -195,7 +195,7 @@ ul.clean li{margin:4px 0;font-size:13px;color:var(--ink-2)}
         <button data-s="method"><span class="ic">⚙</span>수집·분석 기준</button>
       </div>
     </div>
-    <div class="side-note"><b>출처</b> — Apple App Store 고객 리뷰 RSS(공개 피드). 여기어때·야놀자·아고다·에어비앤비·트립닷컴 iOS 앱. 상단에서 <b>기간(오늘까지) 선택 → 리뷰 조회</b>. 경쟁사 탭은 평점뿐 아니라 <b>불만·강점·차별점</b>까지 비교. <br><b>※ 광고주·제휴점·고객센터 관점</b>은 <b>'웹 검색 VOC'</b> 탭에서 구글·네이버 키워드 검색으로 자동 수집 — 뉴스·문의글 원문 링크 제공.</div>
+    <div class="side-note"><b>출처</b> — Apple App Store 고객 리뷰 RSS + Google Play 리뷰(공개). 여기어때·야놀자·아고다·에어비앤비·트립닷컴 iOS·Android 앱. 상단에서 <b>기간(오늘까지) 선택 → 리뷰 조회</b>. 경쟁사 탭은 평점뿐 아니라 <b>불만·강점·차별점</b>까지 비교. <br><b>※ 광고주·제휴점·고객센터 관점</b>은 <b>'웹 검색 VOC'</b> 탭에서 구글·네이버 키워드 검색으로 자동 수집 — 뉴스·문의글 원문 링크 제공.</div>
   </aside>
 
   <div class="main">
@@ -237,7 +237,8 @@ let SNAP=null;
 
 function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 // 스냅샷의 축약 키(r,t,c,v,d,vo)를 분석용 객체로 변환
-function mapRev(r,i){return {rating:r.r,title:r.t||'',content:r.c||'',version:r.v||'',date:r.d||'',votes:r.vo||0,id:(r.t||'')+(r.d||'')+'_'+i};}
+function mapRev(r,i){return {rating:r.r,title:r.t||'',content:r.c||'',version:r.v||'',date:r.d||'',votes:r.vo||0,src:r.s||'ios',id:(r.t||'')+(r.d||'')+'_'+i};}
+function srcLabel(s){return s==='and'?'Android':'iOS';}
 async function loadSnapshot(force){
   if(SNAP&&!force) return SNAP;
   const res=await fetch(DATA_URL+'?_='+Date.now());
@@ -353,7 +354,7 @@ function renderOverview(){
   const versions=[...new Set(R.map(r=>r.version).filter(Boolean))].length;
   C.innerHTML=disc+dateBanner()+`
   <div class="kpis">
-    <div class="kpi accent"><div class="l">수집 리뷰</div><div class="v">${st.n}<small>건</small></div><div class="d">iOS · 최근 표본</div></div>
+    <div class="kpi accent"><div class="l">수집 리뷰</div><div class="v">${st.n}<small>건</small></div><div class="d">iOS ${R.filter(r=>r.src!=='and').length} · Android ${R.filter(r=>r.src==='and').length}</div></div>
     <div class="kpi"><div class="l">평균 별점</div><div class="v">${st.avg.toFixed(2)}<small>/5</small></div><div class="d">수집 표본 기준</div></div>
     <div class="kpi"><div class="l">불만(1~2점)</div><div class="v" style="color:var(--s1)">${negShare}<small>%</small></div><div class="d">${st.bySent.불만}건</div></div>
     <div class="kpi"><div class="l">불만 클러스터</div><div class="v">${cls.length}<small>개</small></div><div class="d">카테고리 묶음</div></div>
@@ -453,34 +454,36 @@ function openCluster(i){
 function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('drawerBg').classList.remove('open');}
 
 /* ---- 탐색기 ---- */
-let expF={rate:'',cat:'',sent:'',q:''};
+let expF={rate:'',cat:'',sent:'',src:'',q:''};
 function renderExplorer(){
   C.innerHTML=disc+dateBanner()+`
     <div class="filters">
       <span class="lbl">별점</span><select id="fRate"><option value="">전체</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
       <span class="lbl">카테고리</span><select id="fCat"><option value="">전체</option>${ALLCATS.map(c=>`<option>${c}</option>`).join('')}</select>
       <span class="lbl">감정</span><select id="fSent"><option value="">전체</option><option>불만</option><option>중립</option><option>긍정</option></select>
+      <span class="lbl">플랫폼</span><select id="fSrc"><option value="">전체</option><option value="ios">iOS</option><option value="and">Android</option></select>
       <input id="fQ" placeholder="리뷰 내용 검색…">
       <span class="chip-count" id="expCount"></span>
     </div>
-    <div class="tbl-wrap"><table><thead><tr><th>날짜</th><th>별점</th><th>버전</th><th>카테고리</th><th>감정</th><th>리뷰</th></tr></thead><tbody id="expBody"></tbody></table></div>`;
+    <div class="tbl-wrap"><table><thead><tr><th>날짜</th><th>플랫폼</th><th>별점</th><th>버전</th><th>카테고리</th><th>감정</th><th>리뷰</th></tr></thead><tbody id="expBody"></tbody></table></div>`;
   const bind=(id,k)=>{const e=document.getElementById(id);e.value=expF[k];e.oninput=()=>{expF[k]=e.value;drawExp();};};
-  bind('fRate','rate');bind('fCat','cat');bind('fSent','sent');bind('fQ','q');
+  bind('fRate','rate');bind('fCat','cat');bind('fSent','sent');bind('fSrc','src');bind('fQ','q');
   drawExp();
 }
 function drawExp(){
   const base=curRev();
-  const rows=base.filter(r=>(!expF.rate||r.rating===+expF.rate)&&(!expF.cat||r.cat===expF.cat)&&(!expF.sent||r.sent===expF.sent)&&(!expF.q||(r.title+r.content).includes(expF.q)))
+  const rows=base.filter(r=>(!expF.rate||r.rating===+expF.rate)&&(!expF.cat||r.cat===expF.cat)&&(!expF.sent||r.sent===expF.sent)&&(!expF.src||r.src===expF.src)&&(!expF.q||(r.title+r.content).includes(expF.q)))
     .sort((a,b)=>(b.date||'').localeCompare(a.date||''));
   document.getElementById('expCount').textContent=`${rows.length}건 / ${(DATEF.from||DATEF.to)?'기간 ':''}${base.length}건`;
   document.getElementById('expBody').innerHTML=rows.slice(0,400).map(r=>`<tr>
     <td style="white-space:nowrap;color:var(--ink-3)">${r.date||'-'}</td>
+    <td><span class="badge tag ${r.src==='and'?'pos':'neu'}" style="font-size:10.5px">${srcLabel(r.src)}</span></td>
     <td><span class="stars">${stars(r.rating)}</span></td>
     <td style="color:var(--ink-3);white-space:nowrap">${r.version?'v'+esc(r.version):'-'}</td>
     <td style="white-space:nowrap"><span class="badge tag cat">${r.cat}</span></td>
     <td><span class="badge tag ${r.sent==='불만'?'neg':r.sent==='긍정'?'pos':'neu'}">${r.sent}</span></td>
     <td><div class="q">${esc(r.title)}</div><div class="qc">${esc(r.content)}</div></td></tr>`).join('')
-    || `<tr><td colspan="6" style="text-align:center;color:var(--ink-4);padding:40px">조건에 맞는 리뷰가 없습니다.</td></tr>`;
+    || `<tr><td colspan="7" style="text-align:center;color:var(--ink-4);padding:40px">조건에 맞는 리뷰가 없습니다.</td></tr>`;
 }
 
 /* ---- 경쟁사 ---- */
@@ -746,24 +749,25 @@ function renderMethod(){
     ['우선순위·대표리뷰','가중합으로 우선순위화 → 실제 대표 리뷰와 함께 대시보드화'],
   ];
   C.innerHTML=disc+`
-    <div class="card" style="margin-bottom:18px"><h3>수집 → 인사이트 파이프라인</h3><div class="cap">서버에서 Apple RSS를 수집해 스냅샷으로 저장 → 브라우저가 로드·분석 (Apple이 브라우저 직접 호출을 CORS로 차단하므로 스냅샷 방식)</div>
+    <div class="card" style="margin-bottom:18px"><h3>수집 → 인사이트 파이프라인</h3><div class="cap">서버에서 App Store RSS + Google Play 리뷰를 수집해 스냅샷으로 저장 → 브라우저가 로드·분석 (양쪽 모두 브라우저 직접 호출을 CORS로 차단하므로 스냅샷 방식)</div>
       <div class="steps mt16">${steps.map((s,i)=>`<div class="step"><div class="n">${i+1}</div><div class="st">${s[0]}</div><div class="sx">${s[1]}</div></div>`).join('')}</div>
     </div>
     <div class="grid g2">
       <div class="card"><h3>데이터 소스</h3>
         <ul class="clean">
-          <li>Apple App Store 고객 리뷰 RSS (공개 데이터)</li>
+          <li><b>Apple App Store</b> 고객 리뷰 RSS + <b>Google Play</b> 리뷰 (둘 다 공개 데이터)</li>
           <li>여기어때 외 야놀자·아고다·에어비앤비·트립닷컴 비교(수집된 앱만 표시)</li>
-          <li>앱당 최근 리뷰 표본을 수집해 <b>스냅샷(voc_data.json)</b>으로 커밋</li>
-          <li>각 리뷰: 별점·제목·본문·버전·작성일·추천수</li>
+          <li>앱당 iOS·Android 리뷰 표본을 수집해 <b>스냅샷(voc_data.json)</b>으로 커밋 · 플랫폼 태그 부착</li>
+          <li>각 리뷰: 별점·제목·본문·버전·작성일·추천수·플랫폼</li>
+          <li><b>웹 검색 VOC</b> 탭: 구글 뉴스 RSS + 네이버 검색으로 광고주·제휴점·고객센터 이슈 수집(ad_voc.json)</li>
         </ul>
       </div>
       <div class="card"><h3>한계 (정직하게)</h3>
         <ul class="clean">
-          <li><b>iOS App Store만</b> — Google Play·인앱 문의·설문은 미포함</li>
           <li>리뷰는 <b>불만 편향</b>이 있어 전체 사용자 의견과 다를 수 있음</li>
           <li>분류는 <b>키워드 규칙</b> 기반 — 정밀 분류엔 LLM(서버 키) 연동 필요</li>
-          <li>경쟁사 비교는 <b>최근 표본</b> 기준이라 전체 평점과 차이가 있을 수 있음</li>
+          <li>경쟁사 비교는 <b>수집 표본</b> 기준이라 스토어 전체 평점과 차이가 있을 수 있음</li>
+          <li>네이버(지식인=고객문의)는 API 키 등록 시 활성화 — 미등록 시 구글 뉴스만</li>
         </ul>
       </div>
     </div>`;
@@ -790,7 +794,8 @@ async function loadMain(){
     REV=analyze(me.reviews.map(mapRev));
     COMP=null;
     const _r=dateRange();
-    disc=`<div class="disclaimer">ℹ️ <div><b>실데이터 · 자동 갱신</b> — 출처: <b>Apple App Store 고객 리뷰 RSS</b> (iTunes <code>customerreviews</code> 공개 피드) · 여기어때(앱ID 884043462) ${REV.length}건, 커버리지 <b>${_r[0]||'-'} ~ ${_r[1]||'-'}</b> · 경쟁사 야놀자·아고다·에어비앤비·트립닷컴 동일 소스 · <b>${SNAP.collected_at} 수집</b>, GitHub Actions 3시간마다 자동 갱신. 분류는 규칙(키워드) 기반.</div></div>`;
+    const _iosN=REV.filter(r=>r.src!=='and').length, _andN=REV.filter(r=>r.src==='and').length;
+    disc=`<div class="disclaimer">ℹ️ <div><b>실데이터 · 자동 갱신</b> — 출처: <b>Apple App Store</b> 고객 리뷰 RSS + <b>Google Play</b> 리뷰(공개) · 여기어때 ${REV.length}건(iOS ${_iosN}·Android ${_andN}), 커버리지 <b>${_r[0]||'-'} ~ ${_r[1]||'-'}</b> · 경쟁사 야놀자·아고다·에어비앤비·트립닷컴 동일 소스 · <b>${SNAP.collected_at} 수집</b>, GitHub Actions 자동 갱신. 분류는 규칙(키워드) 기반.</div></div>`;
     setupDateInput(); updateMeta();
     const cur=(document.querySelector('#nav button.active')||{dataset:{s:'overview'}}).dataset.s;
     render(cur);
