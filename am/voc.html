@@ -122,6 +122,15 @@ td .qc{color:var(--ink-2);font-size:12.5px;margin-top:3px;line-height:1.5}
 .cmp-table td .co{font-weight:800}
 .cmp-table .us{background:var(--accent-soft)}
 .cmp-table .us td:first-child{color:#9B2246;font-weight:900}
+.cmp3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:920px){.cmp3{grid-template-columns:1fr}}
+.card.cmp-me{border:2px solid var(--accent);background:var(--accent-soft)}
+.cmp-blk{margin:8px 0}
+.cmp-lbl{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;margin-bottom:5px}
+.cmp-lbl.neg{color:#B23A2E} .cmp-lbl.pos{color:var(--ok)}
+.cmp-blk .badge{margin:0 4px 4px 0}
+.cmp-q{font-size:11.5px;line-height:1.5;color:var(--ink-2);background:#FAFBFC;border-radius:8px;padding:8px 10px;margin-top:7px}
+.cmp-q.neg{border-left:3px solid #E0345A} .cmp-q.pos{border-left:3px solid var(--ok)}
 
 .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
 .step{position:relative;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-right:8px}
@@ -185,7 +194,7 @@ ul.clean li{margin:4px 0;font-size:13px;color:var(--ink-2)}
         <button data-s="method"><span class="ic">⚙</span>수집·분석 기준</button>
       </div>
     </div>
-    <div class="side-note">여기어때 iOS 앱의 <b>App Store 공개 리뷰를 수집</b>해 규칙 기반으로 분류·분석합니다. 상단 <b>일자 선택 → 리뷰 조회</b>로 특정 날짜 리뷰만 볼 수 있습니다. 경쟁사 탭은 야놀자 등과 비교합니다. <b>실데이터</b>.</div>
+    <div class="side-note"><b>출처</b> — Apple App Store 고객 리뷰 RSS(공개 피드). 여기어때·야놀자·아고다·에어비앤비·트립닷컴 iOS 앱. 상단에서 <b>기간(오늘까지) 선택 → 리뷰 조회</b>. 경쟁사 탭은 평점뿐 아니라 <b>불만·강점·차별점</b>까지 비교. <br><b>※ 광고주(제휴점) VOC</b>는 공개 API가 없어 영업 현장 수집이 필요 — '광고주·제휴점 관점' 탭 참조.</div>
   </aside>
 
   <div class="main">
@@ -350,7 +359,7 @@ function renderOverview(){
     <div class="kpi"><div class="l">관측 버전</div><div class="v">${versions}<small>개</small></div><div class="d">앱 버전 분포</div></div>
   </div>
   <div class="grid g2">
-    <div class="card"><h3>일자별 리뷰 추이</h3><div class="cap">수집 표본 기간 · 전체 vs 불만(1~2점)</div><div class="chart" id="cTrend"></div></div>
+    <div class="card"><h3>기간별 불만 비율 추이</h3><div class="cap">월별 · 불만(1~2점) 비율 % (막대=리뷰 수)</div><div class="chart" id="cTrend"></div></div>
     <div class="card"><h3>별점 분포</h3><div class="cap">1~5점 리뷰 수</div><div class="chart" id="cRate"></div></div>
   </div>
   <div class="grid g2 mt16">
@@ -358,17 +367,20 @@ function renderOverview(){
     <div class="card"><h3>감정 분포</h3><div class="cap">별점 기반 (불만≤2 · 중립3 · 긍정≥4)</div><div class="chart" id="cSent"></div></div>
   </div>`;
 
-  // 추이: 날짜 버킷
-  const byDate={}; R.forEach(r=>{if(!r.date)return;byDate[r.date]=byDate[r.date]||{t:0,n:0};byDate[r.date].t++;if(r.sent==='불만')byDate[r.date].n++;});
-  const dates=Object.keys(byDate).sort();
+  // 월별 불만 비율(%) + 리뷰 수
+  const byM={}; R.forEach(r=>{if(!r.date)return;const m=r.date.slice(0,7);byM[m]=byM[m]||{t:0,n:0};byM[m].t++;if(r.sent==='불만')byM[m].n++;});
+  const months=Object.keys(byM).sort();
+  const negPct=months.map(m=>byM[m].t?Math.round(byM[m].n/byM[m].t*100):0);
+  const cnt=months.map(m=>byM[m].t);
   mkChart(document.getElementById('cTrend'),{
-    tooltip:{trigger:'axis'},legend:{data:['전체','불만'],right:0,top:0,icon:'roundRect'},
-    grid:{left:38,right:12,top:34,bottom:28},
-    xAxis:{type:'category',data:dates.map(d=>d.slice(5)),axisLabel:{interval:Math.max(0,Math.floor(dates.length/8)),color:'#9AA0A6'},axisLine:{lineStyle:{color:'#E6E8EB'}}},
-    yAxis:{type:'value',axisLabel:{color:'#9AA0A6'},splitLine:{lineStyle:{color:'#F0F1F3'}}},
+    tooltip:{trigger:'axis',formatter:ps=>{const i=ps[0].dataIndex;return `${months[i]}<br>리뷰 ${cnt[i]}건<br><b>불만 비율 ${negPct[i]}%</b>`;}},
+    legend:{data:['불만 비율(%)','리뷰 수'],right:0,top:0,icon:'roundRect'},
+    grid:{left:38,right:40,top:34,bottom:28},
+    xAxis:{type:'category',data:months,axisLabel:{interval:Math.max(0,Math.floor(months.length/9)),color:'#9AA0A6',fontSize:10}},
+    yAxis:[{type:'value',max:100,axisLabel:{formatter:'{value}%',color:'#9AA0A6'},splitLine:{lineStyle:{color:'#F0F1F3'}}},{type:'value',axisLabel:{color:'#C8CCD2',fontSize:10},splitLine:{show:false}}],
     series:[
-      {name:'전체',type:'line',smooth:true,symbol:'none',data:dates.map(d=>byDate[d].t),areaStyle:{opacity:.08,color:'#F4295B'},lineStyle:{width:2.5,color:'#F4295B'},itemStyle:{color:'#F4295B'}},
-      {name:'불만',type:'line',smooth:true,symbol:'none',data:dates.map(d=>byDate[d].n),lineStyle:{width:2,color:'#E67E22'},itemStyle:{color:'#E67E22'}},
+      {name:'리뷰 수',type:'bar',yAxisIndex:1,data:cnt,itemStyle:{color:'#F2D6DE',borderRadius:[4,4,0,0]},barWidth:'52%'},
+      {name:'불만 비율(%)',type:'line',yAxisIndex:0,smooth:true,data:negPct,symbol:'circle',symbolSize:5,lineStyle:{width:2.6,color:'#C0392B'},itemStyle:{color:'#C0392B'},label:{show:months.length<=16,position:'top',formatter:'{c}%',fontSize:9.5,color:'#C0392B'}},
     ]});
   // 별점
   const rc=[1,2,3,4,5].map(s=>R.filter(r=>r.rating===s).length);
@@ -476,8 +488,19 @@ async function ensureComp(){
   COMP=SNAP.apps.map(a=>{
     const raw = a.us ? REV : analyze(a.reviews.map(mapRev));
     const st=stats(raw); const cl=clusters(raw);
-    return {name:a.name,us:!!a.us,st,top:cl[0]?cl[0].cat:'-',negShare:st.n?Math.round(st.bySent.불만/st.n*100):0};
-  }).filter(c=>c.st.n>0);   // 수집된 앱만 비교(빈 앱 제외)
+    // 주요 불만 Top3 (카테고리·건수)
+    const negCats=cl.slice(0,3).map(g=>[g.cat,g.freq]);
+    // 강점(긍정 리뷰가 많이 언급한 토픽) Top3
+    const pos=raw.filter(r=>r.sent==='긍정');
+    const posBy={}; pos.forEach(r=>{if(r.cat!=='기타')posBy[r.cat]=(posBy[r.cat]||0)+1;});
+    const posCats=Object.entries(posBy).sort((x,y)=>y[1]-x[1]).slice(0,3);
+    const pick=arr=>arr.slice().sort((x,y)=>(y.votes-x.votes)).find(r=>(r.title+r.content).trim().length>6);
+    return {name:a.name,us:!!a.us,st,
+      negShare:st.n?Math.round(st.bySent.불만/st.n*100):0,
+      posShare:st.n?Math.round(st.bySent.긍정/st.n*100):0,
+      top:cl[0]?cl[0].cat:'-', topPos:posCats[0]?posCats[0][0]:'-',
+      negCats,posCats, negQ:pick(raw.filter(r=>r.sent==='불만')), posQ:pick(pos)};
+  }).filter(c=>c.st.n>0);
   return COMP;
 }
 async function renderCompetitor(){
@@ -489,16 +512,23 @@ async function renderCompetitor(){
   paintCompetitor();
 }
 function paintCompetitor(){
-  const rows=COMP;
+  const rows=COMP, us=rows.find(r=>r.us);
+  const badges=(arr,cls)=>arr.length?arr.map(([c,n])=>`<span class="badge tag ${cls}">${esc(c)} ${n}</span>`).join(' '):'<span style="color:var(--ink-4)">-</span>';
   C.innerHTML=disc+`
-  <div class="card" style="margin-bottom:16px"><h3>경쟁 앱 리뷰 비교</h3><div class="cap">App Store 최근 리뷰 표본 기준 · 실데이터</div>
-    <div class="tbl-wrap" style="max-height:none"><table class="cmp-table"><thead><tr><th>앱</th><th>수집 리뷰</th><th>평균 별점</th><th>불만 비율</th><th>최다 불만 카테고리</th></tr></thead>
-    <tbody>${rows.map(r=>`<tr class="${r.us?'us':''}"><td class="co">${esc(r.name)}</td><td>${r.st.n}건</td><td><b>${r.st.avg.toFixed(2)}</b> <span class="stars">${stars(Math.round(r.st.avg))}</span></td><td>${r.negShare}%</td><td><span class="badge tag cat">${esc(r.top)}</span></td></tr>`).join('')}</tbody></table></div>
-  </div>
-  <div class="grid g2">
-    <div class="card"><h3>평균 별점 비교</h3><div class="cap">높을수록 사용자 만족</div><div class="chart" id="cCmpRate"></div></div>
-    <div class="card"><h3>불만 비율 비교</h3><div class="cap">낮을수록 불만 적음</div><div class="chart" id="cCmpNeg"></div></div>
-  </div>`;
+  <div class="card" style="margin-bottom:16px"><h3>경쟁 앱 종합 비교</h3><div class="cap">App Store 리뷰 표본 · 평점·불만·강점을 함께 비교 (실데이터)</div>
+    <div class="tbl-wrap" style="max-height:none"><table class="cmp-table"><thead><tr><th>앱</th><th>리뷰</th><th>평균 별점</th><th>불만 비율</th><th>최다 불만</th><th>최다 강점</th></tr></thead>
+    <tbody>${rows.map(r=>`<tr class="${r.us?'us':''}"><td class="co">${esc(r.name)}</td><td>${r.st.n}건</td><td><b>${r.st.avg.toFixed(2)}</b></td><td style="color:var(--s1);font-weight:800">${r.negShare}%</td><td><span class="badge tag neg">${esc(r.top)}</span></td><td><span class="badge tag pos">${esc(r.topPos)}</span></td></tr>`).join('')}</tbody></table></div></div>
+  <div class="grid g2"><div class="card"><h3>평균 별점</h3><div class="cap">높을수록 사용자 만족</div><div class="chart" id="cCmpRate" style="height:210px"></div></div><div class="card"><h3>불만 비율 %</h3><div class="cap">낮을수록 불만 적음</div><div class="chart" id="cCmpNeg" style="height:210px"></div></div></div>
+  <div class="row-between" style="margin:20px 0 10px"><h3 style="font-size:16px;font-weight:900">앱별 주요 불만 · 강점 · 대표 리뷰</h3></div>
+  <div class="cmp3">${rows.map(r=>`
+    <div class="card ${r.us?'cmp-me':''}" style="padding:16px">
+      <div style="display:flex;align-items:center;gap:7px;margin-bottom:10px"><b style="font-size:15px">${esc(r.name)}</b>${r.us?'<span class="badge live">우리</span>':''}<span style="margin-left:auto;font-size:11.5px;color:var(--ink-3)">★${r.st.avg.toFixed(2)} · 불만 ${r.negShare}%</span></div>
+      <div class="cmp-blk"><div class="cmp-lbl neg">주요 불만</div>${badges(r.negCats,'neg')}</div>
+      <div class="cmp-blk"><div class="cmp-lbl pos">강점(긍정 언급)</div>${badges(r.posCats,'pos')}</div>
+      ${r.negQ?`<div class="cmp-q neg">💢 “${esc((r.negQ.title+' '+r.negQ.content).replace(/\\s+/g,' ').slice(0,88))}…”</div>`:''}
+      ${r.posQ?`<div class="cmp-q pos">👍 “${esc((r.posQ.title+' '+r.posQ.content).replace(/\\s+/g,' ').slice(0,88))}…”</div>`:''}
+    </div>`).join('')}</div>
+  <div class="card" style="margin-top:18px"><h3>여기어때 vs 경쟁사 — 차별 포인트 &amp; 영업 시사점</h3><div class="mt16" id="cmpDiff"></div></div>`;
   const names=rows.map(r=>r.name);
   mkChart(document.getElementById('cCmpRate'),{
     tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},grid:{left:38,right:16,top:14,bottom:50},
@@ -510,6 +540,20 @@ function paintCompetitor(){
     xAxis:{type:'category',data:names,axisLabel:{color:'#44474B',fontWeight:600,interval:0,rotate:18,fontSize:11}},
     yAxis:{type:'value',axisLabel:{color:'#9AA0A6',formatter:'{value}%'},splitLine:{lineStyle:{color:'#F0F1F3'}}},
     series:[{type:'bar',data:rows.map(r=>({value:r.negShare,itemStyle:{color:r.us?'#F4295B':'#E67E22',borderRadius:[5,5,0,0]}})),barWidth:'48%',label:{show:true,position:'top',fontWeight:700,formatter:'{c}%'}}]});
+  // 차별 포인트 · 영업 시사점 (실데이터 기반 자동 도출)
+  const diffs=[];
+  if(us){
+    const others=rows.filter(r=>!r.us);
+    const shared=others.filter(r=>r.negCats.some(c=>c[0]===us.top)).length;
+    diffs.push(shared>=Math.ceil(others.length/2)
+      ? `우리 최다 불만 <b>${us.top}</b> — 경쟁사 ${shared}/${others.length}곳도 동일 → <b>업계 공통 과제</b>(차별화보다 기본기 강화 영역)`
+      : `우리 최다 불만 <b>${us.top}</b> — 경쟁사엔 상대적으로 적음 → <b>우리만의 약점, 개선 우선순위</b>`);
+    const byRate=[...rows].sort((a,b)=>b.st.avg-a.st.avg); const rank=byRate.findIndex(r=>r.us)+1;
+    diffs.push(`평균 별점 <b>${rank}/${rows.length}위</b> (${us.st.avg.toFixed(2)}점). ${rank===1?'<b>만족도 우위</b>를 제휴점 유치·재계약 세일즈 포인트로 활용':`상위 <b>${byRate[0].name}</b>의 강점(${byRate[0].topPos})을 벤치마크`}`);
+    if(us.posCats[0]){ const uniq=!others.some(r=>r.topPos===us.posCats[0][0]); diffs.push(`우리 강점 <b>${us.posCats[0][0]}</b>${uniq?' — 경쟁사 대비 <b>차별적 긍정 포인트</b>':''} → 제휴점에 "이 지점을 광고로 밀면 전환 유리" 세일즈 근거`); }
+    others.filter(r=>r.negShare>=us.negShare+5).forEach(r=>diffs.push(`<b>${r.name}</b> 불만율 ${r.negShare}%(우리 ${us.negShare}%보다 높음)·최다 불만 "${r.top}" → 해당 불만 겪는 제휴점·사용자 <b>타깃 영업/마케팅 기회</b>`));
+  }
+  const dd=document.getElementById('cmpDiff'); if(dd) dd.innerHTML=`<ul class="clean">${diffs.map(d=>`<li>${d}</li>`).join('')}</ul>`;
 }
 
 /* ---- 광고주·제휴점 관점 ---- */
@@ -645,9 +689,12 @@ function renderMethod(){
 /* ---- 수집 & init ---- */
 function toast(msg){const t=document.getElementById('toast');document.getElementById('toastTx').textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2800);}
 function updateMeta(){const st=stats(REV);document.getElementById('topMeta').innerHTML=`<div>리뷰 <b>${st.n}</b>건</div><div>평균 <b>${st.avg.toFixed(2)}</b>★</div><div>수집 <b>${SNAP?SNAP.collected_at:'-'}</b></div>`;}
+function today(){ return new Date().toISOString().slice(0,10); }
 function setupDateInput(){
   const f=document.getElementById('dateFrom'),t=document.getElementById('dateTo'); if(!f||!t)return;
-  const [a,b]=dateRange(); if(a){f.min=a;f.max=b;t.min=a;t.max=b;} f.value=DATEF.from||''; t.value=DATEF.to||'';
+  const [a,b]=dateRange(); const td=today();
+  if(a){f.min=a;t.min=a;} f.max=td; t.max=td;   // 오늘까지 선택 가능
+  f.value=DATEF.from||''; t.value=DATEF.to||'';
 }
 async function loadMain(){
   const btn=document.getElementById('refreshBtn');
@@ -659,7 +706,8 @@ async function loadMain(){
     const me=SNAP.apps.find(a=>a.us)||SNAP.apps[0];
     REV=analyze(me.reviews.map(mapRev));
     COMP=null;
-    disc=`<div class="disclaimer">ℹ️ <div><b>실데이터 · 자동 갱신</b> — Apple App Store 공개 리뷰 (<b>${SNAP.collected_at}</b> 수집, 여기어때 ${REV.length}건) · <b>GitHub Actions가 3시간마다 자동 수집·갱신</b>합니다. 브라우저 직접 호출은 Apple이 CORS로 막아, 러너가 실제 iOS 리뷰를 수집해 커밋합니다. 분류는 <b>규칙(키워드) 기반</b>.</div></div>`;
+    const _r=dateRange();
+    disc=`<div class="disclaimer">ℹ️ <div><b>실데이터 · 자동 갱신</b> — 출처: <b>Apple App Store 고객 리뷰 RSS</b> (iTunes <code>customerreviews</code> 공개 피드) · 여기어때(앱ID 884043462) ${REV.length}건, 커버리지 <b>${_r[0]||'-'} ~ ${_r[1]||'-'}</b> · 경쟁사 야놀자·아고다·에어비앤비·트립닷컴 동일 소스 · <b>${SNAP.collected_at} 수집</b>, GitHub Actions 3시간마다 자동 갱신. 분류는 규칙(키워드) 기반.</div></div>`;
     setupDateInput(); updateMeta();
     const cur=(document.querySelector('#nav button.active')||{dataset:{s:'overview'}}).dataset.s;
     render(cur);
