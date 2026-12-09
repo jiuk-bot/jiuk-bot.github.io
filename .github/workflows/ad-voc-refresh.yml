@@ -1,0 +1,45 @@
+name: refresh-ad-voc
+
+# 구글(뉴스 RSS, 키 불필요) + 네이버 검색 API(선택)로 '여기어때' 광고주·제휴점·고객센터 관점
+# 키워드를 주기적으로 재검색해 am/ad_voc.json을 자동 갱신한다.
+#  → 정적 사이트(GitHub Pages)는 브라우저가 구글/네이버 검색을 직접 못 부르므로(CORS·키) 러너에서 수집.
+#  → 네이버(뉴스·블로그·카페·지식인=고객문의)까지 수집하려면 아래 두 Secret을 등록:
+#        NAVER_CLIENT_ID / NAVER_CLIENT_SECRET  (developers.naver.com 애플리케이션 등록, 무료)
+#     없으면 구글 뉴스만으로도 정상 동작한다.
+on:
+  schedule:
+    - cron: "30 */6 * * *"   # 6시간마다
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ad-voc-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Collect web VOC (Google News + Naver)
+        env:
+          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+        run: python am/scripts/fetch_ad_voc.py
+      - name: Commit if changed
+        run: |
+          git config user.name "voc-bot"
+          git config user.email "noreply@github.com"
+          git add am/ad_voc.json
+          if git diff --cached --quiet; then
+            echo "변경 없음 — 커밋 생략"
+          else
+            git commit -m "chore(ad-voc): refresh web VOC snapshot [skip ci]"
+            git push
+          fi

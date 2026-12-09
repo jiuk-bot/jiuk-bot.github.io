@@ -190,11 +190,12 @@ ul.clean li{margin:4px 0;font-size:13px;color:var(--ink-2)}
       <button data-s="competitor"><span class="ic">⚔</span>시장·경쟁사 리뷰 비교</button>
       <div class="grp">광고 세일즈</div>
       <button data-s="advertiser"><span class="ic">◈</span>광고주·제휴점 관점</button>
+      <button data-s="webvoc"><span class="ic">🌐</span>웹 검색 VOC(뉴스·문의)</button>
       <div class="nav-bottom">
         <button data-s="method"><span class="ic">⚙</span>수집·분석 기준</button>
       </div>
     </div>
-    <div class="side-note"><b>출처</b> — Apple App Store 고객 리뷰 RSS(공개 피드). 여기어때·야놀자·아고다·에어비앤비·트립닷컴 iOS 앱. 상단에서 <b>기간(오늘까지) 선택 → 리뷰 조회</b>. 경쟁사 탭은 평점뿐 아니라 <b>불만·강점·차별점</b>까지 비교. <br><b>※ 광고주(제휴점) VOC</b>는 공개 API가 없어 영업 현장 수집이 필요 — '광고주·제휴점 관점' 탭 참조.</div>
+    <div class="side-note"><b>출처</b> — Apple App Store 고객 리뷰 RSS(공개 피드). 여기어때·야놀자·아고다·에어비앤비·트립닷컴 iOS 앱. 상단에서 <b>기간(오늘까지) 선택 → 리뷰 조회</b>. 경쟁사 탭은 평점뿐 아니라 <b>불만·강점·차별점</b>까지 비교. <br><b>※ 광고주·제휴점·고객센터 관점</b>은 <b>'웹 검색 VOC'</b> 탭에서 구글·네이버 키워드 검색으로 자동 수집 — 뉴스·문의글 원문 링크 제공.</div>
   </aside>
 
   <div class="main">
@@ -301,6 +302,7 @@ const TITLES={
  explorer:['리뷰 상세 조회','수집한 개별 리뷰를 별점·카테고리·감정으로 필터'],
  competitor:['시장·경쟁사 리뷰 비교','여기어때 vs 야놀자·아고다·에어비앤비·트립닷컴 리뷰 비교'],
  advertiser:['광고주·제휴점 관점','고객 VOC를 제휴점 영업 액션으로 연결 + 현장 제휴점 VOC 수집'],
+ webvoc:['웹 검색 VOC(뉴스·문의)','구글·네이버에서 키워드로 수집한 광고주·제휴점·고객센터 관점 이슈 — 자동 갱신'],
  method:['수집·분석 기준','App Store RSS 수집 → 규칙 분류 → 클러스터 → 우선순위'],
 };
 function setActive(s){
@@ -309,7 +311,7 @@ function setActive(s){
   document.getElementById('pageSub').textContent=TITLES[s][1];
 }
 function render(s){ clearCharts(); setActive(s);
-  ({overview:renderOverview,discovery:renderDiscovery,explorer:renderExplorer,competitor:renderCompetitor,advertiser:renderAdvertiser,method:renderMethod}[s])();
+  ({overview:renderOverview,discovery:renderDiscovery,explorer:renderExplorer,competitor:renderCompetitor,advertiser:renderAdvertiser,webvoc:renderWebVoc,method:renderMethod}[s])();
   window.scrollTo(0,0);
 }
 let disc='<div class="disclaimer">ℹ️ <div><b>실데이터</b> — Apple App Store 공개 리뷰를 수집한 스냅샷입니다. 분류는 <b>규칙(키워드) 기반</b>이며, 리뷰는 불만 작성 비중이 높은 편향이 있을 수 있습니다.</div></div>';
@@ -651,6 +653,87 @@ function drawPvoc(){
     xAxis:{type:'value',axisLabel:{color:'#9AA0A6'},splitLine:{lineStyle:{color:'#F0F1F3'}}},
     yAxis:{type:'category',data:e.map(x=>x[0]).reverse(),axisLabel:{color:'#44474B',fontWeight:600}},
     series:[{type:'bar',data:e.map(x=>x[1]).reverse(),barWidth:'56%',itemStyle:{color:'#F4295B',borderRadius:[0,5,5,0]}}]});
+}
+
+/* ---- 웹 검색 VOC (구글·네이버 자동 수집) ---- */
+let WVOC=null;
+const WV_ISSUE_ACT={
+  '쿠폰·갑질':'제휴점이 가장 민감한 지점 — "쿠폰 비용 전가 없는 구조"를 재계약·신규 입점 설득 포인트로',
+  '규제·법적 리스크':'공정위·소송 이슈는 제휴점 신뢰에 직접 타격 — 투명 정산·계약 조항을 선제 커뮤니케이션',
+  '수수료·광고료 부담':'광고료·수수료 부담 불만 → "ROI 증빙(전환·예약 기여)"을 광고상품 제안서에 필수 포함',
+  '불공정·계약':'불공정 계약 인식 → 표준계약·해지 조건 명확화로 이탈 방어',
+  '노출·순위 광고상품':'노출·순위 광고 불만 → 입찰 투명성·성과 리포트로 광고상품 가치 재설득',
+};
+let WV_F={ch:'all',sent:'all',issue:'all',q:''};
+async function loadWVOC(){ if(WVOC)return WVOC; const r=await fetch('ad_voc.json?_='+Date.now()); if(!r.ok)throw new Error('ad_voc.json 로드 실패'); WVOC=await r.json(); return WVOC; }
+function wvFiltered(){ const d=WVOC; return d.rows.filter(r=>
+  (WV_F.ch==='all'||r.channel===WV_F.ch) &&
+  (WV_F.sent==='all'||r.sentiment===WV_F.sent) &&
+  (WV_F.issue==='all'||(r.issues||[]).includes(WV_F.issue)) &&
+  (!WV_F.q||(r.title+(r.snippet||'')).toLowerCase().includes(WV_F.q.toLowerCase()))
+);}
+function sentBadge(s){return s==='neg'?'<span class="badge tag neg">불만</span>':s==='pos'?'<span class="badge tag pos">긍정</span>':'<span class="badge tag neu">중립</span>';}
+async function renderWebVoc(){
+  C.innerHTML=`<div class="loading"><div class="spinner"></div><div>구글·네이버 수집 결과를 불러오는 중…</div></div>`;
+  let d; try{ d=await loadWVOC(); }catch(e){ C.innerHTML=`<div class="errbox">웹 VOC 데이터를 불러오지 못했습니다.<br><small>${esc(e.message)}</small></div>`; return; }
+  const naver=d.channels.some(c=>c.includes('네이버'));
+  const inq=d.rows.filter(r=>r.is_inquiry);
+  C.innerHTML=`<div class="disclaimer">🌐 <div><b>웹 검색 VOC · 자동 수집</b> — 출처: <b>Google News RSS</b>(키 불필요)${naver?' + <b>네이버 검색 API</b>(뉴스·블로그·카페·<b>지식인=고객문의</b>)':''}. 키워드 <b>${d.keywords.length}종</b>(광고·제휴점·수수료·갑질·과징금·환불 등)으로 재검색 · <b>${d.collected_at} 수집</b> · GitHub Actions 주기 자동 갱신. 분류는 규칙(키워드) 기반.</div></div>
+  <div class="kpis">
+    <div class="kpi accent"><div class="l">수집 글</div><div class="v">${d.total}<small>건</small></div><div class="d">${d.channels.join(' · ')}</div></div>
+    <div class="kpi"><div class="l">불만·리스크</div><div class="v" style="color:#C0392B">${d.neg}<small>건</small></div><div class="d">전체의 ${d.total?Math.round(d.neg/d.total*100):0}%</div></div>
+    <div class="kpi"><div class="l">긍정 언급</div><div class="v" style="color:#1E8E5A">${d.pos}<small>건</small></div><div class="d">수상·성장·상생 등</div></div>
+    <div class="kpi"><div class="l">고객센터 문의</div><div class="v">${inq.length}<small>건</small></div><div class="d">${naver?'네이버 지식인':'네이버 키 연동 시 수집'}</div></div>
+  </div>
+  <div class="grid g2" style="margin:14px 0">
+    <div class="card"><h3>제휴점·광고주 관점 — 상위 불만 이슈</h3><div class="cap">광고주가 가장 민감하게 반응하는 이슈 순</div><div class="chart" id="wvIssue" style="height:260px"></div></div>
+    <div class="card"><h3>영업 시사점 (S&O)</h3><div class="cap">상위 이슈 → 제휴점 설득·방어 액션</div><div class="mt16" id="wvAct"></div></div>
+  </div>
+  <div class="card">
+    <div class="row-between"><div><h3>수집 글 상세</h3><div class="cap">제목 클릭 시 원문(뉴스·문의글)으로 이동</div></div></div>
+    <div class="filters" style="margin-top:6px">
+      <select id="wfCh"><option value="all">전체 채널</option>${d.channels.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')}</select>
+      <select id="wfSent"><option value="all">전체 감정</option><option value="neg">불만</option><option value="pos">긍정</option><option value="neu">중립</option></select>
+      <select id="wfIssue"><option value="all">전체 이슈</option>${d.top_issues.map(x=>`<option value="${esc(x[0])}">${esc(x[0])} (${x[1]})</option>`).join('')}</select>
+      <input id="wfQ" placeholder="제목·내용 검색…" style="min-width:220px;flex:1">
+    </div>
+    <div id="wvList" class="mt16"></div>
+  </div>`;
+  // 이슈 차트
+  mkChart(document.getElementById('wvIssue'),{
+    tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},grid:{left:120,right:20,top:12,bottom:16},
+    xAxis:{type:'value',axisLabel:{color:'#9AA0A6'},splitLine:{lineStyle:{color:'#F0F1F3'}}},
+    yAxis:{type:'category',data:d.top_issues.map(x=>x[0]).reverse(),axisLabel:{color:'#44474B',fontWeight:700}},
+    series:[{type:'bar',data:d.top_issues.map(x=>x[1]).reverse(),barWidth:'56%',label:{show:true,position:'right',color:'#44474B',fontWeight:700},itemStyle:{color:'#C0392B',borderRadius:[0,5,5,0]}}]});
+  // 영업 시사점
+  document.getElementById('wvAct').innerHTML = d.top_issues.slice(0,5).map(x=>{
+    const act=WV_ISSUE_ACT[x[0]]||'해당 이슈 모니터링 및 제휴점 커뮤니케이션 포인트로 활용';
+    return `<div class="card" style="box-shadow:none;border-left:3px solid var(--accent);margin-bottom:9px;padding:12px 14px">
+      <div style="font-weight:800;margin-bottom:4px">${esc(x[0])} <span style="color:var(--accent)">${x[1]}건</span></div>
+      <div style="font-size:12.5px;color:#9B2246;font-weight:600">▶ ${esc(act)}</div></div>`;
+  }).join('');
+  // 필터 바인딩
+  const bind=(id,k)=>{const el=document.getElementById(id);el.oninput=el.onchange=()=>{WV_F[k]=el.value;drawWvList();};};
+  bind('wfCh','ch');bind('wfSent','sent');bind('wfIssue','issue');bind('wfQ','q');
+  drawWvList();
+}
+function drawWvList(){
+  const box=document.getElementById('wvList'); if(!box)return;
+  const rows=wvFiltered();
+  if(!rows.length){box.innerHTML='<div style="color:var(--ink-4);padding:20px 0">조건에 맞는 글이 없습니다.</div>';return;}
+  box.innerHTML=`<div style="color:var(--ink-4);font-size:12.5px;margin-bottom:8px">${rows.length}건</div>`+
+    rows.slice(0,120).map(r=>`<div class="card" style="box-shadow:none;border:1px solid var(--line);margin-bottom:9px;padding:12px 14px">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:5px">
+        ${sentBadge(r.sentiment)}<span class="badge tag cat">${esc(r.source||r.channel)}</span>
+        ${r.is_inquiry?'<span class="badge tag" style="background:#EAF3FF;color:#1B63C9">고객문의</span>':''}
+        ${(r.issues||[]).map(i=>`<span class="badge tag" style="background:#FDE9EE;color:#9B2246">${esc(i)}</span>`).join('')}
+        <span style="margin-left:auto;color:var(--ink-4);font-size:12px">${esc(r.date||'')}</span>
+      </div>
+      <a href="${esc(r.link)}" target="_blank" rel="noopener" style="font-weight:800;color:var(--ink-1);text-decoration:none;line-height:1.4">${esc(r.title)} ↗</a>
+      ${r.snippet?`<div style="font-size:12.5px;color:var(--ink-3);margin-top:5px;line-height:1.5">${esc(r.snippet.slice(0,160))}${r.snippet.length>160?'…':''}</div>`:''}
+      <div style="font-size:11.5px;color:var(--ink-4);margin-top:5px">🔎 ${esc(r.keyword)}</div>
+    </div>`).join('')+
+    (rows.length>120?`<div style="color:var(--ink-4);font-size:12px;text-align:center;padding:8px">상위 120건 표시 (전체 ${rows.length}건)</div>`:'');
 }
 
 /* ---- 방법론 ---- */
