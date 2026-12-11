@@ -28,11 +28,17 @@
 
   .kwchips{ display:flex; flex-wrap:wrap; gap:7px; margin-top:13px; }
   .kw{ font-size:12px; font-weight:700; letter-spacing:-.01em; color:#A694FF; background:rgba(138,109,255,.1); border:1px solid rgba(138,109,255,.32); border-radius:8px; padding:5px 10px; }
-  .hi-cards{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin:24px 0 6px; max-width:840px; }
-  .hcard{ background:var(--bg-soft); border:1px solid var(--line); border-radius:16px; padding:18px 20px; transition:transform .18s, border-color .18s; }
+  .hi-cards{ display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin:32px 0 10px; max-width:none; }
+  .hcard{ background:var(--bg-soft); border:1px solid var(--line); border-radius:18px; padding:28px 30px; min-height:158px; display:flex; flex-direction:column; transition:transform .18s, border-color .18s; }
+  /* 위(요약 카드)·아래(프로젝트 카드) 크기 통일 + 전반 확대 */
+  .project-grid{ gap:16px !important; margin-top:22px !important; }
+  .project-grid .card{ padding:28px 30px !important; min-height:158px; }
+  .project-grid .card h3{ font-size:21px; }
+  .card-type{ font-size:14px !important; }
+  .home-projects h2{ font-size:28px; }
   .hcard:hover{ border-color:var(--blue); transform:translateY(-2px); }
-  .hc-k{ display:inline-block; font-size:15px; font-weight:800; color:#fff; background:linear-gradient(135deg,#8A6DFF,#6240F5); border-radius:9px; padding:6px 13px; letter-spacing:-.01em; box-shadow:0 8px 18px -8px rgba(138,109,255,.6); }
-  .hc-d{ margin-top:12px; font-size:14px; color:var(--body); line-height:1.62; }
+  .hc-k{ display:inline-block; font-size:16px; font-weight:800; color:#fff; background:linear-gradient(135deg,#8A6DFF,#6240F5); border-radius:9px; padding:7px 15px; letter-spacing:-.01em; box-shadow:0 8px 18px -8px rgba(138,109,255,.6); }
+  .hc-d{ margin-top:14px; font-size:15px; color:var(--body); line-height:1.65; }
   .hc-d b{ color:var(--ink); font-weight:700; }
   @media(max-width:680px){ .hi-cards{ grid-template-columns:1fr; } }
 </style>
@@ -81,13 +87,6 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap">
-      <span>윤지욱</span>
-      <a href="../portfolio.html">마케팅 포트폴리오</a>
-      <a href="https://github.com/jiuk-bot">GitHub</a>
-    </div>
-  </footer>
   <script>
 /* ===== 카카오 인트로 — 파티클 '윤지욱' + 지표 상승 그래프 + KPI (첫 접속) ===== */
 (function(){

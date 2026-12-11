@@ -30,3 +30,134 @@
 @media(max-width:800px){.hero{grid-template-columns:1fr;min-height:0;gap:27px;padding:36px 28px}.hero h1{font-size:clamp(33px,6vw,49px)}.hero .hero-proof{max-width:none}.hero-copy .eyebrow{font-size:10px;line-height:1.6}.hero .hero-proof .proof-row{padding:13px 0}.hero .role{margin-top:23px}.booking-compare figcaption{flex-wrap:wrap;gap:5px}.booking-mobile{display:grid;gap:8px;margin-top:14px}.booking-mobile>div{background:#f6f8fb;border:1px solid #dce3eb;border-radius:10px;padding:11px 12px;display:grid;gap:3px}.booking-mobile>div:last-child{background:#edf8f3;border-color:#c6e3d9}.booking-mobile b{font-size:12px;color:#b6584b}.booking-mobile>div:last-child b{color:#177d69}.booking-mobile span{font-size:13px;color:#263347}}
 @media(max-width:480px){.hero{margin:14px 0 20px;padding:27px 21px}.hero h1{font-size:30px;line-height:1.24;margin:18px 0}.hero p{font-size:14px}.hero .hero-proof{padding:13px 14px}.hero .hero-proof .proof-row{padding:11px 0}.hero-proof .proof-row b{font-size:14px}.hero .role{font-size:11px;gap:9px}.hero .role strong{font-size:13px}.hero .proof-link{padding-top:9px}.hero .proof-top{padding-bottom:10px}}
 @media print{.hero{min-height:0;padding:24px;gap:18px;grid-template-columns:1.35fr .8fr;box-shadow:none;print-color-adjust:exact}.hero h1{font-size:31px;margin:12px 0}.hero h1 span{background:none;-webkit-text-fill-color:#c8baff;color:#c8baff}.hero p{font-size:11px}.hero .hero-proof{padding:10px;backdrop-filter:none}.hero .hero-proof .proof-row{padding:8px 0;gap:7px;grid-template-columns:28px 1fr auto}.proof-icon{width:27px;height:27px}.proof-icon svg{width:18px;height:18px}.hero-proof .proof-row b{font-size:11px}.hero-proof .proof-row small{font-size:9px}.hero .role{margin-top:12px;font-size:10px}.proof-link,.booking-mobile,.zoom-hint{display:none!important}.booking-compare{break-inside:avoid}.booking-compare figcaption{font-size:10px;padding:8px}}
+
+
+/* ============================================================
+   DARK THEME — 홈·이력서와 동일 다크 팔레트로 통일.
+   레이아웃/구조는 그대로, 밝은 서피스·텍스트만 다크로 전환.
+   bg #0D0B16 · surface #161320 · panel #1B1726 · raised #241E3A
+   line #2C2740 · accent #8A6DFF · mint #5FE3C6
+   ============================================================ */
+:root{--ink:#F2F0F8;--sub:#C7C2D8;--muted:#9AA0B4;--line:#2C2740;--bg:#0D0B16;--white:#161320;--pale:#241E3A;--dark:#161320;--teal:#5FE3C6;--soft:#16271F;--accent:#8A6DFF}
+body{background:var(--bg);color:var(--ink)}
+strong,b{color:#F2F0F8}
+
+/* ── 상단바(사이트 공통 네비) ── */
+.top{background:rgba(13,11,22,.9);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom-color:#2C2740}
+.brand{font-size:18px}.brand i{color:#A694FF}
+.top nav{gap:6px;font-size:14.5px;font-weight:600;color:#8E88A6;flex-wrap:wrap;justify-content:flex-end}
+.top nav a{padding:8px 12px;border-radius:10px;color:#8E88A6}
+.top nav a:hover{color:#F2F0F8}
+.top nav a.active,.top nav a[aria-current=page]{background:#6240F5;color:#fff;font-weight:800}
+.top .resume{border:0;padding:8px 12px}
+
+/* ── 히어로 → 퍼플블랙 ── */
+.hero{background:radial-gradient(ellipse at 90% 8%,#2a2150 0%,transparent 50%),linear-gradient(125deg,#140F2E 0%,#1A1142 64%,#160C33 100%);border:1px solid #2C2740}
+
+/* ── 인덱스 카드 ── */
+.index a{background:#161320;border-color:#2C2740}
+.index .n{color:#A694FF}.index .end{color:#5FE3C6}
+.introline strong{color:#F2F0F8}
+
+/* ── 케이스 ── */
+.case{background:#161320;border-color:#2C2740}
+.no{color:#5A4C9E}
+.casehead{border-bottom-color:#2C2740}.casehead .meta b{color:#F2F0F8}
+.part{border-top-color:#221D33}
+.result{background:#2C2740;border-color:#2C2740}
+.result>div{background:#1B1726}.result b{color:#C3B9FF}
+.parttitle .step{color:#A694FF}
+
+/* ── 패널/공통 ── */
+.panel{background:#1B1726;border-color:#2C2740}
+.panel.tint{background:#241E3A;border-color:#4b3a8f}
+.panel.green{background:#16271F;border-color:#245042}
+.panel .label.pick,.panel .big{color:#C3B9FF}
+.call{background:#1A1430;border-left-color:#8A6DFF;color:#C7C2D8}.call strong{color:#F2F0F8}
+.flow .node{background:#1B1726;border-color:#2C2740}
+.flow .node.hot{background:#241E3A;border-color:#4b3a8f;color:#C3B9FF}
+.arr{color:#6F6A86}
+.matrix th{background:#1B1726;color:#9AA0B4}.matrix td{color:#C7C2D8}.matrix td b{color:#C3B9FF}
+.matrix th,.matrix td{border-bottom-color:#2C2740}.tablebox{border-color:#2C2740}
+.evidence figure,.gallery figure{background:#1B1726;border-color:#2C2740}
+.evidence figcaption,.gallery figcaption{border-top-color:#2C2740;color:#C7C2D8}
+.demo{background:#241E3A}.demo p{color:#C0B8DC}
+.btn{background:#8A6DFF;color:#fff}.btn:hover{background:#A694FF}
+.footer{border-top-color:#2C2740;color:#9AA0B4}.footer b{color:#F2F0F8}.toplink{color:#A694FF}
+dialog{background:#161320}dialog::backdrop{background:#05030ccc}
+dialog button{background:#1B1726;border-color:#2C2740;color:#F2F0F8}
+
+/* ── V3/V4 시각요소 ── */
+.visual-sub{color:#F2F0F8}
+.diagram{background:#141021;border-color:#2C2740}
+.lane-label,.overline{color:#9AA0B4}.lane-divider{background:#2C2740}
+.vnode{background:#1B1726;border-color:#2C2740}.vnode small{color:#9AA0B4}
+.vnode.chosen{background:#241E3A;border-color:#4b3a8f}
+.vnode.problem{background:#2A1720;border-color:#6b4a44}
+.connector{color:#6F6A86}
+.option{background:#1B1726;border-color:#2C2740}
+.selected,.option.selected{background:#241E3A!important;border-color:#4b3a8f!important}
+.optlabel{color:#9AA0B4}.selected .optlabel{color:#C3B9FF}
+.optline{background:#141021;border-color:#2C2740}
+.readout-note{color:#C7C2D8}.readout-note b{color:#C3B9FF}
+.feature-row{border-bottom-color:#2C2740}.feature-map{border-top-color:#2C2740}
+.question span{color:#8A8AA0}
+.answer{background:#241E3A}.answer b{color:#C3B9FF}.answer small{color:#A59AC0}.map-arrow{color:#A694FF}
+.source-stack span{background:#1B1726;border-color:#2C2740}
+.corebox{background:#241E3A}.corebox small{color:#B8ACE0}
+.appstack>div{background:#1B1726;border-color:#2C2740}
+.appstack .wide{background:#2A2350;border-color:#4b3a8f}
+.branch-stem{background:#3A3550}
+.branch>div{background:#1B1726;border-color:#2C2740}
+.pill{background:#241E3A;color:#C3B9FF}
+.finalnode{background:#241E3A;color:#C3B9FF}
+.evidence-trio>div{background:#1B1726;border-color:#2C2740}.evidence-trio p{color:#9AA0B4}
+.dualnum b{color:#C3B9FF}.dualnum b.warn{color:#F0907A}.dualnum small{color:#9AA0B4}.dualnum i{color:#6F6A86}
+.slotrow i{background:#241E3A;border-color:#2C2740}
+.slotrow.filled i:not(:last-child){background:#8A6DFF;border-color:#8A6DFF}
+.yes{background:#16271F;color:#5FE3C6}.nope{background:#2A1720;color:#F0A090}
+.metric{background:#1B1726;border-color:#2C2740}.metric span,.metric small{color:#9AA0B4}
+.metric strong{color:#C3B9FF}.metric.success strong{color:#5FE3C6}
+.chart{background:#161320;border-color:#2C2740}.charttitle{color:#F2F0F8}
+.brow>span{color:#C7C2D8}.brow>b{color:#F2F0F8}
+.btrack{background:#241E3A}.bfill{background:#8A6DFF}.bfill.mutedbar{background:#4A4560}.chartfoot{color:#9AA0B4}
+.inline-evidence{border-color:#2C2740}.stamp{background:#241E3A;color:#C3B9FF}
+.role-diagram>div:not(.switch),.cross-test>div:not(.switch){background:#1B1726;border-color:#2C2740}
+.riskcard{background:#2A1720;border-color:#6b4a44}.riskcard.safe{background:#16271F;border-color:#245042}
+.riskcard small{color:#A59AC0}.risk-arrow{color:#6F6A86}
+.pricing>div{background:#1B1726;border-color:#2C2740}.pricing small{color:#9AA0B4}
+.monthrow i{background:#241E3A;color:#C7C2D8}.selected .monthrow i{background:#2C2740}
+.selected .monthrow i:nth-child(2){background:#4b3a8f}
+.scopebar span{border-top-color:#3A3550;color:#9AA0B4}.scopebar span:last-child{color:#C3B9FF}
+.visual-exp{background:#141021}.experiment{border-color:#2C2740}
+.exprows>div{background:#1B1726}.exprows b{color:#C3B9FF}.exphead .out{color:#5FE3C6}
+.budget-shift>div:not(.connector){background:#1B1726;border-color:#2C2740}
+.fine{color:#8A8AA0}
+.schematic{background:#1B1726}.schematic aside{background:#141021}
+.schematic .tiles>div,.schematic .history{background:#161320;border-color:#2C2740}
+.tag{background:#241E3A;color:#C7C2D8}
+
+/* ── 예약 전/후 비교 (이미지 대체 · 편집가능 HTML · 다크) ── */
+.ba-wrap{margin:14px 0 0}
+.ba{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:stretch}
+.ba-col{background:#161320;border:1px solid #2C2740;border-radius:14px;padding:20px}
+.ba-col.before{border-color:#4a2f33}.ba-col.after{border-color:#245042}
+.ba-tag{display:inline-block;font-size:11px;font-weight:800;padding:4px 11px;border-radius:6px;margin-bottom:11px}
+.ba-col.before .ba-tag{background:#2A1720;color:#F0A090}
+.ba-col.after .ba-tag{background:#16271F;color:#5FE3C6}
+.ba-col h4{font-size:18px;color:#F2F0F8;margin-bottom:15px;letter-spacing:-.03em}
+.ba-body{display:grid;grid-template-columns:116px 1fr;gap:15px;align-items:start}
+.ba-shot{width:116px;display:block;border-radius:10px;border:1px solid #2C2740;background:#fff}
+.ba-steps{display:flex;flex-direction:column;gap:7px;min-width:0}
+.ba-step{background:#1B1726;border:1px solid #2C2740;border-radius:9px;padding:9px 12px}
+.ba-step b{display:block;font-size:13px;color:#F2F0F8;letter-spacing:-.02em}
+.ba-step small{font-size:11px;color:#9AA0B4}
+.ba-col.before .ba-step.hot{background:#2A1720;border-color:#6b4a44}
+.ba-col.before .ba-step.hot b{color:#F0A090}
+.ba-col.after .ba-step.hot{background:#16271F;border-color:#245042}
+.ba-col.after .ba-step.hot b{color:#5FE3C6}
+.ba-mid{align-self:center;color:#8A6DFF;font-size:24px;font-weight:800}
+.ba-key{margin-top:14px;background:#141021;border:1px solid #2C2740;border-radius:11px;padding:14px 18px;font-size:13.5px;color:#C7C2D8}
+.ba-key b{color:#C3B9FF;margin-right:10px;white-space:nowrap}
+@media(max-width:760px){.ba{grid-template-columns:1fr;gap:9px}.ba-mid{transform:rotate(90deg)}}
+@media(max-width:480px){.ba-body{grid-template-columns:92px 1fr;gap:11px}.ba-shot{width:92px}}
