@@ -29,17 +29,17 @@
   .kwchips{ display:flex; flex-wrap:wrap; gap:7px; margin-top:13px; }
   .kw{ font-size:12px; font-weight:700; letter-spacing:-.01em; color:#A694FF; background:rgba(138,109,255,.1); border:1px solid rgba(138,109,255,.32); border-radius:8px; padding:5px 10px; }
   .hi-cards{ display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin:32px 0 10px; max-width:none; }
-  .hcard{ background:var(--bg-soft); border:1px solid var(--line); border-radius:18px; padding:28px 30px; min-height:158px; display:flex; flex-direction:column; transition:transform .18s, border-color .18s; }
+  .hcard{ background:rgba(255,255,255,.93); border:1px solid rgba(138,109,255,.22); border-radius:18px; padding:28px 30px; min-height:158px; display:flex; flex-direction:column; box-shadow:0 12px 30px -16px rgba(0,0,0,.6); transition:transform .18s, border-color .18s, box-shadow .18s; }
   /* 위(요약 카드)·아래(프로젝트 카드) 크기 통일 + 전반 확대 */
   .project-grid{ gap:16px !important; margin-top:22px !important; }
   .project-grid .card{ padding:28px 30px !important; min-height:158px; }
   .project-grid .card h3{ font-size:21px; }
   .card-type{ font-size:14px !important; }
   .home-projects h2{ font-size:28px; }
-  .hcard:hover{ border-color:var(--blue); transform:translateY(-2px); }
+  .hcard:hover{ border-color:#8A6DFF; transform:translateY(-2px); box-shadow:0 16px 34px -14px rgba(138,109,255,.45); }
   .hc-k{ display:inline-block; font-size:16px; font-weight:800; color:#fff; background:linear-gradient(135deg,#8A6DFF,#6240F5); border-radius:9px; padding:7px 15px; letter-spacing:-.01em; box-shadow:0 8px 18px -8px rgba(138,109,255,.6); }
-  .hc-d{ margin-top:14px; font-size:15px; color:var(--body); line-height:1.65; }
-  .hc-d b{ color:var(--ink); font-weight:700; }
+  .hc-d{ margin-top:14px; font-size:15px; color:#4A4461; line-height:1.65; }
+  .hc-d b{ color:#17131F; font-weight:700; }
   @media(max-width:680px){ .hi-cards{ grid-template-columns:1fr; } }
 </style>
 </head>
@@ -90,8 +90,12 @@
   <script>
 /* ===== 카카오 인트로 — 파티클 '윤지욱' + 지표 상승 그래프 + KPI (첫 접속) ===== */
 (function(){
-  var reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches);
   var html = document.documentElement;
+  /* 인트로 그래프 효과는 처음 접속(세션당 1회)만 — 홈 재클릭 시 재생 안 함 */
+  var SEEN=false; try{ SEEN=!!sessionStorage.getItem('introSeen'); }catch(e){}
+  if(SEEN){ document.body.classList.add('go'); return; }
+  try{ sessionStorage.setItem('introSeen','1'); }catch(e){}
+  var reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches);
   html.classList.add('introjs');
   if(reduce) html.classList.add('reduced');
   var revealed=false;
