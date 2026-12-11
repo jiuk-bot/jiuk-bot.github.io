@@ -16,7 +16,7 @@
   --ink:#F1F2F4;
   --mute:#9BA0A8;
   --dim:#6B7079;
-  --signal:#8A6DFF;
+  --signal:#A98BFF;
   --signal-d:#6240F5;
   --amber:#5CC8FF;
   --cyan:#6EE7FF;
@@ -108,7 +108,7 @@ body::after{
 .hero-ad figcaption b{ color:var(--signal); }
 .hero-btns{ display:flex; flex-wrap:wrap; gap:12px; }
 .btn-primary,.btn-secondary{ display:inline-flex; align-items:center; padding:14px 24px; border-radius:12px; font-weight:700; font-size:15px; text-decoration:none; letter-spacing:-.01em; transition:background .2s,border-color .2s,color .2s; }
-.btn-primary{ background:var(--signal); color:#fff; border:1px solid var(--signal); }
+.btn-primary{ background:linear-gradient(135deg,#9B7BFF,#6B46F0); color:#fff; border:1px solid transparent; box-shadow:0 10px 26px -10px rgba(123,92,255,.7); }
 .btn-primary:hover{ background:var(--signal-d); border-color:var(--signal-d); }
 .btn-secondary{ background:var(--panel); color:var(--ink); border:1px solid var(--line); }
 .btn-secondary:hover{ border-color:var(--signal); color:var(--signal); }
@@ -518,6 +518,32 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
 .psolve .prow.hot{ background:rgba(138,109,255,.09); border:1px solid rgba(138,109,255,.3); border-radius:13px; padding:15px 16px; margin:4px 0; }
 .psolve .prow.hot .pv{ font-weight:600; }
 @media(max-width:600px){ .psolve .prow{ grid-template-columns:1fr; gap:6px; } .psolve .pk{ justify-self:start; padding:5px 14px; } }
+
+/* ===== '좋음/선택' 비교 카드 — 흰색 카드 + 검정 텍스트(브랜드 대비) ===== */
+.cell.good{ background:#FFFFFF !important; border-color:#E4DEF7 !important; }
+.cell.good .t{ color:#6B46F0 !important; }
+.cell.good .v{ color:#17141F !important; }
+.cell.good .v small{ color:#5A5470 !important; }
+.flow .fn.core{ background:#FFFFFF !important; border-color:#E4DEF7 !important; }
+.flow .fn.core .ft{ color:#17141F !important; }
+.flow .fn.core .fd{ color:#5A5470 !important; }
+.split .pane.real{ background:#FFFFFF !important; border-color:#E4DEF7 !important; }
+.split .pane.real .pl{ color:#6B46F0 !important; }
+.split .pane.real .claim{ color:#17141F !important; }
+.split .pane.real .claim s{ color:#8A8498 !important; }
+.map .mchip.fit{ background:#FFFFFF !important; border-color:#E4DEF7 !important; color:#6B46F0 !important; }
+.map .mchip.fit small{ color:#5A5470 !important; }
+.dmp .seg.pick{ background:#FFFFFF !important; border-color:#E4DEF7 !important; color:#6B46F0 !important; }
+#ccom .abcard .ba2 .c.b{ background:#FFFFFF !important; border-color:#E4DEF7 !important; color:#17141F !important; }
+#ccom .abcard .ba2 .c.b .l{ color:#6B46F0 !important; }
+.statusbar nav a.on{ background:rgba(169,139,255,.16) !important; }
+
+/* ===== 어스텀 '선택/허브' 올리브 카드 -> 흰색 카드 + 검정 텍스트 ===== */
+.au-rc.pick, .au-node.hub, .au-hub, .au-tlstep.hi, .au-pstep.hi{ background:#FFFFFF !important; border-color:#7C5CFF !important; box-shadow:0 14px 34px -18px rgba(124,92,255,.6) !important; }
+.au-rc.pick .h, .au-node.hub .nt, .au-node.hub .pval, .au-hub .h, .au-hub .nt{ color:#6B46F0 !important; }
+.au-rc.pick li, .au-hub li, .au-node.hub .proc, .au-tlstep.hi, .au-pstep.hi{ color:#2A2538 !important; }
+.au-node.hub .pval{ border-top-color:#E7E1F7 !important; }
+.au-node.hub .au-ic, .au-node.hub svg{ stroke:#6B46F0 !important; fill:#6B46F0 !important; }
 </style>
 <style>
 /* ===== PDF/인쇄: A4 페이지 분리 (브라우저 Cmd+P·Claude Design 내보내기 모두 적용) ===== */
