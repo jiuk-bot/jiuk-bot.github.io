@@ -170,3 +170,28 @@ dialog button{background:#1B1726;border-color:#2C2740;color:#F2F0F8}
 .learn-item .exp{display:block;font-size:11.5px;font-weight:700;color:#A694FF;margin-bottom:7px}
 .learn-item p{font-size:13.5px;color:#C7C2D8;line-height:1.62}
 @media(max-width:540px){.learn-item{grid-template-columns:30px 1fr;gap:10px;padding:13px 14px}.learn-item b{font-size:14.5px}}
+
+/* ── APPLICATION TO CHANNEL TALK (프로젝트별 직무 연결) ── */
+.apply{margin-top:52px;background:#13102A;border:1px solid #2C2740;border-radius:16px;padding:32px}
+.apply-kicker{display:block;font-size:11px;font-weight:850;letter-spacing:.14em;color:#A694FF}
+.apply-title{font-size:19px;color:#F2F0F8;margin-top:9px;letter-spacing:-.03em;line-height:1.35}
+.apply-flow{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:stretch;margin-top:20px}
+.apply-box{border-radius:13px;padding:20px}
+.apply-box.exp{background:#1B1838;border:1px solid #39335c}
+.apply-box.job{background:#241B45;border:1px solid #4b3a8f}
+.apply-lbl{display:block;font-size:11.5px;font-weight:800;letter-spacing:.02em;margin-bottom:14px}
+.apply-box.exp .apply-lbl{color:#9FB2D0}
+.apply-box.job .apply-lbl{color:#C3B9FF}
+.apply-box ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}
+.apply-box li{display:flex;align-items:center;gap:11px;font-size:14px;font-weight:650;color:#E7E4F2;letter-spacing:-.02em;line-height:1.35}
+.apply-box li svg{width:17px;height:17px;flex:none}
+.apply-box.exp li svg{color:#8FA6C8}
+.apply-box.job li svg{color:#A694FF}
+.apply-arrow{align-self:center;color:#8A6DFF;display:grid;place-items:center}
+.apply-arrow svg{width:26px;height:26px}
+.apply-key{display:flex;align-items:center;gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid #2C2740}
+.apply-key svg{width:20px;height:20px;color:#A694FF;flex:none}
+.apply-key span{font-size:15px;font-weight:750;color:#F2F0F8;letter-spacing:-.02em;line-height:1.45}
+@media(max-width:640px){.apply{padding:24px}.apply-flow{grid-template-columns:1fr;gap:10px}.apply-arrow{transform:rotate(90deg);padding:2px 0}}
+@media(max-width:480px){.apply{padding:20px}}
+@media print{.apply{break-inside:avoid;background:#13102A!important;border-color:#2C2740!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}.apply-box.exp{background:#1B1838!important}.apply-box.job{background:#241B45!important}.apply-box,.apply-key,.apply-flow{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
