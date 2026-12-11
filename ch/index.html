@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="윤지욱 · 채널코퍼레이션 Product Management Assistant 지원 포트폴리오. 데이터로 문제를 발견하고 AI로 직접 구현한 AI 광고 대시보드, 예약·결제 개선, 양면 플랫폼 기획, 고객 전환 실험 설계.">
+  <title>윤지욱 · 채널코퍼레이션 PMA 지원 포트폴리오</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="application.css">
+  <style>
+  /* ===== 인트로 (화면 전용) ===== */
+  #intro{ position:fixed; inset:0; z-index:99999; background:radial-gradient(65% 60% at 50% 36%, #1C357F 0%, #122049 55%, #0C1733 100%); }
+  #intro.out{ opacity:0; transition:opacity .7s ease; pointer-events:none; }
+  #intro canvas{ position:absolute; inset:0; width:100%; height:100%; }
+  #intro .i-kpi{ position:absolute; left:0; right:0; top:53%; z-index:2; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; padding:0 18px; font-family:'Pretendard',system-ui,sans-serif; pointer-events:none; }
+  #intro .kchip{ background:rgba(255,255,255,.08); border:1px solid rgba(123,151,255,.35); border-radius:999px; padding:9px 17px; display:flex; align-items:center; gap:9px; opacity:0; transform:translateY(14px) scale(.9); box-shadow:0 10px 22px -12px rgba(8,16,40,.6); }
+  #intro .kchip.show{ animation:kRise .55s cubic-bezier(.34,1.56,.64,1) forwards; }
+  #intro .kchip .kk{ color:#9DB4FF; font-weight:800; font-size:12.5px; letter-spacing:.02em; }
+  #intro .kchip .kv{ color:#F4F7FF; font-weight:800; font-size:15px; }
+  #intro .kchip .kv i{ color:#8FB0FF; font-style:normal; font-size:13px; }
+  @keyframes kRise{ to{ opacity:1; transform:none; } }
+  @media(max-width:560px){ #intro .i-kpi{ top:50%; } }
+  html.introjs #main{ opacity:0; }
+  body.go #main{ animation:introReveal .8s cubic-bezier(.2,.9,.2,1) both; }
+  @keyframes introReveal{ from{ opacity:0; transform:translateY(16px); } to{ opacity:1; transform:none; } }
+  @media (prefers-reduced-motion:reduce){ html.reduced body.go #main{ animation:introFade .5s ease both; } }
+  @keyframes introFade{ from{opacity:0} to{opacity:1} }
+
+</style>
+</head>
+<body>
+  <a href="#main" class="skip-link">본문으로 건너뛰기</a>
+  <nav class="nav" aria-label="주 메뉴">
+    <div class="nav-inner">
+      <a class="nav-logo" href="index.html">윤지욱<span class="dot">.</span></a>
+      <div class="nav-links">
+        <a href="index.html" aria-current="page">홈</a>
+        <a href="portfolio.html">포트폴리오</a>
+        <a href="resume.html">이력서</a>
+        <a href="https://marketing-dashboard-demo-br6gpdt4i2yrshdygxanp8.streamlit.app/" target="_blank" rel="noopener">AI 대시보드</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <header class="hero">
+      <div class="wrap">
+        <p class="hello">윤지욱 · 채널코퍼레이션 지원 · Product Management Assistant</p>
+        <h1>무엇을 만들지 고민하고,<br><span class="hl">실제 제품으로 완성합니다.</span></h1>
+        <p class="sub">고객 행동과 데이터를 바탕으로 문제를 발견하고, 해결 방법을 기획합니다. AI를 활용해 직접 구현하며, 기획이 실제 고객 경험의 개선으로 이어질 수 있도록 고민합니다.</p>
+        <ul class="hi-list">
+          <li><span class="hil-k">문제 발견·정의</span> 데이터·고객 행동을 근거로 진짜 문제를 찾고 정의</li>
+          <li><span class="hil-k">제품 기획·실행</span> 예약·결제 동선 개선, 즉시결제 도입 → 결제 <b>0건 → 실매출</b> / 양면 플랫폼 서비스 구조 설계</li>
+          <li><span class="hil-k">AI 기반 구현</span> 4개 채널 광고 성과 대시보드를 <b>직접 기획·구현·검증</b> (라이브 데모)</li>
+          <li><span class="hil-k">실험·분석</span> 관심사 교차·예산 비교 실험 설계 → 특정 지역 CPA <b>26%↓</b></li>
+        </ul>
+        <div class="btns">
+          <a class="btn" href="portfolio.html">포트폴리오 보기</a>
+          <a class="btn btn-secondary" href="resume.html">이력서 보기</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="wrap home-projects" aria-labelledby="featured">
+      <h2 id="featured">주요 프로젝트</h2>
+      <div class="project-grid">
+        <a class="card reveal" href="portfolio.html#c2" style="border-color:#3B66FF;"><span class="card-type">PROJECT 01 · 글로벌랩스</span><h3>AI 광고 성과 분석 대시보드</h3><p>실무자의 문제를 직접 정의하고, AI로 구현한 뒤 데이터 정확성을 검증한 제품 개발 사례입니다. (라이브 데모)</p></a>
+        <a class="card reveal" href="portfolio.html#c6b"><span class="card-type">PROJECT 02 · 공유창고</span><h3>예약·결제 서비스 개선</h3><p>조회는 있지만 결제가 0건인 문제를 발견해, 같은 페이지에서 바로 결제까지 이어지도록 동선을 개선했습니다.</p></a>
+        <a class="card reveal" href="portfolio.html#c6c"><span class="card-type">PROJECT 03 · 어스텀</span><h3>양면 플랫폼 신규 기획</h3><p>소비자와 전문가를 잇는 중개 서비스를 처음부터 기획하고 제품 구조를 의사결정했습니다 (기여 40%).</p></a>
+        <a class="card reveal" href="portfolio.html#c1"><span class="card-type">PROJECT 04 · 글로벌랩스</span><h3>임플란트 고객 전환 분석·실험</h3><p>리드가 아닌 내원·전환까지 성과 기준을 확장하고, 비교 실험을 설계해 운영 전략을 개선했습니다.</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>윤지욱</span>
+      <a href="../portfolio.html">마케팅 포트폴리오</a>
+      <a href="https://github.com/jiuk-bot">GitHub</a>
+    </div>
+  </footer>
+  <script>
+/* ===== 카카오 인트로 — 파티클 '윤지욱' + 지표 상승 그래프 + KPI (첫 접속) ===== */
+(function(){
+  var reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches);
+  var html = document.documentElement;
+  html.classList.add('introjs');
+  if(reduce) html.classList.add('reduced');
+  var revealed=false;
+  function reveal(){ if(revealed) return; revealed=true;
+    var i=document.getElementById('intro'); if(i){ i.classList.add('out'); setTimeout(function(){ if(i.parentNode) i.parentNode.removeChild(i); }, 760); }
+    document.body.classList.add('go'); }
+  var safety=setTimeout(reveal, 5200);
+  try{
+    var ov=document.createElement('div'); ov.id='intro';
+    var cv=document.createElement('canvas'); ov.appendChild(cv);
+    var kpi=document.createElement('div'); kpi.className='i-kpi';
+    kpi.innerHTML=
+      '<div class="kchip"><span class="kk">문제 발견</span><span class="kv">데이터 기반 정의</span></div>'+
+      '<div class="kchip"><span class="kk">제품 기획</span><span class="kv">기획부터 실행까지</span></div>'+
+      '<div class="kchip"><span class="kk">AI 구현</span><span class="kv">직접 구현·검증</span></div>';
+    ov.appendChild(kpi);
+    document.body.appendChild(ov);
+    (function(){
+      var cs=kpi.querySelectorAll('.kchip');
+      [].forEach.call(cs, function(c, idx){ setTimeout(function(){ c.classList.add('show'); }, 1180 + idx*150); });
+    })();
+    var g=cv.getContext('2d'), DPR=Math.min(2,window.devicePixelRatio||1), W,H;
+    function size(){ W=cv.width=innerWidth*DPR; H=cv.height=innerHeight*DPR; cv.style.width=innerWidth+'px'; cv.style.height=innerHeight+'px'; }
+    size();
+    function build(){ var off=document.createElement('canvas'); off.width=W; off.height=H; var o=off.getContext('2d');
+      var fs=Math.min(W*0.14,170*DPR); o.fillStyle='#fff'; o.textAlign='center'; o.textBaseline='middle';
+      o.font='800 '+fs+'px "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif';
+      o.fillText('윤지욱', W/2, H*0.38);
+      var d=o.getImageData(0,0,W,H).data, gap=Math.max(5,Math.round(7*DPR)), T=[];
+      for(var y=0;y<H;y+=gap) for(var x=0;x<W;x+=gap){ if(d[(y*W+x)*4+3]>130) T.push([x,y]); } return T; }
+    var T=build(), P=[];
+    function assign(){ P=T.map(function(t){ var a=Math.random()*6.2832, rad=Math.max(W,H)*(0.45+Math.random()*0.55);
+      return { x:W/2+Math.cos(a)*rad, y:H/2+Math.sin(a)*rad, tx:t[0], ty:t[1], h:Math.random() }; }); }
+    assign();
+    var CN=70, cpts=[]; for(var ci0=0;ci0<CN;ci0++){ var tt=ci0/(CN-1); cpts.push(0.92-0.8*tt+(Math.random()-0.5)*0.08); }
+    // 안전망: 최초 build가 비면(폰트 미로딩 등) 폰트 준비 후 재구성 + 타이밍 리셋으로 이름을 다시 형성
+    if(T.length < 40 && document.fonts && document.fonts.ready){ document.fonts.ready.then(function(){ try{ var n=build(); if(n.length>T.length){ T=n; assign(); start=null; } }catch(e){} }); }
+    addEventListener('resize', function(){ size(); T=build(); assign(); }, {passive:true});
+    var start=null, DUR=1300, HOLD=1600, done=false;
+    function ease(p){ return 1-Math.pow(1-p,3); }
+    function finish(){ if(done) return; done=true; clearTimeout(safety); reveal(); }
+    function frame(ts){
+      if(start==null) start=ts;
+      var el=ts-start, p=Math.min(1,el/DUR), e=ease(p);
+      g.clearRect(0,0,W,H);
+      if(e>0.15){ var gr=g.createRadialGradient(W/2,H*0.38,0,W/2,H*0.38,W*0.42);
+        gr.addColorStop(0,'rgba(90,127,255,'+(0.22*e)+')'); gr.addColorStop(1,'rgba(90,127,255,0)');
+        g.fillStyle=gr; g.fillRect(0,0,W,H); }
+      var ce=e, cPadX=W*0.15, cTop=H*0.64, cH=H*0.22, cW=W-cPadX*2;
+      var ck=Math.max(1,Math.floor(ce*(CN-1)));
+      function CX(ii){ return cPadX+cW*(ii/(CN-1)); }
+      function CY(ii){ return cTop+cH*cpts[ii]; }
+      g.beginPath(); g.moveTo(CX(0),CY(0));
+      for(var ca=1;ca<=ck;ca++) g.lineTo(CX(ca),CY(ca));
+      g.lineTo(CX(ck),cTop+cH); g.lineTo(CX(0),cTop+cH); g.closePath();
+      var cg=g.createLinearGradient(0,cTop,0,cTop+cH);
+      cg.addColorStop(0,'rgba(90,127,255,'+(0.42*ce)+')'); cg.addColorStop(1,'rgba(90,127,255,0)');
+      g.fillStyle=cg; g.fill();
+      g.beginPath(); g.moveTo(CX(0),CY(0));
+      for(var cb=1;cb<=ck;cb++) g.lineTo(CX(cb),CY(cb));
+      g.strokeStyle="#5A7FFF"; g.lineWidth=3*DPR; g.lineJoin='round';
+      g.shadowColor='rgba(90,127,255,0.6)'; g.shadowBlur=12*DPR; g.stroke(); g.shadowBlur=0;
+      g.beginPath(); g.arc(CX(ck),CY(ck),4.5*DPR,0,6.2832); g.fillStyle="#5A7FFF"; g.fill();
+      for(var i=0;i<P.length;i++){ var o=P[i];
+        var x=o.x+(o.tx-o.x)*e, y=o.y+(o.ty-o.y)*e;
+        if(p>=1){ x=o.tx+Math.sin((el+i*53)/330)*0.7*DPR; y=o.ty+Math.cos((el+i*41)/310)*0.7*DPR; }
+        g.beginPath(); g.arc(x,y,1.5*DPR,0,6.2832);
+        g.fillStyle="rgba("+Math.round(188+o.h*30)+","+Math.round(208+o.h*22)+",255,"+(0.5+0.45*e)+")"; g.fill();
+      }
+      if(el<DUR+HOLD){ requestAnimationFrame(frame); } else { finish(); }
+    }
+    requestAnimationFrame(frame);
+  }catch(e){ reveal(); }
+})();
+  </script>
+</body>
+</html>
