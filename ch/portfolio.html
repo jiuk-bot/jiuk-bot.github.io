@@ -544,6 +544,17 @@ a .key-phrase, .key-phrase a{ text-decoration:underline; }
 .au-rc.pick li, .au-hub li, .au-node.hub .proc, .au-tlstep.hi, .au-pstep.hi{ color:#2A2538 !important; }
 .au-node.hub .pval{ border-top-color:#E7E1F7 !important; }
 .au-node.hub .au-ic, .au-node.hub svg{ stroke:#6B46F0 !important; fill:#6B46F0 !important; }
+
+/* ===== 흰색 카드 내부 텍스트 전부 가독성 확보(검정/퍼플) ===== */
+.au-hub, .au-hub *, .au-node.hub, .au-node.hub *, .au-rc.pick, .au-rc.pick *,
+.au-tlstep.hi, .au-tlstep.hi *, .au-pstep.hi, .au-pstep.hi *,
+.cell.good, .cell.good *, .flow .fn.core, .flow .fn.core *, .split .pane.real, .split .pane.real *,
+.map .mchip.fit, .map .mchip.fit *, .dmp .seg.pick, .dmp .seg.pick *,
+#ccom .abcard .ba2 .c.b, #ccom .abcard .ba2 .c.b *{ color:#241F30 !important; }
+.au-hub .t, .au-node.hub .nt, .au-node.hub .pval, .au-rc.pick .h,
+.cell.good .t, .split .pane.real .pl, .map .mchip.fit, .dmp .seg.pick, #ccom .abcard .ba2 .c.b .l{ color:#6B46F0 !important; }
+.au-hub .d b, .au-node.hub .proc b, .au-rc.pick li b, .cell.good .v b, .split .pane.real .claim b{ color:#4A2FD6 !important; }
+.au-hub .d s, .split .pane.real .claim s, .au-rc.pick li s{ color:#8A8498 !important; }
 </style>
 <style>
 /* ===== PDF/인쇄: A4 페이지 분리 (브라우저 Cmd+P·Claude Design 내보내기 모두 적용) ===== */
