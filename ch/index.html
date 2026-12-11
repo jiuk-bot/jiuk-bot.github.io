@@ -9,15 +9,15 @@
   <link rel="stylesheet" href="application.css">
   <style>
   /* ===== 인트로 (화면 전용) ===== */
-  #intro{ position:fixed; inset:0; z-index:99999; background:radial-gradient(65% 60% at 50% 36%, #1C357F 0%, #122049 55%, #0C1733 100%); }
+  #intro{ position:fixed; inset:0; z-index:99999; background:radial-gradient(65% 60% at 50% 36%, #2E1C66 0%, #1A1142 55%, #120A33 100%); }
   #intro.out{ opacity:0; transition:opacity .7s ease; pointer-events:none; }
   #intro canvas{ position:absolute; inset:0; width:100%; height:100%; }
   #intro .i-kpi{ position:absolute; left:0; right:0; top:53%; z-index:2; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; padding:0 18px; font-family:'Pretendard',system-ui,sans-serif; pointer-events:none; }
-  #intro .kchip{ background:rgba(255,255,255,.08); border:1px solid rgba(123,151,255,.35); border-radius:999px; padding:9px 17px; display:flex; align-items:center; gap:9px; opacity:0; transform:translateY(14px) scale(.9); box-shadow:0 10px 22px -12px rgba(8,16,40,.6); }
+  #intro .kchip{ background:rgba(255,255,255,.08); border:1px solid rgba(150,120,255,.35); border-radius:999px; padding:9px 17px; display:flex; align-items:center; gap:9px; opacity:0; transform:translateY(14px) scale(.9); box-shadow:0 10px 22px -12px rgba(8,16,40,.6); }
   #intro .kchip.show{ animation:kRise .55s cubic-bezier(.34,1.56,.64,1) forwards; }
-  #intro .kchip .kk{ color:#9DB4FF; font-weight:800; font-size:12.5px; letter-spacing:.02em; }
+  #intro .kchip .kk{ color:#B7A6FF; font-weight:800; font-size:12.5px; letter-spacing:.02em; }
   #intro .kchip .kv{ color:#F4F7FF; font-weight:800; font-size:15px; }
-  #intro .kchip .kv i{ color:#8FB0FF; font-style:normal; font-size:13px; }
+  #intro .kchip .kv i{ color:#A694FF; font-style:normal; font-size:13px; }
   @keyframes kRise{ to{ opacity:1; transform:none; } }
   @media(max-width:560px){ #intro .i-kpi{ top:50%; } }
   html.introjs #main{ opacity:0; }
@@ -64,10 +64,10 @@
     <section class="wrap home-projects" aria-labelledby="featured">
       <h2 id="featured">주요 프로젝트</h2>
       <div class="project-grid">
-        <a class="card reveal" href="portfolio.html#c2" style="border-color:#3B66FF;"><span class="card-type">PROJECT 01 · 글로벌랩스</span><h3>AI 광고 성과 분석 대시보드</h3><p>실무자의 문제를 직접 정의하고, AI로 구현한 뒤 데이터 정확성을 검증한 제품 개발 사례입니다. (라이브 데모)</p></a>
-        <a class="card reveal" href="portfolio.html#c6b"><span class="card-type">PROJECT 02 · 공유창고</span><h3>예약·결제 서비스 개선</h3><p>조회는 있지만 결제가 0건인 문제를 발견해, 같은 페이지에서 바로 결제까지 이어지도록 동선을 개선했습니다.</p></a>
-        <a class="card reveal" href="portfolio.html#c6c"><span class="card-type">PROJECT 03 · 어스텀</span><h3>양면 플랫폼 신규 기획</h3><p>소비자와 전문가를 잇는 중개 서비스를 처음부터 기획하고 제품 구조를 의사결정했습니다 (기여 40%).</p></a>
-        <a class="card reveal" href="portfolio.html#c1"><span class="card-type">PROJECT 04 · 글로벌랩스</span><h3>임플란트 고객 전환 분석·실험</h3><p>리드가 아닌 내원·전환까지 성과 기준을 확장하고, 비교 실험을 설계해 운영 전략을 개선했습니다.</p></a>
+        <a class="card reveal" href="portfolio.html#c6b" style="border-color:#6240F5;"><span class="card-type">PROJECT 01 · 공유창고</span><h3>예약·결제 서비스 개선</h3><p>조회는 있지만 결제가 0건인 문제를 발견해, 같은 페이지에서 바로 결제까지 이어지도록 동선을 개선했습니다.</p></a>
+        <a class="card reveal" href="portfolio.html#c6c"><span class="card-type">PROJECT 02 · 어스텀</span><h3>양면 플랫폼 신규 기획</h3><p>소비자와 전문가를 잇는 중개 서비스를 처음부터 기획하고 제품 구조를 의사결정했습니다 (기여 40%).</p></a>
+        <a class="card reveal" href="portfolio.html#c1"><span class="card-type">PROJECT 03 · 글로벌랩스</span><h3>임플란트 고객 전환 분석·실험</h3><p>리드가 아닌 내원·전환까지 성과 기준을 확장하고, 비교 실험을 설계해 운영 전략을 개선했습니다.</p></a>
+        <a class="card reveal" href="portfolio.html#c2"><span class="card-type">PROJECT 04 · 글로벌랩스</span><h3>AI 광고 성과 분석 대시보드</h3><p>실무자의 문제를 직접 정의하고, AI로 구현한 뒤 데이터 정확성을 검증한 제품 개발 사례입니다. (라이브 데모)</p></a>
       </div>
     </section>
   </main>
@@ -130,7 +130,7 @@
       var el=ts-start, p=Math.min(1,el/DUR), e=ease(p);
       g.clearRect(0,0,W,H);
       if(e>0.15){ var gr=g.createRadialGradient(W/2,H*0.38,0,W/2,H*0.38,W*0.42);
-        gr.addColorStop(0,'rgba(90,127,255,'+(0.22*e)+')'); gr.addColorStop(1,'rgba(90,127,255,0)');
+        gr.addColorStop(0,'rgba(138,109,255,'+(0.22*e)+')'); gr.addColorStop(1,'rgba(138,109,255,0)');
         g.fillStyle=gr; g.fillRect(0,0,W,H); }
       var ce=e, cPadX=W*0.15, cTop=H*0.64, cH=H*0.22, cW=W-cPadX*2;
       var ck=Math.max(1,Math.floor(ce*(CN-1)));
@@ -140,13 +140,13 @@
       for(var ca=1;ca<=ck;ca++) g.lineTo(CX(ca),CY(ca));
       g.lineTo(CX(ck),cTop+cH); g.lineTo(CX(0),cTop+cH); g.closePath();
       var cg=g.createLinearGradient(0,cTop,0,cTop+cH);
-      cg.addColorStop(0,'rgba(90,127,255,'+(0.42*ce)+')'); cg.addColorStop(1,'rgba(90,127,255,0)');
+      cg.addColorStop(0,'rgba(138,109,255,'+(0.42*ce)+')'); cg.addColorStop(1,'rgba(138,109,255,0)');
       g.fillStyle=cg; g.fill();
       g.beginPath(); g.moveTo(CX(0),CY(0));
       for(var cb=1;cb<=ck;cb++) g.lineTo(CX(cb),CY(cb));
-      g.strokeStyle="#5A7FFF"; g.lineWidth=3*DPR; g.lineJoin='round';
-      g.shadowColor='rgba(90,127,255,0.6)'; g.shadowBlur=12*DPR; g.stroke(); g.shadowBlur=0;
-      g.beginPath(); g.arc(CX(ck),CY(ck),4.5*DPR,0,6.2832); g.fillStyle="#5A7FFF"; g.fill();
+      g.strokeStyle="#8A6DFF"; g.lineWidth=3*DPR; g.lineJoin='round';
+      g.shadowColor='rgba(138,109,255,0.6)'; g.shadowBlur=12*DPR; g.stroke(); g.shadowBlur=0;
+      g.beginPath(); g.arc(CX(ck),CY(ck),4.5*DPR,0,6.2832); g.fillStyle="#8A6DFF"; g.fill();
       for(var i=0;i<P.length;i++){ var o=P[i];
         var x=o.x+(o.tx-o.x)*e, y=o.y+(o.ty-o.y)*e;
         if(p>=1){ x=o.tx+Math.sin((el+i*53)/330)*0.7*DPR; y=o.ty+Math.cos((el+i*41)/310)*0.7*DPR; }

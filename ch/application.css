@@ -1,7 +1,7 @@
 /* The shared site stylesheet supplies Pretendard, typography and base components. */
 :root {
-  --yellow: #3B66FF;
-  --accent: #2F57E6;   /* 다크 위 밝은 골드 포인트 */
+  --yellow: #6240F5;
+  --accent: #4E2FD6;   /* 다크 위 밝은 골드 포인트 */
   --ink: #15181D;      /* 진한 본문/제목 (라이트) */
   --body: #4E5968;
   --muted: #8B95A1;
@@ -9,7 +9,7 @@
   --bg: #F4F7FC;       /* 채널톡풍 라이트 */
   --bg-soft: #F6F8FC;
   --panel: #FFFFFF;
-  --tint: #EAF0FF;
+  --tint: #EFECFF;
   --maxw: 1100px;
 }
 
@@ -31,9 +31,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .nav-links a { color: var(--muted); }
 .nav-links a:hover { color: var(--ink); }
 .nav-links a[aria-current="page"] { color: #fff; }
-.hero h1 .hl, .cover h1 mark { color: #3B66FF; background: none; }
-.hero .btns .btn, .application-button { background: rgba(59,102,255,.06); color: var(--ink); border: 1.5px solid var(--yellow); }
-.hero .btns .btn:hover { filter: none; background: rgba(59,102,255,.14); box-shadow: none; }
+.hero h1 .hl, .cover h1 mark { color: #6240F5; background: none; }
+.hero .btns .btn, .application-button { background: rgba(98,64,245,.06); color: var(--ink); border: 1.5px solid var(--yellow); }
+.hero .btns .btn:hover { filter: none; background: rgba(98,64,245,.14); box-shadow: none; }
 .hero .btns .btn-secondary, .application-button.secondary { background: transparent; border-color: var(--line); color: var(--ink); }
 
 .hero { padding: clamp(46px, 8vw, 95px) 0 clamp(35px, 6vw, 60px); }
@@ -50,7 +50,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .hi-list li img { height: 2.7em !important; }
 .hero .btns { max-width: 370px; margin-top: 24px; grid-template-columns: 1fr 1fr; }
 .hero .btns .btn, .application-button {
-  background: rgba(59,102,255,.08);
+  background: rgba(98,64,245,.08);
   color: var(--ink);
   border: 1.5px solid var(--yellow);
   border-radius: 12px;
@@ -210,7 +210,7 @@ figcaption { margin-top: 5px; font-size: 12px; line-height: 1.4; color: var(--mu
 /* ========================================================= */
 .sheet { background: #FFFFFF; }
 .sheet > header { margin-bottom: 20px; }
-.sheet-kicker { color: #2F57E6; }
+.sheet-kicker { color: #4E2FD6; }
 .sheet > header h2 { color: #fff; }
 .sheet .lead { color: #E6E9ED; font-size: 17px; line-height: 1.6; }
 
@@ -227,27 +227,27 @@ figcaption { margin-top: 5px; font-size: 12px; line-height: 1.4; color: var(--mu
 .outcome thead th { color: #8A929C; }
 .outcome th[scope="row"] { color: #15181D; }
 .demo img { border: 1px solid #E5E8EB; }
-.demo-link { color: #0A5AD6; }
+.demo-link { color: #5A2FD6; }
 .segment-chart li span:first-child { color: #3C434C; }
 .segment-chart li strong { color: #15181D; }
 .segment-chart .bar { background: #C6D2EC; }
-.segment-chart li:first-child .bar { background: #2F57E6; border: 1px solid #2F57E6; }
+.segment-chart li:first-child .bar { background: #4E2FD6; border: 1px solid #4E2FD6; }
 
 /* 흐름 카드 + 화살표(→) */
 .flow { gap: 22px; }
 .flow li { position: relative; background: #F3F4F7; color: #20242A; border-radius: 13px; padding: 13px 15px; font-weight: 700; }
 .flow li small { color: #6B7682; font-weight: 500; }
-.flow .decision { background: #E7EEFF; border: 1px solid #BBD0FF; }
-.flow li:not(:last-child)::after { content: '→'; position: absolute; right: -16px; top: 50%; transform: translateY(-50%); color: #2F57E6; font-weight: 900; font-size: 19px; line-height: 1; z-index: 2; }
+.flow .decision { background: #EFECFF; border: 1px solid #CFC4FF; }
+.flow li:not(:last-child)::after { content: '→'; position: absolute; right: -16px; top: 50%; transform: translateY(-50%); color: #4E2FD6; font-weight: 900; font-size: 19px; line-height: 1; z-index: 2; }
 
 /* 콜아웃 · 밝은 노랑 둥근 박스 */
-.callout { background: #EFF3FF; color: #3C434C; border-radius: 14px; }
+.callout { background: #F1EEFF; color: #3C434C; border-radius: 14px; }
 .callout strong { color: #2F52E0; }
 .cols.callout h3 { color: #15181D; }
 .cols.callout p { color: #3C434C; }
 
 /* 태그 · 다크 헤더 위 */
-.tags li { background: rgba(59,102,255,.16); color: #2F57E6; }
+.tags li { background: rgba(98,64,245,.16); color: #4E2FD6; }
 
 @media (max-width: 640px) {
   .flow li:not(:last-child)::after { content: '↓'; right: auto; left: 50%; top: auto; bottom: -17px; transform: translateX(-50%); }
@@ -261,10 +261,10 @@ figcaption { margin-top: 5px; font-size: 12px; line-height: 1.4; color: var(--mu
   .sheet-kicker { color: #2F52E0; }
   .panel { background: #F7F8FA; border: 1px solid #E5E8EB; box-shadow: none; }
   .flow li { background: #F2F3F5; }
-  .flow .decision { background: #E7EEFF; }
-  .callout { background: #EFF3FF; }
+  .flow .decision { background: #EFECFF; }
+  .callout { background: #F1EEFF; }
   .tags li { background: #F0F1F3; color: #2F52E0; }
-  .flow li:not(:last-child)::after { color: #2F57E6; }
+  .flow li:not(:last-child)::after { color: #4E2FD6; }
 }
 
 /* 흰 카드 위 큰 숫자 — 어둡게(특이도 보정) */
@@ -280,13 +280,13 @@ figcaption { margin-top: 5px; font-size: 12px; line-height: 1.4; color: var(--mu
 .result-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 2px 0 16px; }
 .rd { background: #F4F7FC; border: 1px solid #E5E8EB; border-radius: 14px; padding: 15px 17px; }
 .rd .cap { font-size: 12px; color: #9BA0A8; font-weight: 700; }
-.rd .val { font-size: 30px; font-weight: 800; color: #3B66FF; line-height: 1.08; margin-top: 7px; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.rd .val { font-size: 30px; font-weight: 800; color: #6240F5; line-height: 1.08; margin-top: 7px; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
 .rd .val .u { font-size: 17px; margin-left: 1px; }
 .rd .val .kpi { font-size: 13px; color: #C9CDD2; font-weight: 700; margin-right: 4px; letter-spacing: 0; }
 .rd .delta { font-size: 12px; color: #C2C6CC; margin-top: 5px; }
 /* 섹션 헤더에 옐로우 바(루트 .sh 느낌) */
 .panel h3, .cols.callout h3 { position: relative; padding-left: 12px; }
-.panel h3::before, .cols.callout h3::before { content: ''; position: absolute; left: 0; top: .16em; width: 3px; height: 1.02em; background: #2F57E6; border-radius: 2px; }
+.panel h3::before, .cols.callout h3::before { content: ''; position: absolute; left: 0; top: .16em; width: 3px; height: 1.02em; background: #4E2FD6; border-radius: 2px; }
 /* 케이스 번호 배지 */
 .case-no { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .14em; color: #15181D; background: var(--yellow); border-radius: 6px; padding: 2px 8px; margin-right: 8px; }
 @media print {

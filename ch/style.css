@@ -2,8 +2,8 @@
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css");
 
 :root {
-  --blue: #3182F6;
-  --blue-weak: #E8F1FE;
+  --blue: #6240F5;
+  --blue-weak: #EFECFF;
   --green: #15C47E;
   --red: #F04452;
   --ink: #191F28;
@@ -55,7 +55,7 @@ p, li, td, th, h1, h2, h3, h4, span, a, div { word-break: keep-all; overflow-wra
 .nav-links a.cta {
   background: var(--blue); color: #fff; padding: 8px 14px;
 }
-.nav-links a.cta:hover { background: #1b64da; color: #fff; }
+.nav-links a.cta:hover { background: #4E2FD6; color: #fff; }
 
 /* ── 레이아웃 ── */
 .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
@@ -82,11 +82,11 @@ a.inline:hover { text-decoration: underline; }
   display: flex; align-items: center; justify-content: center; gap: 8px;
   padding: 14px 16px; font-size: 14.5px; font-weight: 800; line-height: 1.3; text-align: center;
   border-radius: 16px; border: 1px solid rgba(255,255,255,.2);
-  background: linear-gradient(135deg, #3E86FF, #2F6BE0); color: #fff;
-  box-shadow: 0 6px 16px rgba(49,130,246,.28), inset 0 1px 0 rgba(255,255,255,.22);
+  background: linear-gradient(135deg, #8A6DFF, #4E2FD6); color: #fff;
+  box-shadow: 0 6px 16px rgba(98,64,245,.28), inset 0 1px 0 rgba(255,255,255,.22);
   transition: transform .14s, box-shadow .14s, filter .14s;
 }
-.hero .btns .btn:hover { transform: translateY(-3px); box-shadow: 0 13px 28px rgba(49,130,246,.4), inset 0 1px 0 rgba(255,255,255,.26); filter: brightness(1.05); }
+.hero .btns .btn:hover { transform: translateY(-3px); box-shadow: 0 13px 28px rgba(98,64,245,.4), inset 0 1px 0 rgba(255,255,255,.26); filter: brightness(1.05); }
 .hero .btns .btn:active { transform: translateY(-1px); }
 .hero .btns .btn-sdr { background: linear-gradient(135deg, #19D08A, #12B877); box-shadow: 0 6px 16px rgba(21,196,126,.32), inset 0 1px 0 rgba(255,255,255,.26); }
 .hero .btns .btn-sdr:hover { box-shadow: 0 13px 28px rgba(21,196,126,.44), inset 0 1px 0 rgba(255,255,255,.3); }
@@ -98,7 +98,7 @@ a.inline:hover { text-decoration: underline; }
   text-decoration: none; transition: .15s; border: 1px solid transparent;
 }
 .btn-primary { background: var(--blue); color: #fff; }
-.btn-primary:hover { background: #1b64da; }
+.btn-primary:hover { background: #4E2FD6; }
 .btn-ghost { background: #fff; color: var(--ink); border-color: var(--line); }
 .btn-ghost:hover { background: var(--bg-soft); }
 .btn-sdr { background: var(--green); color: #fff; box-shadow: 0 4px 14px rgba(21,196,126,.35); }
@@ -173,7 +173,7 @@ table.map td b, table.map td strong { color: var(--blue); }
 .skills span { display: inline-block; background: var(--bg-soft); border: 1px solid var(--line); color: var(--body); font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; margin: 0 6px 8px 0; }
 
 /* ── 안내 박스 ── */
-.note { background: var(--blue-weak); border-radius: 16px; padding: 18px 22px; font-size: 14.5px; color: #1b4ea8; }
+.note { background: var(--blue-weak); border-radius: 16px; padding: 18px 22px; font-size: 14.5px; color: #4A2FA8; }
 .placeholder { border: 2px dashed #cfd8e3; border-radius: var(--radius); padding: 40px; text-align: center; color: var(--muted); }
 
 /* ── 푸터 ── */
@@ -200,4 +200,4 @@ footer a { color: var(--body); text-decoration: none; font-weight: 600; }
 .hi-list li:last-child{ border-bottom:0; margin-bottom:0; padding-bottom:0; }
 .hi-list li::before{ content:''; position:absolute; left:0; top:9px; width:6px; height:6px; border-radius:50%; background:var(--blue); }
 .hi-list li b{ color:var(--blue); font-weight:800; }
-.hil-k{ display:inline-block; font-size:12.5px; font-weight:800; color:var(--blue); background:var(--blue-weak); border:1px solid #BBD6FF; border-radius:7px; padding:3px 11px; margin-right:10px; }
+.hil-k{ display:inline-block; font-size:12.5px; font-weight:800; color:var(--blue); background:var(--blue-weak); border:1px solid #CFC4FF; border-radius:7px; padding:3px 11px; margin-right:10px; }
