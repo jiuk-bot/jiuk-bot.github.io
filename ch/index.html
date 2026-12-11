@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="application.css">
   <style>
+  html{ overflow-y:scroll; } /* 스크롤바 공간 고정 → 탭 이동 시 흔들림 방지 */
   /* ===== 인트로 (화면 전용) ===== */
   #intro{ position:fixed; inset:0; z-index:99999; background:radial-gradient(65% 60% at 50% 36%, #2E1C66 0%, #1A1142 55%, #120A33 100%); }
   #intro.out{ opacity:0; transition:opacity .7s ease; pointer-events:none; }
