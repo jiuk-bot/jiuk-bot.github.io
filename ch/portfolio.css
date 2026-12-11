@@ -161,3 +161,12 @@ dialog button{background:#1B1726;border-color:#2C2740;color:#F2F0F8}
 .ba-key b{color:#C3B9FF;margin-right:10px;white-space:nowrap}
 @media(max-width:760px){.ba{grid-template-columns:1fr;gap:9px}.ba-mid{transform:rotate(90deg)}}
 @media(max-width:480px){.ba-body{grid-template-columns:92px 1fr;gap:11px}.ba-shot{width:92px}}
+
+/* ── 무엇을 배웠나 (프로젝트별 학습) ── */
+.learn{display:grid;gap:10px}
+.learn-item{display:grid;grid-template-columns:38px 1fr;gap:15px;background:#1B1726;border:1px solid #2C2740;border-radius:12px;padding:16px 18px;align-items:start}
+.learn-item .ln{font-size:12.5px;font-weight:850;color:#A694FF;background:#241E3A;border:1px solid #4b3a8f;border-radius:8px;height:28px;display:grid;place-items:center}
+.learn-item b{display:block;font-size:15.5px;color:#F2F0F8;letter-spacing:-.025em;margin-bottom:3px;line-height:1.4}
+.learn-item .exp{display:block;font-size:11.5px;font-weight:700;color:#A694FF;margin-bottom:7px}
+.learn-item p{font-size:13.5px;color:#C7C2D8;line-height:1.62}
+@media(max-width:540px){.learn-item{grid-template-columns:30px 1fr;gap:10px;padding:13px 14px}.learn-item b{font-size:14.5px}}
