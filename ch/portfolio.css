@@ -195,3 +195,15 @@ dialog button{background:#1B1726;border-color:#2C2740;color:#F2F0F8}
 @media(max-width:640px){.apply{padding:24px}.apply-flow{grid-template-columns:1fr;gap:10px}.apply-arrow{transform:rotate(90deg);padding:2px 0}}
 @media(max-width:480px){.apply{padding:20px}}
 @media print{.apply{break-inside:avoid;background:#13102A!important;border-color:#2C2740!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}.apply-box.exp{background:#1B1838!important}.apply-box.job{background:#241B45!important}.apply-box,.apply-key,.apply-flow{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+/* ── 상단바: 홈 화면과 100% 동일한 네비로 통일 ── */
+.nav{position:sticky;top:0;z-index:50;background:#18151F;-webkit-backdrop-filter:saturate(180%) blur(12px);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid #2C2740}
+.nav-inner{max-width:1200px;margin:0 auto;padding:14px 36px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.nav-logo{font-weight:800;font-size:17px;color:#F2F0F8;text-decoration:none}
+.nav-logo .dot{color:#6240F5}
+.nav-links{display:flex;gap:6px;align-items:center}
+.nav-links a{color:#6F6A86;text-decoration:none;font-weight:600;font-size:14.5px;padding:8px 12px;border-radius:10px;transition:.15s}
+.nav-links a:hover{background:#161320;color:#F2F0F8}
+.nav-links a[aria-current=page]{background:#8A6DFF;color:#fff;font-weight:800}
+@media(max-width:640px){.nav-inner{padding:0 16px;min-height:55px}.nav-links{gap:1px}.nav-links a{padding:7px 9px;font-size:13px;white-space:nowrap}}
+@media print{.nav{display:none!important}}
