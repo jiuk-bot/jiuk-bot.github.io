@@ -28,6 +28,13 @@
 
   .kwchips{ display:flex; flex-wrap:wrap; gap:7px; margin-top:13px; }
   .kw{ font-size:12px; font-weight:700; letter-spacing:-.01em; color:#A694FF; background:rgba(138,109,255,.1); border:1px solid rgba(138,109,255,.32); border-radius:8px; padding:5px 10px; }
+  .hi-cards{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin:24px 0 6px; max-width:840px; }
+  .hcard{ background:var(--bg-soft); border:1px solid var(--line); border-radius:16px; padding:18px 20px; transition:transform .18s, border-color .18s; }
+  .hcard:hover{ border-color:var(--blue); transform:translateY(-2px); }
+  .hc-k{ display:inline-block; font-size:15px; font-weight:800; color:#fff; background:linear-gradient(135deg,#8A6DFF,#6240F5); border-radius:9px; padding:6px 13px; letter-spacing:-.01em; box-shadow:0 8px 18px -8px rgba(138,109,255,.6); }
+  .hc-d{ margin-top:12px; font-size:14px; color:var(--body); line-height:1.62; }
+  .hc-d b{ color:var(--ink); font-weight:700; }
+  @media(max-width:680px){ .hi-cards{ grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -49,13 +56,13 @@
       <div class="wrap">
         <p class="hello">윤지욱 · 채널코퍼레이션 지원 · Product Management Assistant</p>
         <h1>무엇을 만들지 고민하고,<br><span class="hl">실제 제품으로 완성합니다.</span></h1>
-        <p class="sub">광고 성과 대시보드를 직접 만들고, 예약·결제 동선을 바꾸고, 양면 플랫폼을 기획해왔습니다. 그 과정에서 <b>무엇을·왜 만들지, 어떻게 검증할지</b>를 데이터로 판단하고, AI로 빠르게 구현해 고객 경험 개선으로 잇는 방법을 고민했습니다.</p>
-        <ul class="hi-list">
-          <li><span class="hil-k">실매출 발생</span> 공유창고 예약·결제 페이지에 즉시결제를 붙여, 결제 동선을 바꾼 서비스 개선</li>
-          <li><span class="hil-k">창업지원금 1,000만원</span> 소비자와 전문 제작자를 잇는 양면 플랫폼을 처음부터 기획·사업화한 창업</li>
-          <li><span class="hil-k">ROAS 336%</span> 치과 광고를 리드가 아닌 내원·매출 관점으로 다시 분석한 데이터 운영</li>
-          <li><span class="hil-k">데이터 가공 자동화</span> 흩어진 광고 데이터를 한 화면에 모아 직접 만든 운영 대시보드</li>
-        </ul>
+        <p class="sub"><b>데이터에서 문제를 발견해 제품으로 풀고, AI로 직접 구현·검증하는 기획자</b>입니다.</p>
+        <div class="hi-cards">
+          <div class="hcard"><span class="hc-k">실매출 발생</span><p class="hc-d">예약 페이지에서 <b>바로 결제</b>되게 바꿔, 결제가 안 되던 문제를 해결한 서비스 개선</p></div>
+          <div class="hcard"><span class="hc-k">창업지원금 1,000만원</span><p class="hc-d">소비자와 전문 제작자를 연결하는 <b>플랫폼을 직접 기획</b>해 창업</p></div>
+          <div class="hcard"><span class="hc-k">ROAS 336%</span><p class="hc-d">광고를 ‘문의 수’가 아니라 <b>‘실제 매출’ 기준</b>으로 다시 분석한 데이터 운영</p></div>
+          <div class="hcard"><span class="hc-k">데이터 가공 자동화</span><p class="hc-d">흩어진 광고 데이터를 <b>한 화면에 모아주는 도구</b>를 직접 제작</p></div>
+        </div>
         <div class="btns">
           <a class="btn" href="portfolio.html">포트폴리오 보기</a>
           <a class="btn btn-secondary" href="resume.html">이력서 보기</a>
