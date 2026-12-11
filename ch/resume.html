@@ -7,16 +7,16 @@
   @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.css');
 
   :root{
-    --ink:#15181D;
-    --sub:#6B7682;
-    --light:#8B95A1;
-    --blue:#6240F5;
-    --blue-dark:#4E2FD6;
-    --band:#EEF2F8;
-    --line:#E3E9F3;
-    --th:#EEF2F8;
-    --accent:#6240F5;      /* 채널톡 블루 포인트 */
-    --accent-dark:#4E2FD6;
+    --ink:#F2F0F8;
+    --sub:#9A95AE;
+    --light:#6F6A86;
+    --blue:#8A6DFF;
+    --blue-dark:#A694FF;
+    --band:#201C2E;
+    --line:#2C2740;
+    --th:#201C2E;
+    --accent:#8A6DFF;      /* 채널톡 퍼플 포인트 */
+    --accent-dark:#A694FF;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   @page{size:A4;}
@@ -45,18 +45,18 @@
 
   /* ── 핵심 역량 요약 박스 ── */
   .summary{ border:1px solid var(--line); border-left:4px solid var(--accent);
-            border-radius:6px; background:#FFFFFF; padding:10px 14px 11px; }
+            border-radius:6px; background:#211C30; padding:10px 14px 11px; }
   .summary ul{ list-style:none; }
-  .summary li{ font-size:10.5px; color:#3C434C; padding-left:13px; position:relative; margin:4px 0; line-height:1.6; }
+  .summary li{ font-size:10.5px; color:#C7C2D8; padding-left:13px; position:relative; margin:4px 0; line-height:1.6; }
   .summary li::before{ content:'•'; position:absolute; left:0; color:var(--accent-dark); }
-  .summary li b{ font-weight:800; color:#15181D; }
+  .summary li b{ font-weight:800; color:#F2F0F8; }
   .summary li em{ font-style:normal; color:var(--accent-dark); font-weight:800; }
 
   /* ── 이력서 표 ── */
   table.rt{ width:100%; border-collapse:collapse; }
   table.rt th, table.rt td{ border:1px solid var(--line); padding:6px 9px; font-size:10px; vertical-align:middle; }
-  table.rt th{ background:var(--th); color:#3C434C; font-weight:700; text-align:center; white-space:nowrap; }
-  table.rt td{ color:#3C434C; }
+  table.rt th{ background:var(--th); color:#C7C2D8; font-weight:700; text-align:center; white-space:nowrap; }
+  table.rt td{ color:#C7C2D8; }
   table.rt td.l{ text-align:left; }
   table.rt td.c{ text-align:center; white-space:nowrap; }
   table.rt .duty{ line-height:1.6; }
@@ -68,44 +68,44 @@
   .pj-top{ display:flex; background:var(--band); border-bottom:1px solid var(--line); }
   .pj-top div{ padding:5px 9px; font-size:9.5px; border-right:1px solid var(--line); }
   .pj-top div:last-child{ border-right:0; }
-  .pj-top .co{ font-weight:800; color:#15181D; }
+  .pj-top .co{ font-weight:800; color:#F2F0F8; }
   .pj-top .k{ color:var(--sub); }
-  .pj-name{ padding:8px 11px; font-size:11.5px; font-weight:800; color:#15181D; background:#FFFFFF; border-bottom:1px solid var(--line); }
+  .pj-name{ padding:8px 11px; font-size:11.5px; font-weight:800; color:#F2F0F8; background:#211C30; border-bottom:1px solid var(--line); }
   .pj-meta{ display:flex; flex-wrap:wrap; gap:0; border-bottom:1px solid var(--line); }
-  .pj-meta div{ font-size:9.5px; padding:5px 11px; color:#3C434C; }
+  .pj-meta div{ font-size:9.5px; padding:5px 11px; color:#C7C2D8; }
   .pj-meta .lbl{ color:var(--blue-dark); font-weight:700; }
   .pj-body{ padding:8px 12px 11px; }
   .grp{ margin-top:8px; }
   .grp:first-child{ margin-top:0; }
-  .grp-h{ font-size:10px; font-weight:800; color:#15181D; margin-bottom:3px; padding-left:9px; position:relative; }
+  .grp-h{ font-size:10px; font-weight:800; color:#F2F0F8; margin-bottom:3px; padding-left:9px; position:relative; }
   .grp-h::before{ content:''; position:absolute; left:0; top:2px; width:3px; height:11px; background:var(--blue); border-radius:1px; }
   .grp ul{ list-style:none; }
-  .grp li{ font-size:10px; color:#3C434C; padding-left:11px; position:relative; margin:2.5px 0; line-height:1.55; }
+  .grp li{ font-size:10px; color:#C7C2D8; padding-left:11px; position:relative; margin:2.5px 0; line-height:1.55; }
   .grp li::before{ content:'•'; position:absolute; left:0; color:var(--blue); }
   .grp li em{ font-style:normal; color:var(--blue-dark); font-weight:700; }
-  .grp li b{ font-weight:800; color:#15181D; }
-  .grp.result li{ background:#FFFFFF; }
+  .grp li b{ font-weight:800; color:#F2F0F8; }
+  .grp.result li{ background:#211C30; }
 
   .footer-quote{ margin-top:24px; font-size:15px; font-weight:800; page-break-inside:avoid;}
   .footer-quote::before{ content:'“'; color:var(--accent); font-size:22px; vertical-align:-4px; margin-right:2px;}
-  .footer-quote span{ font-weight:600; color:#3C434C; }
+  .footer-quote span{ font-weight:600; color:#C7C2D8; }
   .sign{ text-align:right; margin-top:20px; font-size:10px; color:var(--sub);}
   .sign b{ color:var(--ink); font-size:11px;}
 
   /* 상단 nav (자체 스타일 · 홈과 동일 톤) */
-  .nav{ position:sticky; top:0; z-index:50; background:#FFFFFF; -webkit-backdrop-filter:saturate(1.3) blur(14px); backdrop-filter:saturate(1.3) blur(14px); border-bottom:1px solid #E3E9F3; }
+  .nav{ position:sticky; top:0; z-index:50; background:rgba(13,11,22,.88); -webkit-backdrop-filter:saturate(1.3) blur(14px); backdrop-filter:saturate(1.3) blur(14px); border-bottom:1px solid #2C2740; }
   .nav-inner{ max-width:1100px; margin:0 auto; padding:14px 24px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
-  .nav-logo{ font-weight:800; font-size:17px; color:#15181D; text-decoration:none; letter-spacing:-.02em; white-space:nowrap; }
+  .nav-logo{ font-weight:800; font-size:17px; color:#F2F0F8; text-decoration:none; letter-spacing:-.02em; white-space:nowrap; }
   .nav-logo .dot{ color:#6240F5; }
   .nav-links{ display:flex; gap:6px; align-items:center; flex-wrap:wrap; justify-content:flex-end; font-size:14.5px; }
-  .nav-links a{ color:#9BA0A8; text-decoration:none; font-weight:600; padding:8px 12px; border-radius:10px; }
-  .nav-links a:hover{ color:#15181D; }
+  .nav-links a{ color:#8E88A6; text-decoration:none; font-weight:600; padding:8px 12px; border-radius:10px; }
+  .nav-links a:hover{ color:#F2F0F8; }
   .nav-links a[aria-current="page"]{ background:#6240F5; color:#fff; font-weight:800; }
 
   /* ── 웹 열람용 (스크린) ── */
   @media screen{
-    html,body{ background:#EEF2F8; }
-    .paper{ max-width:860px; margin:26px auto 40px; background:#FFFFFF;
+    html,body{ background:#0D0B16; }
+    .paper{ max-width:860px; margin:26px auto 40px; background:#161320;
             padding:42px 48px 58px; border-radius:12px; box-shadow:0 6px 34px rgba(46,28,96,.12); }
   }
 </style>
@@ -120,7 +120,7 @@
         <a href="index.html">홈</a>
         <a href="portfolio.html">포트폴리오</a>
         <a href="resume.html" aria-current="page">이력서</a>
-        <a href="https://marketing-dashboard-demo-br6gpdt4i2yrshdygxanp8.streamlit.app/" target="_blank" rel="noopener">AI 대시보드</a>
+        <a href="https://marketing-dashboard-demo-br6gpdt4i2yrshdygxanp8.streamlit.app/" target="_blank" rel="noopener">데이터 자동화 대시보드</a>
       </div>
   </div>
 </nav>
@@ -173,7 +173,7 @@
       <td class="c">글로벌랩스<br>(Global Labs)</td>
       <td class="c">마케팅</td><td class="c">팀장</td>
       <td class="l duty">
-        <span>AI 성과 분석 대시보드 직접 기획·구현 — 요구사항 정의 → 생성형 AI 구현 → 데이터 검증</span>
+        <span>데이터 가공 자동화 대시보드 직접 기획·구현 — 요구사항 정의 → 생성형 AI 구현 → 데이터 검증</span>
         <span>지역·매체별 리드 품질(CAC)·ROAS 분석 → 데이터 기반 예산 재배분 (취급고 9.2배·ROAS 3.3배)</span>
         <span>리드 볼륨 중심 → 효율(CAC·ROAS) 관점으로 운영 전략 전환 제안</span>
         <span>신규 매체 발굴·제안</span>
@@ -265,7 +265,7 @@
   <!-- P2 -->
   <div class="pj">
     <div class="pj-top"><div class="co">(주)글로벌랩스</div><div class="k">부서 · 마케팅</div><div class="k">직급 · 팀장</div></div>
-    <div class="pj-name">AI 마케팅 성과 분석 대시보드 직접 구현</div>
+    <div class="pj-name">데이터 가공 자동화 대시보드 직접 구현</div>
     <div class="pj-meta">
       <div><span class="lbl">기간</span> 2026.01 ~ 2026.09</div>
       <div><span class="lbl">활용 도구·스킬</span> AI 바이브 코딩 / 구글·메타·틱톡 API</div>

@@ -26,6 +26,8 @@
   @media (prefers-reduced-motion:reduce){ html.reduced body.go #main{ animation:introFade .5s ease both; } }
   @keyframes introFade{ from{opacity:0} to{opacity:1} }
 
+  .kwchips{ display:flex; flex-wrap:wrap; gap:7px; margin-top:13px; }
+  .kw{ font-size:12px; font-weight:700; letter-spacing:-.01em; color:#A694FF; background:rgba(138,109,255,.1); border:1px solid rgba(138,109,255,.32); border-radius:8px; padding:5px 10px; }
 </style>
 </head>
 <body>
@@ -37,7 +39,7 @@
         <a href="index.html" aria-current="page">홈</a>
         <a href="portfolio.html">포트폴리오</a>
         <a href="resume.html">이력서</a>
-        <a href="https://marketing-dashboard-demo-br6gpdt4i2yrshdygxanp8.streamlit.app/" target="_blank" rel="noopener">AI 대시보드</a>
+        <a href="https://marketing-dashboard-demo-br6gpdt4i2yrshdygxanp8.streamlit.app/" target="_blank" rel="noopener">데이터 자동화 대시보드</a>
       </div>
     </div>
   </nav>
@@ -49,10 +51,10 @@
         <h1>무엇을 만들지 고민하고,<br><span class="hl">실제 제품으로 완성합니다.</span></h1>
         <p class="sub">광고 성과 대시보드를 직접 만들고, 예약·결제 동선을 바꾸고, 양면 플랫폼을 기획해왔습니다. 그 과정에서 <b>무엇을·왜 만들지, 어떻게 검증할지</b>를 데이터로 판단하고, AI로 빠르게 구현해 고객 경험 개선으로 잇는 방법을 고민했습니다.</p>
         <ul class="hi-list">
-          <li><span class="hil-k">문제 발견·정의</span> 데이터로 진짜 문제를 짚어냅니다 — GA4로 ‘조회는 많은데 결제 0건’의 원인을 결제 동선에서 발견</li>
-          <li><span class="hil-k">제품 기획·실행</span> 예약 페이지에 즉시결제를 도입해 결제 <b>0건 → 실매출</b> 발생</li>
-          <li><span class="hil-k">AI로 직접 구현</span> 3개 매체(구글·메타·틱톡) 광고 성과 대시보드를 <b>직접 기획·구현·검증</b> → 라이브 운영</li>
-          <li><span class="hil-k">데이터 실험·분석</span> 관심사 교차·예산 비교 실험을 설계·검증 → 특정 지역 CPA <b>26%↓</b></li>
+          <li><span class="hil-k">실매출 발생</span> 공유창고 예약·결제 페이지에 즉시결제를 붙여, 결제 동선을 바꾼 서비스 개선</li>
+          <li><span class="hil-k">창업지원금 1,000만원</span> 소비자와 전문 제작자를 잇는 양면 플랫폼을 처음부터 기획·사업화한 창업</li>
+          <li><span class="hil-k">ROAS 336%</span> 치과 광고를 리드가 아닌 내원·매출 관점으로 다시 분석한 데이터 운영</li>
+          <li><span class="hil-k">데이터 가공 자동화</span> 흩어진 광고 데이터를 한 화면에 모아 직접 만든 운영 대시보드</li>
         </ul>
         <div class="btns">
           <a class="btn" href="portfolio.html">포트폴리오 보기</a>
@@ -64,10 +66,10 @@
     <section class="wrap home-projects" aria-labelledby="featured">
       <h2 id="featured">주요 프로젝트</h2>
       <div class="project-grid">
-        <a class="card reveal" href="portfolio.html#c6b" style="border-color:#6240F5;"><span class="card-type">PROJECT 01 · 공유창고</span><h3>예약·결제 서비스 개선</h3><p>조회는 있지만 결제가 0건인 문제를 발견해, 같은 페이지에서 바로 결제까지 이어지도록 동선을 개선했습니다.</p></a>
-        <a class="card reveal" href="portfolio.html#c6c"><span class="card-type">PROJECT 02 · 어스텀</span><h3>양면 플랫폼 신규 기획</h3><p>소비자와 전문가를 잇는 중개 서비스를 처음부터 기획하고 제품 구조를 의사결정했습니다 (기여 40%).</p></a>
-        <a class="card reveal" href="portfolio.html#c1"><span class="card-type">PROJECT 03 · 글로벌랩스</span><h3>임플란트 고객 전환 분석·실험</h3><p>리드가 아닌 내원·전환까지 성과 기준을 확장하고, 비교 실험을 설계해 운영 전략을 개선했습니다.</p></a>
-        <a class="card reveal" href="portfolio.html#c2"><span class="card-type">PROJECT 04 · 글로벌랩스</span><h3>AI 광고 성과 분석 대시보드</h3><p>실무자의 문제를 직접 정의하고, AI로 구현한 뒤 데이터 정확성을 검증한 제품 개발 사례입니다. (라이브 데모)</p></a>
+        <a class="card reveal" href="portfolio.html#c6b" style="border-color:#6240F5;"><span class="card-type">PROJECT 01 · 공유창고</span><h3>예약·결제 서비스 개선</h3><div class="kwchips"><span class="kw">GA4 분석</span><span class="kw">결제 동선 진단</span><span class="kw">즉시결제 도입</span><span class="kw">실매출 전환</span></div></a>
+        <a class="card reveal" href="portfolio.html#c6c"><span class="card-type">PROJECT 02 · 어스텀</span><h3>양면 플랫폼 신규 기획</h3><div class="kwchips"><span class="kw">시장·수요 분석</span><span class="kw">제품 구조 설계</span><span class="kw">비즈니스 모델</span><span class="kw">창업·MOU</span></div></a>
+        <a class="card reveal" href="portfolio.html#c1"><span class="card-type">PROJECT 03 · 글로벌랩스</span><h3>임플란트 고객 전환 분석·실험</h3><div class="kwchips"><span class="kw">퍼널 분석</span><span class="kw">비교 실험 설계</span><span class="kw">ROAS·CPA 개선</span><span class="kw">운영 전략</span></div></a>
+        <a class="card reveal" href="portfolio.html#c2"><span class="card-type">PROJECT 04 · 글로벌랩스</span><h3>데이터 가공 자동화 대시보드</h3><div class="kwchips"><span class="kw">다매체 API 연동</span><span class="kw">데이터 자동 가공</span><span class="kw">성과 통합 분석</span><span class="kw">AI로 직접 구현</span></div></a>
       </div>
     </section>
   </main>

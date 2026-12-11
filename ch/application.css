@@ -1,15 +1,15 @@
 /* The shared site stylesheet supplies Pretendard, typography and base components. */
 :root {
-  --yellow: #6240F5;
-  --accent: #4E2FD6;   /* 다크 위 밝은 골드 포인트 */
-  --ink: #15181D;      /* 진한 본문/제목 (라이트) */
-  --body: #4E5968;
-  --muted: #8B95A1;
-  --line: #E3E9F3;
-  --bg: #F4F7FC;       /* 채널톡풍 라이트 */
-  --bg-soft: #F6F8FC;
-  --panel: #FFFFFF;
-  --tint: #EFECFF;
+  --yellow: #8A6DFF;
+  --accent: #6240F5;
+  --ink: #F2F0F8;
+  --body: #A8A3BE;
+  --muted: #6F6A86;
+  --line: #2C2740;
+  --bg: #0D0B16;
+  --bg-soft: #161320;
+  --panel: #18151F;
+  --tint: #241E3A;
   --maxw: 1100px;
 }
 
