@@ -3,31 +3,36 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>윤지욱 · 버즈빌 [Game UA] Product Specialist 지원</title>
-<meta name="description" content="4개 매체 캠페인을 직접 세팅·QA·모니터링하며 ROAS·코호트·잔존을 분석하고, 유입 이후 전환 병목을 찾아 개선한 퍼포먼스 마케터 윤지욱. 버즈빌 [Game UA] Product Specialist 지원 포트폴리오." />
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<title>윤지욱 · 버즈빌 [AE] 광고 세일즈 매니저 지원</title>
+<meta name="description" content="데이터로 광고주를 설득해 매출·집행을 키우고, 반복 운영을 대시보드로 자동화하는 광고 세일즈 AE 윤지욱입니다. 버즈빌 [AE] 광고 세일즈 매니저 지원." />
 <style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css');
+
 :root{
-  --blue:#2355F6; --blue-2:#4F7BFF; --blue-ink:#fff;
-  --blue-soft:#EAF0FE; --blue-soft2:#F3F7FF;
-  --ink:#17181C; --ink-2:#44474D; --ink-3:#7E828A; --ink-4:#B2B6BD;
-  --line:#ECEDF0; --bg:#F6F7F9; --panel:#fff;
-  --grad:linear-gradient(135deg,#4F7BFF 0%,#2355F6 55%,#173FC2 100%);
+  --canvas:#070810; --bg2:#0B0D16;
+  --blue-50:#0F2342; --blue-100:#17345F; --blue-500:#4F9BFF; --blue-600:#6BAEFF; --blue-700:#93C5FF;
+  --neon:#4F9BFF; --neon-glow:rgba(79,155,255,.55); --neon-soft:rgba(79,155,255,.14);
+  --g900:#F2F5FA; --g800:#DEE3EC; --g700:#B9C0CE; --g600:#8E97A8; --g500:#6E7688; --g400:#565E70;
+  --g300:#3B4254; --g200:#272D3C; --g100:#1B2030; --g50:#12161F; --white:#141926;
+  --up:#2DD4A7;
+  --grad:linear-gradient(135deg,#4F9BFF 0%,#2F7BF0 55%,#1856C8 100%);
+  --font:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo",sans-serif;
   --radius:20px;
-  --shadow:0 1px 2px rgba(16,24,40,.04),0 12px 30px -16px rgba(20,24,40,.14);
-  --font:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo",sans-serif;
+  --sh:0 1px 2px rgba(16,24,40,.04),0 12px 30px -16px rgba(20,24,40,.12);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-body{font-family:var(--font);color:var(--ink);line-height:1.55;background:var(--bg);-webkit-font-smoothing:antialiased;word-break:keep-all}
+body{font-family:var(--font);color:var(--g900);line-height:1.6;background:var(--canvas);
+  -webkit-font-smoothing:antialiased;word-break:keep-all;letter-spacing:-.01em}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 
-/* ===== 인트로(브랜드 리빌) ===== */
-.splash{position:fixed;inset:0;z-index:9999;background:var(--grad);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#fff;transition:opacity .5s ease,visibility .5s}
+/* ===== 인트로 스플래시 ===== */
+.splash{position:fixed;inset:0;z-index:9999;background:var(--grad);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:16px;color:#fff;transition:opacity .5s ease,visibility .5s}
 .splash.gone{opacity:0;visibility:hidden}
-.splash .logo{font-size:30px;font-weight:900;letter-spacing:-.03em;display:flex;align-items:center;gap:10px;transform:scale(.85);opacity:0;animation:pop .7s cubic-bezier(.2,.9,.3,1.3) .1s forwards}
+.splash .logo{font-size:30px;font-weight:800;letter-spacing:-.03em;display:flex;align-items:center;gap:10px;
+  transform:scale(.85);opacity:0;animation:pop .7s cubic-bezier(.2,.9,.3,1.3) .1s forwards}
 .splash .logo .dot{width:13px;height:13px;border-radius:99px;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.3)}
 .splash .tl{font-size:13.5px;font-weight:600;opacity:0;animation:fadeup .6s ease .5s forwards}
 .splash .bar{width:46px;height:4px;border-radius:9px;background:rgba(255,255,255,.4);overflow:hidden;opacity:0;animation:fadeup .5s ease .65s forwards}
@@ -36,113 +41,166 @@ a{color:inherit;text-decoration:none}
 @keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes load{to{width:100%}}
 
+/* ===== 네비 ===== */
+.ubar{position:sticky;top:0;z-index:200;background:rgba(255,255,255,.82);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--g100)}
+.ubar-in{max-width:1080px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.ulogo{font-weight:800;font-size:18px;letter-spacing:-.03em;color:var(--g900);display:flex;align-items:center;gap:9px}
+.ulogo .d{width:9px;height:9px;border-radius:99px;background:var(--blue-500);box-shadow:0 0 0 4px var(--blue-50)}
+.ulinks{display:flex;align-items:center;gap:2px;font-size:14.5px;font-weight:600}
+.ulinks a{color:var(--g600);padding:8px 13px;border-radius:10px;transition:.14s;white-space:nowrap}
+.ulinks a:hover{background:var(--blue-50);color:var(--blue-500)}
+.ulinks a.on{color:var(--blue-500);font-weight:700;background:var(--blue-50)}
+.ubar-tog{display:none;width:40px;height:40px;border:1px solid var(--g200);background:#fff;border-radius:10px;font-size:18px;cursor:pointer;color:var(--g900)}
+@media(max-width:720px){
+  .ulinks{display:none}
+  .ulinks.open{display:flex;position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;
+    background:#fff;border-bottom:1px solid var(--g200);padding:10px 16px;gap:4px;box-shadow:0 10px 30px -16px rgba(0,0,0,.2)}
+  .ulinks.open a{padding:13px}
+  .ubar-tog{display:inline-grid;place-items:center}
+}
+
 /* ===== 히어로 ===== */
-.hero{position:relative;overflow:hidden;padding:76px 0 60px;text-align:center}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 50% at 50% -8%,rgba(35,85,246,.13),transparent 62%),radial-gradient(40% 40% at 88% 18%,rgba(79,123,255,.12),transparent 60%)}
-.eyebrow{display:inline-block;background:var(--blue-soft);color:var(--blue);font-size:13px;font-weight:800;padding:8px 16px;border-radius:99px}
-.hero h1{margin-top:20px;font-size:clamp(30px,5.2vw,54px);line-height:1.14;font-weight:900;letter-spacing:-.045em}
-.hero h1 .em{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.hero .sub{margin:20px auto 0;max-width:660px;font-size:clamp(14px,1.8vw,16.5px);color:var(--ink-2);font-weight:500;line-height:1.75}
-.hero .sub b{color:var(--ink);font-weight:800}
+.hero{position:relative;overflow:hidden;padding:82px 0 60px;text-align:center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(60% 50% at 50% -8%,rgba(49,130,246,.12),transparent 62%),radial-gradient(40% 40% at 88% 18%,rgba(79,155,255,.10),transparent 60%)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--blue-50);color:var(--blue-600);font-size:13.5px;font-weight:700;padding:8px 16px;border-radius:99px}
+.hero h1{margin-top:22px;font-size:clamp(31px,5.4vw,56px);line-height:1.16;font-weight:800;letter-spacing:-.04em;color:var(--g900)}
+.hero h1 .em{color:var(--blue-500)}
+.hero .sub{margin:22px auto 0;max-width:640px;font-size:clamp(14.5px,1.8vw,17px);color:var(--g700);font-weight:500;line-height:1.76}
 .hero .btns{margin-top:30px;display:flex;gap:11px;justify-content:center;flex-wrap:wrap}
-.btn{padding:13px 24px;border-radius:99px;font-weight:800;font-size:15px;transition:.16s;border:1px solid var(--line);background:#fff;color:var(--ink-2)}
-.btn:hover{transform:translateY(-2px);border-color:var(--blue);color:var(--blue)}
-.btn.primary{background:var(--grad);color:#fff;border:none;box-shadow:0 16px 30px -12px rgba(35,85,246,.6)}
-.btn.primary:hover{color:#fff;filter:brightness(1.05)}
-.hero .chips{margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.chip{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 16px;box-shadow:var(--shadow);transition:.18s}
-.chip:hover{transform:translateY(-3px);box-shadow:0 20px 40px -20px rgba(35,85,246,.3)}
-.chip b{display:block;font-size:24px;font-weight:900;letter-spacing:-.03em;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.chip span{font-size:12px;color:var(--ink-3);font-weight:700;display:block;margin-top:4px}
+.btn{padding:13px 24px;border-radius:14px;font-weight:700;font-size:15px;transition:.16s;border:1px solid var(--g200);background:#fff;color:var(--g700)}
+.btn:hover{transform:translateY(-2px);border-color:var(--blue-500);color:var(--blue-500)}
+.btn.primary{background:var(--blue-500);color:#fff;border:1px solid var(--blue-500);box-shadow:0 14px 28px -12px rgba(49,130,246,.5)}
+.btn.primary:hover{background:var(--blue-600);color:#fff}
+.hero .chips{margin-top:44px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.chip{background:var(--g50);border:1px solid var(--g100);border-radius:18px;padding:22px 18px;transition:.18s}
+.chip:hover{transform:translateY(-3px);box-shadow:var(--sh);border-color:var(--blue-100)}
+.chip b{display:block;font-size:27px;font-weight:800;letter-spacing:-.03em;color:var(--blue-500)}
+.chip span{font-size:12.5px;color:var(--g600);font-weight:600;display:block;margin-top:6px}
 
 /* ===== 섹션 ===== */
-section{padding:46px 0}
-.sec-head{text-align:center;margin-bottom:30px}
-.sec-head .k{font-size:13px;font-weight:800;color:var(--blue);letter-spacing:.02em}
-.sec-head h2{font-size:clamp(22px,3vw,30px);font-weight:900;letter-spacing:-.035em;margin-top:6px}
-.sec-head p{margin-top:9px;color:var(--ink-3);font-size:14px;font-weight:500}
+section{padding:50px 0}
+.sec-head{text-align:center;margin-bottom:32px}
+.sec-head .k{font-size:13px;font-weight:800;color:var(--blue-500);letter-spacing:.02em}
+.sec-head h2{font-size:clamp(23px,3vw,31px);font-weight:800;letter-spacing:-.035em;margin-top:7px;color:var(--g900)}
+.sec-head p{margin-top:10px;color:var(--g600);font-size:14.5px;font-weight:500}
 
-.promo{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.pcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 20px;box-shadow:var(--shadow);transition:.18s}
-.pcard:hover{transform:translateY(-4px);box-shadow:0 22px 44px -22px rgba(35,85,246,.26)}
-.pcard .k{font-size:12px;font-weight:700;color:var(--ink-3)}
-.pcard .big{font-size:30px;font-weight:900;letter-spacing:-.03em;margin:9px 0 5px;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.pcard .d{font-size:12.5px;color:var(--ink-3);font-weight:500;line-height:1.5}
+/* 성과 카드 */
+.promo{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pcard{background:#fff;border:1px solid var(--g200);border-radius:18px;padding:24px 20px;transition:.18s}
+.pcard:hover{transform:translateY(-4px);box-shadow:var(--sh);border-color:var(--blue-100)}
+.pcard .k{font-size:12.5px;font-weight:600;color:var(--g600);line-height:1.5}
+.pcard .big{font-size:30px;font-weight:800;letter-spacing:-.03em;margin:11px 0 6px;color:var(--g900)}
+.pcard .big .u{font-size:17px;color:var(--blue-500);font-weight:700;margin-left:2px}
+.pcard .d{font-size:12.5px;color:var(--g500);font-weight:500;line-height:1.55}
 
-.cards{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:18px}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 21px;box-shadow:var(--shadow);transition:.18s;display:flex;flex-direction:column}
-.card:hover{transform:translateY(-5px);box-shadow:0 28px 56px -28px rgba(35,85,246,.26);border-color:#BFD0FF}
-.card .ic{width:46px;height:46px;border-radius:13px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font-size:21px;font-weight:800}
-.card .t{font-size:16px;font-weight:800;letter-spacing:-.02em;margin-top:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.card .live{font-size:10.5px;font-weight:800;color:#fff;background:var(--blue);padding:2px 8px;border-radius:99px}
-.card .desc{font-size:13px;color:var(--ink-3);font-weight:500;margin-top:8px;line-height:1.6;flex:1}
-.card .meta{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
-.card .mtag{font-size:11.5px;font-weight:800;color:var(--ink-2)}
-.card .go{margin-left:auto;font-size:13px;font-weight:800;color:var(--blue)}
+/* 콘텐츠 카드 */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:16px}
+.card{background:#fff;border:1px solid var(--g200);border-radius:18px;padding:24px 22px;transition:.18s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-5px);box-shadow:var(--sh);border-color:var(--blue-500)}
+.card .ic{width:46px;height:46px;border-radius:13px;background:var(--blue-50);color:var(--blue-500);display:grid;place-items:center;font-size:21px;font-weight:800}
+.card .t{font-size:16px;font-weight:800;letter-spacing:-.02em;margin-top:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--g900)}
+.card .live{font-size:10.5px;font-weight:800;color:#fff;background:var(--up);padding:2px 8px;border-radius:99px}
+.card .desc{font-size:13px;color:var(--g600);font-weight:500;margin-top:9px;line-height:1.62;flex:1}
+.card .meta{display:flex;align-items:center;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--g100)}
+.card .mtag{font-size:11.5px;font-weight:700;color:var(--g600)}
+.card .go{margin-left:auto;font-size:13px;font-weight:800;color:var(--blue-500)}
 
-.hlbox{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:28px;display:flex;flex-direction:column;gap:14px}
-.hlrow{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--ink-2);font-weight:500;line-height:1.6}
-.hlrow .k{flex:0 0 auto;background:var(--blue-soft);color:var(--blue);font-weight:800;font-size:12px;padding:5px 12px;border-radius:99px}
-.hlrow b{color:var(--ink);font-weight:800}
+/* 하이라이트 */
+.hlbox{background:var(--g50);border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:16px}
+.hlrow{display:flex;gap:14px;align-items:flex-start;font-size:15px;color:var(--g700);font-weight:500;line-height:1.62}
+.hlrow .k{flex:0 0 auto;background:var(--blue-50);color:var(--blue-600);font-weight:700;font-size:12.5px;padding:6px 13px;border-radius:99px}
+.hlrow b{color:var(--g900);font-weight:800}
 
-.contact{background:var(--grad);border-radius:24px;padding:46px 28px;text-align:center;color:#fff;position:relative;overflow:hidden}
+/* 연락 CTA */
+.contact{background:var(--grad);border-radius:24px;padding:48px 28px;text-align:center;color:#fff;position:relative;overflow:hidden}
 .contact::after{content:"";position:absolute;right:-50px;top:-60px;width:220px;height:220px;border-radius:99px;background:rgba(255,255,255,.1)}
-.contact h2{font-size:clamp(22px,3vw,30px);font-weight:900;letter-spacing:-.03em;position:relative}
-.contact p{margin-top:12px;font-size:14.5px;opacity:.95;position:relative;line-height:1.7}
-.contact .btn-w{display:inline-flex;align-items:center;gap:8px;margin-top:22px;background:#fff;color:var(--blue);font-weight:900;font-size:15px;padding:14px 30px;border-radius:99px;position:relative;transition:.16s}
-.contact .btn-w:hover{transform:translateY(-2px);box-shadow:0 16px 34px -14px rgba(0,0,0,.4)}
-.foot{text-align:center;color:var(--ink-4);font-size:12px;font-weight:600;padding:30px 0 44px}
-.foot a{color:var(--ink-3);font-weight:700}
+.contact h2{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.03em;position:relative}
+.contact p{margin-top:13px;font-size:14.5px;opacity:.96;position:relative;line-height:1.7}
+.contact .btn-w{display:inline-flex;align-items:center;gap:8px;margin-top:24px;background:#fff;color:var(--blue-600);font-weight:800;font-size:15px;padding:14px 30px;border-radius:14px;position:relative;transition:.16s}
+.contact .btn-w:hover{transform:translateY(-2px);box-shadow:0 16px 34px -14px rgba(0,0,0,.3)}
+.foot{text-align:center;color:var(--g400);font-size:12px;font-weight:600;padding:32px 0 46px}
+.foot a{color:var(--g500);font-weight:700}
 
+/* 등장 */
 .rise{opacity:0;transform:translateY(16px);animation:fadeup .6s cubic-bezier(.2,.8,.2,1) forwards}
 @media (prefers-reduced-motion:reduce){.rise{animation:none;opacity:1;transform:none}.splash *{animation:none!important;opacity:1!important}}
 
-@media(max-width:900px){ .promo{grid-template-columns:repeat(2,1fr)} .cards{grid-template-columns:repeat(2,1fr)} .hero .chips{grid-template-columns:repeat(2,1fr)} }
-@media(max-width:620px){ .promo{grid-template-columns:1fr} .cards{grid-template-columns:1fr;grid-auto-rows:auto} .hero .chips{grid-template-columns:repeat(2,1fr)} section{padding:34px 0} }
+@media(max-width:900px){.promo{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(2,1fr)}.hero .chips{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.promo{grid-template-columns:1fr}.cards{grid-template-columns:1fr;grid-auto-rows:auto}.hero .chips{grid-template-columns:repeat(2,1fr)}section{padding:36px 0}}
 
-/* ===== 공통 상단 네비 (전 페이지 통일) ===== */
-.ubar{position:sticky;top:0;z-index:200;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid #ECEDF0}
-.ubar-in{max-width:1120px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between;gap:14px;font-family:var(--font)}
-.ubar .ulogo{font-weight:900;font-size:18px;letter-spacing:-.03em;color:#17181C;display:flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap}
-.ubar .ulogo .d{width:9px;height:9px;border-radius:99px;background:#2355F6;box-shadow:0 0 0 4px #EAF0FE}
-.ulinks{display:flex;align-items:center;gap:2px;font-size:14px;font-weight:600}
-.ulinks a{color:#4A4A4F;padding:8px 12px;border-radius:9px;text-decoration:none;white-space:nowrap;transition:.14s}
-.ulinks a:hover{background:#EAF0FE;color:#2355F6}
-.ulinks a.on{color:#2355F6;font-weight:800;background:#EAF0FE}
-.ubar-tog{display:none;width:40px;height:40px;border:1px solid #ECEDF0;background:#fff;border-radius:10px;font-size:18px;cursor:pointer;color:#17181C}
-@media(max-width:700px){.ulinks{display:none}.ulinks.open{display:flex;position:absolute;top:60px;left:0;right:0;flex-direction:column;align-items:stretch;background:#fff;border-bottom:1px solid #ECEDF0;padding:10px 16px;gap:4px;box-shadow:0 10px 30px -16px rgba(0,0,0,.2)}.ulinks.open a{padding:12px}.ubar-tog{display:inline-grid;place-items:center}}
-@media print{.ubar{display:none}}
+/* ===== PREMIUM DARK SPLASH + NEON ===== */
+.splash{background:radial-gradient(60% 50% at 50% 42%, #0E1A33 0%, #070810 72%);}
+.splash::before{content:"";position:absolute;top:50%;left:50%;width:440px;height:440px;margin:-220px 0 0 -220px;
+  border-radius:50%;background:radial-gradient(circle, rgba(79,155,255,.30), transparent 62%);filter:blur(10px);
+  animation:glowpulse 2.4s ease-in-out infinite alternate;}
+@keyframes glowpulse{from{opacity:.45;transform:scale(.9)}to{opacity:1;transform:scale(1.1)}}
+.splash .logo{position:relative;z-index:1;color:#fff}
+.splash .logo .dot{background:var(--neon);box-shadow:0 0 0 5px rgba(79,155,255,.18),0 0 24px var(--neon-glow)}
+.splash .tl{position:relative;z-index:1;color:var(--g700)}
+.splash .bar{position:relative;z-index:1;background:rgba(79,155,255,.20)}
+.splash .bar i{background:var(--neon);box-shadow:0 0 12px var(--neon-glow)}
+
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60% 40% at 15% 0%, rgba(79,155,255,.14), transparent 60%),
+    radial-gradient(50% 40% at 90% 6%, rgba(79,155,255,.10), transparent 60%),
+    radial-gradient(60% 50% at 50% 106%, rgba(79,155,255,.08), transparent 62%)}
+.hero::before{background:radial-gradient(60% 50% at 50% -8%,rgba(79,155,255,.16),transparent 62%),radial-gradient(40% 40% at 88% 18%,rgba(79,155,255,.12),transparent 60%)}
+.ubar{background:rgba(10,12,20,.72);border-bottom:1px solid var(--g100)}
+.ulogo .d{background:var(--neon);box-shadow:0 0 0 4px var(--neon-soft),0 0 14px var(--neon-glow)}
+.eyebrow{background:var(--neon-soft);color:var(--blue-600);border:1px solid rgba(79,155,255,.22)}
+.hero h1 .em{color:var(--neon);text-shadow:0 0 26px var(--neon-glow)}
+.chip b,.pcard .big{color:var(--neon);text-shadow:0 0 20px var(--neon-glow)}
+.pcard .big .u{color:var(--blue-700)}
+.chip,.pcard,.card,.hlbox{background:var(--g50)}
+.chip:hover,.pcard:hover,.card:hover{border-color:rgba(79,155,255,.5);box-shadow:0 0 0 1px rgba(79,155,255,.2),0 22px 60px -26px var(--neon-glow)}
+.card .ic{background:var(--neon-soft);color:var(--neon);box-shadow:0 0 18px -4px var(--neon-glow)}
+.card .go,.sec-head .k{color:var(--neon)}
+.sec-head .k{text-shadow:0 0 12px var(--neon-glow)}
+.hlrow .k{background:var(--neon-soft);color:var(--blue-600)}
+.btn.primary{box-shadow:0 0 18px -2px var(--neon-glow),0 14px 28px -12px rgba(79,155,255,.4)}
+.foot a{color:var(--blue-600)}
+::selection{background:rgba(79,155,255,.35);color:#fff}
 </style>
-</head>
+<style>.hl-one{font-size:19px;line-height:1.74;color:var(--g800);font-weight:500}.hl-one b{color:var(--blue-500);font-weight:800}.hl-keys{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}.hl-keys span{font-size:13px;font-weight:700;color:var(--blue-700);background:rgba(79,155,255,.10);border:1px solid rgba(79,155,255,.24);padding:7px 13px;border-radius:999px}@media(max-width:600px){.hl-one{font-size:17px}}</style></head>
 <body>
 
 <!-- 인트로 -->
 <div class="splash" id="splash">
   <div class="logo"><span class="dot"></span>JIUK·YOON</div>
-  <div class="tl">Buzzvil · [Game UA] Product Specialist 지원</div>
+  <div class="tl">버즈빌 · [AE] 광고 세일즈 매니저</div>
   <div class="bar"><i></i></div>
 </div>
 
-<!-- 공통 네비 -->
-<nav class="ubar"><div class="ubar-in"><a class="ulogo" href="index.html"><span class="d"></span>JIUK·YOON</a><div class="ulinks" id="ulinks"><a href="index.html" class="on">홈</a><a href="resume.html">이력서</a><a href="portfolio.html">포트폴리오</a><a href="https://marketing-dashboard-demo-br6gpdt4i2yrshdygxanp8.streamlit.app/" target="_blank" rel="noopener">AI 퍼포먼스 마케팅 대시보드</a></div><button class="ubar-tog" id="ubartog" aria-label="메뉴">☰</button></div></nav>
-<script>(function(){var t=document.getElementById("ubartog");if(t)t.onclick=function(){document.getElementById("ulinks").classList.toggle("open");};})();</script>
+<!-- 네비 -->
+<nav class="ubar"><div class="ubar-in">
+  <a class="ulogo" href="index.html"><span class="d"></span>JIUK·YOON</a>
+  <div class="ulinks" id="ulinks">
+    <a href="resume.html">이력서</a>
+    <a href="portfolio.html">포트폴리오</a>
+    
+    <a href="https://marketing-dashboard-demo-br6gpdt4i2yrshdygxanp8.streamlit.app/" target="_blank" rel="noopener">AI 성과 대시보드</a>
+  </div>
+  <button class="ubar-tog" id="ubartog" aria-label="메뉴">☰</button>
+</div></nav>
 
 <!-- 히어로 -->
 <header class="hero">
   <div class="wrap">
-    <span class="eyebrow rise">Buzzvil · [Game UA] Product Specialist 지원</span>
-    <h1 class="rise" style="animation-delay:.05s">캠페인을 직접 운영해본,<br><span class="em">데이터로 성장을 만드는</span> 프로덕트 스페셜리스트</h1>
-    <p class="sub rise" style="animation-delay:.1s"><b>캠페인을 직접 세팅·QA·모니터링하고, ROAS·코호트·잔존을 분석하고, 서비스를 직접 써보며</b> — 유입 이후 참여·전환 단계의 병목을 찾아 지표를 움직이는 퍼포먼스 마케터 윤지욱입니다.</p>
+    <span class="eyebrow rise">버즈빌 · [AE] 광고 세일즈 매니저 지원</span>
+    <h1 class="rise" style="animation-delay:.05s">광고주를 <span class="em">데이터로 설득</span>해,<br>매출을 <span class="em">함께 키웁니다</span>.</h1>
+    <p class="sub rise" style="animation-delay:.1s">광고를 '운영'하는 동시에 '매출을 만드는' 일을 해온 광고 세일즈 AE 윤지욱입니다. 데이터로 광고주를 설득해 집행을 키우고, 신규 거래처를 발굴·클로징해 왔습니다.</p>
     <div class="btns rise" style="animation-delay:.15s">
       <a class="btn primary" href="portfolio.html">❖ 포트폴리오 보기</a>
       <a class="btn" href="resume.html">▤ 이력서</a>
-      <a class="btn" href="https://marketing-dashboard-demo-br6gpdt4i2yrshdygxanp8.streamlit.app/" target="_blank" rel="noopener">◈ AI 퍼포먼스 마케팅 대시보드 (Live)</a>
+      <a class="btn" href="https://marketing-dashboard-demo-br6gpdt4i2yrshdygxanp8.streamlit.app/" target="_blank" rel="noopener">◈ AI 성과 대시보드</a>
     </div>
     <div class="chips rise" style="animation-delay:.2s">
-      <div class="chip"><b>ROAS 336%</b><span>6개월 103% → 336%</span></div>
-      <div class="chip"><b>매출 16배↑</b><span>결제 퍼널 병목 발굴·개선</span></div>
-      <div class="chip"><b>앱단가 −41%</b><span>신규 매체 발굴·타겟 재정의</span></div>
-      <div class="chip"><b>CTR +42.7%</b><span>소재 A/B · 직접 제작</span></div>
+      <div class="chip"><b>취급고 9.2배</b><span>광고주 월 취급고 · 6개월</span></div>
+      <div class="chip"><b>ROAS 336%</b><span>데이터로 광고주 설득</span></div>
+      <div class="chip"><b>취급고 월 5억+</b><span>3개 매체 운영 자동화</span></div>
+      <div class="chip"><b>계약율 5배</b><span>B2B 세일즈 클로징</span></div>
     </div>
   </div>
 </header>
@@ -150,70 +208,38 @@ section{padding:46px 0}
 <!-- 핵심 성과 -->
 <section>
   <div class="wrap">
-    <div class="sec-head"><div class="k">KEY RESULTS</div><h2>핵심 성과</h2><p>캠페인 운영부터 전환 분석까지 만든 실제 성과 기록</p></div>
+    <div class="sec-head"><div class="k">KEY RESULTS</div><h2>핵심 성과</h2><p>업종을 넘나들며 만든 실집행 결과</p></div>
     <div class="promo">
-      <div class="pcard"><div class="k">퍼포먼스 UA · 다매체 운영</div><div class="big">ROAS 336%</div><div class="d">6개월 103% → 336% (약 3.3배) · 예산 재배분</div></div>
-      <div class="pcard"><div class="k">프로덕트 · 결제 퍼널 병목</div><div class="big">매출 16배↑</div><div class="d">조회 1,698 대비 결제 0건 진단·개선</div></div>
-      <div class="pcard"><div class="k">KB 스타틴즈 · 타겟 재정의</div><div class="big">앱단가 −41%</div><div class="d">신규 매체 콴다 발굴 → VTR 99%</div></div>
-      <div class="pcard"><div class="k">소재 A/B · 직접 제작</div><div class="big">CTR +42.7%</div><div class="d">6.7% → 9.56% · 전환 +31.3%</div></div>
+      <div class="pcard"><div class="k">치과 임플란트 · 광고주 매출</div><div class="big">9.2<span class="u">배</span></div><div class="d">월 취급고 6천만 → 5.5억 (6개월)</div></div>
+      <div class="pcard"><div class="k">치과 임플란트 · 광고주 설득</div><div class="big">ROAS 336<span class="u">%</span></div><div class="d">103% → 336% · 정산 구조 재협상</div></div>
+      <div class="pcard"><div class="k">3개 매체 운영 · 자동화</div><div class="big">월 5<span class="u">억+</span></div><div class="d">데이터 가공을 대시보드로 자동화</div></div>
+      <div class="pcard"><div class="k">KB 스타틴즈 · 운영</div><div class="big">−41<span class="u">%</span></div><div class="d">앱실행 단가 · 신규 매체 발굴</div></div>
     </div>
   </div>
 </section>
 
 <!-- 콘텐츠 -->
-<section>
-  <div class="wrap">
-    <div class="sec-head"><div class="k">EXPLORE</div><h2>무엇을 보고 싶으세요?</h2><p>AI 퍼포먼스 마케팅 대시보드 · 포트폴리오 · 이력서</p></div>
-    <div class="cards">
-      <a class="card rise" href="https://marketing-dashboard-demo-br6gpdt4i2yrshdygxanp8.streamlit.app/" target="_blank" rel="noopener">
-        <div class="ic">◈</div>
-        <div class="t">AI 퍼포먼스 마케팅 대시보드 <span class="live">LIVE</span></div>
-        <div class="desc">구글·메타·틱톡 API를 통합해 KPI·코호트·A/B·리드 중복률을 한 화면에서 관리하는 직접 구축 대시보드. 운영 이력 챗봇·AI로 수치와 해석을 직접 검증합니다. (가상 데이터 체험)</div>
-        <div class="meta"><span class="mtag">직접 구축 · 라이브</span><span class="go">열기 →</span></div>
-      </a>
-      <a class="card rise" href="portfolio.html">
-        <div class="ic">❖</div>
-        <div class="t">포트폴리오 — UA·퍼포먼스 케이스</div>
-        <div class="desc">AI 대시보드·임플란트 전환 퍼널·공유창고·KB 스타틴즈·어스텀까지, 문제→가설→실험→결과로 정리한 6개 케이스.</div>
-        <div class="meta"><span class="mtag">대표 케이스 6</span><span class="go">보기 →</span></div>
-      </a>
-      <a class="card rise" href="resume.html">
-        <div class="ic">▤</div>
-        <div class="t">이력서 — Performance / Game UA</div>
-        <div class="desc">다매체 캠페인 운영·ROAS·코호트 분석·퍼널 병목 개선 경험을 직무에 맞춰 정리.</div>
-        <div class="meta"><span class="mtag">직무 맞춤</span><span class="go">보기 →</span></div>
-      </a>
-    </div>
-  </div>
-</section>
 
-<!-- 하이라이트 -->
-<section>
-  <div class="wrap">
-    <div class="sec-head"><div class="k">HIGHLIGHTS</div><h2>한 줄 요약</h2></div>
-    <div class="hlbox">
-      <div class="hlrow"><span class="k">퍼포먼스 UA</span><div>글로벌랩스 마케팅 팀장 · 4개 매체 직접 운영 → 6개월 <b>취급고 9.2배 · ROAS 3.3배</b></div></div>
-      <div class="hlrow"><span class="k">데이터·AI</span><div>광고 API 통합 성과 대시보드 직접 구축 → <b>AI로 수치·해석 직접 검증</b></div></div>
-      <div class="hlrow"><span class="k">프로덕트</span><div>서비스 직접 체험으로 결제 퍼널 병목 발굴 → <b>매출 16배↑</b></div></div>
-      <div class="hlrow"><span class="k">대형 캠페인</span><div>KB국민은행 약 <b>8억 규모</b> 운영 · 신규 매체 직접 발굴·제안</div></div>
-    </div>
-  </div>
-</section>
+
+<!-- 하이라이트 (= 핵심 역량 3가지) -->
+<section><div class="wrap"><div class="sec-head"><div class="k">HIGHLIGHTS</div><h2>한 줄 요약</h2></div><div class="hlbox"><p class="hl-one">저는 데이터로 <b>광고주를 설득해 취급고를 9.2배</b>로 키우고 <b>반복 운영을 직접 만든 대시보드로 자동화</b>한 경험을 통해, <b>숫자로 광고주를 움직이고 운영을 효율화</b>하는 역량을 쌓아온 광고 세일즈 AE입니다.</p><div class="hl-keys"><span>광고주 설득·정산 재협상</span><span>취급고 9.2배</span><span>ROAS 103%→336%</span><span>3개 매체 운영 자동화</span><span>통념 반증·신규 매체 발굴</span><span>앱실행 단가 −41%</span><span>B2B 세일즈 클로징</span></div></div></div></section>
 
 <!-- 연락 -->
 <section>
   <div class="wrap">
     <div class="contact">
-      <h2>버즈빌에서 게임 UA를 데이터로 키우고 싶습니다</h2>
-      <p>jiuk2038@gmail.com · 010-5540-2038 · 경기도 용인시<br>[Game UA] Product Specialist 지원 · 윤지욱</p>
+      <h2>버즈빌에서 광고주를 발굴하고 매출을 함께 키우고 싶습니다</h2>
+      <p>jiuk2038@gmail.com · 010-5540-2038 · 경기도 용인시<br>[AE] 광고 세일즈 매니저 지원 · 윤지욱</p>
       <a class="btn-w" href="mailto:jiuk2038@gmail.com">✉️ 연락하기</a>
     </div>
-    <div class="foot">© 2026 윤지욱 (JIUK.YOON) · Performance Marketer · Game UA · <a href="https://github.com/jiuk-bot" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="foot">© 2026 윤지욱 (JIUK.YOON) · 광고 운영 · Sales Operations · <a href="https://github.com/jiuk-bot" target="_blank" rel="noopener">GitHub</a></div>
   </div>
 </section>
 
 <script>
-(function(){var sp=document.getElementById('splash');if(!sp)return;var done=function(){sp.classList.add('gone')};var t=setTimeout(done,1650);sp.addEventListener('click',function(){clearTimeout(t);done();});})();
+(function(){var sp=document.getElementById('splash');var done=function(){sp.classList.add('gone')};
+  var t=setTimeout(done,1650);sp.addEventListener('click',function(){clearTimeout(t);done();});})();
+var _t=document.getElementById('ubartog'); if(_t)_t.onclick=function(){document.getElementById('ulinks').classList.toggle('open');};
 document.querySelectorAll('.cards .card').forEach(function(el,i){el.style.animationDelay=(0.05+i*0.06)+'s';});
 </script>
 </body>
