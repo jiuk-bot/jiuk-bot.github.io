@@ -8,10 +8,12 @@
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css');
 
 :root{
-  --blue-50:#E8F3FF; --blue-100:#C9E2FF; --blue-500:#3182F6; --blue-600:#2272EB; --blue-700:#1B64DA;
-  --g900:#191F28; --g800:#333D4B; --g700:#4E5968; --g600:#6B7684; --g500:#8B95A1;
-  --g300:#D1D6DB; --g200:#E5E8EB; --g100:#F2F4F6; --g50:#F9FAFB; --white:#fff;
-  --up:#15C47E;
+  --canvas:#070810; --bg2:#0B0D16;
+  --blue-50:#0F2342; --blue-100:#17345F; --blue-500:#4F9BFF; --blue-600:#6BAEFF; --blue-700:#93C5FF;
+  --neon:#4F9BFF; --neon-glow:rgba(79,155,255,.55); --neon-soft:rgba(79,155,255,.14);
+  --g900:#F2F5FA; --g800:#DEE3EC; --g700:#B9C0CE; --g600:#8E97A8; --g500:#6E7688;
+  --g300:#3B4254; --g200:#272D3C; --g100:#1B2030; --g50:#12161F; --white:#141926;
+  --up:#2DD4A7;
   --font:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo',sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -42,9 +44,9 @@ a{color:inherit; text-decoration:none;}
 }
 
 /* ===== paper ===== */
-body{background:var(--g100);}
-.paper{max-width:900px; margin:28px auto 56px; background:#fff; border-radius:16px;
-  padding:52px 56px 60px; box-shadow:0 6px 34px rgba(0,0,0,.08); font-size:13.5px; line-height:1.66; color:var(--g700);}
+body{background:var(--canvas);}
+.paper{max-width:900px; margin:28px auto 56px; background:var(--white); border-radius:16px;
+  padding:52px 56px 60px; box-shadow:0 0 0 1px rgba(79,155,255,.08), 0 18px 60px -30px rgba(0,0,0,.8); font-size:13.5px; line-height:1.66; color:var(--g700);}
 @media(max-width:600px){.paper{padding:34px 24px 40px; margin:16px 12px 32px;}}
 
 /* ===== header ===== */
@@ -117,10 +119,40 @@ table.rt .c{text-align:center; white-space:nowrap;}
 .r-sign{text-align:right; margin-top:22px; font-size:12.5px; color:var(--g500); line-height:1.7;}
 .r-sign b{color:var(--g900); font-size:13.5px;}
 
+/* 핵심역량 — 헤드카피 + 키워드 */
+.summary{padding:30px 32px; border:1px solid rgba(79,155,255,.22);}
+.sum-head{font-size:23px; font-weight:800; letter-spacing:-.03em; line-height:1.42; color:var(--g900);}
+.sum-head .bl{color:var(--blue-700); text-shadow:0 0 20px var(--neon-glow);}
+.sum-sub{margin-top:12px; font-size:13.5px; color:var(--g600); font-weight:500;}
+.sum-keys{margin-top:20px; display:flex; flex-wrap:wrap; gap:8px;}
+.sum-keys span{font-size:13px; font-weight:700; color:var(--blue-700); background:rgba(79,155,255,.10);
+  border:1px solid rgba(79,155,255,.24); padding:7px 13px; border-radius:999px;}
+
+/* ===== NEON LAYER ===== */
+body{position:relative;}
+body::before{content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:radial-gradient(60% 40% at 15% 0%, rgba(79,155,255,.14), transparent 60%),
+    radial-gradient(50% 36% at 92% 6%, rgba(79,155,255,.10), transparent 60%);}
+.ubar,.paper{position:relative; z-index:1;}
+.ubar{background:rgba(10,12,20,.72); border-bottom:1px solid var(--g100);}
+.ulogo .d{background:var(--neon); box-shadow:0 0 0 4px var(--neon-soft),0 0 14px var(--neon-glow);}
+.r-eyebrow{background:var(--neon-soft); color:var(--blue-600); border:1px solid rgba(79,155,255,.22);}
+.r-headline .bl{color:var(--neon); text-shadow:0 0 20px var(--neon-glow);}
+.sec-h::before{background:var(--neon); box-shadow:0 0 12px var(--neon-glow);}
+.pj-no{background:var(--neon); color:#05070d; box-shadow:0 0 14px var(--neon-glow);}
+.r-id{border-bottom:2px solid var(--neon); box-shadow:0 2px 14px -6px var(--neon-glow);}
+.grp.result li{background:rgba(45,212,167,.08);}
+.grp li em,.duty span .bl,.r-quote b{color:var(--neon);}
+table.rt th{background:var(--g50);}
+.pj,.summary{background:var(--g50);}
+::selection{background:rgba(79,155,255,.35); color:#fff;}
+
 @media print{
-  .ubar{display:none;} body{background:#fff;}
+  .ubar{display:none;} body::before{display:none;}
+  body{background:var(--canvas);}
   .paper{box-shadow:none; margin:0; max-width:none; border-radius:0; padding:0; font-size:11px;}
   .pj,.summary{break-inside:avoid;}
+  *{-webkit-print-color-adjust:exact !important; print-color-adjust:exact !important;}
 }
 </style>
 </head>
@@ -157,11 +189,18 @@ table.rt .c{text-align:center; white-space:nowrap;}
   <section class="sec">
     <div class="sec-h">핵심 역량</div>
     <div class="summary">
-      <ul>
-        <li><b>데이터로 광고주를 설득해 매출·집행을 키웁니다.</b> 치과 광고주 월 취급고를 6개월에 <span class="bl">9.2배(ROAS 103%→336%)</span>로 키우고, '리드 수→매출' 기준으로 정산 구조를 재협상했습니다.</li>
-        <li><b>반복 운영을 자동화해 팀 효율을 높입니다.</b> 구글·메타·틱톡 3개 매체의 데이터 가공을 직접 만든 대시보드로 자동화해 <span class="bl">월 5억+ 운영</span>을 소수 인원이 가능하게 했습니다.</li>
-        <li><b>숫자 뒤의 원인까지 파고듭니다.</b> '틱톡=10대' 통념을 실측(45세+ 69%)으로 뒤집고 신규 매체를 발굴해 <span class="bl">앱실행 단가 −41%</span>를 만들었습니다.</li>
-      </ul>
+      <div class="sum-head">데이터로 <span class="bl">광고주를 설득</span>하고,<br>반복 운영을 <span class="bl">자동화</span>해 매출을 키웁니다.</div>
+      <div class="sum-sub">광고를 '운영'하면서 '매출'을 만들어 온 광고 운영 매니저입니다.</div>
+      <div class="sum-keys">
+        <span>광고주 매출 9.2배</span>
+        <span>ROAS 103%→336%</span>
+        <span>정산 구조 재협상</span>
+        <span>3개 매체 운영 자동화</span>
+        <span>월 5억+ 운영</span>
+        <span>앱실행 단가 −41%</span>
+        <span>신규 매체 발굴</span>
+        <span>B2B 계약율 5배</span>
+      </div>
     </div>
   </section>
 
