@@ -134,11 +134,16 @@ body::before{content:""; position:fixed; inset:0; z-index:0; pointer-events:none
 @media print{
   .ubar{display:none} body::before{display:none}
   html,body{background:#070810}
-  .paper{box-shadow:none;margin:0;max-width:none;border-radius:0;padding:12mm 11mm;font-size:11px;background:#070810}
-  .pj,.summary,.cover p,tr{break-inside:avoid;page-break-inside:avoid}
-  .sec-h,.pj-head{break-after:avoid;page-break-after:avoid}
+  .paper{box-shadow:none;margin:0;max-width:none;border-radius:0;padding:8mm 11mm;font-size:10px;background:#070810}
+  .sec{margin-top:15px}
+  section.sec{break-inside:avoid;page-break-inside:avoid}
+  .sec.pb,.pj{break-inside:auto;page-break-inside:auto}
+  .grp li,.duty span,tr,.summary{break-inside:avoid;page-break-inside:avoid}
+  .sec-h,.pj-head,.grp-h{break-after:avoid;page-break-after:avoid}
+  .pj{margin-top:9px} .grp{margin-top:9px} .pj-body{padding:12px 18px 14px}
+  .r-quote{margin-top:12px;padding-top:11px;font-size:13px;break-before:avoid;page-break-before:avoid}
+  .r-sign{margin-top:8px}
   *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
-  .sec.pb{break-before:page!important;page-break-before:always!important;padding-top:14mm!important}
 }
 </style>
 <style>.cover{background:var(--g50);border:1px solid rgba(79,155,255,.18);border-radius:16px;padding:28px 30px}.cover-title{font-size:18px;font-weight:800;color:var(--blue-500);letter-spacing:-.02em;line-height:1.5;margin-bottom:16px;text-shadow:0 0 18px var(--neon-glow)}.cover p{font-size:13.5px;line-height:1.88;color:var(--g700);margin-top:13px}.cover p:first-of-type{margin-top:0}.cover p b{color:var(--g900);font-weight:700}@media(max-width:600px){.cover{padding:22px 20px}}</style>
@@ -260,9 +265,7 @@ body::before{content:""; position:fixed; inset:0; z-index:0; pointer-events:none
 
   </section>
 
-  <section class="sec pb"><div class="sec-h">지원동기</div><div class="cover"><div class="cover-title">분석에서 멈추지 않고, 사람을 설득해 '계약'이라는 결과로 증명하고 싶습니다</div><p>저는 광고 운영과 B2B 세일즈를 거치며, 데이터는 성과를 설명하는 데서 끝나지 않고 <b>사람을 움직여 실제 거래로 연결될 때 가장 큰 가치를 낸다</b>는 것을 배웠습니다. 셀프스토리지 가맹 세일즈에서 참석률 5%의 벽을 만났을 때, '참석자를 늘리자'가 아니라 '전환되는 구조로 바꾸자'로 접근을 틀었습니다. 계약까지 이어진 고객의 80%가 장기 공실 임대인이라는 데이터를 찾아 그 고객군에 집중했고, 설명 방식을 상시·개별 조율로 바꿔 <b>참석률 20%·계약율 약 5배</b>를 만들고 계약을 단독으로 성사시켰습니다. 거절을 데이터로 분석해 'Yes'로 바꾸는 이 과정이 제가 가장 잘하고 즐기는 일입니다.</p><p>채널톡이 SaaS 1위에서 AI 컴퍼니로, 한국·일본을 동시에 공략하는 전환기라는 점이 제게는 가장 큰 매력입니다. 저는 아웃바운드에서 '리스트를 쌓는 사람'이 아니라 <b>'전환되는 파이프라인을 만드는 사람'</b>이 되고 싶습니다. 광고 데이터 가공을 1/10로 줄이는 대시보드를 직접 만든 경험을 살려, 도입 가능성 높은 기업을 데이터로 선별하고 리드 리스팅·퍼널 분석을 AI로 효율화해 팀의 세일즈 생산성에 기여하겠습니다. 인턴으로 시작하지만, <b>그 결과를 정규직 전환으로 증명</b>하며 채널톡과 함께 길게 성장하고 싶습니다.</p></div></section>
-
-  <div class="r-quote">“거절을 데이터로 분석해, <b>끝내 'Yes'를 만들어냅니다.</b>”</div>
+<div class="r-quote">“거절을 데이터로 분석해, <b>끝내 'Yes'를 만들어냅니다.</b>”</div>
   <div class="r-sign"><b>윤지욱</b><br>상기에 기술한 내용은 사실과 다름 없음을 확인합니다.</div>
 
 </div>
