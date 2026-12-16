@@ -2,409 +2,271 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<title>윤지욱 · 채널코퍼레이션 PMA 지원 이력서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>윤지욱 · 이력서 | 채널코퍼레이션 Sales Intern (Inside Sales) 지원</title>
 <style>
-  @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.css');
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css');
 
-  :root{
-    --ink:#F2F0F8;
-    --sub:#9A95AE;
-    --light:#6F6A86;
-    --blue:#8A6DFF;
-    --blue-dark:#A694FF;
-    --band:#201C2E;
-    --line:#2C2740;
-    --th:#201C2E;
-    --accent:#8A6DFF;      /* 채널톡 퍼플 포인트 */
-    --accent-dark:#A694FF;
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html{ overflow-y:scroll; } /* 스크롤바 공간 고정 → 탭 이동 시 흔들림 방지 */
-  @page{size:A4;}
-  html,body{
-    font-family:'Pretendard','Apple SD Gothic Neo',sans-serif;
-    color:var(--ink);
-    -webkit-print-color-adjust:exact;
-    print-color-adjust:exact;
-    font-size:10.5px;
-    line-height:1.5;
-    word-break:keep-all;
-    overflow-wrap:break-word;
-  }
+:root{
+  --canvas:#070810; --bg2:#0B0D16;
+  --blue-50:#0F2342; --blue-100:#17345F; --blue-500:#4F9BFF; --blue-600:#6BAEFF; --blue-700:#93C5FF;
+  --neon:#4F9BFF; --neon-glow:rgba(79,155,255,.55); --neon-soft:rgba(79,155,255,.14);
+  --g900:#F2F5FA; --g800:#DEE3EC; --g700:#B9C0CE; --g600:#8E97A8; --g500:#6E7688;
+  --g300:#3B4254; --g200:#272D3C; --g100:#1B2030; --g50:#12161F; --white:#141926;
+  --up:#2DD4A7;
+  --font:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+@page{size:A4; margin:0}
+html,body{font-family:var(--font); color:var(--g900); word-break:keep-all; overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased; letter-spacing:-.01em; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+a{color:inherit; text-decoration:none;}
 
-  .headline{ font-size:19px; font-weight:800; letter-spacing:-.5px; }
-  .headline-en{ font-size:11px; color:var(--sub); margin-top:2px; font-weight:500; }
+.ubar{position:sticky; top:0; z-index:200; background:rgba(255,255,255,.82);
+  -webkit-backdrop-filter:saturate(180%) blur(14px); backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--g100);}
+.ubar-in{max-width:1080px; margin:0 auto; padding:0 24px; height:64px;
+  display:flex; align-items:center; justify-content:space-between; gap:14px;}
+.ulogo{font-weight:800; font-size:18px; letter-spacing:-.03em; color:var(--g900); display:flex; align-items:center; gap:9px;}
+.ulogo .d{width:9px; height:9px; border-radius:99px; background:var(--blue-500); box-shadow:0 0 0 4px var(--blue-50);}
+.ulinks{display:flex; align-items:center; gap:2px; font-size:14.5px; font-weight:600;}
+.ulinks a{color:var(--g600); padding:8px 13px; border-radius:10px; transition:.14s;}
+.ulinks a:hover{background:var(--blue-50); color:var(--blue-500);}
+.ulinks a.on{color:var(--blue-500); font-weight:700; background:var(--blue-50);}
+.ubar-tog{display:none; width:40px; height:40px; border:1px solid var(--g200); background:#fff; border-radius:10px; font-size:18px; cursor:pointer;}
+@media(max-width:720px){
+  .ulinks{display:none;}
+  .ulinks.open{display:flex; position:absolute; top:64px; left:0; right:0; flex-direction:column; align-items:stretch;
+    background:#fff; border-bottom:1px solid var(--g200); padding:10px 16px; gap:4px; box-shadow:0 10px 30px -16px rgba(0,0,0,.2);}
+  .ulinks.open a{padding:13px;}
+  .ubar-tog{display:inline-grid; place-items:center;}
+}
 
-  .idbar{ display:flex; align-items:flex-end; justify-content:space-between; margin:14px 0 4px; }
-  .name-en{ font-size:38px; font-weight:800; letter-spacing:-1px; line-height:1; }
-  .name-ko{ font-size:12px; color:var(--sub); margin-top:5px; letter-spacing:5px;}
+body{background:var(--canvas);}
+.paper{max-width:900px; margin:28px auto 56px; background:var(--white); border-radius:16px;
+  padding:52px 56px 60px; box-shadow:0 0 0 1px rgba(79,155,255,.08), 0 18px 60px -30px rgba(0,0,0,.8); font-size:13.5px; line-height:1.66; color:var(--g700);}
+@media(max-width:600px){.paper{padding:34px 24px 40px; margin:16px 12px 32px;}}
 
-  /* ── 섹션 제목 ── */
-  .sec-title{ font-size:13px; font-weight:800; margin:18px 0 6px; padding-left:12px; position:relative;}
-  .sec-title::before{ content:''; position:absolute; left:0; top:2px; width:5px; height:14px;
-                      background:var(--blue); border-radius:1px;}
+.r-eyebrow{display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700;
+  color:var(--blue-600); background:var(--blue-50); padding:6px 12px; border-radius:999px; margin-bottom:18px;}
+.r-headline{font-size:24px; font-weight:800; letter-spacing:-.03em; line-height:1.4; color:var(--g900);}
+.r-headline .bl{color:var(--blue-500);}
+.r-sub{margin-top:8px; font-size:13px; color:var(--g500); font-weight:500;}
+.r-id{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  margin-top:24px; padding-bottom:22px; border-bottom:2px solid var(--g900);}
+.r-name{font-size:40px; font-weight:800; letter-spacing:-.04em; line-height:.95; color:var(--g900);}
+.r-name .ko{font-size:14px; color:var(--g500); letter-spacing:5px; margin-top:8px; font-weight:600;}
+.r-contact{font-size:13px; color:var(--g700); text-align:right; line-height:1.9; font-weight:500;}
+.r-contact b{color:var(--g900); font-weight:700;}
+@media(max-width:600px){.r-contact{text-align:left;}}
 
-  /* ── 핵심 역량 요약 박스 ── */
-  .summary{ border:1px solid var(--line); border-left:4px solid var(--accent);
-            border-radius:6px; background:#211C30; padding:10px 14px 11px; }
-  .summary ul{ list-style:none; }
-  .summary li{ font-size:10.5px; color:#C7C2D8; padding-left:13px; position:relative; margin:4px 0; line-height:1.6; }
-  .summary li::before{ content:'•'; position:absolute; left:0; color:var(--accent-dark); }
-  .summary li b{ font-weight:800; color:#F2F0F8; }
-  .summary li em{ font-style:normal; color:var(--accent-dark); font-weight:800; }
+.sec{margin-top:30px;}
+.sec-h{font-size:15px; font-weight:800; color:var(--g900); letter-spacing:-.02em;
+  padding-left:13px; position:relative; margin-bottom:12px;}
+.sec-h::before{content:""; position:absolute; left:0; top:3px; width:5px; height:15px; background:var(--blue-500); border-radius:2px;}
+.sec-h .tag{font-size:12px; font-weight:700; color:var(--blue-600); margin-left:6px;}
 
-  /* ── 이력서 표 ── */
-  table.rt{ width:100%; border-collapse:collapse; }
-  table.rt th, table.rt td{ border:1px solid var(--line); padding:6px 9px; font-size:10px; vertical-align:middle; }
-  table.rt th{ background:var(--th); color:#C7C2D8; font-weight:700; text-align:center; white-space:nowrap; }
-  table.rt td{ color:#C7C2D8; }
-  table.rt td.l{ text-align:left; }
-  table.rt td.c{ text-align:center; white-space:nowrap; }
-  table.rt .duty{ line-height:1.6; }
-  table.rt .duty span{ display:block; padding-left:9px; position:relative; }
-  table.rt .duty span::before{ content:'•'; position:absolute; left:0; color:var(--blue); }
+.summary{background:var(--blue-50); border-radius:16px; padding:22px 24px;}
+.summary li b{font-weight:800; color:var(--g900);}
+.summary li .bl{color:var(--blue-700); font-weight:800;}
 
-  /* ── 프로젝트 기술서 ── */
-  .pj{ border:1px solid var(--line); border-radius:6px; margin-top:12px; overflow:hidden; page-break-inside:avoid; }
-  .pj-top{ display:flex; background:var(--band); border-bottom:1px solid var(--line); }
-  .pj-top div{ padding:5px 9px; font-size:9.5px; border-right:1px solid var(--line); }
-  .pj-top div:last-child{ border-right:0; }
-  .pj-top .co{ font-weight:800; color:#F2F0F8; }
-  .pj-top .k{ color:var(--sub); }
-  .pj-name{ padding:8px 11px; font-size:11.5px; font-weight:800; color:#F2F0F8; background:#211C30; border-bottom:1px solid var(--line); }
-  .pj-meta{ display:flex; flex-wrap:wrap; gap:0; border-bottom:1px solid var(--line); }
-  .pj-meta div{ font-size:9.5px; padding:5px 11px; color:#C7C2D8; }
-  .pj-meta .lbl{ color:var(--blue-dark); font-weight:700; }
-  .pj-body{ padding:8px 12px 11px; }
-  .grp{ margin-top:8px; }
-  .grp:first-child{ margin-top:0; }
-  .grp-h{ font-size:10px; font-weight:800; color:#F2F0F8; margin-bottom:3px; padding-left:9px; position:relative; }
-  .grp-h::before{ content:''; position:absolute; left:0; top:2px; width:3px; height:11px; background:var(--blue); border-radius:1px; }
-  .grp ul{ list-style:none; }
-  .grp li{ font-size:10px; color:#C7C2D8; padding-left:11px; position:relative; margin:2.5px 0; line-height:1.55; }
-  .grp li::before{ content:'•'; position:absolute; left:0; color:var(--blue); }
-  .grp li em{ font-style:normal; color:var(--blue-dark); font-weight:700; }
-  .grp li b{ font-weight:800; color:#F2F0F8; }
-  .grp.result li{ background:#211C30; }
+table.rt{width:100%; border-collapse:collapse; font-size:13px;}
+table.rt th,table.rt td{border-bottom:1px solid var(--g100); padding:10px 12px; vertical-align:middle; text-align:left;}
+table.rt th{background:var(--g50); color:var(--g700); font-weight:700; white-space:nowrap; font-size:12.5px;}
+table.rt td{color:var(--g700);}
+table.rt td b{color:var(--g900); font-weight:700;}
+table.rt .c{text-align:center; white-space:nowrap;}
+.duty{display:flex; flex-direction:column; gap:4px;}
+.duty span{position:relative; padding-left:14px; line-height:1.55;}
+.duty span::before{content:""; position:absolute; left:2px; top:9px; width:5px; height:5px; border-radius:50%; background:var(--blue-500);}
+.duty span b{color:var(--g900); font-weight:700;} .duty span .bl{color:var(--blue-600); font-weight:700;}
 
-  .footer-quote{ margin-top:24px; font-size:15px; font-weight:800; page-break-inside:avoid;}
-  .footer-quote::before{ content:'“'; color:var(--accent); font-size:22px; vertical-align:-4px; margin-right:2px;}
-  .footer-quote span{ font-weight:600; color:#C7C2D8; }
-  .sign{ text-align:right; margin-top:20px; font-size:10px; color:var(--sub);}
-  .sign b{ color:var(--ink); font-size:11px;}
+.pj{border:1px solid var(--g200); border-radius:16px; margin-top:14px; overflow:hidden; page-break-inside:avoid; break-inside:avoid;}
+.pj-head{padding:16px 20px; background:var(--g50); border-bottom:1px solid var(--g100);}
+.pj-no{display:inline-block; font-size:11.5px; font-weight:800; color:#fff; background:var(--blue-500); padding:3px 9px; border-radius:999px; margin-bottom:9px;}
+.pj-name{font-size:16px; font-weight:800; letter-spacing:-.02em; color:var(--g900); line-height:1.4;}
+.pj-meta{display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:10px; font-size:12px; color:var(--g600);}
+.pj-meta b{color:var(--blue-600); font-weight:700; margin-right:4px;}
+.pj-body{padding:18px 20px 20px;}
+.grp{margin-top:16px;} .grp:first-child{margin-top:0;}
+.grp-h{font-size:12.5px; font-weight:800; color:var(--g800); margin-bottom:8px; display:flex; align-items:center; gap:7px;}
+.grp-h::before{content:""; width:4px; height:12px; background:var(--blue-500); border-radius:2px;}
+.grp.result .grp-h::before{background:var(--up);}
+.grp ul{list-style:none; display:flex; flex-direction:column; gap:7px;}
+.grp li{position:relative; padding-left:18px; font-size:13px; line-height:1.62; color:var(--g700);}
+.grp li::before{content:""; position:absolute; left:3px; top:8px; width:5px; height:5px; border-radius:50%; background:var(--g300);}
+.grp li b{color:var(--g900); font-weight:700;}
+.grp li em{font-style:normal; color:var(--blue-600); font-weight:800;}
+.grp.result li{background:rgba(45,212,167,.08); border-radius:8px; padding:8px 12px 8px 24px;}
+.grp.result li::before{background:var(--up); left:11px; top:15px;}
+.grp.result li em{color:#2DD4A7;}
 
-  /* 상단 nav (자체 스타일 · 홈과 동일 톤) */
-  .nav{ position:sticky; top:0; z-index:50; background:rgba(13,11,22,.88); -webkit-backdrop-filter:saturate(1.3) blur(14px); backdrop-filter:saturate(1.3) blur(14px); border-bottom:1px solid #2C2740; }
-  .nav-inner{ max-width:1100px; margin:0 auto; padding:14px 24px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
-  .nav-logo{ font-weight:800; font-size:17px; color:#F2F0F8; text-decoration:none; letter-spacing:-.02em; white-space:nowrap; }
-  .nav-logo .dot{ color:#6240F5; }
-  .nav-links{ display:flex; gap:6px; align-items:center; flex-wrap:wrap; justify-content:flex-end; font-size:14.5px; }
-  .nav-links a{ color:#8E88A6; text-decoration:none; font-weight:600; padding:8px 12px; border-radius:10px; }
-  .nav-links a:hover{ color:#F2F0F8; }
-  .nav-links a[aria-current="page"]{ background:#6240F5; color:#fff; font-weight:800; }
+.r-quote{margin-top:34px; padding-top:26px; border-top:1px solid var(--g100);
+  font-size:18px; font-weight:800; letter-spacing:-.02em; color:var(--g900);}
+.r-quote b{color:var(--blue-500);}
+.r-sign{text-align:right; margin-top:22px; font-size:12.5px; color:var(--g500); line-height:1.7;}
+.r-sign b{color:var(--g900); font-size:13.5px;}
 
-  /* ── 웹 열람용 (스크린) ── */
-  @media screen{
-    html,body{ background:#0D0B16; }
-    .paper{ max-width:860px; margin:26px auto 40px; background:#161320;
-            padding:42px 48px 58px; border-radius:12px; box-shadow:0 6px 34px rgba(46,28,96,.12); }
-  }
+.summary{padding:30px 32px; border:1px solid rgba(79,155,255,.22);}
+.sum-head{font-size:23px; font-weight:800; letter-spacing:-.03em; line-height:1.42; color:var(--g900);}
+.sum-head .bl{color:var(--blue-700); text-shadow:0 0 20px var(--neon-glow);}
+.sum-sub{margin-top:12px; font-size:13.5px; color:var(--g600); font-weight:500;}
+.sum-keys{margin-top:20px; display:flex; flex-wrap:wrap; gap:8px;}
+.sum-keys span{font-size:13px; font-weight:700; color:var(--blue-700); background:rgba(79,155,255,.10);
+  border:1px solid rgba(79,155,255,.24); padding:7px 13px; border-radius:999px;}
+
+body{position:relative;}
+body::before{content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:radial-gradient(60% 40% at 15% 0%, rgba(79,155,255,.14), transparent 60%),
+    radial-gradient(50% 36% at 92% 6%, rgba(79,155,255,.10), transparent 60%);}
+.ubar,.paper{position:relative; z-index:1;}
+.ubar{background:rgba(10,12,20,.72); border-bottom:1px solid var(--g100);}
+.ulogo .d{background:var(--neon); box-shadow:0 0 0 4px var(--neon-soft),0 0 14px var(--neon-glow);}
+.r-eyebrow{background:var(--neon-soft); color:var(--blue-600); border:1px solid rgba(79,155,255,.22);}
+.r-headline .bl{color:var(--neon); text-shadow:0 0 20px var(--neon-glow);}
+.sec-h::before{background:var(--neon); box-shadow:0 0 12px var(--neon-glow);}
+.pj-no{background:var(--neon); color:#05070d; box-shadow:0 0 14px var(--neon-glow);}
+.r-id{border-bottom:2px solid var(--neon); box-shadow:0 2px 14px -6px var(--neon-glow);}
+.grp li em,.duty span .bl,.r-quote b{color:var(--neon);}
+.pj,.summary{background:var(--g50);}
+::selection{background:rgba(79,155,255,.35); color:#fff;}
+
+@media print{
+  .ubar{display:none} body::before{display:none}
+  html,body{background:#070810}
+  .paper{box-shadow:none;margin:0;max-width:none;border-radius:0;padding:12mm 11mm;font-size:11px;background:#070810}
+  .pj,.summary,.cover p,tr{break-inside:avoid;page-break-inside:avoid}
+  .sec-h,.pj-head{break-after:avoid;page-break-after:avoid}
+  *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
+  .sec.pb{break-before:page!important;page-break-before:always!important;padding-top:14mm!important}
+}
 </style>
-  <link rel="stylesheet" href="application.css">
+<style>.cover{background:var(--g50);border:1px solid rgba(79,155,255,.18);border-radius:16px;padding:28px 30px}.cover-title{font-size:18px;font-weight:800;color:var(--blue-500);letter-spacing:-.02em;line-height:1.5;margin-bottom:16px;text-shadow:0 0 18px var(--neon-glow)}.cover p{font-size:13.5px;line-height:1.88;color:var(--g700);margin-top:13px}.cover p:first-of-type{margin-top:0}.cover p b{color:var(--g900);font-weight:700}@media(max-width:600px){.cover{padding:22px 20px}}</style>
+<style>.r-photo{width:104px;height:138px;object-fit:cover;border-radius:12px;border:1px solid #2a3142;flex:0 0 auto}@media(max-width:600px){.r-photo{width:84px;height:112px}}.r-id{justify-content:flex-start;align-items:center;gap:24px}.r-name{flex:0 0 auto}.r-contact{margin-left:auto;text-align:right}</style>
 </head>
 <body>
 
-  <nav class="nav" aria-label="주 메뉴">
-  <div class="nav-inner">
-    <a class="nav-logo" href="index.html">윤지욱<span class="dot">.</span></a>
-    <div class="nav-links">
-        <a href="index.html">홈</a>
-        <a href="portfolio.html">포트폴리오</a>
-        <a href="resume.html" aria-current="page">이력서</a>
-        <a href="https://marketing-dashboard-demo-br6gpdt4i2yrshdygxanp8.streamlit.app/" target="_blank" rel="noopener">데이터 자동화 대시보드</a>
-      </div>
+<nav class="ubar"><div class="ubar-in">
+  <a class="ulogo" href="index.html"><span class="d"></span>JIUK·YOON</a>
+  <div class="ulinks" id="ulinks">
+    <a href="resume.html" class="on">이력서</a>
+    <a href="portfolio.html">포트폴리오</a>
+    <a href="https://marketing-dashboard-demo-br6gpdt4i2yrshdygxanp8.streamlit.app/" target="_blank" rel="noopener">AI 성과 대시보드</a>
   </div>
-</nav>
+  <button class="ubar-tog" id="ubartog" aria-label="메뉴">☰</button>
+</div></nav>
 
-  <div class="paper">
+<div class="paper">
 
-  <div class="headline">데이터로 문제를 발견하고 · 기획을 실제 제품으로 구현하는 · Product Management Assistant 지원</div>
-  <div class="headline-en">Product Management Assistant · 데이터 기반 문제 정의 · 제품 기획·실행 · AI 활용 구현·검증</div>
+  <span class="r-eyebrow">채널코퍼레이션 · Sales Intern (Inside Sales) 지원</span>
+  <div class="r-headline">거절을 <span class="bl">데이터로 분석</span>하고,<br>구조를 바꿔 <span class="bl">계약</span>을 만드는 세일즈</div>
+  <div class="r-sub">Inside Sales · Outbound · Data-driven Sales</div>
 
-  <div class="idbar">
-    <div>
-      <div class="name-en">윤지욱</div>
-    </div>
-  </div>
+  <div class="r-id"><img class="r-photo" src="assets/profile.jpg" alt="윤지욱 프로필 사진"><div class="r-name">JIUK.YOON<div class="ko">윤 지 욱</div></div><div class="r-contact"><b>jiuk2038@gmail.com</b><br>010-5540-2038<br>1997.12.24 · 경기도 용인시</div></div>
 
-  <!-- 인적사항 -->
-  <div class="sec-title">인적사항</div>
-  <table class="rt">
-    <tr>
-      <th style="width:12%">이름</th><td class="l" style="width:21%">윤지욱</td>
-      <th style="width:12%">생년월일</th><td class="l" style="width:21%">1997.12.24</td>
-      <th style="width:12%">휴대폰</th><td class="l">010-5540-2038</td>
-    </tr>
-    <tr>
-      <th>E-mail</th><td class="l" colspan="3">jiuk2038@gmail.com</td>
-      <th>주소</th><td class="l">경기도 용인시</td>
-    </tr>
-  </table>
-
-  <!-- 학력사항 -->
-  <div class="sec-title">학력사항</div>
-  <table class="rt">
-    <tr><th style="width:22%">재학기간</th><th>학교명 및 전공</th><th style="width:20%">소재지</th></tr>
-    <tr>
-      <td class="c">2016.03 ~ 2023.08</td>
-      <td class="l">가천대학교 · 패션디자인학과 (학사, 3.58 / 4.5)</td>
-      <td class="c">경기 성남시</td>
-    </tr>
-  </table>
-
-  <!-- 경력사항 (최신순) -->
-  <div class="sec-title">경력사항</div>
-  <table class="rt">
-    <tr>
-      <th style="width:18%">근무기간</th><th style="width:20%">근무회사</th>
-      <th style="width:12%">부서</th><th style="width:10%">직위</th><th>담당직무</th>
-    </tr>
-    <tr>
-      <td class="c">2026.01 ~ 2026.09</td>
-      <td class="c">글로벌랩스<br>(Global Labs)</td>
-      <td class="c">마케팅</td><td class="c">팀장</td>
-      <td class="l duty">
-        <span>AI 성과 분석 대시보드 직접 기획·구현 — 요구사항 정의·API 연동·데이터 검증</span>
-        <span>관심사 교차 적용·적정 일예산 비교 실험 설계 및 결과 분석</span>
-        <span>리드 수량 중심에서 내원율·ROAS 중심으로 운영 기준 전환 제안</span>
-        <span>지역별 전환 품질 분석 및 예산 재배분</span>
-      </td>
-    </tr>
-    <tr>
-      <td class="c">2024.07 ~ 2025.06</td>
-      <td class="c">㈜공유창고<br>(박스풀)</td>
-      <td class="c">사업기획</td><td class="c">매니저</td>
-      <td class="l duty">
-        <span>GA4 고객 행동 분석·경쟁 서비스 비교를 통한 예약·결제 동선 개선 기획</span>
-        <span>해외 진출 사업계획서 작성 → 경기도경제과학진흥원 ‘2025 청년창업체험단’ 선정</span>
-        <span>고객 구매 여정 분석 및 데이터 기반 리마케팅 설계</span>
-      </td>
-    </tr>
-      </table>
-
-  <!-- 자격증 -->
-  <div class="sec-title">자격증</div>
-  <table class="rt">
-    <tr><th style="width:18%">취득일자</th><th>자격증</th><th style="width:22%">자격번호</th><th style="width:18%">발급처</th></tr>
-    <tr><td class="c">2026.09.08</td><td class="l">GAIQ (Google Analytics Individual Qualification)</td><td class="c">193515192</td><td class="c">Google</td></tr>
-  </table>
-
-  <!-- 수상내용 -->
-  <div class="sec-title">수상내용</div>
-  <table class="rt">
-    <tr><th style="width:14%">수상일자</th><th style="width:30%">대회명</th><th>수상내역</th><th style="width:26%">기관</th></tr>
-    <tr><td class="c">2022</td><td class="l">2022 경기도 대학생 융합기술 창업지원</td><td class="l">최종 선정 (지원금 1,000만 원)</td><td class="c">차세대 융합기술 연구원</td></tr>
-  </table>
-
-  <!-- 기타활동 (패션·커머스 도메인 핏) -->
-  <div class="sec-title">기타활동 <span style="font-size:9.5px;color:var(--accent-dark);font-weight:700;">· 패션·커머스 도메인 경험</span></div>
-  <table class="rt">
-    <tr><th style="width:18%">기간</th><th style="width:26%">활동명</th><th>주요 활동</th></tr>
-    <tr>
-      <td class="c">2023.11 ~ 2024.04</td><td class="l">뷰티 커머스 / 스마트스토어 운영</td>
-      <td class="l">커머스 신규 론칭, 상세페이지 30건 기획·디자인, <b>월 매출 +167%</b></td>
-    </tr>
-    <tr>
-      <td class="c">2023.04 ~ 2024.03</td><td class="l">뷰티학원 운영 서포트</td>
-      <td class="l">브랜드 SNS 운영, 팔로워 0명 → 1,000명 달성, 카카오채널 상담 124건 유도</td>
-    </tr>
-  </table>
-
-  <!-- ══════════ 프로젝트 기술서 ══════════ -->
-  <div class="sec-title" style="margin-top:24px;">프로젝트 기술서</div>
-
-  <!-- P1 -->
-  <div class="pj">
-    <div class="pj-top"><div class="co">(주)글로벌랩스</div><div class="k">부서 · 마케팅</div><div class="k">직급 · 팀장</div></div>
-    <div class="pj-name">AI 마케팅 성과 분석 대시보드 직접 기획·구현</div>
-    <div class="pj-meta">
-      <div><span class="lbl">기간</span> 2026.01 ~ 2026.09</div>
-      <div><span class="lbl">활용 도구·스킬</span> 생성형 AI / Google·Meta·TikTok API / 데이터 검증</div>
-      <div><span class="lbl">팀구성 / 기여도</span> 1인 / 100%</div>
-    </div>
-    <div class="pj-body">
-      <div class="grp result">
-        <div class="grp-h">업무 성과</div>
-        <ul>
-          <li>3개 광고 매체 데이터 수집·가공 자동화 및 통합 대시보드 구축 → 가공 시간 90% 단축</li>
-          <li>KPI·운영 변경 이력 조회 기능으로 성과 분석과 운영 계획 조정 지원</li>
-        </ul>
-      </div>
-      <div class="grp">
-        <div class="grp-h">주요 실행내용</div>
-        <ul>
-          <li>[문제 정의] 다매체 운영 시 반복적인 데이터 가공과 과거 운영 이력 확인이 의사결정의 병목임을 파악하고 요구사항 정의</li>
-          <li>[제품 구현] API 연동·데이터 정규화, KPI 달성률, 실험 계획, 코호트 분석 및 리드 중복률 통합 관리 기능 직접 구현</li>
-          <li>[AI 활용·검증] 운영 변경 이력을 자연어로 조회하는 챗봇 구현. AI 산출물과 데이터 정합성을 직접 검증 후 반영</li>
-        </ul>
-      </div>
-      <div class="grp">
-        <div class="grp-h">핵심 의사결정</div>
-        <ul>
-          <li>3인 팀에서 월평균 취급고 5억 원 규모의 다매체 광고를 운영하며, 반복 가공 시간을 1/10 수준으로 줄여 분석·판단에 집중하도록 설계</li>
-          <li>단순 집계를 넘어 코호트 차트, 유튜브 광고 노출 채널의 일별 변동, 설정 변경 이력, KPI를 통합해 ML 학습과 타겟 문제 등 성과 변동의 원인을 파악하고 운영 방향을 결정하도록 구현</li>
-        </ul>
+  <!-- 핵심 역량 -->
+  <section class="sec">
+    <div class="sec-h">핵심 역량</div>
+    <div class="summary">
+      <div class="sum-head">데이터로 <span class="bl">타깃을 선별</span>하고,<br>끝까지 설득해 <span class="bl">계약</span>을 만듭니다.</div>
+      <div class="sum-sub">콜드 아웃바운드부터 현장 클로징까지, '전환되는 세일즈 구조'를 직접 설계해 온 세일즈 지원자입니다.</div>
+      <div class="sum-keys">
+        <span>B2B 가맹 세일즈 계약율 5배</span>
+        <span>설명회 참석률 5%→20%</span>
+        <span>리드 스코어링·타깃 선별</span>
+        <span>콜드 아웃바운드·현장 클로징</span>
+        <span>광고주 설득 ROAS 103%→336%</span>
+        <span>AI로 세일즈 반복업무 자동화</span>
+        <span>스타트업 창업·정부지원 유치</span>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- P2 -->
-  <div class="pj">
-    <div class="pj-top"><div class="co">(주)글로벌랩스</div><div class="k">부서 · 마케팅</div><div class="k">직급 · 팀장</div></div>
-    <div class="pj-name">임플란트 리드 캠페인 운영 및 고객 전환 데이터 분석</div>
-    <div class="pj-meta">
-      <div><span class="lbl">기간</span> 2026.01 ~ 2026.09</div>
-      <div><span class="lbl">활용 도구·스킬</span> Google Ads·Meta·TikTok / 전환 분석 / 비교 실험</div>
-      <div><span class="lbl">팀구성 / 기여도</span> 3인 / 70%</div>
-    </div>
-    <div class="pj-body">
-      <div class="grp result">
-        <div class="grp-h">업무 성과</div>
-        <ul>
-          <li>누적 리드 약 91,000건 분석, 일 리드 약 70건 → 250건 확대</li>
-          <li>최대 ROAS 336% (최저 103% → 최고 336%), 지역 CAC 약 25% 개선</li>
-          <li>관심사 교차 적용 실험으로 특정 지역 CPA 약 26% 절감</li>
-        </ul>
-      </div>
-      <div class="grp">
-        <div class="grp-h">주요 실행내용</div>
-        <ul>
-          <li>[전환 품질 분석] 구글·메타 내원율(4%·2%)과 지역별 내원율 차이를 확인. CPA뿐 아니라 내원당 비용과 ROAS를 비교하여 고효율 지역에 예산 집중</li>
-          <li>[실험 설계] 계정별 관심사 교차 적용으로 신규 고객군 탐색. 목표 CPA 입찰 시 일예산 소진율 32%를 확인하고 타겟·입찰별 소진율과 CPA 비교</li>
-          <li>[운영 개선] 신규 캠페인 지출 증가와 기존 캠페인 지출 감소를 관찰해 계정 분리 전략 수립. 리드 품질 등급화·중복 필터링·TM 우선순위 배분</li>
-          <li>[이슈 대응] 소재 교체 후 노출 채널 변화를 확인하여 학습 상태와 타겟 문제를 구분하고 지출 이동을 보며 점진적으로 교체</li>
-        </ul>
-      </div>
-      <div class="grp">
-        <div class="grp-h">핵심 의사결정</div>
-        <ul>
-          <li>저렴한 리드가 반드시 높은 매출로 이어지지 않는다는 점을 확인. 리드 수량 중심 운영에서 내원·ROAS 중심으로 성과 기준을 확장하고, 예산 증액보다 적정 일예산 및 전환 품질을 우선 판단</li>
-        </ul>
-      </div>
-    </div>
-  </div>
+  <!-- 학력 -->
+  <section class="sec">
+    <div class="sec-h">학력 · 자격 · 수상</div>
+    <table class="rt">
+      <tr><th style="width:20%">학력</th><td>가천대학교 · 패션디자인학과 (학사, 3.58/4.5) <span style="color:var(--g500)">2016.03~2023.08</span></td></tr>
+      <tr><th>자격</th><td><b>GAIQ</b> (Google Analytics Individual Qualification) · Google · 2026.09 <span style="color:var(--g500)">#193515192</span></td></tr>
+      <tr><th>수상</th><td>2022 경기도 대학생 융합기술 창업지원 <b>최종 선정</b> (지원금 1,000만원) · 차세대융합기술연구원</td></tr>
+    </table>
+  </section>
 
-  <!-- P3 -->
-  <div class="pj">
-    <div class="pj-top"><div class="co">㈜공유창고(박스풀)</div><div class="k">부서 · 마케팅</div><div class="k">직급 · 매니저</div></div>
-    <div class="pj-name">취미공간 예약·결제 서비스 개선 기획</div>
-    <div class="pj-meta">
-      <div><span class="lbl">기간</span> 2024.07 ~ 2025.06</div>
-      <div><span class="lbl">활용 도구·스킬</span> GA4 / 고객 행동 분석 / UI·UX·결제 퍼널 설계</div>
-      <div><span class="lbl">팀구성 / 기여도</span> 2인 / 70%</div>
-    </div>
-    <div class="pj-body">
-      <div class="grp result">
-        <div class="grp-h">업무 성과</div>
-        <ul>
-          <li>예약 페이지 내 온라인 결제 0건 → 실제 결제 발생</li>
-          <li>홈 화면 노출 및 즉시결제 도입 이후 2025년 2월 대비 5월 매출 +1,653%</li>
-        </ul>
-      </div>
-      <div class="grp">
-        <div class="grp-h">주요 실행내용</div>
-        <ul>
-          <li>[문제 발견] GA4 예약 페이지 조회 1,698건 대비 온라인 결제 0건 확인. 고객센터를 경유해야 하는 예약·결제 구조를 점검</li>
-          <li>[가설 검토] 오전에 비어 있던 예약 시간대가 오후에 대부분 마감되는 현상 관찰. 경쟁사의 페이지 내 즉시 예약·결제 방식과 비교</li>
-          <li>[개선 실행] 예약 페이지를 홈 화면에 노출하고 고객센터 문의 없이 예약·결제할 수 있도록 즉시결제 기능 도입 추진</li>
-        </ul>
-      </div>
-      <div class="grp">
-        <div class="grp-h">핵심 의사결정</div>
-        <ul>
-          <li>예약 수요는 존재하지만 결제가 발생하지 않는 점에 주목. GA4 데이터·실제 예약 현황·경쟁사 비교를 근거로 광고 유입 확대보다 결제 장벽 제거를 우선 추진</li>
-        </ul>
-      </div>
-    </div>
-  </div>
+  <!-- 경력 -->
+  <section class="sec">
+    <div class="sec-h">경력 사항</div>
+    <table class="rt">
+      <tr>
+        <th style="width:17%">기간</th><th style="width:20%">회사</th><th style="width:13%">직위</th><th>담당 직무</th>
+      </tr>
+      <tr>
+        <td class="c">2024.07~2025.06</td>
+        <td class="c">㈜공유창고<br><span style="color:var(--g500);font-weight:500">박스풀</span></td>
+        <td class="c">마케팅 세일즈 매니저</td>
+        <td><div class="duty">
+          <span>셀프스토리지 <b>B2B 가맹 세일즈</b> — 신규 발굴·제안서·발표·<span class="bl">현장 클로징(계약 성사)</span> 단독 수행</span>
+          <span><b>리드 스코어링</b>으로 전환 가능 고객 선별, 설명회 구조 재설계 → 계약율 약 5배 개선</span>
+          <span>가맹점주 대상 광고 대행 및 성과 개선 컨설팅</span>
+        </div></td>
+      </tr>
+      <tr>
+        <td class="c">2026.01~2026.09</td>
+        <td class="c">글로벌랩스<br><span style="color:var(--g500);font-weight:500">Global Labs</span></td>
+        <td class="c">광고 AE</td>
+        <td><div class="duty">
+          <span>다매체(구글·메타·틱톡) 광고 운영 및 <b>광고주 성과 컨설팅</b></span>
+          <span><span class="bl">데이터(ROAS·내원율)로 광고주를 설득</span>해 예산 증액·재집행을 이끈 매출 오너십</span>
+          <span>반복 데이터 가공을 자동화한 <b>AI 성과 대시보드 직접 개발</b></span>
+        </div></td>
+      </tr>
+      <tr>
+        <td class="c">2017.07~2017.11</td>
+        <td class="c">㈜세아상역</td>
+        <td class="c">해외영업 인턴</td>
+        <td><div class="duty"><span>Talbot·BB 브랜드 해외영업 실무 지원</span></div></td>
+      </tr>
+    </table>
+  </section>
 
-  <!-- P4 -->
-  <div class="pj">
-    <div class="pj-top"><div class="co">㈜공유창고(박스풀)</div><div class="k">부서 · 마케팅</div><div class="k">직급 · 매니저</div></div>
-    <div class="pj-name">B2C 짐보관 서비스 고객 구매 여정 분석 및 신규 고객 확보</div>
-    <div class="pj-meta">
-      <div><span class="lbl">기간</span> 2024.07 ~ 2025.06</div>
-      <div><span class="lbl">활용 도구·스킬</span> Meta / GA4 / Kling AI·CapCut / 소재 비교 실험</div>
-      <div><span class="lbl">팀구성 / 기여도</span> 2인 / 70%</div>
-    </div>
-    <div class="pj-body">
-      <div class="grp result">
-        <div class="grp-h">업무 성과</div>
-        <ul>
-          <li>GA4 최초 유입→결제 평균 3.89일 분석, 4단계 구매 전환 퍼널 설계</li>
-          <li>공감형 AI 영상 소재 CTR 9.56%(+42.7%), 소재 CPA 24% 절감</li>
-          <li>구매 소요기간을 고려한 리마케팅 운영, 신규 고객 +63%</li>
-        </ul>
-      </div>
-      <div class="grp">
-        <div class="grp-h">주요 실행내용</div>
-        <ul>
-          <li>[고객 여정 분석] 최초 유입부터 결제까지 평균 소요기간을 파악하고 검색 유입·메타 리마케팅·블로그 후기 콘텐츠를 연결한 4단계 구매 퍼널 설계</li>
-          <li>[가설 검증] 단순 클릭 유도형보다 보관 수요와 일상에 공감하는 소재가 효과적일 것으로 판단. AI 영상 제작 및 공감형·가격 강조형·밈 소재 비교</li>
-          <li>[고객 확보 전략] 구매 소요기간과 픽셀 데이터를 바탕으로 리마케팅 및 유사 타겟을 세분화하여 전환 효율 개선</li>
-        </ul>
-      </div>
-      <div class="grp">
-        <div class="grp-h">핵심 의사결정</div>
-        <ul>
-          <li>최초 방문에서 결제까지 시간이 걸리는 서비스 특성을 고려해 단기 클릭 확보보다 구매를 고민하는 고객의 여정에 맞춘 콘텐츠와 재접촉 전략을 선택</li>
-        </ul>
-      </div>
-    </div>
-  </div>
+  <!-- 기타활동 -->
+  <section class="sec">
+    <div class="sec-h">기타 활동 <span class="tag">· 창업 · 커머스 셀러 운영 경험</span></div>
+    <table class="rt">
+      <tr>
+        <td class="c" style="width:17%">2022.05~2023.04</td>
+        <td style="width:26%">어스텀(USTOM) 창업 · 대표</td>
+        <td>의류 커스터마이징 중개 플랫폼 창업, <b>직접 190명 수요조사</b>, 정부 창업지원금 1,000만원 유치, 공급자 MOU 성사</td>
+      </tr>
+      <tr>
+        <td class="c">2023.11~2024.04</td>
+        <td>뷰티 커머스 스마트스토어 운영</td>
+        <td>제로베이스 런칭, 상세페이지 30건 기획·디자인, <b>월 매출 +167%</b> — 셀러로서 상품·광고·전환 직접 운영</td>
+      </tr>
+    </table>
+  </section>
 
-  <!-- P5 -->
-  <div class="pj">
-    <div class="pj-top"><div class="co">어스텀(Ustom)</div><div class="k">부서 · 사업부</div><div class="k">직급 · 대표</div></div>
-    <div class="pj-name">의류 커스터마이징 양면 플랫폼 신규 기획</div>
-    <div class="pj-meta">
-      <div><span class="lbl">기간</span> 2022.05 ~ 2023.04</div>
-      <div><span class="lbl">활용 도구·스킬</span> 고객 조사 / UI·UX 기획 / 서비스 정책·BM 설계</div>
-      <div><span class="lbl">팀구성 / 기여도</span> 4인 / 40%</div>
-    </div>
-    <div class="pj-body">
-      <div class="grp result">
-        <div class="grp-h">업무 성과</div>
-        <ul>
-          <li>현장·온라인 소비자 190명 조사: 구매 욕구 78%, 플랫폼 이용 의향 84.2%</li>
-          <li>창업지원금 1,000만원 확보, 68명 규모 전문가 단체 MOU 체결</li>
-          <li>출시 전 SNS 중개 거래 1건 및 웹 UI/UX 구축 (정식 출시는 미진행)</li>
-        </ul>
-      </div>
-      <div class="grp">
-        <div class="grp-h">주요 실행내용</div>
-        <ul>
-          <li>[시장·고객 검증] 소비자의 디자인·전문가 탐색 어려움과 전문가의 신규 일감 확보 문제를 정의하고 중개 서비스 수요 조사</li>
-          <li>[제품 설계] 소비자·전문가 역할 전환 UI 기획 및 상품 발송 전후 상태 기록·검수, 안전결제 등 거래 정책 설계</li>
-          <li>[사업 추진] 4인 팀 대표로 시장조사·서비스 기획·사업화를 추진. 전문가 단체 제휴 및 SNS 중개 거래를 통해 초기 사업 가능성 검토</li>
-        </ul>
-      </div>
-      <div class="grp">
-        <div class="grp-h">핵심 의사결정</div>
-        <ul>
-          <li>선택지가 부족하면 소비자를 유입시켜도 거래로 이어지기 어렵다고 판단해 전문가 확보를 우선 추진. 거래 빈도와 전문가의 고정비 부담을 고려해 구독료보다 거래당 수수료 모델을 선택</li>
-          <li>상표권 리스크와 개발 여건으로 정식 출시 전 종료. 고객 수요뿐 아니라 법률·기술적 실행 가능성을 초기에 함께 검토해야 함을 경험</li>
-        </ul>
-      </div>
-    </div>
-  </div>
+  <!-- ===== 프로젝트 기술서 ===== -->
+  <section class="sec pb"><div class="sec-h">프로젝트 기술서 <span class="tag">· 상세 과정은 포트폴리오 참고</span></div>
 
-  <div class="sign">
-    <b>2026.10 윤지욱</b><br>
-    상기에 기술한 내용은 사실과 다름 없음을 확인합니다.
-  </div>
+  <div class="pj"><div class="pj-head"><span class="pj-no">PROJECT 01</span><div class="pj-name">가맹 창업 B2B 세일즈 구조 개선 — 신규 발굴 → 제안 → 계약 클로징</div><div class="pj-meta"><span><b>기간</b>2024.07~2025.06</span><span><b>소속</b>박스풀(공유창고)</span><span><b>기여</b>2인·70%(리드~계약 단독 클로징)</span><span><b>역할</b>B2B 세일즈</span></div></div><div class="pj-body"><div class="grp result"><div class="grp-h">업무 성과</div><ul><li>리드 스코어링+1:1 현장 전환으로 <em>계약 전환율 500:1→100:1(약 5배)</em>, 실제 가맹 계약 단독 성사</li><li>설명회 참석률 <em>5% → 20%(약 4배)</em>, 동일비용 대비 상담신청 <em>+67.7%</em>·CPA <em>−38.6%</em></li></ul></div><div class="grp"><div class="grp-h">주요 실행내용</div><ul><li><b>[타깃 선별]</b> 1차 콜에서 계약까지 이어진 고객의 <b>80% 이상이 장기 공실 임대인</b>이라는 데이터를 찾아, 전환 가능성 높은 고객군(공실 6개월+)에 리드를 집중</li><li><b>[전환 구조 재설계]</b> '컨설팅 신청자 대면 → 월 1회 설명회 → 상시·개별 조율 설명회'로 단계 개선. 월 1회 고정은 참석률 5% → 개별 조율로 20%</li><li><b>[신뢰 설계]</b> 본사 1층 직영점의 실물·실이용 고객 체험으로 생소한 서비스의 불신 해소</li><li><b>[단독 클로징]</b> 가맹 제안서를 직접 작성·발표하고 리드~계약까지 단독 완주, 개설 지점 로컬 광고도 직접 대행</li></ul></div><div class="grp"><div class="grp-h">핵심 의사결정</div><ul><li>'참석자 수를 늘린다'가 아니라 <b>'전환되는 구조로 바꾼다'</b>로 접근. 거절의 원인을 데이터로 분석해 타깃과 설명 방식을 재설계 → 계약율 약 5배 개선</li></ul></div></div></div>
 
-  </div><!-- /paper -->
+  <div class="pj"><div class="pj-head"><span class="pj-no">PROJECT 02</span><div class="pj-name">임플란트 광고주 설득 — 데이터로 ROAS·취급고 성장</div><div class="pj-meta"><span><b>기간</b>2026.01~09</span><span><b>소속</b>글로벌랩스</span><span><b>기여</b>3인·70%</span><span><b>도구</b>Google Ads·Meta·TikTok</span></div></div><div class="pj-body"><div class="grp result"><div class="grp-h">업무 성과</div><ul><li>최대 <em>ROAS 336%</em>(103→336), 지역 CAC 약 25% 개선, <em>취급고 약 9.2배</em>(6천만→5.5억)</li><li>누적 리드 약 <em>91,000건</em> 분석, 관심사 교차 실험으로 특정 지역 CPA 약 26% 절감</li></ul></div><div class="grp"><div class="grp-h">주요 실행내용</div><ul><li><b>[전환 품질 분석]</b> 내원율·CAC·ROAS를 비교해 고효율 지역에 예산 집중. <em>(직접 레버: 내원율 기준 지역 예산 재배분 + 정산 구조 제안)</em></li><li><b>[광고주 설득]</b> 단순 리드 단가가 아니라 내원·매출까지 이어지는 전환 데이터를 근거로, 추가 집행의 타당성을 제시해 <b>예산 증액을 이끎</b></li></ul></div><div class="grp"><div class="grp-h">핵심 의사결정</div><ul><li>저렴한 리드가 반드시 높은 매출로 이어지지 않는다는 점을 확인. 리드 수량 중심에서 <b>내원·ROAS 중심</b>으로 성과 기준을 확장하고, 데이터로 광고주를 설득해 취급고를 약 9배 성장</li></ul></div></div></div>
 
+  <div class="pj"><div class="pj-head"><span class="pj-no">PROJECT 03</span><div class="pj-name">의류 커스터마이징 중개 플랫폼 창업 (대표)</div><div class="pj-meta"><span><b>기간</b>2022.05~2023.04</span><span><b>소속</b>어스텀(대표)</span><span><b>기여</b>4인·40%</span><span><b>도구</b>수요조사 / 사업화 / 파트너십</span></div></div><div class="pj-body"><div class="grp result"><div class="grp-h">업무 성과</div><ul><li><em>정부 창업지원금 1,000만원</em> 유치(경기도 융합기술 창업지원 최종 선정)</li><li>직접 190명 수요조사 · 디자이너 단체와 초기 공급자 <em>MOU 성사</em></li></ul></div><div class="grp"><div class="grp-h">주요 실행내용</div><ul><li><b>[가설 검증]</b> 책상 위 가설이 아닌 현장·온라인 190명 설문으로 구매·이용 의향을 수치로 확인한 뒤 사업계획서 작성</li><li><b>[주도적 실행]</b> 대표로서 서비스 기획·사업화·파트너십까지 직접 추진</li></ul></div><div class="grp"><div class="grp-h">핵심 의사결정 · 회고</div><ul><li>상표권 리스크·기술 한계로 사업은 종료했으나, <b>"관심과 실제 구매는 다르며 거래로 검증해야 한다"</b>는 것을 체득. 전부를 걸고 끝까지 밀어붙여 본 경험</li></ul></div></div></div>
+
+  <div class="pj"><div class="pj-head"><span class="pj-no">PROJECT 04</span><div class="pj-name">AI 성과 분석 대시보드 직접 구현 — 반복 업무 자동화</div><div class="pj-meta"><span><b>기간</b>2026.01~09</span><span><b>소속</b>글로벌랩스</span><span><b>기여</b>1인·100%</span><span><b>도구</b>생성형 AI / 3사 API</span></div></div><div class="pj-body"><div class="grp result"><div class="grp-h">업무 성과</div><ul><li>3개 매체 데이터 수집·가공 자동화·통합 대시보드 구축 → <em>가공 시간 약 1/10로 단축</em></li><li>KPI·운영 변경 이력 조회로 성과 분석·판단 시간 확보</li></ul></div><div class="grp"><div class="grp-h">주요 실행내용</div><ul><li><b>[문제 정의]</b> 반복 데이터 가공과 과거 이력 확인이 의사결정의 병목임을 파악하고 요구사항 정의</li><li><b>[AI 활용·검증]</b> 생성형 AI로 API 연동·정규화·챗봇을 직접 구현, AI 산출물과 데이터 정합성을 직접 검증 후 반영</li></ul></div><div class="grp"><div class="grp-h">핵심 의사결정</div><ul><li>개발 전문 인력이 아니어도 <b>문제를 정의하고 AI를 적극 활용하면 반복 업무를 직접 자동화</b>할 수 있음을 확인 → 같은 방식을 세일즈 리드 리스팅·퍼널 분석에 적용 가능</li></ul></div></div></div>
+
+  <div class="pj"><div class="pj-head"><span class="pj-no">PROJECT 05</span><div class="pj-name">금융 서비스 앱 실행 캠페인 — 통념 반증·신규 매체 발굴</div><div class="pj-meta"><span><b>기간</b>2025.09~12</span><span><b>소속</b>블루오렌지</span><span><b>기여</b>1인·100%</span><span><b>도구</b>유튜브·인스타·토스·틱톡·콴다</span></div></div><div class="pj-body"><div class="grp result"><div class="grp-h">업무 성과</div><ul><li><em>앱실행 단가 41% 개선</em>, 신규 발굴 매체 콴다 <em>VTR 99%</em>(5채널 1위)·CPV 약 −67%</li></ul></div><div class="grp"><div class="grp-h">주요 실행내용</div><ul><li><b>[통념 반증]</b> '틱톡=10대' 통념과 달리 노출 57%·조회 69%가 45세+임을 실측 데이터로 확인 → 코어 타깃 재집중</li><li><b>[신규 매체 발굴]</b> 10대 밀집 학습 플랫폼 '콴다'를 직접 발굴·제안해 5채널로 확대, 5채널 중 최고 효율로 안착</li></ul></div><div class="grp"><div class="grp-h">핵심 의사결정</div><ul><li>매체는 통념이 아니라 실제 유저가 모인 데이터로 골라야 하며, 필요하면 <b>새 채널을 직접 발굴·제안</b>해야 한다고 판단</li></ul></div></div></div>
+
+  </section>
+
+  <section class="sec pb"><div class="sec-h">지원동기</div><div class="cover"><div class="cover-title">분석에서 멈추지 않고, 사람을 설득해 '계약'이라는 결과로 증명하고 싶습니다</div><p>저는 광고 운영과 B2B 세일즈를 거치며, 데이터는 성과를 설명하는 데서 끝나지 않고 <b>사람을 움직여 실제 거래로 연결될 때 가장 큰 가치를 낸다</b>는 것을 배웠습니다. 셀프스토리지 가맹 세일즈에서 참석률 5%의 벽을 만났을 때, '참석자를 늘리자'가 아니라 '전환되는 구조로 바꾸자'로 접근을 틀었습니다. 계약까지 이어진 고객의 80%가 장기 공실 임대인이라는 데이터를 찾아 그 고객군에 집중했고, 설명 방식을 상시·개별 조율로 바꿔 <b>참석률 20%·계약율 약 5배</b>를 만들고 계약을 단독으로 성사시켰습니다. 거절을 데이터로 분석해 'Yes'로 바꾸는 이 과정이 제가 가장 잘하고 즐기는 일입니다.</p><p>채널톡이 SaaS 1위에서 AI 컴퍼니로, 한국·일본을 동시에 공략하는 전환기라는 점이 제게는 가장 큰 매력입니다. 저는 아웃바운드에서 '리스트를 쌓는 사람'이 아니라 <b>'전환되는 파이프라인을 만드는 사람'</b>이 되고 싶습니다. 광고 데이터 가공을 1/10로 줄이는 대시보드를 직접 만든 경험을 살려, 도입 가능성 높은 기업을 데이터로 선별하고 리드 리스팅·퍼널 분석을 AI로 효율화해 팀의 세일즈 생산성에 기여하겠습니다. 인턴으로 시작하지만, <b>그 결과를 정규직 전환으로 증명</b>하며 채널톡과 함께 길게 성장하고 싶습니다.</p></div></section>
+
+  <div class="r-quote">“거절을 데이터로 분석해, <b>끝내 'Yes'를 만들어냅니다.</b>”</div>
+  <div class="r-sign"><b>윤지욱</b><br>상기에 기술한 내용은 사실과 다름 없음을 확인합니다.</div>
+
+</div>
+
+<script>(function(){var t=document.getElementById("ubartog");if(t)t.onclick=function(){document.getElementById("ulinks").classList.toggle("open");};})();</script>
 </body>
 </html>
