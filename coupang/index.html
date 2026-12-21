@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>윤지욱 · 쿠팡 Ads SMB Sales 지원</title>
+<meta name="description" content="데이터로 광고주의 성과를 키우고 광고 투자를 확대해 온 광고 세일즈 윤지욱입니다. 광고주 설득해 예산 증액(업셀)·ROAS 103→336·데이터 기반 성과 컨설팅. 쿠팡 Ads SMB Sales 지원." />
+<style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css');
+
+:root{
+  --canvas:#070810; --bg2:#0B0D16;
+  --blue-50:#0F2342; --blue-100:#17345F; --blue-500:#4F9BFF; --blue-600:#6BAEFF; --blue-700:#93C5FF;
+  --neon:#4F9BFF; --neon-glow:rgba(79,155,255,.55); --neon-soft:rgba(79,155,255,.14);
+  --g900:#F2F5FA; --g800:#DEE3EC; --g700:#B9C0CE; --g600:#8E97A8; --g500:#6E7688; --g400:#565E70;
+  --g300:#3B4254; --g200:#272D3C; --g100:#1B2030; --g50:#12161F; --white:#141926;
+  --up:#2DD4A7;
+  --grad:linear-gradient(135deg,#4F9BFF 0%,#2F7BF0 55%,#1856C8 100%);
+  --font:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo",sans-serif;
+  --radius:20px;
+  --sh:0 1px 2px rgba(16,24,40,.04),0 12px 30px -16px rgba(20,24,40,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--g900);line-height:1.6;background:var(--canvas);
+  -webkit-font-smoothing:antialiased;word-break:keep-all;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* ===== 인트로 스플래시 ===== */
+.splash{position:fixed;inset:0;z-index:9999;background:var(--grad);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:16px;color:#fff;transition:opacity .5s ease,visibility .5s}
+.splash.gone{opacity:0;visibility:hidden}
+.splash .logo{font-size:30px;font-weight:800;letter-spacing:-.03em;display:flex;align-items:center;gap:10px;
+  transform:scale(.85);opacity:0;animation:pop .7s cubic-bezier(.2,.9,.3,1.3) .1s forwards}
+.splash .logo .dot{width:13px;height:13px;border-radius:99px;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.3)}
+.splash .tl{font-size:13.5px;font-weight:600;opacity:0;animation:fadeup .6s ease .5s forwards}
+.splash .bar{width:46px;height:4px;border-radius:9px;background:rgba(255,255,255,.4);overflow:hidden;opacity:0;animation:fadeup .5s ease .65s forwards}
+.splash .bar i{display:block;height:100%;width:0;background:#fff;border-radius:9px;animation:load 1.2s ease .65s forwards}
+@keyframes pop{to{transform:scale(1);opacity:1}}
+@keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes load{to{width:100%}}
+
+/* ===== 네비 ===== */
+.ubar{position:sticky;top:0;z-index:200;background:rgba(255,255,255,.82);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--g100)}
+.ubar-in{max-width:1080px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.ulogo{font-weight:800;font-size:18px;letter-spacing:-.03em;color:var(--g900);display:flex;align-items:center;gap:9px}
+.ulogo .d{width:9px;height:9px;border-radius:99px;background:var(--blue-500);box-shadow:0 0 0 4px var(--blue-50)}
+.ulinks{display:flex;align-items:center;gap:2px;font-size:14.5px;font-weight:600}
+.ulinks a{color:var(--g600);padding:8px 13px;border-radius:10px;transition:.14s;white-space:nowrap}
+.ulinks a:hover{background:var(--blue-50);color:var(--blue-500)}
+.ulinks a.on{color:var(--blue-500);font-weight:700;background:var(--blue-50)}
+.ubar-tog{display:none;width:40px;height:40px;border:1px solid var(--g200);background:#fff;border-radius:10px;font-size:18px;cursor:pointer;color:var(--g900)}
+@media(max-width:720px){
+  .ulinks{display:none}
+  .ulinks.open{display:flex;position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;
+    background:#fff;border-bottom:1px solid var(--g200);padding:10px 16px;gap:4px;box-shadow:0 10px 30px -16px rgba(0,0,0,.2)}
+  .ulinks.open a{padding:13px}
+  .ubar-tog{display:inline-grid;place-items:center}
+}
+
+/* ===== 히어로 ===== */
+.hero{position:relative;overflow:hidden;padding:82px 0 60px;text-align:center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(60% 50% at 50% -8%,rgba(49,130,246,.12),transparent 62%),radial-gradient(40% 40% at 88% 18%,rgba(79,155,255,.10),transparent 60%)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--blue-50);color:var(--blue-600);font-size:13.5px;font-weight:700;padding:8px 16px;border-radius:99px}
+.hero h1{margin-top:22px;font-size:clamp(31px,5.4vw,56px);line-height:1.16;font-weight:800;letter-spacing:-.04em;color:var(--g900)}
+.hero h1 .em{color:var(--blue-500)}
+.hero .sub{margin:22px auto 0;max-width:640px;font-size:clamp(14.5px,1.8vw,17px);color:var(--g700);font-weight:500;line-height:1.76}
+.hero .btns{margin-top:30px;display:flex;gap:11px;justify-content:center;flex-wrap:wrap}
+.btn{padding:13px 24px;border-radius:14px;font-weight:700;font-size:15px;transition:.16s;border:1px solid var(--g200);background:#fff;color:var(--g700)}
+.btn:hover{transform:translateY(-2px);border-color:var(--blue-500);color:var(--blue-500)}
+.btn.primary{background:var(--blue-500);color:#fff;border:1px solid var(--blue-500);box-shadow:0 14px 28px -12px rgba(49,130,246,.5)}
+.btn.primary:hover{background:var(--blue-600);color:#fff}
+.hero .chips{margin-top:44px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.chip{background:var(--g50);border:1px solid var(--g100);border-radius:18px;padding:22px 18px;transition:.18s}
+.chip:hover{transform:translateY(-3px);box-shadow:var(--sh);border-color:var(--blue-100)}
+.chip b{display:block;font-size:27px;font-weight:800;letter-spacing:-.03em;color:var(--blue-500)}
+.chip span{font-size:12.5px;color:var(--g600);font-weight:600;display:block;margin-top:6px}
+
+/* ===== 섹션 ===== */
+section{padding:50px 0}
+.sec-head{text-align:center;margin-bottom:32px}
+.sec-head .k{font-size:13px;font-weight:800;color:var(--blue-500);letter-spacing:.02em}
+.sec-head h2{font-size:clamp(23px,3vw,31px);font-weight:800;letter-spacing:-.035em;margin-top:7px;color:var(--g900)}
+.sec-head p{margin-top:10px;color:var(--g600);font-size:14.5px;font-weight:500}
+
+/* 성과 카드 */
+.promo{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pcard{background:#fff;border:1px solid var(--g200);border-radius:18px;padding:24px 20px;transition:.18s}
+.pcard:hover{transform:translateY(-4px);box-shadow:var(--sh);border-color:var(--blue-100)}
+.pcard .k{font-size:12.5px;font-weight:600;color:var(--g600);line-height:1.5}
+.pcard .big{font-size:30px;font-weight:800;letter-spacing:-.03em;margin:11px 0 6px;color:var(--g900)}
+.pcard .big .u{font-size:17px;color:var(--blue-500);font-weight:700;margin-left:2px}
+.pcard .d{font-size:12.5px;color:var(--g500);font-weight:500;line-height:1.55}
+
+/* 콘텐츠 카드 */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:16px}
+.card{background:#fff;border:1px solid var(--g200);border-radius:18px;padding:24px 22px;transition:.18s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-5px);box-shadow:var(--sh);border-color:var(--blue-500)}
+.card .ic{width:46px;height:46px;border-radius:13px;background:var(--blue-50);color:var(--blue-500);display:grid;place-items:center;font-size:21px;font-weight:800}
+.card .t{font-size:16px;font-weight:800;letter-spacing:-.02em;margin-top:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--g900)}
+.card .live{font-size:10.5px;font-weight:800;color:#fff;background:var(--up);padding:2px 8px;border-radius:99px}
+.card .desc{font-size:13px;color:var(--g600);font-weight:500;margin-top:9px;line-height:1.62;flex:1}
+.card .meta{display:flex;align-items:center;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--g100)}
+.card .mtag{font-size:11.5px;font-weight:700;color:var(--g600)}
+.card .go{margin-left:auto;font-size:13px;font-weight:800;color:var(--blue-500)}
+
+/* 하이라이트 */
+.hlbox{background:var(--g50);border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:16px}
+.hlrow{display:flex;gap:14px;align-items:flex-start;font-size:15px;color:var(--g700);font-weight:500;line-height:1.62}
+.hlrow .k{flex:0 0 auto;background:var(--blue-50);color:var(--blue-600);font-weight:700;font-size:12.5px;padding:6px 13px;border-radius:99px}
+.hlrow b{color:var(--g900);font-weight:800}
+
+/* 연락 CTA */
+.contact{background:var(--grad);border-radius:24px;padding:48px 28px;text-align:center;color:#fff;position:relative;overflow:hidden}
+.contact::after{content:"";position:absolute;right:-50px;top:-60px;width:220px;height:220px;border-radius:99px;background:rgba(255,255,255,.1)}
+.contact h2{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.03em;position:relative}
+.contact p{margin-top:13px;font-size:14.5px;opacity:.96;position:relative;line-height:1.7}
+.contact .btn-w{display:inline-flex;align-items:center;gap:8px;margin-top:24px;background:#fff;color:var(--blue-600);font-weight:800;font-size:15px;padding:14px 30px;border-radius:14px;position:relative;transition:.16s}
+.contact .btn-w:hover{transform:translateY(-2px);box-shadow:0 16px 34px -14px rgba(0,0,0,.3)}
+.foot{text-align:center;color:var(--g400);font-size:12px;font-weight:600;padding:32px 0 46px}
+.foot a{color:var(--g500);font-weight:700}
+
+/* 등장 */
+.rise{opacity:0;transform:translateY(16px);animation:fadeup .6s cubic-bezier(.2,.8,.2,1) forwards}
+@media (prefers-reduced-motion:reduce){.rise{animation:none;opacity:1;transform:none}.splash *{animation:none!important;opacity:1!important}}
+
+@media(max-width:900px){.promo{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(2,1fr)}.hero .chips{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.promo{grid-template-columns:1fr}.cards{grid-template-columns:1fr;grid-auto-rows:auto}.hero .chips{grid-template-columns:repeat(2,1fr)}section{padding:36px 0}}
+
+/* ===== PREMIUM DARK SPLASH + NEON ===== */
+.splash{background:radial-gradient(60% 50% at 50% 42%, #0E1A33 0%, #070810 72%);}
+.splash::before{content:"";position:absolute;top:50%;left:50%;width:440px;height:440px;margin:-220px 0 0 -220px;
+  border-radius:50%;background:radial-gradient(circle, rgba(79,155,255,.30), transparent 62%);filter:blur(10px);
+  animation:glowpulse 2.4s ease-in-out infinite alternate;}
+@keyframes glowpulse{from{opacity:.45;transform:scale(.9)}to{opacity:1;transform:scale(1.1)}}
+.splash .logo{position:relative;z-index:1;color:#fff}
+.splash .logo .dot{background:var(--neon);box-shadow:0 0 0 5px rgba(79,155,255,.18),0 0 24px var(--neon-glow)}
+.splash .tl{position:relative;z-index:1;color:var(--g700)}
+.splash .bar{position:relative;z-index:1;background:rgba(79,155,255,.20)}
+.splash .bar i{background:var(--neon);box-shadow:0 0 12px var(--neon-glow)}
+
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60% 40% at 15% 0%, rgba(79,155,255,.14), transparent 60%),
+    radial-gradient(50% 40% at 90% 6%, rgba(79,155,255,.10), transparent 60%),
+    radial-gradient(60% 50% at 50% 106%, rgba(79,155,255,.08), transparent 62%)}
+.hero::before{background:radial-gradient(60% 50% at 50% -8%,rgba(79,155,255,.16),transparent 62%),radial-gradient(40% 40% at 88% 18%,rgba(79,155,255,.12),transparent 60%)}
+.ubar{background:rgba(10,12,20,.72);border-bottom:1px solid var(--g100)}
+.ulogo .d{background:var(--neon);box-shadow:0 0 0 4px var(--neon-soft),0 0 14px var(--neon-glow)}
+.eyebrow{background:var(--neon-soft);color:var(--blue-600);border:1px solid rgba(79,155,255,.22)}
+.hero h1 .em{color:var(--neon);text-shadow:0 0 26px var(--neon-glow)}
+.chip b,.pcard .big{color:var(--neon);text-shadow:0 0 20px var(--neon-glow)}
+.pcard .big .u{color:var(--blue-700)}
+.chip,.pcard,.card,.hlbox{background:var(--g50)}
+.chip:hover,.pcard:hover,.card:hover{border-color:rgba(79,155,255,.5);box-shadow:0 0 0 1px rgba(79,155,255,.2),0 22px 60px -26px var(--neon-glow)}
+.card .ic{background:var(--neon-soft);color:var(--neon);box-shadow:0 0 18px -4px var(--neon-glow)}
+.card .go,.sec-head .k{color:var(--neon)}
+.sec-head .k{text-shadow:0 0 12px var(--neon-glow)}
+.hlrow .k{background:var(--neon-soft);color:var(--blue-600)}
+.btn.primary{box-shadow:0 0 18px -2px var(--neon-glow),0 14px 28px -12px rgba(79,155,255,.4)}
+.foot a{color:var(--blue-600)}
+::selection{background:rgba(79,155,255,.35);color:#fff}
+</style>
+<style>.hl-one{font-size:19px;line-height:1.74;color:var(--g800);font-weight:500}.hl-one b{color:var(--blue-500);font-weight:800}.hl-keys{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}.hl-keys span{font-size:13px;font-weight:700;color:var(--blue-700);background:rgba(79,155,255,.10);border:1px solid rgba(79,155,255,.24);padding:7px 13px;border-radius:999px}@media(max-width:600px){.hl-one{font-size:17px}}</style></head>
+<body>
+
+<!-- 인트로 -->
+<div class="splash" id="splash">
+  <div class="logo"><span class="dot"></span>JIUK·YOON</div>
+  <div class="tl">쿠팡 · Ads SMB Sales</div>
+  <div class="bar"><i></i></div>
+</div>
+
+<!-- 네비 -->
+<nav class="ubar"><div class="ubar-in">
+  <a class="ulogo" href="index.html"><span class="d"></span>JIUK·YOON</a>
+  <div class="ulinks" id="ulinks">
+    <a href="resume.html">이력서</a>
+    <a href="portfolio.html">포트폴리오</a>
+    
+    <a href="https://marketing-dashboard-demo-br6gpdt4i2yrshdygxanp8.streamlit.app/" target="_blank" rel="noopener">AI 성과 대시보드</a>
+  </div>
+  <button class="ubar-tog" id="ubartog" aria-label="메뉴">☰</button>
+</div></nav>
+
+<!-- 히어로 -->
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow rise">쿠팡 · Ads SMB Sales (중소형 셀러 광고 영업) 지원</span>
+    <h1 class="rise" style="animation-delay:.05s">데이터로 광고주의 성과를 <span class="em">키우고</span>,<br>광고 투자를 <span class="em">확대</span>합니다.</h1>
+    <p class="sub rise" style="animation-delay:.1s">광고주의 성과를 데이터로 증명해 광고 투자(예산)를 키워 온 광고 세일즈 윤지욱입니다. 단순 문의가 아닌 실제 매출까지 분석해 성과를 개선하고, 그 결과를 근거로 광고주를 설득해 예산 증액(업셀)을 이끌어 왔습니다.</p>
+    <div class="btns rise" style="animation-delay:.15s">
+      <a class="btn primary" href="portfolio.html">❖ 포트폴리오 보기</a>
+      <a class="btn" href="resume.html">▤ 이력서</a>
+      <a class="btn" href="https://marketing-dashboard-demo-br6gpdt4i2yrshdygxanp8.streamlit.app/" target="_blank" rel="noopener">◈ AI 성과 대시보드</a>
+    </div>
+    <div class="chips rise" style="animation-delay:.2s">
+      <div class="chip"><b>ROAS 336%</b><span>103→336 · 광고주 설득</span></div>
+      <div class="chip"><b>취급고 9.2배</b><span>광고 투자 확대(업셀)</span></div>
+      <div class="chip"><b>계약율 5배</b><span>데이터로 전환 개선</span></div>
+      <div class="chip"><b>신규계약 7,000만</b><span>B2B 단독 클로징</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- 핵심 성과 -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><div class="k">KEY RESULTS</div><h2>핵심 성과</h2><p>광고주의 성과를 키우고 광고 투자를 확대한 실제 결과</p></div>
+    <div class="promo">
+      <div class="pcard"><div class="k">치과 임플란트 · 광고주 성과</div><div class="big">ROAS 336<span class="u">%</span></div><div class="d">103→336 · 데이터로 광고주 설득</div></div>
+      <div class="pcard"><div class="k">치과 임플란트 · 광고 투자 확대</div><div class="big">9.2<span class="u">배</span></div><div class="d">예산 증액(업셀)으로 취급고 9.2배</div></div>
+      <div class="pcard"><div class="k">B2B 세일즈 · 전환 구조 개선</div><div class="big">5<span class="u">배</span></div><div class="d">계약 전환율 500:1 → 100:1</div></div>
+      <div class="pcard"><div class="k">B2B 세일즈 · 신규 수주</div><div class="big">7,000<span class="u">만</span></div><div class="d">제안→현장 클로징 단독 완주</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 콘텐츠 -->
+
+
+<!-- 하이라이트 (= 토스 3개 질문) -->
+<section><div class="wrap"><div class="sec-head"><div class="k">HIGHLIGHTS</div><h2>한 줄 요약</h2></div><div class="hlbox"><p class="hl-one">저는 광고주의 전환·매출을 데이터로 분석해 <b>ROAS를 103%에서 336%</b>로 끌어올리고, 그 성과를 근거로 광고주를 설득해 <b>광고 투자(예산) 증액</b>과 <b>취급고 9.2배</b> 성장을 이끈, 숫자로 광고주를 움직이는 광고 세일즈입니다.</p><div class="hl-keys"><span>광고주 예산 증액(업셀)</span><span>ROAS 103%→336%</span><span>취급고 9.2배</span><span>데이터 기반 성과 컨설팅</span><span>전환·리드 품질 분석</span><span>B2B 신규계약 7,000만원</span></div></div></div></section>
+
+<!-- 연락 -->
+<section>
+  <div class="wrap">
+    <div class="contact">
+      <h2>쿠팡 Ads에서 중소 셀러의 광고 성과를 키우겠습니다</h2>
+      <p>jiuk2038@gmail.com · 010-5540-2038 · 경기도 용인시<br>Ads SMB Sales 지원 · 윤지욱</p>
+      <a class="btn-w" href="mailto:jiuk2038@gmail.com">✉️ 연락하기</a>
+    </div>
+    <div class="foot">© 2026 윤지욱 (JIUK.YOON) · 광고 세일즈 · Advertiser Growth · <a href="https://github.com/jiuk-bot" target="_blank" rel="noopener">GitHub</a></div>
+  </div>
+</section>
+
+<script>
+(function(){var sp=document.getElementById('splash');var done=function(){sp.classList.add('gone')};
+  var t=setTimeout(done,1650);sp.addEventListener('click',function(){clearTimeout(t);done();});})();
+var _t=document.getElementById('ubartog'); if(_t)_t.onclick=function(){document.getElementById('ulinks').classList.toggle('open');};
+document.querySelectorAll('.cards .card').forEach(function(el,i){el.style.animationDelay=(0.05+i*0.06)+'s';});
+</script>
+</body>
+</html>
