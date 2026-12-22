@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>윤지욱 | 랜딩페이지·상세페이지 직접 제작</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net"/>
+<style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css');
+:root{
+  --canvas:#070810;--bg2:#0B0D16;
+  --neon:#FF7AA8;--neon2:#FF9CC0;--deep:#C42B74;--glow:rgba(255,122,168,.55);--soft:rgba(255,122,168,.12);
+  --g900:#F2F5FA;--g800:#DEE3EC;--g700:#B9C0CE;--g600:#8E97A8;--g500:#6E7688;--g300:#3B4254;--g200:#272D3C;--g100:#1B2030;--g50:#12161F;
+  --line:#223049;--card:#12161F;--up:#2DD4A7;
+  --font:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--font);background:var(--canvas);color:var(--g900);line-height:1.65;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+/* nav */
+.ubar{position:sticky;top:0;z-index:200;background:rgba(10,12,20,.72);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
+.ubar-in{max-width:1080px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.ulogo{font-weight:800;font-size:18px;letter-spacing:-.03em;color:#F2F5FA;display:flex;align-items:center;gap:9px}
+.ulogo .d{width:9px;height:9px;border-radius:99px;background:var(--neon);box-shadow:0 0 0 4px var(--soft),0 0 14px var(--glow)}
+.ulinks{display:flex;align-items:center;gap:2px;font-size:14.5px;font-weight:600}
+.ulinks a{color:var(--g600);padding:8px 13px;border-radius:10px;white-space:nowrap;transition:.14s}
+.ulinks a:hover{background:var(--soft);color:var(--neon)}
+.ulinks a.on{color:var(--neon);font-weight:700;background:var(--soft)}
+.ubar-tog{display:none;width:40px;height:40px;border:1px solid var(--g200);background:transparent;border-radius:10px;font-size:18px;cursor:pointer;color:#F2F5FA}
+@media(max-width:720px){.ulinks{display:none}.ulinks.open{display:flex;position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;background:#0B0D16;border-bottom:1px solid var(--g200);padding:10px 16px;gap:4px}.ulinks.open a{padding:13px}.ubar-tog{display:inline-grid;place-items:center}}
+/* hero */
+.hero{padding:62px 0 30px}
+.eyebrow{display:inline-block;font-size:11.5px;letter-spacing:.14em;font-weight:800;text-transform:uppercase;color:var(--neon2);background:var(--soft);border:1px solid var(--line);padding:6px 13px;border-radius:999px}
+.hero h1{font-size:clamp(28px,4.4vw,46px);line-height:1.2;letter-spacing:-.04em;margin:18px 0 16px;max-width:820px}
+.hero h1 b{color:var(--neon)}
+.hero p{font-size:15.5px;color:var(--g700);line-height:1.85;max-width:780px}
+.hero p b{color:var(--g900);font-weight:700}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 4px}
+.chip{flex:1;min-width:210px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.chip b{display:block;font-size:14.5px;color:var(--g900);font-weight:800;margin-bottom:3px}
+.chip span{font-size:12.5px;color:var(--g600)}
+.chip i{font-style:normal;color:var(--neon2)}
+/* section */
+.sec{padding:30px 0}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.sec-kicker{font-size:11.5px;letter-spacing:.12em;font-weight:800;text-transform:uppercase;color:var(--neon2)}
+.sec h2{font-size:clamp(21px,2.6vw,27px);letter-spacing:-.03em;line-height:1.3}
+.sec .lead{font-size:14px;color:var(--g600);margin:8px 0 20px;max-width:800px;line-height:1.8}
+.sec .lead b{color:var(--g800);font-weight:700}
+/* LP cards */
+.lpgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.lpgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.lpgrid{grid-template-columns:1fr}}
+.lp{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.16s}
+.lp:hover{border-color:var(--deep);transform:translateY(-3px);box-shadow:0 18px 40px -22px var(--glow)}
+.lp-thumb{aspect-ratio:16/10;background:#0B0D16 center/cover no-repeat;position:relative;border-bottom:1px solid var(--line)}
+.lp-ch{position:absolute;top:10px;left:10px;font-size:11px;font-weight:800;color:#fff;background:var(--deep);padding:4px 10px;border-radius:999px;box-shadow:0 4px 12px -4px var(--glow)}
+.lp-body{padding:16px 17px 18px;display:flex;flex-direction:column;gap:7px;flex:1}
+.lp-sogu{font-size:11.5px;font-weight:800;letter-spacing:.02em;color:var(--neon2)}
+.lp-head{font-size:15px;font-weight:800;color:var(--g900);letter-spacing:-.02em;line-height:1.4}
+.lp-desc{font-size:12.5px;color:var(--g600);line-height:1.65;flex:1}
+.lp-open{margin-top:4px;font-size:12.5px;font-weight:800;color:var(--neon);display:inline-flex;align-items:center;gap:5px}
+/* detail grid */
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:860px){.dgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.dgrid{grid-template-columns:1fr}}
+.dcard{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.dcard .shot{aspect-ratio:4/5;background:#0B0D16 center/cover no-repeat;border-bottom:1px solid var(--line)}
+.dcard .cap{padding:11px 13px;font-size:12px;color:var(--g700);line-height:1.5}
+.dcard .cap b{color:var(--g900);font-weight:700}
+.note{margin-top:18px;font-size:12.5px;color:var(--g500);background:var(--g50);border:1px solid var(--g100);border-radius:12px;padding:13px 16px;line-height:1.7}
+.note b{color:var(--g700)}
+/* footer */
+.foot{border-top:1px solid var(--line);margin-top:30px;padding:30px 0 60px;font-size:13px;color:var(--g600);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot a{color:var(--neon2);font-weight:700}
+</style>
+</head>
+<body id="top">
+<nav class="ubar"><div class="ubar-in">
+  <a class="ulogo" href="index.html"><span class="d"></span>JIUK·YOON</a>
+  <div class="ulinks" id="ulinks">
+    <a href="resume.html">이력서</a>
+    <a href="portfolio.html">포트폴리오</a>
+    <a href="landing.html" class="on">랜딩페이지</a>
+    <a href="https://marketing-dashboard-demo-br6gpdt4i2yrshdygxanp8.streamlit.app/" target="_blank" rel="noopener">AI 성과 대시보드</a>
+  </div>
+  <button class="ubar-tog" id="ubartog" aria-label="메뉴">☰</button>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="eyebrow">Landing &middot; Detail Page</span>
+  <h1>광고 클릭 뒤의 <b>'전환'</b>을,<br>페이지로 직접 설계합니다.</h1>
+  <p>광고로 유입시킨 트래픽을 전환으로 연결하기 위해 <b>랜딩페이지·상세페이지를 직접 기획·제작</b>했습니다. 같은 상품도 <b>소구(가격·혜택·신뢰)와 매체(구글·메타·틱톡)</b>에 따라 메시지·구조를 다르게 설계해 A/B로 검증했고, <b>HTML/CSS·이미지·상담폼까지 직접</b> 구성했습니다.</p>
+  <div class="chips">
+    <div class="chip"><b>소구 &times; 매체별 설계</b><span>구글·메타·틱톡 <i>맥락 맞춤 메시지·구조</i></span></div>
+    <div class="chip"><b>상담폼까지 UX 직접 구현</b><span>버튼 &rarr; 입력폼 <i>전환 동선</i> 설계</span></div>
+    <div class="chip"><b>코드까지 직접</b><span>HTML/CSS·이미지·폼 <i>직접 구성</i></span></div>
+  </div>
+</div></header>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-head"><span class="sec-kicker">Landing Page</span><h2>소구 &times; 매체별 랜딩페이지 &mdash; 직접 기획·제작</h2></div>
+  <p class="lead">임플란트 퍼포먼스 캠페인을 운영하며, 광고 클릭 뒤 전환을 끌어올리기 위해 소구별 LP를 직접 설계·제작했습니다. <b>카드를 누르면 실제 운영한 전체 페이지가 새 탭으로 열립니다.</b></p>
+  <div class="lpgrid">
+    <a class="lp" href="../lp/dz-main.html" target="_blank" rel="noopener">
+      <div class="lp-thumb" style="background-image:url('../lp/img/dzmain.png')"><span class="lp-ch">구글 디멘드젠</span></div>
+      <div class="lp-body"><span class="lp-sogu">디멘드젠 메인 · 개당 28만원</span><div class="lp-head">"국산정품 맞춤형 임플란트 개당 28만원"</div><div class="lp-desc">추가금 0원·10년 무약 A/S를 전면에 내세워, 숨은 추가금 우려를 정면 해소한 디멘드젠 메인 LP.</div><span class="lp-open">전체 페이지 열기 →</span></div>
+    </a>
+    <a class="lp" href="../lp/price-gyeonggi.html" target="_blank" rel="noopener">
+      <div class="lp-thumb" style="background-image:url('../lp/img/hero-surgery.jpg')"><span class="lp-ch">구글 · 가격소구</span></div>
+      <div class="lp-body"><span class="lp-sogu">가격 소구 · 추가금 0원</span><div class="lp-head">"국산정품 임플란트 · 추가금 0원"</div><div class="lp-desc">식립 개수 무관 동일가·추가금 0원으로 가격 불안을 정면 해소한 최신 v4 LP.</div><span class="lp-open">전체 페이지 열기 →</span></div>
+    </a>
+    <a class="lp" href="../lp/tiger.html" target="_blank" rel="noopener">
+      <div class="lp-thumb" style="background-image:url('../lp/img/tiger-implant.png')"><span class="lp-ch">타이거치과 · 실운영</span></div>
+      <div class="lp-body"><span class="lp-sogu">맞춤형 임플란트 · 실운영 LP</span><div class="lp-head">"국산정품 맞춤형 임플란트 25만원"</div><div class="lp-desc">개수 무관 동일가·10년 무상관리 소구. 디자인 이미지 + CPA 상담폼까지 직접 구성한 실제 운영 LP.</div><span class="lp-open">전체 페이지 열기 →</span></div>
+    </a>
+  </div>
+  <div class="note">※ 실제 캠페인에 사용한 페이지입니다. 하단 CPA 버튼 → 상담 입력폼까지 작동하며, <b>포트폴리오 공개용으로 실제 전송은 비활성화</b>했습니다.</div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-head"><span class="sec-kicker">Detail Page</span><h2>뷰티 커머스 상세페이지 &mdash; 구매 전환까지 설계</h2></div>
+  <p class="lead">직접 운영한 <b>뷰티 스마트스토어</b>와 반영구/뷰티 제품군의 상세페이지입니다. 소구·혜택·신뢰 요소를 단계적으로 배치해 <b>클릭 → 구매 전환</b>까지 연결했습니다. 커머스 상세페이지를 상품 기획부터 직접 만든 경험입니다.</p>
+  <div class="dgrid">
+    <div class="dcard"><div class="shot" style="background-image:url('../lp/img/detail/beauty-01.jpg')"></div><div class="cap"><b>이지 세니지 패치</b> · 반영구/타투 애프터케어</div></div>
+    <div class="dcard"><div class="shot" style="background-image:url('../lp/img/detail/lip-brush.jpg')"></div><div class="cap"><b>퍼펙트 립 브러쉬</b> · SERENE</div></div>
+    <div class="dcard"><div class="shot" style="background-image:url('../lp/img/detail/eyebrow-ink.jpg')"></div><div class="cap"><b>아이브로우 그리드</b> · 잉크라인</div></div>
+    <div class="dcard"><div class="shot" style="background-image:url('../lp/img/detail/rubber-board.jpg')"></div><div class="cap"><b>반영구 연습 고무판</b></div></div>
+    <div class="dcard"><div class="shot" style="background-image:url('../lp/img/detail/ink-cup.jpg')"></div><div class="cap"><b>반지형 잉크컵</b></div></div>
+    <div class="dcard"><div class="shot" style="background-image:url('../lp/img/detail/mast-ix.jpg')"></div><div class="cap"><b>MAST IX</b> · 임플란트 제품 상세페이지</div></div>
+  </div>
+</div></section>
+
+<footer class="foot"><div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;width:100%;padding:0 24px">
+  <span>© 2026 윤지욱 (JIUK.YOON) · 랜딩페이지·상세페이지 직접 제작</span>
+  <span><a href="portfolio.html">← 포트폴리오</a> &nbsp;·&nbsp; <a href="mailto:jiuk2038@gmail.com">Email</a></span>
+</div></footer>
+
+<script>
+(function(){
+  var t=document.getElementById('ubartog'),l=document.getElementById('ulinks');
+  if(t&&l)t.addEventListener('click',function(){l.classList.toggle('open');});
+})();
+</script>
+</body></html>
