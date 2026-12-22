@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>윤지욱 · 이력서 | 에이블리 마케터 지원</title>
+<style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css');
+
+:root{
+  --canvas:#070810; --bg2:#0B0D16;
+  --blue-50:#3A1020; --blue-100:#5A182F; --blue-500:#FF2E7E; --blue-600:#FF5E9A; --blue-700:#FF8FB8;
+  --neon:#FF2E7E; --neon-glow:rgba(255,46,126,.55); --neon-soft:rgba(255,46,126,.14);
+  --g900:#F2F5FA; --g800:#DEE3EC; --g700:#B9C0CE; --g600:#8E97A8; --g500:#6E7688;
+  --g300:#3B4254; --g200:#272D3C; --g100:#1B2030; --g50:#12161F; --white:#141926;
+  --up:#2DD4A7;
+  --font:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+@page{size:A4; margin:11mm 0 9mm 0; background:#070810}
+html,body{font-family:var(--font); color:var(--g900); word-break:keep-all; overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased; letter-spacing:-.01em; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+a{color:inherit; text-decoration:none;}
+
+/* ===== nav (screen only) ===== */
+.ubar{position:sticky; top:0; z-index:200; background:rgba(255,255,255,.82);
+  -webkit-backdrop-filter:saturate(180%) blur(14px); backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--g100);}
+.ubar-in{max-width:1080px; margin:0 auto; padding:0 24px; height:64px;
+  display:flex; align-items:center; justify-content:space-between; gap:14px;}
+.ulogo{font-weight:800; font-size:18px; letter-spacing:-.03em; color:var(--g900); display:flex; align-items:center; gap:9px;}
+.ulogo .d{width:9px; height:9px; border-radius:99px; background:var(--blue-500); box-shadow:0 0 0 4px var(--blue-50);}
+.ulinks{display:flex; align-items:center; gap:2px; font-size:14.5px; font-weight:600;}
+.ulinks a{color:var(--g600); padding:8px 13px; border-radius:10px; transition:.14s;}
+.ulinks a:hover{background:var(--blue-50); color:var(--blue-500);}
+.ulinks a.on{color:var(--blue-500); font-weight:700; background:var(--blue-50);}
+.ubar-tog{display:none; width:40px; height:40px; border:1px solid var(--g200); background:#fff; border-radius:10px; font-size:18px; cursor:pointer;}
+@media(max-width:720px){
+  .ulinks{display:none;}
+  .ulinks.open{display:flex; position:absolute; top:64px; left:0; right:0; flex-direction:column; align-items:stretch;
+    background:#fff; border-bottom:1px solid var(--g200); padding:10px 16px; gap:4px; box-shadow:0 10px 30px -16px rgba(0,0,0,.2);}
+  .ulinks.open a{padding:13px;}
+  .ubar-tog{display:inline-grid; place-items:center;}
+}
+
+/* ===== paper ===== */
+body{background:var(--canvas);}
+.paper{max-width:900px; margin:28px auto 56px; background:var(--white); border-radius:16px;
+  padding:52px 56px 60px; box-shadow:0 0 0 1px rgba(255,46,126,.08), 0 18px 60px -30px rgba(0,0,0,.8); font-size:13.5px; line-height:1.66; color:var(--g700);}
+@media(max-width:600px){.paper{padding:34px 24px 40px; margin:16px 12px 32px;}}
+
+/* ===== header ===== */
+.r-eyebrow{display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700;
+  color:var(--blue-600); background:var(--blue-50); padding:6px 12px; border-radius:999px; margin-bottom:18px;}
+.r-headline{font-size:24px; font-weight:800; letter-spacing:-.03em; line-height:1.4; color:var(--g900);}
+.r-headline .bl{color:var(--blue-500);}
+.r-sub{margin-top:8px; font-size:13px; color:var(--g500); font-weight:500;}
+.r-id{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  margin-top:24px; padding-bottom:22px; border-bottom:2px solid var(--g900);}
+.r-name{font-size:40px; font-weight:800; letter-spacing:-.04em; line-height:.95; color:var(--g900);}
+.r-name .ko{font-size:14px; color:var(--g500); letter-spacing:5px; margin-top:8px; font-weight:600;}
+.r-contact{font-size:13px; color:var(--g700); text-align:right; line-height:1.9; font-weight:500;}
+.r-contact b{color:var(--g900); font-weight:700;}
+@media(max-width:600px){.r-contact{text-align:left;}}
+
+/* ===== section ===== */
+.sec{margin-top:30px;}
+.sec-h{font-size:15px; font-weight:800; color:var(--g900); letter-spacing:-.02em;
+  padding-left:13px; position:relative; margin-bottom:12px;}
+.sec-h::before{content:""; position:absolute; left:0; top:3px; width:5px; height:15px; background:var(--blue-500); border-radius:2px;}
+.sec-h .tag{font-size:12px; font-weight:700; color:var(--blue-600); margin-left:6px;}
+
+/* ===== summary ===== */
+.summary{background:var(--blue-50); border-radius:16px; padding:22px 24px;}
+.summary ul{list-style:none; display:flex; flex-direction:column; gap:12px;}
+.summary li{position:relative; padding-left:26px; font-size:14px; line-height:1.68; color:var(--g800);}
+.summary li::before{content:""; position:absolute; left:6px; top:9px; width:7px; height:7px; border-radius:50%; background:var(--blue-500);}
+.summary li b{font-weight:800; color:var(--g900);}
+.summary li .bl{color:var(--blue-700); font-weight:800;}
+
+/* ===== table ===== */
+table.rt{width:100%; border-collapse:collapse; font-size:13px;}
+table.rt th,table.rt td{border-bottom:1px solid var(--g100); padding:10px 12px; vertical-align:middle; text-align:left;}
+table.rt th{background:var(--g50); color:var(--g700); font-weight:700; white-space:nowrap; font-size:12.5px;}
+table.rt td{color:var(--g700);}
+table.rt td b{color:var(--g900); font-weight:700;}
+table.rt .c{text-align:center; white-space:nowrap;}
+.duty{display:flex; flex-direction:column; gap:4px;}
+.duty span{position:relative; padding-left:14px; line-height:1.55;}
+.duty span::before{content:""; position:absolute; left:2px; top:9px; width:5px; height:5px; border-radius:50%; background:var(--blue-500);}
+.duty span b{color:var(--g900); font-weight:700;} .duty span .bl{color:var(--blue-600); font-weight:700;}
+
+/* ===== project ===== */
+.pj{border:1px solid var(--g200); border-radius:16px; margin-top:14px; overflow:hidden; page-break-inside:avoid; break-inside:avoid;}
+.pj-head{padding:16px 20px; background:var(--g50); border-bottom:1px solid var(--g100);}
+.pj-no{display:inline-block; font-size:11.5px; font-weight:800; color:#fff; background:var(--blue-500); padding:3px 9px; border-radius:999px; margin-bottom:9px;}
+.pj-name{font-size:16px; font-weight:800; letter-spacing:-.02em; color:var(--g900); line-height:1.4;}
+.pj-meta{display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:10px; font-size:12px; color:var(--g600);}
+.pj-meta b{color:var(--blue-600); font-weight:700; margin-right:4px;}
+.pj-body{padding:18px 20px 20px;}
+.grp{margin-top:16px;} .grp:first-child{margin-top:0;}
+.grp-h{font-size:12.5px; font-weight:800; color:var(--g800); margin-bottom:8px; display:flex; align-items:center; gap:7px;}
+.grp-h::before{content:""; width:4px; height:12px; background:var(--blue-500); border-radius:2px;}
+.grp.result .grp-h::before{background:var(--up);}
+.grp ul{list-style:none; display:flex; flex-direction:column; gap:7px;}
+.grp li{position:relative; padding-left:18px; font-size:13px; line-height:1.62; color:var(--g700);}
+.grp li::before{content:""; position:absolute; left:3px; top:8px; width:5px; height:5px; border-radius:50%; background:var(--g300);}
+.grp li b{color:var(--g900); font-weight:700;}
+.grp li em{font-style:normal; color:var(--blue-600); font-weight:800;}
+.grp.result li{background:var(--up-tint,#E7F9F1); border-radius:8px; padding:8px 12px 8px 24px;}
+.grp.result li::before{background:var(--up); left:11px; top:15px;}
+.grp.result li em{color:#0E9E64;}
+.more{font-size:12px; font-weight:700; color:var(--blue-600);}
+
+/* ===== footer ===== */
+.r-quote{margin-top:34px; padding-top:26px; border-top:1px solid var(--g100);
+  font-size:18px; font-weight:800; letter-spacing:-.02em; color:var(--g900);}
+.r-quote b{color:var(--blue-500);}
+.r-sign{text-align:right; margin-top:22px; font-size:12.5px; color:var(--g500); line-height:1.7;}
+.r-sign b{color:var(--g900); font-size:13.5px;}
+
+/* 핵심역량 — 헤드카피 + 키워드 */
+.summary{padding:30px 32px; border:1px solid rgba(255,46,126,.22);}
+.sum-head{font-size:23px; font-weight:800; letter-spacing:-.03em; line-height:1.42; color:var(--g900);}
+.sum-head .bl{color:var(--blue-700); text-shadow:0 0 20px var(--neon-glow);}
+.sum-sub{margin-top:12px; font-size:13.5px; color:var(--g600); font-weight:500;}
+.sum-keys{margin-top:20px; display:flex; flex-wrap:wrap; gap:8px;}
+.sum-keys span{font-size:13px; font-weight:700; color:var(--blue-700); background:rgba(255,46,126,.10);
+  border:1px solid rgba(255,46,126,.24); padding:7px 13px; border-radius:999px;}
+
+/* ===== NEON LAYER ===== */
+body{position:relative;}
+body::before{content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:radial-gradient(60% 40% at 15% 0%, rgba(255,46,126,.14), transparent 60%),
+    radial-gradient(50% 36% at 92% 6%, rgba(255,46,126,.10), transparent 60%);}
+.ubar,.paper{position:relative; z-index:1;}
+.ubar{background:rgba(10,12,20,.72); border-bottom:1px solid var(--g100);}
+.ulogo .d{background:var(--neon); box-shadow:0 0 0 4px var(--neon-soft),0 0 14px var(--neon-glow);}
+.r-eyebrow{background:var(--neon-soft); color:var(--blue-600); border:1px solid rgba(255,46,126,.22);}
+.r-headline .bl{color:var(--neon); text-shadow:0 0 20px var(--neon-glow);}
+.sec-h::before{background:var(--neon); box-shadow:0 0 12px var(--neon-glow);}
+.pj-no{background:var(--neon); color:#05070d; box-shadow:0 0 14px var(--neon-glow);}
+.r-id{border-bottom:2px solid var(--neon); box-shadow:0 2px 14px -6px var(--neon-glow);}
+.grp.result li{background:rgba(45,212,167,.08);}
+.grp li em,.duty span .bl,.r-quote b{color:var(--neon);}
+table.rt th{background:var(--g50);}
+.pj,.summary{background:var(--g50);}
+::selection{background:rgba(255,46,126,.35); color:#fff;}
+
+@media print{
+  .ubar{display:none} body::before{display:none}
+  html,body{background:#070810}
+  .paper{box-shadow:none;margin:0;max-width:none;border-radius:0;padding:2mm 11mm;font-size:9px;background:#070810}
+  .pj,.summary,.cover p,tr,.learn-item{break-inside:avoid;page-break-inside:avoid}
+  .sec-h,.pj-head{break-after:avoid;page-break-after:avoid}
+  .sec{margin-top:16px} .pj{margin-top:9px} .pj-head{padding:11px 16px} .pj-body{padding:12px 16px 13px}
+  .grp{margin-top:10px} .grp ul{gap:5px} .grp.result li{padding:6px 11px 6px 22px}
+  *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
+}
+</style>
+<style>.cover{background:var(--g50);border:1px solid rgba(255,46,126,.18);border-radius:16px;padding:28px 30px}.cover-title{font-size:18px;font-weight:800;color:var(--blue-500);letter-spacing:-.02em;line-height:1.5;margin-bottom:16px;text-shadow:0 0 18px var(--neon-glow)}.cover p{font-size:13.5px;line-height:1.88;color:var(--g700);margin-top:13px}.cover p:first-of-type{margin-top:0}.cover p b{color:var(--g900);font-weight:700}@media(max-width:600px){.cover{padding:22px 20px}}@media print{.cover{break-inside:avoid}}</style><style>.r-photo{width:104px;height:138px;object-fit:cover;border-radius:12px;border:1px solid #233049;flex:0 0 auto;box-shadow:0 0 0 1px rgba(255,46,126,.12)}@media(max-width:600px){.r-photo{width:84px;height:112px}}</style><style>.r-id{justify-content:flex-start;align-items:center;gap:24px}.r-name{flex:0 0 auto}.r-contact{margin-left:auto;text-align:right}.r-photo{border:1px solid #2a3142;box-shadow:none}</style><style>.r-intro{margin-top:22px;font-size:13.5px;line-height:1.75;color:var(--g700)}.r-intro b{color:var(--g900);font-weight:700}.r-intro .bl{color:var(--blue-600);font-weight:700}@media print{.r-intro{font-size:11.5px;margin-top:14px;line-height:1.72}}</style><style>@media print{*,*::before,*::after{text-shadow:none!important;box-shadow:none!important}.paper{padding:2mm 11mm!important}.sec.pb{break-before:page!important;page-break-before:always!important;padding-top:2mm!important}.sum-head .bl{color:#FF2E7E!important}}</style><style>@media print{.r-quote{break-before:avoid!important;page-break-before:avoid!important;break-inside:avoid!important;font-size:13px;margin-top:11px;padding-top:9px}.r-sign{break-before:avoid!important;page-break-before:avoid!important;break-inside:avoid!important;margin-top:10px;font-size:11px}}</style></head>
+<body>
+
+<nav class="ubar"><div class="ubar-in">
+  <a class="ulogo" href="index.html"><span class="d"></span>JIUK·YOON</a>
+  <div class="ulinks" id="ulinks">
+    <a href="resume.html" class="on">이력서</a>
+    <a href="portfolio.html">포트폴리오</a>
+    
+    <a href="https://marketing-dashboard-demo-br6gpdt4i2yrshdygxanp8.streamlit.app/" target="_blank" rel="noopener">AI 성과 대시보드</a>
+  </div>
+  <button class="ubar-tog" id="ubartog" aria-label="메뉴">☰</button>
+</div></nav>
+
+<div class="paper">
+
+  <!-- header -->
+  <span class="r-eyebrow">에이블리 · 마케터 지원</span>
+  <div class="r-headline">셀러와 마케터 양쪽을 경험하고,<br>데이터와 실험으로 <span class="bl">커머스를 키우는</span> 마케터</div>
+  <div class="r-sub">Commerce · Performance · AI-driven Growth Marketing</div>
+
+  <div class="r-id"><img class="r-photo" src="assets/profile.jpg" alt="윤지욱 프로필 사진"><div class="r-name">JIUK.YOON<div class="ko">윤 지 욱</div></div><div class="r-contact"><b>jiuk2038@gmail.com</b><br>010-5540-2038<br>1997.12.24 · 경기도 용인시</div></div>
+
+  <p class="r-intro"><b>뷰티 스마트스토어를 직접 운영</b>하며 상품·콘텐츠·광고·전환을 혼자 설계해 <span class="bl">월 매출을 167% 성장</span>시킨 '셀러'이자, 다매체 퍼포먼스 광고로 <b>ROAS를 103%에서 336%</b>까지 끌어올린 '마케터'입니다. 데이터로 가설을 세워 실험하고, 반복되는 분석은 <b>직접 만든 AI 대시보드로 자동화</b>해 더 많은 실험에 집중해 왔습니다. 커머스를 <b>셀러와 마케터 양쪽에서</b> 경험한 강점을 살려, 에이블리에서 사용자의 유입부터 재구매까지 데이터와 실험으로 키우는 마케터로 성장하고자 지원합니다.</p>
+
+  <!-- 핵심 역량 -->
+  <section class="sec">
+    <div class="sec-h">핵심 역량</div>
+    <div class="summary">
+      <div class="sum-head">셀러와 마케터 양쪽을 경험하고,<br>데이터와 실험으로 <span class="bl">커머스를 키우는</span> 마케터입니다.</div>
+      <div class="sum-sub">상품·콘텐츠·광고·전환을 직접 운영한 커머스 셀러 경험과, 다매체 퍼포먼스·실험·AI 자동화 역량을 함께 갖췄습니다.</div>
+      <div class="sum-keys">
+        <span>뷰티 커머스 직접 운영 (월매출 +167%)</span>
+        <span>다매체 퍼포먼스 (ROAS 103→336)</span>
+        <span>실험으로 CPA 26% 절감</span>
+        <span>AI 성과 대시보드·AI 영상 구축</span>
+        <span>신규 매체 발굴·검증 (콴다)</span>
+        <span>상세페이지·콘텐츠 30건 기획</span>
+        <span>창업 (정부지원 선정)</span>
+        <span>데이터 기반 가설·실험</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 인적/학력 -->
+  <section class="sec">
+    <div class="sec-h">학력 · 자격 · 수상</div>
+    <table class="rt">
+      <tr><th style="width:20%">학력</th><td>가천대학교 · 패션디자인학과 (학사, 3.58/4.5) <span style="color:var(--g500)">2016.03~2023.08</span></td></tr>
+      <tr><th>자격</th><td><b>GAIQ</b> (Google Analytics Individual Qualification) · Google · 2026.09 <span style="color:var(--g500)">#193515192</span></td></tr>
+      <tr><th>수상</th><td>2022 경기도 대학생 융합기술 창업지원 <b>최종 선정</b> (지원금 1,000만원) · 차세대융합기술연구원</td></tr>
+    </table>
+  </section>
+
+  <!-- 경력 -->
+  <section class="sec pb">
+    <div class="sec-h">경력 사항</div>
+    <table class="rt">
+      <tr>
+        <th style="width:17%">기간</th><th style="width:20%">회사</th><th style="width:13%">직위</th><th>담당 직무</th>
+      </tr>
+      <tr>
+        <td class="c">2026.01~2026.09</td>
+        <td class="c">글로벌랩스<br><span style="color:var(--g500);font-weight:500">Global Labs</span></td>
+        <td class="c">광고 AE</td>
+        <td><div class="duty">
+          <span>다매체(구글·메타·틱톡) 퍼포먼스 마케팅 및 <b>광고주 성과 컨설팅</b> 총괄</span>
+          <span><span class="bl">데이터로 광고주를 설득</span>해 예산 증액·재집행을 이끈 매출 오너십</span>
+          <span>3개 매체 운영을 자동화한 <b>AI 성과 대시보드 직접 개발</b></span>
+        </div></td>
+      </tr>
+      <tr>
+        <td class="c">2024.07~2025.06</td>
+        <td class="c">㈜공유창고<br><span style="color:var(--g500);font-weight:500">박스풀</span></td>
+        <td class="c">마케팅 세일즈 매니저</td>
+        <td><div class="duty">
+          <span>셀프스토리지 <b>B2B 가맹 세일즈</b> — 신규 발굴·제안서·발표·현장 클로징(계약 성사)</span>
+          <span>가맹점주 대상 광고 대행 및 성과 개선 컨설팅</span>
+        </div></td>
+      </tr>
+      <tr>
+        <td class="c">2017.07~2017.11</td>
+        <td class="c">㈜세아상역</td>
+        <td class="c">해외영업 인턴</td>
+        <td><div class="duty"><span>Talbot·BB 브랜드 해외영업 실무 지원</span></div></td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- 기타활동 -->
+  <section class="sec">
+    <div class="sec-h">기타 활동 <span class="tag">· 커머스 셀러·브랜드 운영 경험</span></div>
+    <table class="rt">
+      <tr>
+        <td class="c" style="width:17%">2023.11~2024.04</td>
+        <td style="width:26%">뷰티 커머스 스마트스토어 운영</td>
+        <td>제로베이스 런칭, 상세페이지 30건 기획·디자인, <b>월 매출 +167%</b> — 셀러로서 상품·광고·전환 직접 운영</td>
+      </tr>
+      <tr>
+        <td class="c">2023.04~2024.03</td>
+        <td>뷰티학원 브랜드 SNS 운영</td>
+        <td>팔로워 <b>0 → 1,000명</b>, 카카오채널 상담 124건 유도</td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- ===== 프로젝트 기술서 ===== -->
+  <section class="sec pb"><div class="sec-h">프로젝트 기술서 <span class="tag">· 상세 과정은 포트폴리오 참고</span></div><div class="pj"><div class="pj-head"><span class="pj-no">PROJECT 01</span><div class="pj-name">임플란트 리드 캠페인 운영 및 고객 전환 데이터 분석</div><div class="pj-meta"><span><b>기간</b>2026.01~09</span><span><b>소속</b>글로벌랩스</span><span><b>기여</b>3인·70%</span><span><b>도구</b>Google Ads·Meta·TikTok</span></div></div><div class="pj-body"><div class="grp result"><div class="grp-h">업무 성과</div><ul><li>누적 리드 약 <em>91,000건</em> 분석, 일 리드 <em>70→250건</em> 확대</li><li>최대 <em>ROAS 336%</em>(손익분기 103→336), 지역 CAC 약 25% 개선, <em>취급고 약 9.2배</em>(월 6천만→5.5억)</li><li>관심사 교차 실험으로 특정 지역 <em>CPA 약 26% 절감</em></li><li><b>과금 모델 재설계 제안·수주</b> — 'DB당 과금'을 <em>'CPA 공개 + 광고비 20% 커미션'</em>으로 전환해 광고주 신뢰 확보·매출 동반 성장</li></ul></div><div class="grp"><div class="grp-h">주요 실행내용</div><ul><li><b>[전환 품질 분석]</b> 구글·메타 내원율(4%·2%)과 지역별 내원율 차이를 확인. CPA뿐 아니라 내원당 비용과 ROAS를 비교해 고효율 지역에 예산 집중</li><li><b>[실험 설계]</b> 계정별 관심사 교차 적용으로 신규 고객군 탐색. 목표 CPA 입찰 시 일예산 소진율 32%를 확인하고 타겟·입찰별 소진율과 CPA 비교</li><li><b>[운영 개선]</b> 신규 캠페인 지출 증가·기존 캠페인 지출 감소를 관찰해 계정 분리 전략 수립. 리드 품질 등급화·중복 필터링·TM 우선순위 배분</li><li><b>[이슈 대응]</b> 소재 교체 후 노출 채널 변화를 확인해 학습 상태와 타겟 문제를 구분하고 지출 이동을 보며 점진적으로 교체</li></ul></div><div class="grp"><div class="grp-h">핵심 의사결정</div><ul><li>저렴한 리드가 반드시 매출로 이어지지 않는다는 점을 확인하고, 성과 기준을 <b>리드 수량에서 내원·ROAS 중심</b>으로 전환. 지역·타겟·입찰별 소진율과 CPA를 비교하는 <b>집요한 실험</b>으로 고효율 구간에 예산을 집중해 <b>ROAS를 3배 이상 개선하고 취급고를 약 9배 성장</b>시킴</li></ul></div></div></div><div class="pj"><div class="pj-head"><span class="pj-no">PROJECT 02</span><div class="pj-name">AI 마케팅 성과 분석 대시보드 직접 구현</div><div class="pj-meta"><span><b>기간</b>2026.01~09</span><span><b>소속</b>글로벌랩스</span><span><b>기여</b>1인·100%</span><span><b>도구</b>생성형 AI / 3사 API</span></div></div><div class="pj-body"><div class="grp result"><div class="grp-h">업무 성과</div><ul><li>3개 매체 데이터 수집·가공 자동화·통합 대시보드 구축 → <em>가공 시간 90% 단축(1/10)</em></li><li>KPI·운영 변경 이력 조회로 성과 분석과 운영 계획 조정 지원</li></ul></div><div class="grp"><div class="grp-h">주요 실행내용</div><ul><li><b>[문제 정의]</b> 다매체 운영 시 반복적인 데이터 가공과 과거 운영 이력 확인이 의사결정의 병목임을 파악하고 요구사항 정의</li><li><b>[제품 구현]</b> 3사 API 연동, <b>AI로 SQL 쿼리를 작성해 매체 데이터를 추출·정규화</b>하고 KPI 달성률·실험 계획·코호트·리드 중복률을 통합 분석하는 기능 직접 구현</li><li><b>[AI 활용·검증]</b> 운영 변경 이력을 자연어로 조회하는 챗봇 구현. AI 산출물과 데이터 정합성을 직접 검증 후 반영</li></ul></div><div class="grp"><div class="grp-h">핵심 의사결정</div><ul><li>3인 팀에서 여러 광고주의 월평균 취급고 5억 원 규모 다매체 캠페인을 동시에 운영·관리하며 반복 가공 시간을<b>1/10 수준</b>으로 줄여 분석·판단에 집중하도록 설계. 단순 집계를 넘어 코호트·노출 채널 일별 변동·설정 변경 이력·KPI를 통합해 성과 변동의 원인을 파악하도록 구현</li></ul></div></div></div><div class="pj"><div class="pj-head"><span class="pj-no">PROJECT 03</span><div class="pj-name">KB국민은행 스타틴즈 서비스 캠페인 (5채널)</div><div class="pj-meta"><span><b>기간</b>2025.09~12</span><span><b>소속</b>블루오렌지</span><span><b>기여</b>1인·100%</span><span><b>도구</b>유튜브·인스타·토스·틱톡·콴다 / KB DMP</span></div></div><div class="pj-body"><div class="grp result"><div class="grp-h">업무 성과</div><ul><li><em>앱실행 단가 41% 개선</em>, 총 5억 규모 브랜드 캠페인</li><li>신규 발굴 매체 콴다: <em>VTR 99%</em>(5채널 1위)·CPV 평균 대비 약 −67%</li></ul></div><div class="grp"><div class="grp-h">주요 실행내용</div><ul><li>KB국민은행 10대 금융 '스타틴즈' 브랜드 인지도 확대·앱 실행/회원가입 유도 캠페인(집행 약 5억)</li><li><b>[신규 매체 발굴]</b> 4개 채널 운영 중 10대 학생 이용 비중이 높은 학습 플랫폼 '콴다'를 직접 발굴·제안해 5채널로 확대 → VTR 99%, CPV 약 67% 절감</li><li><b>[타겟 전략]</b> 10대 연령·학부모 관심사·KB DMP·콘텐츠 기반 타겟 설계, 초기 성과 비교를 위해 타겟별 예산 균등 배분</li><li><b>[예산 최적화]</b> 앱실행 단가·CPV·전환량을 일별 분석해 저효율 타겟·소재·매체 예산을 고효율 영역으로 재배분</li><li><b>[채널별 개선]</b> 인스타 미성년 타겟 저효율 → 관심사·DMP로 재편. 틱톡은 연령별 노출 분석 후 13~44세로 조정·학부모 관심사 추가</li><li><b>[소재 A/B]</b> 유튜브 가로형 영상 1·2편 VTR·CPV 비교로 고효율 2편 중심 예산 집중, 저효율 소재는 성과 추이 기준 중단</li></ul></div><div class="grp"><div class="grp-h">핵심 의사결정</div><ul><li>틱톡 10대 도달 비중이 높을 것이라는 예상과 달리 노출 57%·조회 69%가 45세 이상에 집중됨을 확인 → 연령 축소·학부모 관심사 추가로 핵심 고객층 중심 전환. 기존 매체만으로 10대 도달에 한계가 있다고 판단해 콴다 신규 제안 → 5채널 중 최고 VTR 99%·최저 CPV</li></ul></div></div></div><div class="pj"><div class="pj-head"><span class="pj-no">PROJECT 04</span><div class="pj-name">의류 커스터마이징 중개 플랫폼 창업</div><div class="pj-meta"><span><b>기간</b>2022.05~2023.04</span><span><b>소속</b>어스텀(대표)</span><span><b>기여</b>4인·40%</span><span><b>도구</b>서비스 기획 / UI·UX / 사업화</span></div></div><div class="pj-body"><div class="grp result"><div class="grp-h">업무 성과</div><ul><li><em>정부지원사업 선정</em>(창업지원금 1,000만 원)</li><li>서비스 기획부터 사업화까지 리더십 경험</li></ul></div><div class="grp"><div class="grp-h">주요 실행내용</div><ul><li>커스터마이징 수요를 중개 플랫폼으로 구조화한 신규 비즈니스 모델 기획</li><li>서비스·UI/UX 구조 설계 주도</li><li>대표자로서 사업 전반 기획·사업화 추진</li></ul></div><div class="grp"><div class="grp-h">핵심 의사결정</div><ul><li>커스터마이징 수요를 중개 플랫폼 모델로 구조화 — 대표로서 서비스 기획부터 정부지원 유치·사업화까지 주도</li></ul></div></div></div></section>
+
+  <div class="r-quote">“신규 발굴부터 계약까지, <b>숫자로 증명하는 세일즈.</b>”</div>
+  <div class="r-sign"><b>윤지욱</b><br>상기에 기술한 내용은 사실과 다름 없음을 확인합니다.</div>
+
+</div>
+
+<script>(function(){var t=document.getElementById("ubartog");if(t)t.onclick=function(){document.getElementById("ulinks").classList.toggle("open");};})();</script>
+</body>
+</html>
