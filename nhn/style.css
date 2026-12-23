@@ -4,7 +4,7 @@
 :root {
   --blue: #3182F6;
   --blue-weak: #E8F1FE;
-  --green: #15C47E;
+  --green: #169764;
   --red: #F04452;
   --ink: #191F28;
   --body: #4E5968;
@@ -88,8 +88,8 @@ a.inline:hover { text-decoration: underline; }
 }
 .hero .btns .btn:hover { transform: translateY(-3px); box-shadow: 0 13px 28px rgba(49,130,246,.4), inset 0 1px 0 rgba(255,255,255,.26); filter: brightness(1.05); }
 .hero .btns .btn:active { transform: translateY(-1px); }
-.hero .btns .btn-sdr { background: linear-gradient(135deg, #19D08A, #12B877); box-shadow: 0 6px 16px rgba(21,196,126,.32), inset 0 1px 0 rgba(255,255,255,.26); }
-.hero .btns .btn-sdr:hover { box-shadow: 0 13px 28px rgba(21,196,126,.44), inset 0 1px 0 rgba(255,255,255,.3); }
+.hero .btns .btn-sdr { background: linear-gradient(135deg, #1AA16D, #148E5E); box-shadow: 0 6px 16px rgba(22,151,100,.32), inset 0 1px 0 rgba(255,255,255,.26); }
+.hero .btns .btn-sdr:hover { box-shadow: 0 13px 28px rgba(22,151,100,.44), inset 0 1px 0 rgba(255,255,255,.3); }
 @media (max-width: 820px){ .hero .btns { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px){ .hero .btns { grid-template-columns: 1fr; } }
 .btn {
@@ -101,8 +101,8 @@ a.inline:hover { text-decoration: underline; }
 .btn-primary:hover { background: #1b64da; }
 .btn-ghost { background: #fff; color: var(--ink); border-color: var(--line); }
 .btn-ghost:hover { background: var(--bg-soft); }
-.btn-sdr { background: var(--green); color: #fff; box-shadow: 0 4px 14px rgba(21,196,126,.35); }
-.btn-sdr:hover { background: #0fb673; color: #fff; }
+.btn-sdr { background: var(--green); color: #fff; box-shadow: 0 4px 14px rgba(22,151,100,.35); }
+.btn-sdr:hover { background: #118C5B; color: #fff; }
 
 /* ── 임팩트 통계 ── */
 .stats { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; margin-top: 40px; }

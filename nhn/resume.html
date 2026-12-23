@@ -9,9 +9,9 @@
 
 :root{
   --canvas:#0B0B0B; --bg2:#0E0E0E;
-  --blue-50:#3A1020; --blue-100:#5A182F; --blue-500:#7BF4A8; --blue-600:#7BF4A7; --blue-700:#7BF4A7;
-  --neon:#7BF4A8; --neon-glow:rgba(123,244,168,.55); --neon-soft:rgba(123,244,168,.14);
-  --g900:#8DE2AC; --g800:#B8B8B8; --g700:#B8B8B8; --g600:#AEAEAE; --g500:#7C7C7C;
+  --blue-50:#3A1020; --blue-100:#5A182F; --blue-500:#3FE77D; --blue-600:#3FE77C; --blue-700:#3FE77C;
+  --neon:#3FE77D; --neon-glow:rgba(63,231,125,.55); --neon-soft:rgba(63,231,125,.14);
+  --g900:#58CE83; --g800:#B8B8B8; --g700:#B8B8B8; --g600:#AEAEAE; --g500:#7C7C7C;
   --g300:#464646; --g200:#2C2C2C; --g100:#1B2030; --g50:#1A1A1A; --white:#1A1A1A;
   --up:#2DD4A7;
   --font:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo',sans-serif;
@@ -46,7 +46,7 @@ a{color:inherit; text-decoration:none;}
 /* ===== paper ===== */
 body{background:var(--canvas);}
 .paper{max-width:900px; margin:28px auto 56px; background:var(--white); border-radius:16px;
-  padding:52px 56px 60px; box-shadow:0 0 0 1px rgba(123,244,168,.08), 0 18px 60px -30px rgba(0,0,0,.8); font-size:13.5px; line-height:1.66; color:var(--g700);}
+  padding:52px 56px 60px; box-shadow:0 0 0 1px rgba(63,231,125,.08), 0 18px 60px -30px rgba(0,0,0,.8); font-size:13.5px; line-height:1.66; color:var(--g700);}
 @media(max-width:600px){.paper{padding:34px 24px 40px; margin:16px 12px 32px;}}
 
 /* ===== header ===== */
@@ -108,9 +108,9 @@ table.rt .c{text-align:center; white-space:nowrap;}
 .grp li::before{content:""; position:absolute; left:3px; top:8px; width:5px; height:5px; border-radius:50%; background:var(--g300);}
 .grp li b{color:var(--g900); font-weight:700;}
 .grp li em{font-style:normal; color:var(--blue-600); font-weight:800;}
-.grp.result li{background:var(--up-tint,#E7F9F1); border-radius:8px; padding:8px 12px 8px 24px;}
+.grp.result li{background:var(--up-tint,#9DE3C4); border-radius:8px; padding:8px 12px 8px 24px;}
 .grp.result li::before{background:var(--up); left:11px; top:15px;}
-.grp.result li em{color:#0E9E64;}
+.grp.result li em{color:#107A4F;}
 .more{font-size:12px; font-weight:700; color:var(--blue-600);}
 
 /* ===== footer ===== */
@@ -121,23 +121,23 @@ table.rt .c{text-align:center; white-space:nowrap;}
 .r-sign b{color:var(--g900); font-size:13.5px;}
 
 /* 핵심역량 — 헤드카피 + 키워드 */
-.summary{padding:30px 32px; border:1px solid rgba(123,244,168,.22);}
+.summary{padding:30px 32px; border:1px solid rgba(63,231,125,.22);}
 .sum-head{font-size:23px; font-weight:800; letter-spacing:-.03em; line-height:1.42; color:var(--g900);}
 .sum-head .bl{color:var(--blue-700); text-shadow:0 0 20px var(--neon-glow);}
 .sum-sub{margin-top:12px; font-size:13.5px; color:var(--g600); font-weight:500;}
 .sum-keys{margin-top:20px; display:flex; flex-wrap:wrap; gap:8px;}
-.sum-keys span{font-size:13px; font-weight:700; color:var(--blue-700); background:rgba(123,244,168,.10);
-  border:1px solid rgba(123,244,168,.24); padding:7px 13px; border-radius:999px;}
+.sum-keys span{font-size:13px; font-weight:700; color:var(--blue-700); background:rgba(63,231,125,.10);
+  border:1px solid rgba(63,231,125,.24); padding:7px 13px; border-radius:999px;}
 
 /* ===== NEON LAYER ===== */
 body{position:relative;}
 body::before{content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
-  background:radial-gradient(60% 40% at 15% 0%, rgba(123,244,168,.14), transparent 60%),
-    radial-gradient(50% 36% at 92% 6%, rgba(123,244,168,.10), transparent 60%);}
+  background:radial-gradient(60% 40% at 15% 0%, rgba(63,231,125,.14), transparent 60%),
+    radial-gradient(50% 36% at 92% 6%, rgba(63,231,125,.10), transparent 60%);}
 .ubar,.paper{position:relative; z-index:1;}
 .ubar{background:rgba(10,12,20,.72); border-bottom:1px solid var(--g100);}
 .ulogo .d{background:var(--neon); box-shadow:0 0 0 4px var(--neon-soft),0 0 14px var(--neon-glow);}
-.r-eyebrow{background:var(--neon-soft); color:var(--blue-600); border:1px solid rgba(123,244,168,.22);}
+.r-eyebrow{background:var(--neon-soft); color:var(--blue-600); border:1px solid rgba(63,231,125,.22);}
 .r-headline .bl{color:var(--neon); text-shadow:0 0 20px var(--neon-glow);}
 .sec-h::before{background:var(--neon); box-shadow:0 0 12px var(--neon-glow);}
 .pj-no{background:var(--neon); color:#05070d; box-shadow:0 0 14px var(--neon-glow);}
@@ -146,7 +146,7 @@ body::before{content:""; position:fixed; inset:0; z-index:0; pointer-events:none
 .grp li em,.duty span .bl,.r-quote b{color:var(--neon);}
 table.rt th{background:var(--g50);}
 .pj,.summary{background:var(--g50);}
-::selection{background:rgba(123,244,168,.35); color:#fff;}
+::selection{background:rgba(63,231,125,.35); color:#fff;}
 
 @media print{
   .ubar{display:none} body::before{display:none}
@@ -159,7 +159,7 @@ table.rt th{background:var(--g50);}
   *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
 }
 </style>
-<style>.cover{background:var(--g50);border:1px solid rgba(123,244,168,.18);border-radius:16px;padding:28px 30px}.cover-title{font-size:18px;font-weight:800;color:var(--blue-500);letter-spacing:-.02em;line-height:1.5;margin-bottom:16px;text-shadow:0 0 18px var(--neon-glow)}.cover p{font-size:13.5px;line-height:1.88;color:var(--g700);margin-top:13px}.cover p:first-of-type{margin-top:0}.cover p b{color:var(--g900);font-weight:700}@media(max-width:600px){.cover{padding:22px 20px}}@media print{.cover{break-inside:avoid}}</style><style>.r-photo{width:104px;height:138px;object-fit:cover;border-radius:12px;border:1px solid #363636;flex:0 0 auto;box-shadow:0 0 0 1px rgba(123,244,168,.12)}@media(max-width:600px){.r-photo{width:84px;height:112px}}</style><style>.r-id{justify-content:flex-start;align-items:center;gap:24px}.r-name{flex:0 0 auto}.r-contact{margin-left:auto;text-align:right}.r-photo{border:1px solid #2a3142;box-shadow:none}</style><style>.r-intro{margin-top:22px;font-size:13.5px;line-height:1.75;color:var(--g700)}.r-intro b{color:var(--g900);font-weight:700}.r-intro .bl{color:var(--blue-600);font-weight:700}@media print{.r-intro{font-size:11.5px;margin-top:14px;line-height:1.72}}</style><style>@media print{*,*::before,*::after{text-shadow:none!important;box-shadow:none!important}.paper{padding:2mm 11mm!important}.sec.pb{break-before:page!important;page-break-before:always!important;padding-top:2mm!important}.sum-head .bl{color:#7BF4A8!important}}</style><style>@media print{.r-quote{break-before:avoid!important;page-break-before:avoid!important;break-inside:avoid!important;font-size:13px;margin-top:11px;padding-top:9px}.r-sign{break-before:avoid!important;page-break-before:avoid!important;break-inside:avoid!important;margin-top:10px;font-size:11px}}</style></head>
+<style>.cover{background:var(--g50);border:1px solid rgba(63,231,125,.18);border-radius:16px;padding:28px 30px}.cover-title{font-size:18px;font-weight:800;color:var(--blue-500);letter-spacing:-.02em;line-height:1.5;margin-bottom:16px;text-shadow:0 0 18px var(--neon-glow)}.cover p{font-size:13.5px;line-height:1.88;color:var(--g700);margin-top:13px}.cover p:first-of-type{margin-top:0}.cover p b{color:var(--g900);font-weight:700}@media(max-width:600px){.cover{padding:22px 20px}}@media print{.cover{break-inside:avoid}}</style><style>.r-photo{width:104px;height:138px;object-fit:cover;border-radius:12px;border:1px solid #363636;flex:0 0 auto;box-shadow:0 0 0 1px rgba(63,231,125,.12)}@media(max-width:600px){.r-photo{width:84px;height:112px}}</style><style>.r-id{justify-content:flex-start;align-items:center;gap:24px}.r-name{flex:0 0 auto}.r-contact{margin-left:auto;text-align:right}.r-photo{border:1px solid #2a3142;box-shadow:none}</style><style>.r-intro{margin-top:22px;font-size:13.5px;line-height:1.75;color:var(--g700)}.r-intro b{color:var(--g900);font-weight:700}.r-intro .bl{color:var(--blue-600);font-weight:700}@media print{.r-intro{font-size:11.5px;margin-top:14px;line-height:1.72}}</style><style>@media print{*,*::before,*::after{text-shadow:none!important;box-shadow:none!important}.paper{padding:2mm 11mm!important}.sec.pb{break-before:page!important;page-break-before:always!important;padding-top:2mm!important}.sum-head .bl{color:#3FE77D!important}}</style><style>@media print{.r-quote{break-before:avoid!important;page-break-before:avoid!important;break-inside:avoid!important;font-size:13px;margin-top:11px;padding-top:9px}.r-sign{break-before:avoid!important;page-break-before:avoid!important;break-inside:avoid!important;margin-top:10px;font-size:11px}}</style></head>
 <body>
 
 <nav class="ubar"><div class="ubar-in">
@@ -219,7 +219,7 @@ table.rt th{background:var(--g50);}
         <td class="c">광고 AE</td>
         <td><div class="duty">
           <span><b>월 취급고 5억+ 대형 광고주 전담</b> — 광고주 미팅·제안 주도</span>
-          <span>데이터로 예산 증액을 설득해 <span class="bl">취급고 9배 · ROAS 3배</span> 성장</span>
+          <span>데이터로 예산 증액을 설득해 <b>취급고 9배 · ROAS 3배</b> 성장</span>
           <span>소스(지역)별 리드 품질(CAC) 분석·등급화 → <b>매체별·지역별 예산 재배분</b></span>
           <span>신규 매체 제안 + <b>AI 퍼포먼스 마케팅 대시보드 직접 개발</b></span>
           <span>가로형 <b>AI 영상 소재 30편+</b> 직접 기획·제작</span>
@@ -232,11 +232,11 @@ table.rt th{background:var(--g50);}
         <td class="c">마케팅 세일즈 매니저</td>
         <td><div class="duty">
           <span><b>GA4 데이터 기반 전환 퍼널 설계</b> — 구매여정(평균 3.89일) 분석 → 4단계 퍼널 구축</span>
-          <span><b>예약·결제 UI/UX 개선</b>으로 즉시결제 전환 → <span class="bl">매출 16배↑</span></span>
+          <span><b>예약·결제 UI/UX 개선</b>으로 즉시결제 전환 → <b>매출 16배↑</b></span>
           <span><b>B2C 셀프스토리지 마케팅</b> — 소재 직접 기획·제작 · 리마케팅 <span class="bl">CVR 62% · 신규고객 +63%</span></span>
           <span><b>가맹점 창업설명회 제안서 작성·발표</b> — 세일즈 피칭으로 예비 창업자 리드 전환</span>
-          <span><b>정부지원사업 선정</b> — 경기도경제과학진흥원 '2025 청년창업체험단' 최종 선정 <span class="bl">(지원금 300만원)</span>, 공유창고 무인관제 해외 진출 기획</span>
-          <span><b>META 프랜차이즈 창업 리드 캠페인</b> — 공감형 영상 소재로 <span class="bl">전환 124→208건 · CPA 38%↓</span>(동일 비용), <b>스티비 뉴스레터 주 1회 너처링</b> — 주제별 A/B로 창업 성공사례가 오픈율 최고</span>
+          <span><b>정부지원사업 선정</b> — 경기도경제과학진흥원 '2025 청년창업체험단' 최종 선정 <b>(지원금 300만원)</b>, 공유창고 무인관제 해외 진출 기획</span>
+          <span><b>META 프랜차이즈 창업 리드 캠페인</b> — 공감형 영상 소재로 <span class="bl">전환 약 68% 증가 · CPA 39%↓</span>(동일 비용), <b>스티비 뉴스레터 주 1회 너처링</b></span>
         </div></td>
       </tr>
       <tr>

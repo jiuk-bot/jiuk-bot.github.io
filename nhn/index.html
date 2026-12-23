@@ -8,12 +8,12 @@
 <link rel="stylesheet" href="style.css" />
 <style>
   /* ===== HOME · 다크 네온 (내용 유지, 스타일만) ===== */
-  :root{ --nk:#8DE2AC; --nmute:#AEAEAE; }
+  :root{ --nk:#58CE83; --nmute:#AEAEAE; }
   html,body{ background:#0B0B0B !important; color:var(--nk); }
   body::before{ content:""; position:fixed; inset:-12%; z-index:0; pointer-events:none;
     background:
-      radial-gradient(32% 42% at 10% 4%, rgba(104,243,155,.07), transparent 62%),
-      radial-gradient(30% 40% at 94% 16%, rgba(104,243,155,.045), transparent 62%),
+      radial-gradient(32% 42% at 10% 4%, rgba(48,230,115,.07), transparent 62%),
+      radial-gradient(30% 40% at 94% 16%, rgba(48,230,115,.045), transparent 62%),
       radial-gradient(46% 54% at 72% 104%, rgba(92,200,255,.16), transparent 64%);
     filter:blur(26px); animation:homeAurora 18s ease-in-out infinite alternate; }
   body::after{ content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
@@ -21,51 +21,51 @@
   @keyframes homeAurora{ to{ transform:translate(2.5%,-2%) scale(1.09); } }
   nav, header, section, footer{ position:relative; z-index:1; }
 
-  .hero .applytag{ background:rgba(255,255,255,.12) !important; color:#7BF4A7 !important; border:1px solid rgba(104,243,155,.3) !important; }
+  .hero .applytag{ background:rgba(255,255,255,.12) !important; color:#3FE77C !important; border:1px solid rgba(48,230,115,.3) !important; }
   .hero .hello{ color:var(--nmute) !important; }
   .hero h1{ color:var(--nk) !important; font-weight:800; letter-spacing:-.045em; }
   .hero h1 .hl{
-    background:linear-gradient(120deg,#7BF4A7,#7BF4A7,#7BF4A7,#7BF4A7);
+    background:linear-gradient(120deg,#3FE77C,#3FE77C,#3FE77C,#3FE77C);
     -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent !important;
-    filter:drop-shadow(0 0 26px rgba(121,244,166,.3)); background-size:220% auto; animation:nshimmer 7s linear infinite; }
+    filter:drop-shadow(0 0 26px rgba(61,231,123,.3)); background-size:220% auto; animation:nshimmer 7s linear infinite; }
   @keyframes nshimmer{ to{ background-position:220% center; } }
   .hero .sub{ color:var(--nmute) !important; }
-  .hero .sub b{ color:#7BF4A7 !important; }
+  .hero .sub b{ color:#3FE77C !important; }
   .hi-list li{ color:var(--nmute) !important; }
   .hi-list li b{ color:var(--nk) !important; }
-  .hil-k{ background:rgba(104,243,155,.15) !important; color:#7BF4A7 !important; border:1px solid rgba(104,243,155,.16) !important; }
+  .hil-k{ background:rgba(48,230,115,.15) !important; color:#3FE77C !important; border:1px solid rgba(48,230,115,.16) !important; }
 
   .btns .btn{ background:rgba(255,255,255,.055) !important; color:#fff !important; border:1px solid rgba(255,255,255,.28) !important; box-shadow:none !important; position:relative; overflow:hidden; transition:transform .2s, box-shadow .2s, background .2s, border-color .2s; }
-  .btns .btn:hover{ transform:translateY(-3px); background:rgba(255,255,255,.12) !important; border-color:rgba(255,255,255,.5) !important; box-shadow:0 0 26px -6px rgba(104,243,155,.3) !important; }
+  .btns .btn:hover{ transform:translateY(-3px); background:rgba(255,255,255,.12) !important; border-color:rgba(255,255,255,.5) !important; box-shadow:0 0 26px -6px rgba(48,230,115,.3) !important; }
 
-  .stats .stat{ background:rgba(24,24,24,.6) !important; border:1px solid rgba(104,243,155,.16) !important; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); box-shadow:0 24px 60px -34px rgba(0,0,0,.8); transition:transform .4s, box-shadow .4s, border-color .4s; }
-  .stats .stat:hover{ transform:translateY(-4px); border-color:rgba(121,244,166,.3) !important; box-shadow:0 40px 90px -40px rgba(104,243,155,.26) !important; }
+  .stats .stat{ background:rgba(24,24,24,.6) !important; border:1px solid rgba(48,230,115,.16) !important; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); box-shadow:0 24px 60px -34px rgba(0,0,0,.8); transition:transform .4s, box-shadow .4s, border-color .4s; }
+  .stats .stat:hover{ transform:translateY(-4px); border-color:rgba(61,231,123,.3) !important; box-shadow:0 40px 90px -40px rgba(48,230,115,.26) !important; }
   .stats .stat .cat{ color:var(--nmute) !important; }
-  .stats .stat .big{ background:linear-gradient(135deg,#7BF4A8,#7BF4A7); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent !important; }
+  .stats .stat .big{ background:linear-gradient(135deg,#3FE77D,#3FE77C); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent !important; }
   .stats .stat .desc{ color:var(--nmute) !important; }
 
-  section .eyebrow{ color:#7BF4A7 !important; }
+  section .eyebrow{ color:#3FE77C !important; }
   section h2{ color:var(--nk) !important; }
-  .cards .card{ background:rgba(24,24,24,.55) !important; border:1px solid rgba(104,243,155,.16) !important; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); transition:transform .4s, box-shadow .4s, border-color .4s; }
-  .cards .card:hover{ transform:translateY(-5px); border-color:rgba(121,244,166,.55) !important; box-shadow:0 40px 90px -40px rgba(104,243,155,.3) !important; }
+  .cards .card{ background:rgba(24,24,24,.55) !important; border:1px solid rgba(48,230,115,.16) !important; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); transition:transform .4s, box-shadow .4s, border-color .4s; }
+  .cards .card:hover{ transform:translateY(-5px); border-color:rgba(61,231,123,.55) !important; box-shadow:0 40px 90px -40px rgba(48,230,115,.3) !important; }
   .cards .card h3{ color:var(--nk) !important; }
   .cards .card p{ color:var(--nmute) !important; }
-  .cards .card .go{ color:#7BF4A7 !important; }
+  .cards .card .go{ color:#3FE77C !important; }
 
-  footer{ background:transparent !important; border-top:1px solid rgba(104,243,155,.14) !important; color:var(--nmute) !important; }
-  footer a{ color:#7BF4A7 !important; }
-  ::selection{ background:rgba(118,244,164,.4); color:#fff; }
+  footer{ background:transparent !important; border-top:1px solid rgba(48,230,115,.14) !important; color:var(--nmute) !important; }
+  footer a{ color:#3FE77C !important; }
+  ::selection{ background:rgba(58,231,122,.4); color:#fff; }
   @media (prefers-reduced-motion:reduce){ body::before{ animation:none; } .hero h1 .hl{ animation:none; } }
 
   /* ===== 핵심역량 2×2 비주얼 카드 (hi-list 대체) ===== */
   .capgrid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:26px 0 22px; }
-  .capcard{ background:rgba(24,24,24,.55); border:1px solid rgba(104,243,155,.16); border-radius:16px; padding:18px 20px; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); transition:transform .3s, border-color .3s, box-shadow .3s; }
-  .capcard:hover{ transform:translateY(-4px); border-color:rgba(121,244,166,.3); box-shadow:0 30px 70px -40px rgba(104,243,155,.3); }
+  .capcard{ background:rgba(24,24,24,.55); border:1px solid rgba(48,230,115,.16); border-radius:16px; padding:18px 20px; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); transition:transform .3s, border-color .3s, box-shadow .3s; }
+  .capcard:hover{ transform:translateY(-4px); border-color:rgba(61,231,123,.3); box-shadow:0 30px 70px -40px rgba(48,230,115,.3); }
   .capcard .cap-top{ display:flex; align-items:center; gap:10px; margin-bottom:13px; }
   .capcard .cap-ic{ font-size:21px; line-height:1; }
-  .capcard .cap-k{ font-size:12.5px; font-weight:800; letter-spacing:.01em; color:#7BF4A7; background:rgba(104,243,155,.14); border:1px solid rgba(104,243,155,.16); padding:4px 11px; border-radius:999px; }
-  .capcard .cap-v{ font-size:17px; font-weight:800; color:#8DE2AC; letter-spacing:-.015em; line-height:1.3; }
-  .capcard .cap-v b{ background:linear-gradient(135deg,#7BF4A8,#7BF4A7); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+  .capcard .cap-k{ font-size:12.5px; font-weight:800; letter-spacing:.01em; color:#3FE77C; background:rgba(48,230,115,.14); border:1px solid rgba(48,230,115,.16); padding:4px 11px; border-radius:999px; }
+  .capcard .cap-v{ font-size:17px; font-weight:800; color:#58CE83; letter-spacing:-.015em; line-height:1.3; }
+  .capcard .cap-v b{ background:linear-gradient(135deg,#3FE77D,#3FE77C); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
   .capcard .cap-s{ margin-top:7px; font-size:12.5px; font-weight:500; color:#AEAEAE; line-height:1.5; }
   @media(max-width:640px){ .capgrid{ grid-template-columns:1fr; } }
   @media(max-width:760px){ nav a[href*="streamlit.app"], nav a[href*="videos.html"], nav a[href*="dashboard"]{ display:none !important; } }
@@ -81,9 +81,9 @@
   #intro.out{ opacity:0; transition:opacity .7s ease; pointer-events:none; }
   /* 인트로 KPI 칩 — 이름 생성 후 순차로 떠오르며 카운트업 */
   #intro .i-kpi{ position:absolute; left:0; right:0; top:53%; z-index:2; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; padding:0 18px; font-family:'Pretendard',system-ui,sans-serif; pointer-events:none; }
-  #intro .kchip{ background:rgba(104,243,155,.10); border:1px solid rgba(104,243,155,.34); border-radius:999px; padding:9px 17px; display:flex; align-items:center; gap:9px; opacity:0; transform:translateY(14px); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+  #intro .kchip{ background:rgba(48,230,115,.10); border:1px solid rgba(48,230,115,.34); border-radius:999px; padding:9px 17px; display:flex; align-items:center; gap:9px; opacity:0; transform:translateY(14px); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
   #intro .kchip.show{ animation:kRise .6s cubic-bezier(.2,.9,.2,1) forwards; }
-  #intro .kchip .kk{ color:#7BF4A7; font-weight:800; font-size:12.5px; letter-spacing:.02em; }
+  #intro .kchip .kk{ color:#3FE77C; font-weight:800; font-size:12.5px; letter-spacing:.02em; }
   #intro .kchip .kv{ color:#fff; font-weight:800; font-size:17px; font-variant-numeric:tabular-nums; letter-spacing:-.01em; }
   #intro .kchip .kv i{ color:#6EE7FF; font-style:normal; font-size:13px; }
   @keyframes kRise{ to{ opacity:1; transform:none; } }
@@ -115,7 +115,7 @@
   /* 지표 카드 — 호버 시 광택 스윕 */
   .stats .stat{ position:relative; overflow:hidden; }
   .stats .stat::after{ content:''; position:absolute; top:0; left:-150%; width:70%; height:100%;
-    background:linear-gradient(100deg, transparent, rgba(123,244,167,.10), transparent); transform:skewX(-18deg); pointer-events:none; }
+    background:linear-gradient(100deg, transparent, rgba(63,231,124,.10), transparent); transform:skewX(-18deg); pointer-events:none; }
   .stats .stat:hover::after{ animation:gloss 1s ease; }
   /* 버튼 — 호버 시 광택 스윕 */
   .btns .btn::after{ content:''; position:absolute; top:0; left:-130%; width:55%; height:100%;
@@ -139,10 +139,10 @@
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
 
-<nav style="position:sticky;top:0;z-index:50;background:rgba(14,14,14,.74);-webkit-backdrop-filter:saturate(1.2) blur(14px);backdrop-filter:saturate(1.2) blur(14px);border-bottom:1px solid rgba(104,243,155,.16)">
+<nav style="position:sticky;top:0;z-index:50;background:rgba(14,14,14,.74);-webkit-backdrop-filter:saturate(1.2) blur(14px);backdrop-filter:saturate(1.2) blur(14px);border-bottom:1px solid rgba(48,230,115,.16)">
   <div style="max-width:1040px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:'Pretendard',-apple-system,system-ui,sans-serif">
-    <a href="index.html" style="font-weight:800;font-size:17px;color:#8DE2AC;text-decoration:none;letter-spacing:-.02em;white-space:nowrap">JIUK<span style="color:#7BF4A7">.</span>YOON</a>
-    <div style="display:flex;gap:2px;align-items:center;font-size:14.5px;flex-wrap:wrap;justify-content:flex-end"><a href="index.html" style="color:#fff;text-decoration:none;font-weight:800;padding:8px 12px;border-radius:10px;background:rgba(104,243,155,.18)">Home</a><a href="resume.html" style="color:#AEAEAE;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">이력서</a><a href="portfolio.html" style="color:#AEAEAE;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">Portfolio</a><a href="https://marketing-dashboard-demo-br6gpdt4i2yrshdygxanp8.streamlit.app/" target="_blank" rel="noopener" style="color:#AEAEAE;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">성과분석 대시보드</a></div>
+    <a href="index.html" style="font-weight:800;font-size:17px;color:#58CE83;text-decoration:none;letter-spacing:-.02em;white-space:nowrap">JIUK<span style="color:#3FE77C">.</span>YOON</a>
+    <div style="display:flex;gap:2px;align-items:center;font-size:14.5px;flex-wrap:wrap;justify-content:flex-end"><a href="index.html" style="color:#fff;text-decoration:none;font-weight:800;padding:8px 12px;border-radius:10px;background:rgba(48,230,115,.18)">Home</a><a href="resume.html" style="color:#AEAEAE;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">이력서</a><a href="portfolio.html" style="color:#AEAEAE;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">Portfolio</a><a href="https://marketing-dashboard-demo-br6gpdt4i2yrshdygxanp8.streamlit.app/" target="_blank" rel="noopener" style="color:#AEAEAE;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px">성과분석 대시보드</a></div>
   </div>
 </nav>
 
@@ -168,9 +168,26 @@
 
     <div class="stats">
       <div class="stat">
-        <div class="cat">소재 A/B · 직접 제작한 영상</div>
-        <div class="big num">CTR +42.7%</div>
-        <div class="desc">인트로 Hook·텍스트 소재로<br>CTR 6.7% → 9.56% 개선</div>
+        <div class="cat">임플란트 리드 캠페인 · 누적 분석</div>
+        <div class="big num">리드 91,000건+</div>
+        <div class="desc">누적 리드 약 9.1만 건 분석<br>일 리드 70 → 250건 확대</div>
+      </div>
+      <div class="stat">
+        <div class="cat">데이터 기반 ROAS 최적화</div>
+        <div class="big num">ROAS 3배</div>
+        <div class="desc">ROAS 103% → 336% 성장<br>지역 CAC 등급화 · 예산 재배분</div>
+      </div>
+      <div class="stat">
+        <div class="cat">GA4 퍼널 · 리뷰 리마케팅</div>
+        <div class="big num">신규고객 +63%</div>
+        <div class="desc">구매여정 분석·리뷰 리마케팅<br>CVR 62% · 신규고객 +63%</div>
+      </div>
+      <div class="stat">
+        <div class="cat">META 창업 리드 · 세일즈 재설계</div>
+        <div class="big num">계약 전환율 5배↑</div>
+        <div class="desc">공감형 영상·현장 상담 전환<br>전환 +68% · CPA 39%↓</div>
+      </div>
+    </div>
       </div>
       <div class="stat">
         <div class="cat">소재 A/B · 짐보관 Hook 소재 교체</div>
@@ -199,19 +216,19 @@
     <div class="cards">
       
       <a class="card" href="resume.html">
-        <div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7BF4A7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 9.5h2"/><path d="M8.5 13h7"/><path d="M8.5 16.5h7"/></svg></div>
+        <div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3FE77C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 9.5h2"/><path d="M8.5 13h7"/><path d="M8.5 16.5h7"/></svg></div>
         <h3>이력서</h3>
         <p>소재 제작·A/B 성과 개선·다매체 운영 경험을 정리한 이력서입니다.</p>
         <span class="go">자세히 보기 →</span>
       </a>
       <a class="card" href="portfolio.html">
-        <div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7BF4A7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display:block"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg></div>
+        <div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3FE77C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display:block"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg></div>
         <h3>Portfolio — 기여도 100% 소재 A/B 케이스</h3>
         <p>직접 만든 영상·이미지 소재를 <b>문제·가설·성과</b>로 정리한 A/B 케이스.</p>
         <span class="go">자세히 보기 →</span>
       </a>
       <a class="card" href="https://marketing-dashboard-demo-br6gpdt4i2yrshdygxanp8.streamlit.app/" target="_blank" rel="noopener">
-        <div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7BF4A7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="5"/><rect x="12" y="8" width="3" height="9"/><rect x="17" y="5" width="3" height="12"/></svg></div>
+        <div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3FE77C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="5"/><rect x="12" y="8" width="3" height="9"/><rect x="17" y="5" width="3" height="12"/></svg></div>
         <h3>AI 성과분석 대시보드</h3>
         <p>구글·메타·틱톡 광고 데이터를 API로 통합해 성과·변경 이력을 한 화면에서 보는 <b>직접 구축 대시보드</b> (Streamlit 라이브).</p>
         <span class="go">대시보드 열기 →</span>
@@ -297,7 +314,7 @@
       var el=ts-start, p=Math.min(1, el/DUR), e=ease(p);
       g.clearRect(0,0,W,H);
       if(e>0.15){ var gr=g.createRadialGradient(W/2,H*0.38,0,W/2,H*0.38,W*0.42);
-        gr.addColorStop(0,'rgba(60,200,120,'+(0.14*e)+')'); gr.addColorStop(1,'rgba(112,243,160,0)');
+        gr.addColorStop(0,'rgba(60,200,120,'+(0.14*e)+')'); gr.addColorStop(1,'rgba(54,230,119,0)');
         g.fillStyle=gr; g.fillRect(0,0,W,H); }
       /* 이름 아래 '지표 상승' 그래프 — 파티클과 동기화되어 우상향으로 그려짐 */
       var ce=e, cPadX=W*0.15, cTop=H*0.64, cH=H*0.22, cW=W-cPadX*2;
@@ -308,13 +325,13 @@
       for(var ca=1;ca<=ck;ca++) g.lineTo(CX(ca),CY(ca));
       g.lineTo(CX(ck), cTop+cH); g.lineTo(CX(0), cTop+cH); g.closePath();
       var cg=g.createLinearGradient(0,cTop,0,cTop+cH);
-      cg.addColorStop(0,'rgba(60,205,120,'+(0.22*ce)+')'); cg.addColorStop(1,'rgba(121,244,166,0)');
+      cg.addColorStop(0,'rgba(60,205,120,'+(0.22*ce)+')'); cg.addColorStop(1,'rgba(61,231,123,0)');
       g.fillStyle=cg; g.fill();
       g.beginPath(); g.moveTo(CX(0),CY(0));
       for(var cb=1;cb<=ck;cb++) g.lineTo(CX(cb),CY(cb));
       g.strokeStyle='rgba(120,225,160,'+(0.5+0.45*ce)+')'; g.lineWidth=2.4*DPR; g.lineJoin='round';
-      g.shadowColor='rgba(112,243,160,0.7)'; g.shadowBlur=14*DPR; g.stroke(); g.shadowBlur=0;
-      g.beginPath(); g.arc(CX(ck),CY(ck),4*DPR,0,6.2832); g.fillStyle='#7BF4A7'; g.shadowColor='#7BF4A7'; g.shadowBlur=18*DPR; g.fill(); g.shadowBlur=0;
+      g.shadowColor='rgba(54,230,119,0.7)'; g.shadowBlur=14*DPR; g.stroke(); g.shadowBlur=0;
+      g.beginPath(); g.arc(CX(ck),CY(ck),4*DPR,0,6.2832); g.fillStyle='#3FE77C'; g.shadowColor='#3FE77C'; g.shadowBlur=18*DPR; g.fill(); g.shadowBlur=0;
       for(var i=0;i<P.length;i++){ var o=P[i];
         var x=o.x+(o.tx-o.x)*e, y=o.y+(o.ty-o.y)*e;
         if(p>=1){ x=o.tx+Math.sin((el+i*53)/330)*0.7*DPR; y=o.ty+Math.cos((el+i*41)/310)*0.7*DPR; }
@@ -347,7 +364,7 @@
       for (var i=0;i<P.length;i++){ var p=P[i]; p.x+=p.vx; p.y+=p.vy;
         if(p.x<0||p.x>W) p.vx*=-1; if(p.y<0||p.y>H) p.vy*=-1;
         ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.2832);
-        ctx.fillStyle='rgba(123,244,167,.5)'; ctx.fill(); }
+        ctx.fillStyle='rgba(63,231,124,.5)'; ctx.fill(); }
       for (var a=0;a<P.length;a++) for (var b=a+1;b<P.length;b++){
         var dx=P[a].x-P[b].x, dy=P[a].y-P[b].y, d=dx*dx+dy*dy;
         if(d<MD){ var o=(1-d/MD)*.2;
