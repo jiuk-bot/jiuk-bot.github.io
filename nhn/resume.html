@@ -8,16 +8,16 @@
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css');
 
 :root{
-  --canvas:#061009; --bg2:#08150D;
+  --canvas:#0B0B0B; --bg2:#0E0E0E;
   --blue-50:#3A1020; --blue-100:#5A182F; --blue-500:#7BF4A8; --blue-600:#7BF4A7; --blue-700:#7BF4A7;
   --neon:#7BF4A8; --neon-glow:rgba(123,244,168,.55); --neon-soft:rgba(123,244,168,.14);
-  --g900:#8DE2AC; --g800:#97D8AF; --g700:#97D8AF; --g600:#89D2A4; --g500:#44B46E;
-  --g300:#26653D; --g200:#184027; --g100:#1B2030; --g50:#0E2516; --white:#0E2516;
+  --g900:#8DE2AC; --g800:#B8B8B8; --g700:#B8B8B8; --g600:#AEAEAE; --g500:#7C7C7C;
+  --g300:#464646; --g200:#2C2C2C; --g100:#1B2030; --g50:#1A1A1A; --white:#1A1A1A;
   --up:#2DD4A7;
   --font:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo',sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
-@page{size:A4; margin:16mm 0 11mm 0; background:#061009}
+@page{size:A4; margin:16mm 0 11mm 0; background:#0B0B0B}
 html,body{font-family:var(--font); color:var(--g900); word-break:keep-all; overflow-wrap:break-word;
   -webkit-font-smoothing:antialiased; letter-spacing:-.01em; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
 a{color:inherit; text-decoration:none;}
@@ -150,8 +150,8 @@ table.rt th{background:var(--g50);}
 
 @media print{
   .ubar{display:none} body::before{display:none}
-  html,body{background:#061009}
-  .paper{box-shadow:none;margin:0;max-width:none;border-radius:0;padding:2mm 11mm;font-size:9px;background:#061009}
+  html,body{background:#0B0B0B}
+  .paper{box-shadow:none;margin:0;max-width:none;border-radius:0;padding:2mm 11mm;font-size:9px;background:#0B0B0B}
   .summary,.cover p,tr,.learn-item,.grp{break-inside:avoid;page-break-inside:avoid} .pj{break-inside:auto;page-break-inside:auto}
   .sec-h,.pj-head{break-after:avoid;page-break-after:avoid}
   .sec{margin-top:11px} .pj{margin-top:7px} .pj-head{padding:8px 14px} .pj-body{padding:9px 14px 10px} .pj-name{font-size:13px} .pj-meta{font-size:10px;margin-top:5px;gap:4px 13px}
@@ -159,7 +159,7 @@ table.rt th{background:var(--g50);}
   *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
 }
 </style>
-<style>.cover{background:var(--g50);border:1px solid rgba(123,244,168,.18);border-radius:16px;padding:28px 30px}.cover-title{font-size:18px;font-weight:800;color:var(--blue-500);letter-spacing:-.02em;line-height:1.5;margin-bottom:16px;text-shadow:0 0 18px var(--neon-glow)}.cover p{font-size:13.5px;line-height:1.88;color:var(--g700);margin-top:13px}.cover p:first-of-type{margin-top:0}.cover p b{color:var(--g900);font-weight:700}@media(max-width:600px){.cover{padding:22px 20px}}@media print{.cover{break-inside:avoid}}</style><style>.r-photo{width:104px;height:138px;object-fit:cover;border-radius:12px;border:1px solid #1E4E30;flex:0 0 auto;box-shadow:0 0 0 1px rgba(123,244,168,.12)}@media(max-width:600px){.r-photo{width:84px;height:112px}}</style><style>.r-id{justify-content:flex-start;align-items:center;gap:24px}.r-name{flex:0 0 auto}.r-contact{margin-left:auto;text-align:right}.r-photo{border:1px solid #2a3142;box-shadow:none}</style><style>.r-intro{margin-top:22px;font-size:13.5px;line-height:1.75;color:var(--g700)}.r-intro b{color:var(--g900);font-weight:700}.r-intro .bl{color:var(--blue-600);font-weight:700}@media print{.r-intro{font-size:11.5px;margin-top:14px;line-height:1.72}}</style><style>@media print{*,*::before,*::after{text-shadow:none!important;box-shadow:none!important}.paper{padding:2mm 11mm!important}.sec.pb{break-before:page!important;page-break-before:always!important;padding-top:2mm!important}.sum-head .bl{color:#7BF4A8!important}}</style><style>@media print{.r-quote{break-before:avoid!important;page-break-before:avoid!important;break-inside:avoid!important;font-size:13px;margin-top:11px;padding-top:9px}.r-sign{break-before:avoid!important;page-break-before:avoid!important;break-inside:avoid!important;margin-top:10px;font-size:11px}}</style></head>
+<style>.cover{background:var(--g50);border:1px solid rgba(123,244,168,.18);border-radius:16px;padding:28px 30px}.cover-title{font-size:18px;font-weight:800;color:var(--blue-500);letter-spacing:-.02em;line-height:1.5;margin-bottom:16px;text-shadow:0 0 18px var(--neon-glow)}.cover p{font-size:13.5px;line-height:1.88;color:var(--g700);margin-top:13px}.cover p:first-of-type{margin-top:0}.cover p b{color:var(--g900);font-weight:700}@media(max-width:600px){.cover{padding:22px 20px}}@media print{.cover{break-inside:avoid}}</style><style>.r-photo{width:104px;height:138px;object-fit:cover;border-radius:12px;border:1px solid #363636;flex:0 0 auto;box-shadow:0 0 0 1px rgba(123,244,168,.12)}@media(max-width:600px){.r-photo{width:84px;height:112px}}</style><style>.r-id{justify-content:flex-start;align-items:center;gap:24px}.r-name{flex:0 0 auto}.r-contact{margin-left:auto;text-align:right}.r-photo{border:1px solid #2a3142;box-shadow:none}</style><style>.r-intro{margin-top:22px;font-size:13.5px;line-height:1.75;color:var(--g700)}.r-intro b{color:var(--g900);font-weight:700}.r-intro .bl{color:var(--blue-600);font-weight:700}@media print{.r-intro{font-size:11.5px;margin-top:14px;line-height:1.72}}</style><style>@media print{*,*::before,*::after{text-shadow:none!important;box-shadow:none!important}.paper{padding:2mm 11mm!important}.sec.pb{break-before:page!important;page-break-before:always!important;padding-top:2mm!important}.sum-head .bl{color:#7BF4A8!important}}</style><style>@media print{.r-quote{break-before:avoid!important;page-break-before:avoid!important;break-inside:avoid!important;font-size:13px;margin-top:11px;padding-top:9px}.r-sign{break-before:avoid!important;page-break-before:avoid!important;break-inside:avoid!important;margin-top:10px;font-size:11px}}</style></head>
 <body>
 
 <nav class="ubar"><div class="ubar-in">
@@ -201,7 +201,7 @@ table.rt th{background:var(--g50);}
     <div class="sec-h">학력 · 자격 · 수상</div>
     <table class="rt">
       <tr><th style="width:20%">학력</th><td>가천대학교 · 패션디자인학과 (학사, 3.58/4.5) <span style="color:var(--g500)">2016.03~2023.08</span></td></tr>
-      <tr><th>자격</th><td><b>GAIQ</b> (Google Analytics Individual Qualification) · Google · 2026.09 <span style="color:var(--g500)">#193515192</span></td></tr>
+      <tr><th>자격</th><td><b>GAIQ</b> (Google Analytics Individual Qualification) · Google · 2026.09 <span style="color:var(--g500)">#252525192</span></td></tr>
       <tr><th>수상</th><td>2022 경기도 대학생 융합기술 창업지원 <b>최종 선정</b> (지원금 1,000만원) · 차세대융합기술연구원</td></tr>
     </table>
   </section>
