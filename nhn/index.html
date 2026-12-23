@@ -21,7 +21,7 @@
   @keyframes homeAurora{ to{ transform:translate(2.5%,-2%) scale(1.09); } }
   nav, header, section, footer{ position:relative; z-index:1; }
 
-  .hero .applytag{ background:rgba(104,243,155,.12) !important; color:#7BF4A7 !important; border:1px solid rgba(104,243,155,.3) !important; }
+  .hero .applytag{ background:rgba(255,255,255,.12) !important; color:#7BF4A7 !important; border:1px solid rgba(104,243,155,.3) !important; }
   .hero .hello{ color:var(--nmute) !important; }
   .hero h1{ color:var(--nk) !important; font-weight:800; letter-spacing:-.045em; }
   .hero h1 .hl{
@@ -35,8 +35,8 @@
   .hi-list li b{ color:var(--nk) !important; }
   .hil-k{ background:rgba(104,243,155,.15) !important; color:#7BF4A7 !important; border:1px solid rgba(104,243,155,.16) !important; }
 
-  .btns .btn{ background:rgba(104,243,155,.05) !important; color:#8DE2AC !important; border:1px solid rgba(104,243,155,.26) !important; box-shadow:none !important; position:relative; overflow:hidden; transition:transform .2s, box-shadow .2s, background .2s, border-color .2s; }
-  .btns .btn:hover{ transform:translateY(-3px); background:rgba(104,243,155,.12) !important; border-color:rgba(123,244,167,.5) !important; box-shadow:0 0 26px -6px rgba(104,243,155,.3) !important; }
+  .btns .btn{ background:rgba(255,255,255,.055) !important; color:#fff !important; border:1px solid rgba(255,255,255,.28) !important; box-shadow:none !important; position:relative; overflow:hidden; transition:transform .2s, box-shadow .2s, background .2s, border-color .2s; }
+  .btns .btn:hover{ transform:translateY(-3px); background:rgba(255,255,255,.12) !important; border-color:rgba(255,255,255,.5) !important; box-shadow:0 0 26px -6px rgba(104,243,155,.3) !important; }
 
   .stats .stat{ background:rgba(24,24,24,.6) !important; border:1px solid rgba(104,243,155,.16) !important; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); box-shadow:0 24px 60px -34px rgba(0,0,0,.8); transition:transform .4s, box-shadow .4s, border-color .4s; }
   .stats .stat:hover{ transform:translateY(-4px); border-color:rgba(121,244,166,.3) !important; box-shadow:0 40px 90px -40px rgba(104,243,155,.26) !important; }
@@ -72,7 +72,7 @@
 
   /* ===== 모션 연출 (내용 유지 · 진행형 강화) ===== */
   /* 위 버튼 가로폭을 아래 카드와 동일하게 (풀폭) */
-  .hero .btns{ max-width:none !important; gap:16px !important; }
+  .hero .btns{ max-width:none !important; gap:16px !important; } .btns .btn:nth-child(3){ grid-column:1 / -1 !important; }
   /* 맨 아래 랜딩페이지 카드 풀폭 */
   .cards .card:last-child{ grid-column:1 / -1; }
   #fx{ position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
