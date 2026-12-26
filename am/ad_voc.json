@@ -19,17 +19,17 @@
  "channels": [
   "구글뉴스"
  ],
- "total": 124,
- "neg": 77,
+ "total": 126,
+ "neg": 78,
  "pos": 4,
  "top_issues": [
   [
    "쿠폰·갑질",
-   44
+   46
   ],
   [
    "규제·법적 리스크",
-   31
+   32
   ],
   [
    "수수료·광고료 부담",
@@ -65,19 +65,6 @@
    "sentiment": "neg",
    "issues": [
     "수수료·광고료 부담",
-    "쿠폰·갑질"
-   ]
-  },
-  {
-   "title": "[Up & Down] 야놀자, 기업가치 추락.. \"나스닥 상장 지연·풋옵션 후폭풍·갑질 논란까지\" - 아주경제",
-   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBLS3RfRnhmUGxZSC1zQlVJYjduZ2tabTRpWHhMOE10T0swS0lnVm5uQzBUdFhtMmtCZ3FlelhDbW5PQm9sdXFiSDNka216RmVTQmpQQzYya2hrQQ?oc=5",
-   "source": "아주경제",
-   "date": "2026-12-10",
-   "snippet": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTFBLS3RfRnhmUGxZSC1zQlVJYjduZ2tabTRpWHhMOE10T0swS0lnVm5uQzBUdFhtMmtCZ3FlelhDbW5PQm9sdXFiSDNka216RmVTQmpQQzYya2hrQQ?oc=5\" target=\"_blank\">[Up & Down] 야놀자, 기업가치 추락.. \"나스닥 상장 지연·풋옵션 후폭풍·갑질 논란까지\"</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">아주경제</font>",
-   "keyword": "야놀자 입점업체 갑질",
-   "channel": "구글뉴스",
-   "sentiment": "neg",
-   "issues": [
     "쿠폰·갑질"
    ]
   },
@@ -202,17 +189,41 @@
    ]
   },
   {
-   "title": "‘371억 쿠폰 소멸’ 야놀자·여기어때 1심서 혐의 부인 - edaily.co.kr",
+   "title": "‘371억 쿠폰 소멸’ 야놀자·여기어때 1심서 혐의 부인 - 이데일리",
    "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPV3JkR08yVEJuTXJVZ1FaVm5PdjNkM3hETWVJaVIxZzc4Y3BRZFF5Z3lSbWVleGxmNDFaVjZNbzFpc1k2bWdQYTN3c24xQWw4UC1ScEJmQ2ZfUEthVkUxX3ZSZGhYZVpLNzUtTzRtZHowbVp0dGo3aXBXWjY5SXlHZQ?oc=5",
-   "source": "edaily.co.kr",
+   "source": "이데일리",
    "date": "2026-09-17",
-   "snippet": "<a href=\"https://news.google.com/rss/articles/CBMigAFBVV95cUxPV3JkR08yVEJuTXJVZ1FaVm5PdjNkM3hETWVJaVIxZzc4Y3BRZFF5Z3lSbWVleGxmNDFaVjZNbzFpc1k2bWdQYTN3c24xQWw4UC1ScEJmQ2ZfUEthVkUxX3ZSZGhYZVpLNzUtTzRtZHowbVp0dGo3aXBXWjY5SXlHZQ?oc=5\" target=\"_blank\">‘371억 쿠폰 소멸’ 야놀자·여기어때 1심서 혐의 부인</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">edaily.co.kr</font>",
+   "snippet": "<a href=\"https://news.google.com/rss/articles/CBMigAFBVV95cUxPV3JkR08yVEJuTXJVZ1FaVm5PdjNkM3hETWVJaVIxZzc4Y3BRZFF5Z3lSbWVleGxmNDFaVjZNbzFpc1k2bWdQYTN3c24xQWw4UC1ScEJmQ2ZfUEthVkUxX3ZSZGhYZVpLNzUtTzRtZHowbVp0dGo3aXBXWjY5SXlHZQ?oc=5\" target=\"_blank\">‘371억 쿠폰 소멸’ 야놀자·여기어때 1심서 혐의 부인</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">이데일리</font>",
    "keyword": "여기어때 입점",
    "channel": "구글뉴스",
    "sentiment": "neg",
    "issues": [
     "쿠폰·갑질"
    ]
+  },
+  {
+   "title": "‘371억 쿠폰 소멸’ 야놀자·여기어때 1심서 혐의 부인 - edaily.co.kr",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPV3JkR08yVEJuTXJVZ1FaVm5PdjNkM3hETWVJaVIxZzc4Y3BRZFF5Z3lSbWVleGxmNDFaVjZNbzFpc1k2bWdQYTN3c24xQWw4UC1ScEJmQ2ZfUEthVkUxX3ZSZGhYZVpLNzUtTzRtZHowbVp0dGo3aXBXWjY5SXlHZQ?oc=5",
+   "source": "edaily.co.kr",
+   "date": "2026-09-17",
+   "snippet": "<a href=\"https://news.google.com/rss/articles/CBMigAFBVV95cUxPV3JkR08yVEJuTXJVZ1FaVm5PdjNkM3hETWVJaVIxZzc4Y3BRZFF5Z3lSbWVleGxmNDFaVjZNbzFpc1k2bWdQYTN3c24xQWw4UC1ScEJmQ2ZfUEthVkUxX3ZSZGhYZVpLNzUtTzRtZHowbVp0dGo3aXBXWjY5SXlHZQ?oc=5\" target=\"_blank\">‘371억 쿠폰 소멸’ 야놀자·여기어때 1심서 혐의 부인</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">edaily.co.kr</font>",
+   "keyword": "여기어때 입점업체",
+   "channel": "구글뉴스",
+   "sentiment": "neg",
+   "issues": [
+    "쿠폰·갑질"
+   ]
+  },
+  {
+   "title": "온라인플랫폼 입점 중소기업, 플랫폼에 매출 21% 쓴다 - 서울경제",
+   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBPenpPa1N2ZGVpZHhtR2R0aFJ4ZjV5VEEwV0tLTVJsa3RTeXVtaDY3eU00UHVlNFFxbnFzaVlRMTRIUHZuOTY2dkdFUGxDVndmelHSAVNBVV95cUxPYVJmQ3ZzVE5yNzl5blJZYk5mTmJwei12cXZaTTdnOHlXZHZRYjRUWkZ2RElZZ1JTZmRLRE9VdFVZcmVxMVRVay05c20tVklYRFRINA?oc=5",
+   "source": "서울경제",
+   "date": "2026-09-15",
+   "snippet": "<a href=\"https://news.google.com/rss/articles/CBMiUkFVX3lxTFBPenpPa1N2ZGVpZHhtR2R0aFJ4ZjV5VEEwV0tLTVJsa3RTeXVtaDY3eU00UHVlNFFxbnFzaVlRMTRIUHZuOTY2dkdFUGxDVndmelHSAVNBVV95cUxPYVJmQ3ZzVE5yNzl5blJZYk5mTmJwei12cXZaTTdnOHlXZHZRYjRUWkZ2RElZZ1JTZmRLRE9VdFVZcmVxMVRVay05c20tVklYRFRINA?oc=5\" target=\"_blank\">온라인플랫폼 입점 중소기업, 플랫폼에 매출 21% 쓴다</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">서울경제</font>",
+   "keyword": "여기어때 입점업체",
+   "channel": "구글뉴스",
+   "sentiment": "neu",
+   "issues": []
   },
   {
    "title": "[비즈니스리포트] 모텔에서 출발한 야놀자·여기어때, 숙박업과의 명암 - 숙박매거진",
@@ -280,7 +291,7 @@
    "source": "아주경제",
    "date": "2026-07-31",
    "snippet": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9xYWRmSFJ5SWNudVA3YThjcnZBZ2kwYlY3SnVWbXdhQkpvSl92djNQVXd6aktqdFBrYTdjU0s5S3NhcGNHeWNWV0lOR3JOVFVETXNGdjgzQU8wUdIBWEFVX3lxTE9JZ3FtYVNWRWpidlB5WHpzRi1qNnBWaUpEbUVELTlwNmFzUXFVODZMbktYTjFOOXN1ZEx4TThZMnRRQ2VqVHd2c1lQVDZWSGFONUkydldneTg?oc=5\" target=\"_blank\">[ABC Up & Down] 여기어때·야놀자, 갑질 또 적발.. 이번엔 미사용 쿠폰 먹튀</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">아주경제</font>",
-   "keyword": "여기어때 쿠폰 갑질",
+   "keyword": "야놀자 입점업체 갑질",
    "channel": "구글뉴스",
    "sentiment": "neg",
    "issues": [
@@ -581,33 +592,6 @@
    ]
   },
   {
-   "title": "'할인쿠폰 갑질' 여기어때·야놀자 기소…370억원어치 쿠폰 소멸 - 연합뉴스",
-   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5aMGdoQ2lhQ2RIOVhvSUxFMWVvTktuZXluMjg3QVU2YnBxLUZNOUdFalNSTWlaQWE5ZDNuak5XbGdxa2pndVdwbXdlS1k2UVpQZVVNUUE1cUxWWU3SAWBBVV95cUxNQTkwa2N3NjNlcE5SUGQ2R09uRHlzRnJtZmQ1OERUSWNRUm5mdTE1TDBaYWxvakpZWlludzJaRWdSdGdTTzhscFNQVmc2ZTRycjZJRkdDS0hxRHRkWXI5RGk?oc=5",
-   "source": "연합뉴스",
-   "date": "2026-05-20",
-   "snippet": "<a href=\"https://news.google.com/rss/articles/CBMiW0FVX3lxTE5aMGdoQ2lhQ2RIOVhvSUxFMWVvTktuZXluMjg3QVU2YnBxLUZNOUdFalNSTWlaQWE5ZDNuak5XbGdxa2pndVdwbXdlS1k2UVpQZVVNUUE1cUxWWU3SAWBBVV95cUxNQTkwa2N3NjNlcE5SUGQ2R09uRHlzRnJtZmQ1OERUSWNRUm5mdTE1TDBaYWxvakpZWlludzJaRWdSdGdTTzhscFNQVmc2ZTRycjZJRkdDS0hxRHRkWXI5RGk?oc=5\" target=\"_blank\">'할인쿠폰 갑질' 여기어때·야놀자 기소…370억원어치 쿠폰 소멸</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">연합뉴스</font>",
-   "keyword": "여기어때 광고상품",
-   "channel": "구글뉴스",
-   "sentiment": "neg",
-   "issues": [
-    "쿠폰·갑질",
-    "규제·법적 리스크"
-   ]
-  },
-  {
-   "title": "‘제휴업체 쿠폰 갑질’ 야놀자·여기어때 재판행 - 서울경제",
-   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1UYTRJVXppbHZTdnVMRkJVNTByZWJJTEpOTWpaZ0tJWnJRLTd1ZDhlUGhCbkJJMUVKcmF5bkJIamk5cnNwRDdOcUhReVBHOU11cXfSAVNBVV95cUxPWURiUVJURnFuVXl3SXo2UEVNT0JiVFVvUFFGMmp0NDVSQ210ZTlDUGVJdEJMSENoT0VZbzVDM016V25xVUlPbWl4N0N2cXdLRVNhTQ?oc=5",
-   "source": "서울경제",
-   "date": "2026-05-20",
-   "snippet": "<a href=\"https://news.google.com/rss/articles/CBMiUkFVX3lxTE1UYTRJVXppbHZTdnVMRkJVNTByZWJJTEpOTWpaZ0tJWnJRLTd1ZDhlUGhCbkJJMUVKcmF5bkJIamk5cnNwRDdOcUhReVBHOU11cXfSAVNBVV95cUxPWURiUVJURnFuVXl3SXo2UEVNT0JiVFVvUFFGMmp0NDVSQ210ZTlDUGVJdEJMSENoT0VZbzVDM016V25xVUlPbWl4N0N2cXdLRVNhTQ?oc=5\" target=\"_blank\">‘제휴업체 쿠폰 갑질’ 야놀자·여기어때 재판행</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">서울경제</font>",
-   "keyword": "여기어때 제휴점",
-   "channel": "구글뉴스",
-   "sentiment": "neg",
-   "issues": [
-    "쿠폰·갑질"
-   ]
-  },
-  {
    "title": "檢, ‘입점 모텔 상대 370억원대 쿠폰 갑질’ 여기어때·야놀자 불구속 기소 - 조선일보",
    "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQaE5mbFdjV0NmQ3lIZ29oSTkwNzNQVHFDemRfVFhBTVQzRHFHODJ4TDc5SWoxd0dNVWZ1Rm5vU2E2eXNTdnJ2cTc4WnhQUXhCZ3pTSzBSMGdKWjBWNTIyaHZ3aGJpQkpEeUJ0MG9GejhFd2FRR01UaGpOZFdmNk5BdlJOblJYWjg?oc=5",
    "source": "조선일보",
@@ -636,6 +620,20 @@
    ]
   },
   {
+   "title": "'할인쿠폰 갑질' 여기어때·야놀자 기소…370억원어치 쿠폰 소멸 - 연합뉴스",
+   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5aMGdoQ2lhQ2RIOVhvSUxFMWVvTktuZXluMjg3QVU2YnBxLUZNOUdFalNSTWlaQWE5ZDNuak5XbGdxa2pndVdwbXdlS1k2UVpQZVVNUUE1cUxWWU3SAWBBVV95cUxNQTkwa2N3NjNlcE5SUGQ2R09uRHlzRnJtZmQ1OERUSWNRUm5mdTE1TDBaYWxvakpZWlludzJaRWdSdGdTTzhscFNQVmc2ZTRycjZJRkdDS0hxRHRkWXI5RGk?oc=5",
+   "source": "연합뉴스",
+   "date": "2026-05-20",
+   "snippet": "<a href=\"https://news.google.com/rss/articles/CBMiW0FVX3lxTE5aMGdoQ2lhQ2RIOVhvSUxFMWVvTktuZXluMjg3QVU2YnBxLUZNOUdFalNSTWlaQWE5ZDNuak5XbGdxa2pndVdwbXdlS1k2UVpQZVVNUUE1cUxWWU3SAWBBVV95cUxNQTkwa2N3NjNlcE5SUGQ2R09uRHlzRnJtZmQ1OERUSWNRUm5mdTE1TDBaYWxvakpZWlludzJaRWdSdGdTTzhscFNQVmc2ZTRycjZJRkdDS0hxRHRkWXI5RGk?oc=5\" target=\"_blank\">'할인쿠폰 갑질' 여기어때·야놀자 기소…370억원어치 쿠폰 소멸</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">연합뉴스</font>",
+   "keyword": "여기어때 쿠폰 갑질",
+   "channel": "구글뉴스",
+   "sentiment": "neg",
+   "issues": [
+    "쿠폰·갑질",
+    "규제·법적 리스크"
+   ]
+  },
+  {
    "title": "검찰, 소상공인에 ‘쿠폰소멸 갑질’ 야놀자·여기어때 불구속 기소 - KBS 뉴스",
    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBwSFU1TDE0YjB0dFFtS0NLcGpSNktQUzY0ZXozUXUtSlRoQkpGaVFFaHlLSEZLNTVKX292M01pbWZiSnVvMzctekV6WEZKSGhJdWM1RDB0cHhsVm8?oc=5",
    "source": "KBS 뉴스",
@@ -647,6 +645,19 @@
    "issues": [
     "쿠폰·갑질",
     "규제·법적 리스크"
+   ]
+  },
+  {
+   "title": "‘제휴업체 쿠폰 갑질’ 야놀자·여기어때 재판행 - 서울경제",
+   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1UYTRJVXppbHZTdnVMRkJVNTByZWJJTEpOTWpaZ0tJWnJRLTd1ZDhlUGhCbkJJMUVKcmF5bkJIamk5cnNwRDdOcUhReVBHOU11cXfSAVNBVV95cUxPWURiUVJURnFuVXl3SXo2UEVNT0JiVFVvUFFGMmp0NDVSQ210ZTlDUGVJdEJMSENoT0VZbzVDM016V25xVUlPbWl4N0N2cXdLRVNhTQ?oc=5",
+   "source": "서울경제",
+   "date": "2026-05-20",
+   "snippet": "<a href=\"https://news.google.com/rss/articles/CBMiUkFVX3lxTE1UYTRJVXppbHZTdnVMRkJVNTByZWJJTEpOTWpaZ0tJWnJRLTd1ZDhlUGhCbkJJMUVKcmF5bkJIamk5cnNwRDdOcUhReVBHOU11cXfSAVNBVV95cUxPWURiUVJURnFuVXl3SXo2UEVNT0JiVFVvUFFGMmp0NDVSQ210ZTlDUGVJdEJMSENoT0VZbzVDM016V25xVUlPbWl4N0N2cXdLRVNhTQ?oc=5\" target=\"_blank\">‘제휴업체 쿠폰 갑질’ 야놀자·여기어때 재판행</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">서울경제</font>",
+   "keyword": "여기어때 쿠폰 갑질",
+   "channel": "구글뉴스",
+   "sentiment": "neg",
+   "issues": [
+    "쿠폰·갑질"
    ]
   },
   {
@@ -826,6 +837,19 @@
    "date": "2026-03-10",
    "snippet": "<a href=\"https://news.google.com/rss/articles/CBMid0FVX3lxTFA2YTlGTWI2UWZZQ0FRNk5IekRkSGpLMGJSLTNDVE5vT29hcllycjJpdU9rWlFyZnJuSVFMMEE0TGhHM1VGay1tTXVJU3BCZTN6aW1wU0NwSm0tQzZyMWFNdUZDVjBTV2xmTkowTndpajVxbFdoZWd30gF3QVVfeXFMTUNzdkFjRThyc3pudlJlSTl1cC1zdGZBUmJIQmN6aWRLQWllMjRYTEtNMHRBUEFBZ3VnUzh4MDVBRkMzNTVvaVAtMGNJbFdLMWRnZm1Vek13aWdCZ3ZmbTdacWtlM0RJY2J2OEtHQ2ExN2VXcGUxZ0U?oc=5\" target=\"_blank\">검찰, 야놀자·여기어때 압수수색‥'광고·할인쿠폰 갑질' 혐의</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">MBC 뉴스</font>",
    "keyword": "여기어때 광고",
+   "channel": "구글뉴스",
+   "sentiment": "neg",
+   "issues": [
+    "쿠폰·갑질"
+   ]
+  },
+  {
+   "title": "검찰, 야놀자·여기어때 압수수색…‘광고 쿠폰 갑질’ 수사 본격화 - thepowernews.co.kr",
+   "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5TYThCN096RjEyVHNPdXFqU3BjSDJxN0J0dEZCREtKN2VvLUdZeGFidktwU0F1UTNPeWI3WjBMVVQ3TXF1ZUxDREhiM3Vjcm8xN25fZnRHbXdzR3RaMk1WSkFKVEtWOUhJS21ZME1SU0VlTU5KMldwMUF1aklCUQ?oc=5",
+   "source": "thepowernews.co.kr",
+   "date": "2026-03-10",
+   "snippet": "<a href=\"https://news.google.com/rss/articles/CBMifkFVX3lxTE5TYThCN096RjEyVHNPdXFqU3BjSDJxN0J0dEZCREtKN2VvLUdZeGFidktwU0F1UTNPeWI3WjBMVVQ3TXF1ZUxDREhiM3Vjcm8xN25fZnRHbXdzR3RaMk1WSkFKVEtWOUhJS21ZME1SU0VlTU5KMldwMUF1aklCUQ?oc=5\" target=\"_blank\">검찰, 야놀자·여기어때 압수수색…‘광고 쿠폰 갑질’ 수사 본격화</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">thepowernews.co.kr</font>",
+   "keyword": "여기어때 광고상품",
    "channel": "구글뉴스",
    "sentiment": "neg",
    "issues": [
@@ -1332,19 +1356,6 @@
    ]
   },
   {
-   "title": "과도한 수수료 및 미성년자 숙박 문제 방관 논란, 야놀자·여기어때 대표 국감 소환 - 뉴스워커",
-   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBrYXNFdXQxVjV0Q2c5eVU2SHNjYVhVR1BLNVNVQVZXVFh3bWo1VTRlbGJVSEVPMlpoUkx3ek5zUlZSUHFQZW5GWGt1LU1ERHNXWWpscHY1Tnk2Y2tiQjV2X3NucTNpUGFyazJ2clcyUVXSAXRBVV95cUxOczliN3FDZ0otaTZ2RUlibTRlUWNYNFZiZkZoSmd3Y1QwNm5URFZEdkdTblJIeGlEcjhFQTN4aXBqMks0eldqRFlTN181ajlxZWVSN281cDRMeU1rSFotblBWZFBLVktzSmFRakFydjMtVmpkeg?oc=5",
-   "source": "뉴스워커",
-   "date": "2022-09-29",
-   "snippet": "<a href=\"https://news.google.com/rss/articles/CBMicEFVX3lxTFBrYXNFdXQxVjV0Q2c5eVU2SHNjYVhVR1BLNVNVQVZXVFh3bWo1VTRlbGJVSEVPMlpoUkx3ek5zUlZSUHFQZW5GWGt1LU1ERHNXWWpscHY1Tnk2Y2tiQjV2X3NucTNpUGFyazJ2clcyUVXSAXRBVV95cUxOczliN3FDZ0otaTZ2RUlibTRlUWNYNFZiZkZoSmd3Y1QwNm5URFZEdkdTblJIeGlEcjhFQTN4aXBqMks0eldqRFlTN181ajlxZWVSN281cDRMeU1rSFotblBWZFBLVktzSmFRakFydjMtVmpkeg?oc=5\" target=\"_blank\">과도한 수수료 및 미성년자 숙박 문제 방관 논란, 야놀자·여기어때 대표 국감 소환</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">뉴스워커</font>",
-   "keyword": "야놀자 제휴점 수수료",
-   "channel": "구글뉴스",
-   "sentiment": "neg",
-   "issues": [
-    "수수료·광고료 부담"
-   ]
-  },
-  {
    "title": "국세청 조사 4국 세무조사 타깃 된 야놀자...탈세ㆍ거래 내역 검증 - ksdaily.co.kr",
    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFA4QncteVo3d1N5NGlQRVZiRU5MbTBFdjludC1oTmMxMWt1dlJldkNRYlk4bGtVLWVrajZ2Y1FxTGdVSGY4UHFsdm1kYmg5WHJiQXBQZXBUYW5EQTFwbk5kYTVfTnlSQzRjOEJR?oc=5",
    "source": "ksdaily.co.kr",
@@ -1469,15 +1480,19 @@
    ]
   },
   {
-   "title": "'몰입'의 심명섭 전 여기어때 대표는 왜 엑시트를 결심했을까? - ER 이코노믹리뷰",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9oZnZSU2t3b0tpRUw0NXlLaFF5VGMtYXZEWXB1eVVUZXZ0dlVtbDNjUlJjSEdMQndvakFNYXFYNVRjVFNfZTVOWE5IWFZ3LWJwcnZYanpQa2dFYjUyWUNyVVlNUkoxdlIxR3FFQw?oc=5",
-   "source": "ER 이코노믹리뷰",
-   "date": "2019-10-16",
-   "snippet": "<a href=\"https://news.google.com/rss/articles/CBMibEFVX3lxTE9oZnZSU2t3b0tpRUw0NXlLaFF5VGMtYXZEWXB1eVVUZXZ0dlVtbDNjUlJjSEdMQndvakFNYXFYNVRjVFNfZTVOWE5IWFZ3LWJwcnZYanpQa2dFYjUyWUNyVVlNUkoxdlIxR3FFQw?oc=5\" target=\"_blank\">'몰입'의 심명섭 전 여기어때 대표는 왜 엑시트를 결심했을까?</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">ER 이코노믹리뷰</font>",
+   "title": "숙박앱 '수수료·광고비' 갑질, 공정위가 나선다 - 일요경제",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFA5aF9TMTg5STZrZGkwSjUzS1dsYnZMdTdkaFNvSGIzZnNYQnF3X3ZaTW96enV5eXdSY19PbkpPMW01NDA1eElaREZteU8zZDZSVmktNGNZTlJDYzBwclNHOTA5SHJPRkVhZ0w1WnR3?oc=5",
+   "source": "일요경제",
+   "date": "2020-07-23",
+   "snippet": "<a href=\"https://news.google.com/rss/articles/CBMibkFVX3lxTFA5aF9TMTg5STZrZGkwSjUzS1dsYnZMdTdkaFNvSGIzZnNYQnF3X3ZaTW96enV5eXdSY19PbkpPMW01NDA1eElaREZteU8zZDZSVmktNGNZTlJDYzBwclNHOTA5SHJPRkVhZ0w1WnR3?oc=5\" target=\"_blank\">숙박앱 '수수료·광고비' 갑질, 공정위가 나선다</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">일요경제</font>",
    "keyword": "여기어때 점주",
    "channel": "구글뉴스",
-   "sentiment": "neu",
-   "issues": []
+   "sentiment": "neg",
+   "issues": [
+    "수수료·광고료 부담",
+    "쿠폰·갑질",
+    "규제·법적 리스크"
+   ]
   },
   {
    "title": "야놀자와 여기어때의 ‘5년 격돌’ 스토리 - 시사저널",
@@ -1573,6 +1588,17 @@
    "source": "더팩트",
    "date": "2016-02-17",
    "snippet": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE5Hclc5ZDg3YmN5a2ZjOFYtS2ZHYll6TXhJemRxWlZwQzdoMWhnYndMdkNoUTRxTmN2bWZrUW1NVnQ0RHBmTkYybFMwMFFza1JYWVRLYkZDWVRtUdIBVEFVX3lxTE1MdTJRRGlUTUZUMFB4X3R3MXJ3eDhHUGxTZGRRQmZzU0hRcTJGSDk3OGZWWUFSc2Z2TmpROWRINFVVaGdiN3NFSzhCcmwzcWM5MEZFdQ?oc=5\" target=\"_blank\">위드이노, ‘여기어때’ 제휴점 90% 유료화 전환 성공</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">더팩트</font>",
+   "keyword": "여기어때 제휴점",
+   "channel": "구글뉴스",
+   "sentiment": "neu",
+   "issues": []
+  },
+  {
+   "title": "유료화 성공한 '여기어때'…숙박앱 선두자리 입지 다진다 - IT조선",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBFX2dWaldCN2l6M0N0ZjRkclI2ejJBRXpLYVVLeUg5dm56TlRxOFJBZlUzek91bWRtb3d6SFZmeTI0ZXYxbWVyWThTeUhJTl9feV9pMDhENE5sQkxnWnlSVE14aGx6MFRxQkg2WkpMRHLSAXRBVV95cUxQNlFjOVk2cTVNdERDZFI0anBrbFphQUxXT19wdHBXUUVHNGtMYnZKM3dUZVRKOUtVa0F0bnJLa2dNM0wzbDBZTm9IT3pQalhDdjFFY3JXRTlhMVJPY2xYc2hOX05ZQXR1M0FPMThHQXg1UVE3Wg?oc=5",
+   "source": "IT조선",
+   "date": "2016-02-17",
+   "snippet": "<a href=\"https://news.google.com/rss/articles/CBMicEFVX3lxTFBFX2dWaldCN2l6M0N0ZjRkclI2ejJBRXpLYVVLeUg5dm56TlRxOFJBZlUzek91bWRtb3d6SFZmeTI0ZXYxbWVyWThTeUhJTl9feV9pMDhENE5sQkxnWnlSVE14aGx6MFRxQkg2WkpMRHLSAXRBVV95cUxQNlFjOVk2cTVNdERDZFI0anBrbFphQUxXT19wdHBXUUVHNGtMYnZKM3dUZVRKOUtVa0F0bnJLa2dNM0wzbDBZTm9IT3pQalhDdjFFY3JXRTlhMVJPY2xYc2hOX05ZQXR1M0FPMThHQXg1UVE3Wg?oc=5\" target=\"_blank\">유료화 성공한 '여기어때'…숙박앱 선두자리 입지 다진다</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">IT조선</font>",
    "keyword": "여기어때 제휴점",
    "channel": "구글뉴스",
    "sentiment": "neu",
