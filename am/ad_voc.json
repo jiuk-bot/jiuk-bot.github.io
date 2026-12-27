@@ -19,13 +19,13 @@
  "channels": [
   "구글뉴스"
  ],
- "total": 122,
+ "total": 121,
  "neg": 73,
  "pos": 3,
  "top_issues": [
   [
    "쿠폰·갑질",
-   42
+   43
   ],
   [
    "규제·법적 리스크",
@@ -92,19 +92,6 @@
    "sentiment": "neg",
    "issues": [
     "수수료·광고료 부담"
-   ]
-  },
-  {
-   "title": "중앙회, 국회서 플랫폼 불공정 관행 개선 촉구 - 숙박매거진",
-   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5IMFo0N2wzQk02SUxzcTZqY2hBQnVGUGZWc1Nud2pWdzZqaFV6Ymp5RzlQaW04aHlYU1RlcXJzMHlNbWJFaWowZDNURXU4MXhYUS15eEd3aEJSamNZelB6ZWtRMWZoMWdaTHBQRzg0Nm8?oc=5",
-   "source": "숙박매거진",
-   "date": "2026-12-02",
-   "snippet": "<a href=\"https://news.google.com/rss/articles/CBMicEFVX3lxTE5IMFo0N2wzQk02SUxzcTZqY2hBQnVGUGZWc1Nud2pWdzZqaFV6Ymp5RzlQaW04aHlYU1RlcXJzMHlNbWJFaWowZDNURXU4MXhYUS15eEd3aEJSamNZelB6ZWtRMWZoMWdaTHBQRzg0Nm8?oc=5\" target=\"_blank\">중앙회, 국회서 플랫폼 불공정 관행 개선 촉구</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">숙박매거진</font>",
-   "keyword": "여기어때 불공정",
-   "channel": "구글뉴스",
-   "sentiment": "neu",
-   "issues": [
-    "불공정·계약"
    ]
   },
   {
@@ -805,19 +792,6 @@
    ]
   },
   {
-   "title": "檢, 야놀자·여기어때 압수수색…입점업소 ‘광고 갑질’ 혐의 - 동아일보",
-   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9fNFpPMzhvb0Nodkt4OHFCdlFxMjlBaHlRRWF4dmJ4aEZIbUxUNFZrUXBNMEo3WV9aME1JdzFOQ0p6MVVGVTVJbVBwbkg1ZmtDNU1COTduUWZMbVN5eHZ6M3pyU0VnM3RaSmRKbmtERjNNZWswLXfSAWZBVV95cUxNVkRGU25KOFVoTy0yOVBETzI0UEFpTUtncUNVWDBVS3RZdW03dXlGdlYtd2xkdERJZHRZdFM1LWpTUGFRVTVTSlRwVHdLMTdCNlhxdjRTb1RuY2Npck8wNF9oQ0gzSWc?oc=5",
-   "source": "동아일보",
-   "date": "2026-03-10",
-   "snippet": "<a href=\"https://news.google.com/rss/articles/CBMidkFVX3lxTE9fNFpPMzhvb0Nodkt4OHFCdlFxMjlBaHlRRWF4dmJ4aEZIbUxUNFZrUXBNMEo3WV9aME1JdzFOQ0p6MVVGVTVJbVBwbkg1ZmtDNU1COTduUWZMbVN5eHZ6M3pyU0VnM3RaSmRKbmtERjNNZWswLXfSAWZBVV95cUxNVkRGU25KOFVoTy0yOVBETzI0UEFpTUtncUNVWDBVS3RZdW03dXlGdlYtd2xkdERJZHRZdFM1LWpTUGFRVTVTSlRwVHdLMTdCNlhxdjRTb1RuY2Npck8wNF9oQ0gzSWc?oc=5\" target=\"_blank\">檢, 야놀자·여기어때 압수수색…입점업소 ‘광고 갑질’ 혐의</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">동아일보</font>",
-   "keyword": "여기어때 입점",
-   "channel": "구글뉴스",
-   "sentiment": "neg",
-   "issues": [
-    "쿠폰·갑질"
-   ]
-  },
-  {
    "title": "검찰, '거래상 지위 남용 의혹' 놀유니버스·여기어때 압수수색 - 전자신문",
    "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1admxEYVFsVTBmS2pvX2EyRDFpUjJseDJQWGlHVWVablc4RkNtdGZGME05YW0yeGt6UHdmZVNNTHducWJzcFFFTjUwQXYzUQ?oc=5",
    "source": "전자신문",
@@ -834,7 +808,7 @@
    "source": "경향신문",
    "date": "2026-03-10",
    "snippet": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTFBHVFFXODh2M0dHNjk4TTBjQlVkWWlrb0NZcDlmQzRvRUFSdzRLRnE0SC02TTcxUmFnZ1ExVTN3akpEVzhOdEFTdFE4Y2ZMVXRZQUduLVdKc0dHZ9IBX0FVX3lxTE9pOTZkZnQtN2szY1BFemV1V1A0YzFodEJkM0pCUERBTmZodXVXUjluTmJnaU8tUVdmd1J0ejFQaTF1UzJ3aG9BekhaTnp1VVJBbXF4TTZzQ0dlMWc0QllN?oc=5\" target=\"_blank\">[단독]검찰, 야놀자·여기어때 압수수색···‘할인쿠폰 갑질’ 관련</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">경향신문</font>",
-   "keyword": "여기어때 쿠폰 갑질",
+   "keyword": "여기어때 입점업체",
    "channel": "구글뉴스",
    "sentiment": "neg",
    "issues": [
@@ -877,6 +851,19 @@
    "channel": "구글뉴스",
    "sentiment": "neu",
    "issues": []
+  },
+  {
+   "title": "檢, 야놀자·여기어때 압수수색…입점업소 ‘광고 갑질’ 혐의 - 동아일보",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9fNFpPMzhvb0Nodkt4OHFCdlFxMjlBaHlRRWF4dmJ4aEZIbUxUNFZrUXBNMEo3WV9aME1JdzFOQ0p6MVVGVTVJbVBwbkg1ZmtDNU1COTduUWZMbVN5eHZ6M3pyU0VnM3RaSmRKbmtERjNNZWswLXfSAWZBVV95cUxNVkRGU25KOFVoTy0yOVBETzI0UEFpTUtncUNVWDBVS3RZdW03dXlGdlYtd2xkdERJZHRZdFM1LWpTUGFRVTVTSlRwVHdLMTdCNlhxdjRTb1RuY2Npck8wNF9oQ0gzSWc?oc=5",
+   "source": "동아일보",
+   "date": "2026-03-10",
+   "snippet": "<a href=\"https://news.google.com/rss/articles/CBMidkFVX3lxTE9fNFpPMzhvb0Nodkt4OHFCdlFxMjlBaHlRRWF4dmJ4aEZIbUxUNFZrUXBNMEo3WV9aME1JdzFOQ0p6MVVGVTVJbVBwbkg1ZmtDNU1COTduUWZMbVN5eHZ6M3pyU0VnM3RaSmRKbmtERjNNZWswLXfSAWZBVV95cUxNVkRGU25KOFVoTy0yOVBETzI0UEFpTUtncUNVWDBVS3RZdW03dXlGdlYtd2xkdERJZHRZdFM1LWpTUGFRVTVTSlRwVHdLMTdCNlhxdjRTb1RuY2Npck8wNF9oQ0gzSWc?oc=5\" target=\"_blank\">檢, 야놀자·여기어때 압수수색…입점업소 ‘광고 갑질’ 혐의</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">동아일보</font>",
+   "keyword": "야놀자 입점업체 갑질",
+   "channel": "구글뉴스",
+   "sentiment": "neg",
+   "issues": [
+    "쿠폰·갑질"
+   ]
   },
   {
    "title": "[공정거래#3] 공정위, 야놀자·여기어때 거래상 지위 남용 제재 | 소송/집행절차 - 로톡",
@@ -1060,6 +1047,20 @@
    "source": "시사저널",
    "date": "2025-08-12",
    "snippet": "<a href=\"https://news.google.com/rss/articles/CBMib0FVX3lxTE5mUjM1MVBkU1k3c2EzWmhyYWlIdTh0ZVU5b3lNZ0RydEJhZDB5VmFXVU9fVHRmckFtNXBfSV91SDNsZ0JKRVZSZlRWaWtGRnBTM185Z2JtNlZWMHI5bHNNQ1FOZ3pNOWlsR2M4eVFvRdIBc0FVX3lxTE84OWNPeEtCVFpqYUFzRTFxcXB2QWFoUFZhbmJ3aFpNdzRWTGZYQ2JmT0VaUVVpVVJfMEYzTEpBTHRKdF9aMzlIeUdsSzYxUzBPNVR2RVVYR2hhdG9xUmRXa2NhRWFUcF9rSTd3SlBDazIwbGs?oc=5\" target=\"_blank\">공정위, ‘광고 갑질’ 여기어때·야놀자에 과징금 15억4000만원 부과</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">시사저널</font>",
+   "keyword": "여기어때 모텔 갑질",
+   "channel": "구글뉴스",
+   "sentiment": "neg",
+   "issues": [
+    "쿠폰·갑질",
+    "규제·법적 리스크"
+   ]
+  },
+  {
+   "title": "야놀자·여기어때, 쿠폰 소멸 '광고 갑질'...과징금 15억4천만원 - 뉴스저널리즘",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFB4YU01aG5ZLUtyQ0sySjNWalNaZ195T3hPa0N6S1QtN09CaERFeDd0MVNoakFVcm1oc3lIT2lNbDI0NGpnRk03SjNEYVdEc0IzNEg0U2doSHFYdHB5U2czeE9MdHBCWXk5NFFN?oc=5",
+   "source": "뉴스저널리즘",
+   "date": "2025-08-12",
+   "snippet": "<a href=\"https://news.google.com/rss/articles/CBMia0FVX3lxTFB4YU01aG5ZLUtyQ0sySjNWalNaZ195T3hPa0N6S1QtN09CaERFeDd0MVNoakFVcm1oc3lIT2lNbDI0NGpnRk03SjNEYVdEc0IzNEg0U2doSHFYdHB5U2czeE9MdHBCWXk5NFFN?oc=5\" target=\"_blank\">야놀자·여기어때, 쿠폰 소멸 '광고 갑질'...과징금 15억4천만원</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">뉴스저널리즘</font>",
    "keyword": "여기어때 모텔 갑질",
    "channel": "구글뉴스",
    "sentiment": "neg",
@@ -1290,19 +1291,6 @@
    "channel": "구글뉴스",
    "sentiment": "neu",
    "issues": []
-  },
-  {
-   "title": "[단독] 尹 지적 뒤…공정위, 쿠팡·야놀자·여기어때 제재 착수 - 중앙일보",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5mbkViZ3VRczdBbmdfYVBUdU1BUjh5S19LOVJuSTkyYUNxMmdMNTc2SWJaUmFNa1JpY25VN05QZlBOZXpZMUpnbXU5UkFlaE13U0JtdXJ3?oc=5",
-   "source": "중앙일보",
-   "date": "2023-12-28",
-   "snippet": "<a href=\"https://news.google.com/rss/articles/CBMiVkFVX3lxTE5mbkViZ3VRczdBbmdfYVBUdU1BUjh5S19LOVJuSTkyYUNxMmdMNTc2SWJaUmFNa1JpY25VN05QZlBOZXpZMUpnbXU5UkFlaE13U0JtdXJ3?oc=5\" target=\"_blank\">[단독] 尹 지적 뒤…공정위, 쿠팡·야놀자·여기어때 제재 착수</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">중앙일보</font>",
-   "keyword": "여기어때 광고료",
-   "channel": "구글뉴스",
-   "sentiment": "neg",
-   "issues": [
-    "규제·법적 리스크"
-   ]
   },
   {
    "title": "국세청 조사 4국 세무조사 타깃 된 야놀자...탈세ㆍ거래 내역 검증 - ksdaily.co.kr",
