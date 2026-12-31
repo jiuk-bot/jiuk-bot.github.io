@@ -10,7 +10,7 @@
 <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
 <style>
 :root{
-  --accent:#F4295B; --accent-2:#FF6B8A; --accent-ink:#fff; --accent-soft:#FFF0F4;
+  --accent:#FF5C9E; --accent-2:#FF6B8A; --accent-ink:#fff; --accent-soft:#FFF0F4;
   --ink:#17191C; --ink-2:#44474B; --ink-3:#6B7075; --ink-4:#9AA0A6;
   --line:#E6E8EB; --line-2:#EEF0F2; --bg:#F7F8FA; --panel:#FFFFFF;
   --s1:#C0392B; --s2:#E67E22; --s3:#E0A800; --s4:#5B9BD5;
@@ -294,7 +294,7 @@ window.clearDate=function(){ DATEF={from:'',to:''}; const f=document.getElementB
 const charts=[];
 function clearCharts(){charts.forEach(c=>{try{c.dispose()}catch(e){}});charts.length=0;}
 function mkChart(el,opt){if(!el)return;const c=echarts.init(el);c.setOption(opt);charts.push(c);return c;}
-const palette=['#F4295B','#FF6B8A','#E67E22','#E0A800','#5B9BD5','#8E7CC3','#1E7A42','#9AA0A6','#44474B','#C0392B'];
+const palette=['#FF5C9E','#FF6B8A','#E67E22','#E0A800','#5B9BD5','#8E7CC3','#1E7A42','#9AA0A6','#44474B','#C0392B'];
 const C=document.getElementById('content');
 
 const TITLES={
@@ -398,7 +398,7 @@ function renderOverview(){
     tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},grid:{left:96,right:16,top:10,bottom:20},
     xAxis:{type:'value',axisLabel:{color:'#9AA0A6'},splitLine:{lineStyle:{color:'#F0F1F3'}}},
     yAxis:{type:'category',data:catE.map(e=>e[0]).reverse(),axisLabel:{color:'#44474B',fontWeight:600}},
-    series:[{type:'bar',data:catE.map(e=>e[1]).reverse(),barWidth:'58%',itemStyle:{color:'#F4295B',borderRadius:[0,5,5,0]}}]});
+    series:[{type:'bar',data:catE.map(e=>e[1]).reverse(),barWidth:'58%',itemStyle:{color:'#FF5C9E',borderRadius:[0,5,5,0]}}]});
   // 감정
   mkChart(document.getElementById('cSent'),{
     tooltip:{trigger:'item'},
@@ -539,12 +539,12 @@ function paintCompetitor(){
     tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},grid:{left:38,right:16,top:14,bottom:50},
     xAxis:{type:'category',data:names,axisLabel:{color:'#44474B',fontWeight:600,interval:0,rotate:18,fontSize:11}},
     yAxis:{type:'value',max:5,axisLabel:{color:'#9AA0A6'},splitLine:{lineStyle:{color:'#F0F1F3'}}},
-    series:[{type:'bar',data:rows.map(r=>({value:+r.st.avg.toFixed(2),itemStyle:{color:r.us?'#F4295B':'#9AA0A6',borderRadius:[5,5,0,0]}})),barWidth:'48%',label:{show:true,position:'top',fontWeight:700,formatter:'{c}'}}]});
+    series:[{type:'bar',data:rows.map(r=>({value:+r.st.avg.toFixed(2),itemStyle:{color:r.us?'#FF5C9E':'#9AA0A6',borderRadius:[5,5,0,0]}})),barWidth:'48%',label:{show:true,position:'top',fontWeight:700,formatter:'{c}'}}]});
   mkChart(document.getElementById('cCmpNeg'),{
     tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},grid:{left:38,right:16,top:14,bottom:50},
     xAxis:{type:'category',data:names,axisLabel:{color:'#44474B',fontWeight:600,interval:0,rotate:18,fontSize:11}},
     yAxis:{type:'value',axisLabel:{color:'#9AA0A6',formatter:'{value}%'},splitLine:{lineStyle:{color:'#F0F1F3'}}},
-    series:[{type:'bar',data:rows.map(r=>({value:r.negShare,itemStyle:{color:r.us?'#F4295B':'#E67E22',borderRadius:[5,5,0,0]}})),barWidth:'48%',label:{show:true,position:'top',fontWeight:700,formatter:'{c}%'}}]});
+    series:[{type:'bar',data:rows.map(r=>({value:r.negShare,itemStyle:{color:r.us?'#FF5C9E':'#E67E22',borderRadius:[5,5,0,0]}})),barWidth:'48%',label:{show:true,position:'top',fontWeight:700,formatter:'{c}%'}}]});
   // 차별 포인트 · 영업 시사점 (실데이터 기반 자동 도출)
   const diffs=[];
   if(us){
@@ -655,7 +655,7 @@ function drawPvoc(){
     tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},grid:{left:84,right:16,top:34,bottom:16},
     xAxis:{type:'value',axisLabel:{color:'#9AA0A6'},splitLine:{lineStyle:{color:'#F0F1F3'}}},
     yAxis:{type:'category',data:e.map(x=>x[0]).reverse(),axisLabel:{color:'#44474B',fontWeight:600}},
-    series:[{type:'bar',data:e.map(x=>x[1]).reverse(),barWidth:'56%',itemStyle:{color:'#F4295B',borderRadius:[0,5,5,0]}}]});
+    series:[{type:'bar',data:e.map(x=>x[1]).reverse(),barWidth:'56%',itemStyle:{color:'#FF5C9E',borderRadius:[0,5,5,0]}}]});
 }
 
 /* ---- 웹 검색 VOC (구글·네이버 자동 수집) ---- */
