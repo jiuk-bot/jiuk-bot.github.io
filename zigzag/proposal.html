@@ -49,6 +49,13 @@ img{max-width:100%}
 .toc-dl button.prim{background:var(--ink);color:#fff;border-color:var(--ink)}
 .toc-dl button.prim:hover{background:var(--pink);border-color:var(--pink);color:#fff}
 
+/* 산정 근거 calc */
+.calc{display:flex;align-items:stretch;gap:10px;margin:12px 0;flex-wrap:wrap}
+.cstep{flex:1;min-width:160px;display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}
+.cstep.hi{border-color:var(--pink);background:var(--soft)}
+.cstep .cn{width:22px;height:22px;flex:0 0 auto;border-radius:6px;background:var(--pink);color:#fff;font-weight:800;font-size:12px;display:grid;place-items:center}
+.carrow{align-self:center;font-weight:800;color:var(--pink-ink);font-size:18px}
+@media(max-width:860px){.calc{flex-direction:column}.carrow{transform:rotate(90deg)}}
 /* ---------- content ---------- */
 .content{padding:0 22px 60px;min-width:0;scroll-snap-type:y proximity}
 .page{background:#fff;max-width:none;margin:18px auto;padding:clamp(34px,3.4vw,58px) clamp(40px,4.2vw,76px);border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.05);scroll-margin-top:72px;aspect-ratio:297/210;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start}
@@ -322,6 +329,17 @@ body.print-ad .page:not(.adscope){display:none!important}
       <div class="card soft"><h3>② 소비자 구매력</h3><p>입점 <b>28시간 거래액 약 4.5억</b>·4시간 4,056개 판매 — 관심이 실제 구매로 이어진 <b>검증된 수요</b></p></div>
       <div class="card soft"><h3>③ 제안 타이밍</h3><p>신규 채널 확장기 + 2027 S/S 시즌 진입 — <b>지금이 제안 적기</b></p></div>
     </div>
+    <div class="card" style="margin-top:14px">
+      <h3>광고비 예상 규모 — 산정 근거 <span class="badge b-hyp" style="margin-left:6px">추정</span></h3>
+      <div class="calc">
+        <div class="cstep"><span class="cn">1</span><div><b>안정기 월 무신사 거래액 ≈ 5억</b><br><span class="small">입점 28시간 거래액 4.5억(런칭 스파이크)을 보수적으로 환산</span></div></div>
+        <div class="carrow">×</div>
+        <div class="cstep"><span class="cn">2</span><div><b>유료 마케팅 비율 10~20%</b><br><span class="small">신규 성장 패션 브랜드 통상 수준(매출 대비)</span></div></div>
+        <div class="carrow">=</div>
+        <div class="cstep hi"><span class="cn">=</span><div><b>월 유료 마케팅 5,000만~1억</b><br><span class="small">그중 플랫폼 광고 2,000만~5,000만 추정</span></div></div>
+      </div>
+      <p class="small">→ 지그재그 1분기 테스트(월 500~1,500만)는 이 규모의 <b>일부</b>로 충분히 감당 가능. 실제 예산은 탐색 미팅에서 확인합니다. <b>※ 클리시어 광고비는 비공개</b>이며 위는 공개 거래액 기반 역산 추정치입니다.</p>
+    </div>
     <div class="divider"></div>
     <p style="font-weight:700;margin-bottom:8px">핵심 질문 5가지로 광고주를 검증합니다</p>
     <div class="bars">
@@ -332,7 +350,6 @@ body.print-ad .page:not(.adscope){display:none!important}
       <div class="bar-row"><span class="bl">매출 확대</span><div class="bar-track"><div class="bar-fill" style="width:60%"></div></div><span class="bv">단계설계</span></div>
     </div>
     <div class="callout" style="margin-top:4px"><b>작성자 세일즈 근거</b> — 분석에 그치지 않습니다. B2B 신규 발굴 → 제안서 → 현장 발표 → <b>단독 클로징으로 7천만원 계약 성사</b>한 실제 세일즈 경험을 바탕으로, 위 설계를 「파는 일」까지 연결합니다.</div>
-    <div class="note"><b>광고비 규모 주석</b> — 클리시어의 실제 광고비·마케팅비는 <b>공개되지 않습니다</b>. 본 수치는 무신사 입점 거래액(28시간 4.5억)·라이브/블프 집행 정황으로 <b>역산한 추정</b>이며, 정확한 예산은 탐색 미팅에서 확인합니다. <span class="badge b-hyp">추정</span></div>
     <div class="src"><b>출처</b> · 거래액 4.5억·4시간 4,056개 판매: 대한청년일보 2026-12-05 <span class="badge b-ok">검증</span> · 광고비 예상 규모·타이밍 평가는 공개자료 기반 <span class="badge b-hyp">추정</span></div>
   </section>
 
