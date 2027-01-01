@@ -238,6 +238,7 @@ html{overflow-y:scroll}
 .ab-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .ab-chip{display:flex;align-items:center;gap:9px;background:#fff;border-radius:11px;padding:10px 13px;font-size:13px;font-weight:600;color:#2b2f36}
 .ab-chip img{width:18px;height:18px;object-fit:contain;flex:0 0 auto}
+.ab-chip .ab-svg{width:18px;height:18px;flex:0 0 auto}
 .ab-chip .tx{width:18px;height:18px;display:grid;place-items:center;border-radius:5px;color:#fff;font-size:11px;font-weight:800;flex:0 0 auto;line-height:1}
 @media(max-width:860px){.about{padding:28px 20px;margin:14px 12px}.ab-title{font-size:23px}.ab-kicker{font-size:18px}.ab-top,.ab-bottom{grid-template-columns:1fr;gap:20px}.ab-acts{grid-template-columns:1fr}.ab-chips{grid-template-columns:repeat(2,1fr)}}
 @media print{.about{box-shadow:none}.ab-chip{background:#fff}}
