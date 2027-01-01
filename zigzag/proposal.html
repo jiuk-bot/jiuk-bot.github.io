@@ -21,21 +21,22 @@ body{font-family:var(--font);color:var(--ink);background:var(--gray);line-height
 a{color:inherit;text-decoration:none}
 img{max-width:100%}
 
-/* ---------- top nav ---------- */
-.topnav{position:fixed;top:0;left:0;right:0;height:56px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:100;display:flex;align-items:center}
-.topnav-in{max-width:1280px;margin:0 auto;width:100%;padding:0 20px;display:flex;align-items:center;justify-content:space-between}
-.tn-logo{font-weight:800;letter-spacing:-.02em;font-size:15px;display:flex;align-items:center;gap:7px}
-.tn-logo .dot{width:8px;height:8px;border-radius:50%;background:var(--pink)}
-.tn-links{display:flex;gap:4px;align-items:center}
-.tn-links a{font-size:13px;font-weight:600;color:var(--sub);padding:7px 11px;border-radius:8px}
-.tn-links a:hover{background:var(--gray);color:var(--ink)}
-.tn-links a.on{color:var(--pink-ink);background:var(--soft)}
-.tn-tog{display:none;background:none;border:0;font-size:20px;cursor:pointer}
+/* ---------- top nav (다른 탭과 통일) ---------- */
+.ubar{position:sticky;top:0;z-index:200;background:rgba(10,12,20,.72);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid #2A1A22}
+.ubar-in{max-width:1760px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.ulogo{font-weight:800;font-size:18px;letter-spacing:-.03em;color:#F2F5FA;display:flex;align-items:center;gap:9px;text-decoration:none}
+.ulogo .d{width:9px;height:9px;border-radius:99px;background:#FF5C9E;box-shadow:0 0 0 4px rgba(255,92,158,.14),0 0 14px rgba(255,92,158,.55)}
+.ulinks{display:flex;align-items:center;gap:2px;font-size:14.5px;font-weight:600}
+.ulinks a{color:#8E97A8;padding:8px 13px;border-radius:10px;text-decoration:none;white-space:nowrap;transition:.14s}
+.ulinks a:hover{background:rgba(255,92,158,.12);color:#FF5C9E}
+.ulinks a.on{color:#FF5C9E;font-weight:700;background:rgba(255,92,158,.12)}
+.ubar-tog{display:none;width:40px;height:40px;border:1px solid #272D3C;background:transparent;border-radius:10px;font-size:18px;cursor:pointer;color:#F2F5FA}
+@media(max-width:720px){.ulinks{display:none}.ulinks.open{display:flex;position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;background:#0C0810;border-bottom:1px solid #272D3C;padding:10px 16px;gap:4px}.ulinks.open a{padding:13px}.ubar-tog{display:inline-grid;place-items:center}}
 
 /* ---------- layout ---------- */
-.layout{max-width:1800px;margin:0 auto;padding:56px 0 0;display:grid;grid-template-columns:240px 1fr}
+.layout{max-width:1800px;margin:0 auto;padding:0;display:grid;grid-template-columns:240px 1fr}
 /* TOC */
-.toc{position:sticky;top:56px;align-self:start;height:calc(100vh - 56px);overflow-y:auto;padding:22px 14px 40px 20px;border-right:1px solid var(--line)}
+.toc{position:sticky;top:64px;align-self:start;height:calc(100vh - 64px);overflow-y:auto;padding:22px 14px 40px 20px;border-right:1px solid var(--line)}
 .toc h4{font-size:11px;letter-spacing:.08em;color:var(--sub);text-transform:uppercase;margin:16px 0 8px;font-weight:700}
 .toc h4:first-child{margin-top:0}
 .toc a{display:block;font-size:12.5px;color:var(--sub);padding:5px 10px;border-radius:7px;line-height:1.35;border-left:2px solid transparent}
@@ -213,9 +214,9 @@ footer.foot{max-width:var(--maxw);margin:0 auto;padding:30px 56px 10px;color:var
   .layout{grid-template-columns:1fr}
   .toc{display:none}
   .page{padding:34px 20px;margin:16px 12px;border-radius:12px;min-height:auto;display:block;aspect-ratio:auto}
-  .tn-links{display:none}
-  .tn-links.open{display:flex;position:absolute;top:56px;right:12px;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.1)}
-  .tn-tog{display:block}
+  .ulinks{display:none}
+  .ulinks.open{display:flex;position:absolute;top:64px;right:12px;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.1)}
+  .ubar-tog{display:block}
   .grid2,.grid3,.scen,.sim .sim-body{grid-template-columns:1fr}
   .sim .inputs{border-right:0;border-bottom:1px solid var(--line)}
   .cover .big{font-size:32px}
@@ -229,7 +230,7 @@ footer.foot{max-width:var(--maxw);margin:0 auto;padding:30px 56px 10px;color:var
 @media print{
   @page{size:A4 landscape;margin:10mm}
   body{background:#fff}
-  .topnav,.toc,.tn-tog,.toc-dl{display:none!important}
+  .ubar,.toc,.ubar-tog,.toc-dl{display:none!important}
   .layout{display:block;padding:0;max-width:none}
   .content{padding:0}
   .page{box-shadow:none;border:1px solid #eee;margin:0 0 6mm;max-width:none;break-inside:avoid;page-break-inside:avoid;padding:28px 34px}
@@ -244,18 +245,7 @@ body.print-ad .page:not(.adscope){display:none!important}
 </head>
 <body id="top">
 
-<nav class="topnav">
-  <div class="topnav-in">
-    <a class="tn-logo" href="index.html"><span class="dot"></span>JIUK·YOON</a>
-    <div class="tn-links" id="tnlinks">
-      <a href="resume.html">이력서</a>
-      <a href="portfolio.html">포트폴리오</a>
-      <a href="proposal.html" class="on">광고주 제안서</a>
-      <a href="https://marketing-dashboard-demo-br6gpdt4i2yrshdygxanp8.streamlit.app/" target="_blank" rel="noopener">AI 대시보드</a>
-    </div>
-    <button class="tn-tog" id="tntog" aria-label="메뉴">☰</button>
-  </div>
-</nav>
+<nav class="ubar"><div class="ubar-in"><a class="ulogo" href="index.html"><span class="d"></span>JIUK·YOON</a><div class="ulinks" id="ulinks"><a href="resume.html">이력서</a><a href="portfolio.html">포트폴리오</a><a href="proposal.html" class="on">광고주 제안서</a><a href="https://marketing-dashboard-demo-br6gpdt4i2yrshdygxanp8.streamlit.app/" target="_blank" rel="noopener">AI 성과 대시보드</a></div><button class="ubar-tog" id="ubartog" aria-label="메뉴">☰</button></div></nav>
 
 <div class="layout">
   <!-- ===== TOC ===== -->
@@ -854,7 +844,7 @@ body.print-ad .page:not(.adscope){display:none!important}
 
 <script>
 // nav toggle
-document.getElementById('tntog').addEventListener('click',function(){document.getElementById('tnlinks').classList.toggle('open')});
+document.getElementById('ubartog').addEventListener('click',function(){document.getElementById('ulinks').classList.toggle('open')});
 // scrollspy
 var secs=[].slice.call(document.querySelectorAll('.page'));
 var links={}; document.querySelectorAll('.toc a').forEach(function(a){var h=a.getAttribute('href'); if(h&&h[0]=='#')links[h.slice(1)]=a;});
