@@ -242,3 +242,17 @@ html{overflow-y:scroll}
 .ab-chip .tx{width:18px;height:18px;display:grid;place-items:center;border-radius:5px;color:#fff;font-size:11px;font-weight:800;flex:0 0 auto;line-height:1}
 @media(max-width:860px){.about{padding:28px 20px;margin:14px 12px}.ab-title{font-size:23px}.ab-kicker{font-size:18px}.ab-top,.ab-bottom{grid-template-columns:1fr;gap:20px}.ab-acts{grid-template-columns:1fr}.ab-chips{grid-template-columns:repeat(2,1fr)}}
 @media print{.about{box-shadow:none}.ab-chip{background:#fff}}
+
+/* ===== 표지 핵심성과 KPI 띠 ===== */
+.ab-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 6px}
+.ab-kpi{background:rgba(255,92,158,.1);border:1px solid rgba(255,92,158,.26);border-radius:13px;padding:15px 17px}
+.ab-kpi b{display:block;font-size:27px;font-weight:800;color:#FF5C9E;letter-spacing:-.02em;line-height:1.1}
+.ab-kpi span{font-size:12.5px;color:rgba(255,255,255,.72);font-weight:600}
+/* ===== 4대 역량 요약 ===== */
+.skillsum{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:2px 0 8px}
+.ss-card{background:var(--dark);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:22px 20px;display:flex;flex-direction:column}
+.ss-h{font-size:17px;font-weight:800;color:#fff;margin-bottom:11px;letter-spacing:-.01em}
+.ss-card p{font-size:14px;color:#C3C6D0;line-height:1.56;margin-bottom:auto}
+.ss-m{font-size:13px;font-weight:700;color:#FF5C9E;background:rgba(255,92,158,.1);border:1px solid rgba(255,92,158,.2);border-radius:9px;padding:9px 12px;margin-top:14px;line-height:1.4}
+@media(max-width:860px){.ab-kpis,.skillsum{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.ab-kpis{grid-template-columns:repeat(2,1fr)}.skillsum{grid-template-columns:1fr}}
